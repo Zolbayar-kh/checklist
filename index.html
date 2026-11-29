@@ -387,6 +387,16 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
 .auth h1{margin-bottom:6px}
 .auth .lead{color:var(--soft);margin:0 0 22px}
 .auth form{display:grid;gap:10px}
+.planseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border-radius:999px;padding:5px;margin:2px 0 14px;max-width:460px}
+.planseg button{border:0;background:none;border-radius:999px;min-height:44px;font:inherit;font-weight:600;color:var(--soft);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.planseg button .i{width:18px;height:18px}
+.planseg button[aria-pressed=true]{background:var(--dark);color:var(--onDark)}
+@media(max-width:1039px){
+ #v-home .cols{display:flex;flex-direction:column}#v-home .col-a{display:contents}
+ #v-home .col-a>h1{order:1}#v-home .prog{order:2}#v-home .col-b{order:3}#v-home .hlinks{order:4;margin-top:22px}#v-home .deskbar{order:5}#v-home .col-a>.sechead{order:6}#v-home #homeCats{order:7}
+ #v-home .col-b>.sechead.first{margin-top:26px}
+ #v-home .col-a>h1{font-size:30px}
+}
 .auth .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--pill);border-radius:999px;padding:5px;margin-bottom:6px}
 .auth .seg2 button{border:0;background:none;border-radius:999px;min-height:44px;font-weight:600;color:var(--soft)}
 .auth .seg2 button[aria-pressed=true]{background:var(--dark);color:var(--onDark)}
@@ -642,6 +652,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
    <div class="hi"><b>Төлөвлөгөө</b><span id="planSub"></span></div>
    <button class="circle dark" type="button" data-padd aria-label="Шинэ төлөвлөгөө"><svg class="i"><use href="#i-plus"/></svg></button>
   </div>
+  <div class="seg2 planseg"><button type="button" data-go="plans" aria-pressed="true"><svg class="i"><use href="#i-flag"/></svg>Хувийн</button><button type="button" data-go="proj" aria-pressed="false"><svg class="i"><use href="#i-team"/></svg>Багийн төсөл</button></div>
   <h1>Хугацаат<strong>төлөвлөгөө</strong></h1>
   <div class="hscroll" id="hzCards"></div>
   <div class="hzrow" id="hzNew" hidden>
@@ -707,9 +718,10 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
  <!-- PROJECTS -->
  <section id="v-proj" hidden>
   <div class="top">
-   <div class="hi"><b>Төслүүд</b><span id="pjSub"></span></div>
+   <div class="hi"><b>Төлөвлөгөө</b><span id="pjSub"></span></div>
    <button class="circle dark" type="button" data-pjadd id="pjAdd" aria-label="Шинэ төсөл"><svg class="i"><use href="#i-plus"/></svg></button>
   </div>
+  <div class="seg2 planseg"><button type="button" data-go="plans" aria-pressed="false"><svg class="i"><use href="#i-flag"/></svg>Хувийн</button><button type="button" data-go="proj" aria-pressed="true"><svg class="i"><use href="#i-team"/></svg>Багийн төсөл</button></div>
   <h1>Багийн<strong>төслүүд</strong></h1>
   <div id="pjNotice"></div>
   <div id="pjMine"></div>
@@ -791,9 +803,8 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 <nav class="nav" aria-label="Цэс">
  <div class="nav-brand"><svg viewBox="0 0 84 84" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d9cc"/><stop offset="1" stop-color="#d9c6f5"/></linearGradient></defs><rect width="84" height="84" rx="22" fill="url(#lg2)"/><circle cx="42" cy="42" r="26" fill="#1b1a1d"/><circle cx="42" cy="42" r="18" fill="none" stroke="#fff" stroke-width="5"/><path d="M42 24a18 18 0 1 1-17.6 21.8" fill="none" stroke="#c9dc8a" stroke-width="5" stroke-linecap="round"/><path d="M34 43l6 6 10-12" fill="none" stroke="#c9dc8a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Миний checklist</b></div>
  <button type="button" data-go="home" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Нүүр</button>
- <button type="button" class="nav-desk" data-go="cal"><svg class="i"><use href="#i-cal"/></svg>Хуваарь</button>
- <button type="button" data-go="proj"><svg class="i"><use href="#i-team"/></svg>Төсөл</button>
- <button type="button" data-go="plans"><svg class="i"><use href="#i-flag"/></svg>Төлөвлөгөө</button>
+ <button type="button" data-go="cal"><svg class="i"><use href="#i-cal"/></svg>Хуваарь</button>
+ <button type="button" data-go="plans" data-plans="1"><svg class="i"><use href="#i-flag"/></svg>Төлөвлөгөө</button>
  <button type="button" data-go="ch"><svg class="i"><use href="#i-flame"/></svg>Challenge</button>
  <button type="button" data-go="fin"><svg class="i"><use href="#i-wallet"/></svg>Санхүү</button>
  <span class="nav-sep">Бусад</span>
@@ -1282,7 +1293,7 @@ function renderCh(){
 }
 function render(){
  ['home','cal','plans','ch','fin','stats','me','cats','proj','pd'].forEach(v=>$('v-'+v).hidden=ui.view!==v);
- document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.go===ui.view||(ui.view==='pd'&&b.dataset.go==='proj'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.go===ui.view||(['proj','pd'].includes(ui.view)&&b.dataset.go==='plans'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  {const cl=typeof mode!=='undefined'&&mode==='cloud';$('navAv').textContent=cl?(emailCur[0]||'?').toUpperCase():'·';$('navName').textContent=cl?emailCur:'Бүртгэлгүй горим';$('navSync').textContent=$('status').textContent}
  ({home:()=>{renderHome();renderHomeLinks()},cal:renderCal,plans:renderPlans,ch:renderCh,fin:renderFin,stats:renderStats,me:renderMe,cats:renderCats,proj:renderProj,pd:renderPd})[ui.view]();
 }
@@ -1416,7 +1427,7 @@ $('hzName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(
 
 /* global clicks */
 document.addEventListener('click',e=>{
- const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+ const g=e.target.closest('[data-go]');if(g){let v=g.dataset.go;if(g.dataset.plans&&ui.planTab==='proj')v='proj';if(v==='plans'||v==='proj'){ui.planTab=v;try{localStorage.setItem('mn-plantab',v)}catch(err){}}go(v);return}
  if(e.target.closest('[data-padd]')){openPlan(null);return}
  if(e.target.closest('[data-cadd]')){openCh(null);return}
  const rmhz=e.target.closest('[data-rmhz]');if(rmhz){S.horizons=S.horizons.filter(h=>h.id!==rmhz.dataset.rmhz);if(ui.pz===rmhz.dataset.rmhz)ui.pz='all';commit();return}
@@ -1470,7 +1481,7 @@ $('ncName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(
 $('clearSample').onclick=()=>{S.items=S.items.filter(i=>!i.sample);S.plans=S.plans.filter(p=>!p.sample);S.challenges=S.challenges.filter(c=>!c.sample);S.tx=S.tx.filter(x=>!x.sample);S.jars=S.jars.filter(j=>!j.sample);if(S.sb){S.budgets={};S.sb=false}S.earned=null;commit()};
 
 /* ===== finance ===== */
-ui.fm=today().slice(0,7);ui.tf='all';ui.budEdit=false;ui.sp='7';ui.budAll=(()=>{try{return localStorage.getItem('mn-budall')==='1'}catch(e){return false}})();
+ui.planTab=(()=>{try{return localStorage.getItem('mn-plantab')||'plans'}catch(e){return'plans'}})();ui.fm=today().slice(0,7);ui.tf='all';ui.budEdit=false;ui.sp='7';ui.budAll=(()=>{try{return localStorage.getItem('mn-budall')==='1'}catch(e){return false}})();
 let xd=null,jd=null;
 const monthName=m=>{const[y,mo]=m.split('-');return y+' оны '+(+mo)+'-р сар'};
 const signMoney=n=>(n<0?'−':'')+money(Math.abs(n));
