@@ -1773,9 +1773,13 @@ function enter(){hideAuth();sweep();checkBadges();go('home')}
 function startSession(user){
  if(mode==='cloud'&&uidCur===user.id){hideAuth();return}
  mode='cloud';uidCur=user.id;emailCur=user.email||'';LS=lsKey(uidCur);ref=true;
- let v=loadLocal(LS);
- if(!v){const loc=loadLocal(lsKey('local'));if(loc&&hasReal(loc))v=loc}
+ let v=loadLocal(LS),moved=false;
+ if(!v){try{localStorage.removeItem(baseKey())}catch(e){}} // no local copy = fresh device: always take the server copy
+ const prev=(()=>{try{return localStorage.getItem('mn-mode')}catch(e){return null}})();
+ // guest data moves only into the account created/signed in straight from guest mode, then leaves the guest slot
+ if(prev==='local'){const loc=loadLocal(lsKey('local'));if(loc&&hasReal(loc)){v=v?mergeStates(v,loc):loc;moved=true}}
  S=v||freshState();
+ if(moved){try{localStorage.setItem(LS,JSON.stringify(S));localStorage.removeItem(lsKey('local'));Object.keys(localStorage).filter(k=>k.startsWith('mn-snap:local:')).forEach(k=>localStorage.removeItem(k))}catch(e){}}
  try{localStorage.setItem('mn-mode','cloud')}catch(e){}
  enter();setStatus('Синк хийж байна…');pull();pjCache();pjLoad();
 }
@@ -1831,7 +1835,7 @@ const whenTxt=ms=>{if(!ms)return'огноо тодорхойгүй';const d=new 
 async function findCopies(){
  const out=[];let histNote='';
  try{for(const k of Object.keys(localStorage)){
-  if(k===lsKey('local')||k.startsWith('mn-snap:'+uidCur+':')||k.startsWith('mn-snap:local:')){
+  if(uidCur?k.startsWith('mn-snap:'+uidCur+':'):(k===lsKey('local')||k.startsWith('mn-snap:local:'))){
    try{const raw=JSON.parse(localStorage.getItem(k));const st=norm(raw&&raw.data?raw.data:raw);if(st&&hasReal(st))out.push({src:k===lsKey('local')?'Энэ төхөөрөмж · бүртгэлгүй горим':'Энэ төхөөрөмж · автомат нөөц',at:(raw&&raw.at)||st.updated||0,st})}catch(e){}
   }}}catch(e){}
  if(sb&&uidCur){try{const{data,error}=await sb.from('app_state_history').select('id,saved_at,data').order('saved_at',{ascending:false}).limit(60);
@@ -1886,7 +1890,7 @@ const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigat
 const isIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 $('meSyncNow').onclick=()=>{setStatus('Синк хийж байна…');renderMe();pull().then(renderMe)};
 $('meOut').onclick=async()=>{clearTimeout(saveT);setStatus('Гарч байна…');try{await flush()}catch(e){}
- try{await sb.auth.signOut()}catch(e){}try{localStorage.removeItem(LS);localStorage.removeItem('mn-mode')}catch(e){}
+ try{await sb.auth.signOut()}catch(e){}try{localStorage.removeItem(LS);localStorage.removeItem(baseKey());localStorage.removeItem('mn-mode')}catch(e){}
  pjReset();mode=null;uidCur=null;ref=null;aTab='in';showAuth()};
 $('meIn').onclick=()=>{aTab='up';showAuth()};
 $('expBtn').onclick=()=>{const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='checklist-noots-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Нөөц файл татагдлаа')};
