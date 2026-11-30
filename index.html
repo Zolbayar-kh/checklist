@@ -397,6 +397,30 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
  #v-home .col-b>.sechead.first{margin-top:26px}
  #v-home .col-a>h1{font-size:30px}
 }
+.tgroup{background:var(--card);border-radius:24px;padding:6px 6px 8px;margin-bottom:12px}
+.tgh{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:10px 10px 8px;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.tgh b{font-size:16px;font-weight:600}.tgh small{color:var(--soft);font-size:13px}
+.tgh span{margin-left:auto;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:var(--g3);display:grid;place-items:center;font-size:13px;font-weight:600}
+.tgh .chev{width:18px;height:18px;color:var(--soft);transition:transform .25s}
+.tgh .chev{transform:rotate(-90deg)}.tgroup.shut .chev{transform:rotate(180deg)}.tgroup.shut{padding-bottom:6px}
+.g-today .tgh b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lime);margin-right:8px;box-shadow:0 0 0 4px color-mix(in srgb,var(--lime) 30%,transparent)}
+.g-late .tgh b{color:var(--high)}.g-late .tgh span{background:color-mix(in srgb,var(--high) 15%,transparent);color:var(--high)}
+.g-today{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--lime) 70%,transparent)}
+.trow{display:flex;align-items:center;gap:12px;padding:10px 10px;border-radius:16px;position:relative;cursor:pointer;background:none;margin:0;box-shadow:none}
+.trow+.trow::before{content:"";position:absolute;left:58px;right:10px;top:0;height:1px;background:var(--line)}
+.trow .chk{position:static;width:36px;height:36px;flex:none;background:none}
+.trow .chk span{width:26px;height:26px;border-color:color-mix(in srgb,var(--c) 70%,var(--soft))}
+.trow .tw-rb{min-width:0;flex:1}
+.trow .tw-rt{font-size:16px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow.done .rt{text-decoration:line-through;color:var(--soft)}
+.trow .tw-rm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12.5px;color:var(--soft);margin-top:2px}
+.trow .tw-rm b{color:var(--ink);font-weight:600}.trow .tw-rm .i{width:13px;height:13px}
+.trow .tw-rc{display:inline-flex;align-items:center;gap:5px}.trow .tw-rc .dot{width:7px;height:7px;background:var(--c)}
+.trow .tw-rdo{color:var(--doing);font-weight:600}
+.trow .tw-rp{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;margin-right:4px}
+.trow.late .rm b{color:var(--high)}
+@media(hover:hover){.trow:hover{background:var(--g3);transform:none;box-shadow:none}}
+.tg0{margin:0;padding:4px 12px 10px;color:var(--soft);font-size:14px}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -1219,6 +1243,24 @@ function catCard(c,l,extra=''){
  return'<button type="button" class="catc" data-cat="'+esc(c.id)+'" style="--c:'+col(c)+'" '+extra+'><div class="ct"><span class="dot"></span>'+esc(c.name)+'</div><div class="n">'+s.d+' / '+s.n+' дууссан</div><div class="mbar"><i style="width:'+s.pct+'%"></i></div><div class="m">'+(s.amt?money(s.amtD)+' / '+money(s.amt):s.pct+'% биелсэн')+'</div></button>';
 }
 
+function rowHTML(i){
+ const c=catOf(i.cat),late=i.due&&i.due<today()&&i.status!=='done',dn=i.status==='done';
+ const st=i.steps.length?i.steps.filter(x=>x.done).length+'/'+i.steps.length:'';
+ const meta=[i.time?'<b>'+esc(i.time)+'</b>':'','<span class="tw-rc"><span class="dot"></span>'+esc(c.name)+'</span>',i.repeat?'<svg class="i"><use href="#i-rep"/></svg>':'',st?'<span>'+st+' алхам</span>':'',i.amount?'<span>'+money(i.amount)+'</span>':'',i.status==='doing'?'<span class="tw-rdo">Хийгдэж буй</span>':''].filter(Boolean).join('');
+ return'<article class="task trow'+(dn?' done':'')+(late?' late':'')+'" data-id="'+esc(i.id)+'" style="--c:'+col(c)+'" tabindex="0">'+
+  '<button class="chk" type="button" data-act="tog" role="checkbox" aria-checked="'+dn+'" aria-label="Дууссан гэж тэмдэглэх"><span>'+okSvg+'</span></button>'+
+  '<div class="tw-rb"><div class="tw-rt">'+esc(i.title)+'</div><div class="tw-rm">'+meta+'</div></div><span class="tw-rp" style="--c:var(--'+i.prio+')" title="'+PR[i.prio]+'"></span></article>';
+}
+function homeGroups(l){
+ const t=today(),tm=addD(t,1),wk=addD(t,7);
+ if(ui.hst==='done'){const d=l.slice().sort((a,b)=>(b.doneAt||0)-(a.doneAt||0)).slice(0,30);return'<div class="tgroup"><div class="tgh"><b>Сүүлд дууссан</b><span>'+d.length+'</span></div>'+d.map(rowHTML).join('')+'</div>'}
+ const G=[['late','Хоцорсон',i=>i.due&&i.due<t],['today','Өнөөдөр',i=>i.due===t],['tom','Маргааш',i=>i.due===tm],['week','Энэ 7 хоногт',i=>i.due>tm&&i.due<=wk],['later','Дараа нь',i=>i.due>wk],['none','Огноогүй',i=>!i.due]];
+ const open=ui.hopen||(ui.hopen={late:1,today:1,tom:1});
+ return G.map(([k,n,f])=>{const it=l.filter(f);if(!it.length&&k!=='today')return'';const o=!!open[k];
+  const sub=k==='today'||k==='tom'?longDate(k==='today'?t:tm):'';
+  return'<div class="tgroup g-'+k+(o?'':' shut')+'"><button type="button" class="tgh" data-hg="'+k+'" aria-expanded="'+o+'"><b>'+n+'</b>'+(sub?'<small>'+sub+'</small>':'')+'<span>'+it.length+'</span><svg class="i chev"><use href="#i-chev"/></svg></button>'+
+   (o?(it.length?it.map(rowHTML).join(''):'<p class="tg0">Өнөөдөрт ажил алга. <button type="button" class="link" data-add data-date="'+t+'">+ Нэмэх</button></p>'):'')+'</div>'}).join('');
+}
 function renderHome(){
  const h=new Date().getHours();
  $('greet').textContent=h<11?'Өглөөний мэнд':h<18?'Өдрийн мэнд':'Оройн мэнд';
@@ -1230,7 +1272,7 @@ function renderHome(){
  $('homeCats').innerHTML=S.cats.map(c=>catCard(c,S.items.filter(i=>i.cat===c.id),'data-jump="1"')).join('');
  $('stChips').innerHTML=Object.keys(ST).map(k=>'<button type="button" class="chip st" data-st="'+k+'" aria-pressed="'+(ui.hst===k)+'"><span class="num">'+S.items.filter(i=>i.status===k).length+'</span>'+ST[k]+'</button>').join('');
  const l=S.items.filter(i=>i.status===ui.hst).sort(sortT);
- $('homeList').innerHTML=l.length?l.map(i=>taskHTML(i)).join(''):emptyHTML(ui.hst==='done'?'Дууссан ажил одоогоор алга.':ui.hst==='doing'?'Хийгдэж буй ажил алга.':'Хийх ажил алга. Сайн байна!');
+ $('homeList').innerHTML=l.length?homeGroups(l):emptyHTML(ui.hst==='done'?'Дууссан ажил одоогоор алга.':ui.hst==='doing'?'Хийгдэж буй ажил алга.':'Хийх ажил алга. Сайн байна!');
  $('sample').hidden=!([...S.items,...S.plans,...S.challenges,...S.tx,...S.jars].some(i=>i.sample)||S.sb);
 }
 function dotsFor(ds){const cs=[...new Set(S.items.filter(i=>i.due===ds&&(ui.ccat==='all'||i.cat===ui.ccat)).map(i=>i.cat))].slice(0,3);return'<span class="dots">'+cs.map(c=>'<s style="--c:'+col(catOf(c))+'"></s>').join('')+'</span>'}
@@ -1504,6 +1546,7 @@ document.addEventListener('click',e=>{
   else if(act&&act.dataset.act==='cyc'){const nx={todo:'doing',doing:'done',done:'todo'}[it.status];setSt(it,nx);const rc=act.getBoundingClientRect();commit();if(nx==='done')popDone(it.id,rc.left+rc.width/2,rc.top+rc.height/2)}
   else openSheet(it);
   return}
+ const hg=e.target.closest('[data-hg]');if(hg){const k=hg.dataset.hg;ui.hopen[k]=!ui.hopen[k];renderHome();return}
  const st=e.target.closest('[data-st]');if(st){ui.hst=st.dataset.st;renderHome();return}
  const rm=e.target.closest('[data-rm]');if(rm){S.cats=S.cats.filter(c=>c.id!==rm.dataset.rm);if(ui.acat===rm.dataset.rm)ui.acat='all';commit();return}
  const cc=e.target.closest('.catc[data-cat]');
