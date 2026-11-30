@@ -397,12 +397,30 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
  #v-home .col-b>.sechead.first{margin-top:26px}
  #v-home .col-a>h1{font-size:30px}
 }
+.qadd{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:6px 6px 6px 16px;margin:0 0 8px;box-shadow:0 0 0 1.5px transparent;transition:box-shadow .2s}
+.qadd:focus-within{box-shadow:0 0 0 2px var(--doing)}
+.qadd .qi{width:18px;height:18px;color:var(--doing);flex:none}
+.qadd input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);padding:10px 0;outline:none}
+.qadd button{width:42px;height:42px;border-radius:50%;border:0;background:var(--dark);color:var(--onDark);display:grid;place-items:center;flex:none;transition:transform .15s}
+.qadd button:active{transform:scale(.9)}
+.qprev{display:flex;flex-wrap:wrap;gap:6px;min-height:0;margin:0 4px 10px}
+.qprev:empty{display:none}
+.qprev span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--doingBg);color:var(--doing);animation:rise .25s ease both}
+.qprev span.q-t{background:var(--g3);color:var(--ink);font-weight:500}
+.tgroup{overflow:hidden}
+.trow{touch-action:pan-y;will-change:transform}
+.trow.swiping{transition:none!important}
+.trow.swback{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s}
+.trow[data-sw]::after{content:attr(data-sw);position:absolute;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;white-space:nowrap;padding:0 14px}
+.trow[data-sw].sw-r::after{right:100%;color:var(--low)}
+.trow[data-sw].sw-l::after{left:100%;color:var(--med)}
+.trow.sw-r.armed{background:var(--lowBg)}.trow.sw-l.armed{background:var(--medBg)}
 .tgroup{background:var(--card);border-radius:24px;padding:6px 6px 8px;margin-bottom:12px}
 .tgh{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:10px 10px 8px;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
 .tgh b{font-size:16px;font-weight:600}.tgh small{color:var(--soft);font-size:13px}
 .tgh span{margin-left:auto;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:var(--g3);display:grid;place-items:center;font-size:13px;font-weight:600}
 .tgh .chev{width:18px;height:18px;color:var(--soft);transition:transform .25s}
-.tgh .chev{transform:rotate(-90deg)}.tgroup.shut .chev{transform:rotate(180deg)}.tgroup.shut{padding-bottom:6px}
+.tgroup.shut .chev{transform:rotate(-90deg)}.tgroup.shut{padding-bottom:6px}
 .g-today .tgh b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lime);margin-right:8px;box-shadow:0 0 0 4px color-mix(in srgb,var(--lime) 30%,transparent)}
 .g-late .tgh b{color:var(--high)}.g-late .tgh span{background:color-mix(in srgb,var(--high) 15%,transparent);color:var(--high)}
 .g-today{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--lime) 70%,transparent)}
@@ -678,6 +696,8 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   <div class="hscroll" id="homeCats"></div>
   </div><div class="col-b">
   <div class="sechead first"><h2>Ажлууд</h2><button class="link" type="button" data-go="cal">Хуваарь</button></div>
+  <form class="qadd" id="qadd" autocomplete="off"><svg class="i qi"><use href="#i-spark"/></svg><input id="qIn" enterkeyhint="done" placeholder="Жишээ: Маргааш 10 цагт банк явах" aria-label="Хурдан ажил нэмэх"><button type="submit" aria-label="Нэмэх"><svg class="i"><use href="#i-plus"/></svg></button></form>
+  <div class="qprev" id="qPrev" aria-live="polite"></div>
   <div class="chips" id="stChips"></div>
   <div class="list" id="homeList" style="margin-top:12px"></div>
   <div class="sample" id="sample" hidden><span>Бүх хэсэгт жишээ бичлэгүүд байна.</span><button type="button" id="clearSample">Бүх жишээг арилгах</button></div>
@@ -1514,8 +1534,64 @@ $('hzAdd').onclick=addHz;
 $('hzMon').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addHz()}});
 $('hzName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('hzMon').focus()}});
 
+/* quick add: understands Mongolian day words, times, amounts */
+const QWD=['ням','даваа','мягмар','лхагва','пүрэв','баасан','бямба'];
+function parseQuick(raw){
+ let t=' '+raw.replace(/\s+/g,' ')+' ';const r={due:'',time:'',amount:0,prio:'',cat:''},td=today();
+ const cut=re=>{const m=t.match(re);if(m){t=t.replace(m[0],' ')}return m};
+ let m;
+ if(m=cut(/\s(\d+(?:[.,]\d+)?)\s?(сая|мянга|мянган|k|к)(?:\s?(₮|төг\S*))?(?=\s)/i))r.amount=Math.round(parseFloat(m[1].replace(',','.'))*(/сая/i.test(m[2])?1e6:1e3));
+ if(cut(/\s(өнөөдөр|өнөө орой|өнөө өглөө)\S*(?=\s)/i))r.due=td;
+ else if(cut(/\sнөгөөдөр\S*(?=\s)/i))r.due=addD(td,2);
+ else if(cut(/\sмаргааш\S*(?=\s)/i))r.due=addD(td,1);
+ else if(m=cut(/\s(\d{1,2})\s?(хоног|өдр)\S*\s(дараа|хойно)\S*(?=\s)/i))r.due=addD(td,+m[1]);
+ else if(cut(/\sирэх\s(7|долоо)\s?хоног\S*(?=\s)/i))r.due=addD(td,7);
+ else if(m=cut(/\s(?:(\d{1,2})[-\s]?р?\s?сар\S*\s(\d{1,2})|(\d{1,2})[./](\d{1,2}))(?:-?(?:нд|ны|ний|н))?(?=\s)/i)){const mo=+(m[1]||m[3]),dd=+(m[2]||m[4]);if(mo>=1&&mo<=12&&dd>=1&&dd<=31){let y=+td.slice(0,4),c=y+'-'+pad(mo)+'-'+pad(dd);if(c<td)c=(y+1)+'-'+pad(mo)+'-'+pad(dd);r.due=c}}
+ else{for(let k=0;k<7;k++){const re=new RegExp('\\s(ирэх\\s)?'+QWD[k]+'\\S*(\\sгараг\\S*)?(?=\\s)','i');if(m=cut(re)){const cur=new Date(td+'T00:00').getDay();let d=(k-cur+7)%7;if(d===0&&m[1])d=7;r.due=addD(td,d);break}}}
+ let pm=!!cut(/\s(орой|үдээс хойш|шөнө)(?=\s)/i);const am=!!cut(/\s(өглөө)(?=\s)/i);
+ if(m=cut(/\s([01]?\d|2[0-3])[:.]([0-5]\d)(?:-?(?:д|т|ад|эд|од))?(?=\s)/))r.time=pad((+m[1]<12&&pm?+m[1]+12:+m[1]))+':'+m[2];
+ else if(m=cut(/\s([01]?\d|2[0-3])\s?цаг\S*(?:\s([0-5]?\d)\s?минут\S*)?(?=\s)/i)){let h=+m[1];if(pm&&h<12)h+=12;r.time=pad(h)+':'+pad(+(m[2]||0))}
+ if(!r.due&&r.time)r.due=td;
+ if(r.amount){}
+ else if(m=cut(/\s(\d{1,3}(?:[ ,']\d{3})+|\d{4,})\s?(₮|төг\S*)?(?=\s)/i))r.amount=+m[1].replace(/[ ,']/g,'');
+ else if(m=cut(/\s(\d+)\s?(₮|төг\S*)(?=\s)/i))r.amount=+m[1];
+ if(cut(/\s(!+|яаралтай|маш чухал|чухал)(?=\s)/i))r.prio='high';
+ if(m=cut(/\s#(\S+)(?=\s)/)){const c=S.cats.find(c=>c.name.toLowerCase().startsWith(m[1].toLowerCase()));if(c)r.cat=c.id}
+ if(!r.cat&&(r.amount||/төл|зээл|мөнгө|цалин|худалд|хадгалам/i.test(t))&&S.cats.some(c=>c.id==='fin'))r.cat='fin';
+ r.title=t.replace(/\s+/g,' ').trim().replace(/^[,.\-–]+|[,.\-–]+$/g,'').trim();
+ if(r.title)r.title=r.title[0].toUpperCase()+r.title.slice(1);
+ return r;
+}
+function qPreview(){const v=$('qIn').value.trim();if(!v){$('qPrev').innerHTML='';return}const q=parseQuick(v);
+ $('qPrev').innerHTML=(q.title?'<span class="q-t">'+esc(q.title)+'</span>':'')+(q.due?'<span><svg class="i" style="width:13px;height:13px"><use href="#i-cal"/></svg>'+esc(shortDate(q.due))+'</span>':'')+(q.time?'<span><svg class="i" style="width:13px;height:13px"><use href="#i-clock"/></svg>'+q.time+'</span>':'')+(q.amount?'<span>'+money(q.amount)+'</span>':'')+(q.cat?'<span>'+esc(catOf(q.cat).name)+'</span>':'')+(q.prio?'<span>Өндөр ач холбогдол</span>':'')}
+$('qIn').addEventListener('input',qPreview);
+$('qadd').addEventListener('submit',e=>{e.preventDefault();const v=$('qIn').value.trim();if(!v){$('qIn').focus();return}
+ const q=parseQuick(v),title=q.title||v;
+ const it={id:uid(),title,desc:'',cat:q.cat||S.cats[0].id,due:q.due,time:q.time,amount:q.amount,prio:q.prio||'med',status:'todo',steps:[],repeat:'',created:Date.now()};
+ S.items.push(it);ui.hst='todo';$('qIn').value='';qPreview();
+ const g=!it.due?'none':it.due<today()?'late':it.due===today()?'today':it.due===addD(today(),1)?'tom':it.due<=addD(today(),7)?'week':'later';ui.hopen=ui.hopen||{};ui.hopen[g]=1;
+ commit();toast('«'+title.slice(0,30)+'» нэмэгдлээ'+(it.due?' · '+shortDate(it.due):''),()=>{S.items=S.items.filter(x=>x!==it);commit()});
+ requestAnimationFrame(()=>{const r=document.querySelector('.trow[data-id="'+CSS.escape(it.id)+'"]');if(r){r.style.animation='rise .45s ease both';r.scrollIntoView({block:'nearest',behavior:'smooth'})}})});
+
+/* swipe a row: right = done, left = move to tomorrow */
+let swBlock=0;
+(()=>{let row=null,x0=0,y0=0,dx=0,on=false;
+ document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const r=e.target.closest('.trow');if(!r||e.target.closest('.chk'))return;row=r;x0=e.clientX;y0=e.clientY;dx=0;on=false});
+ document.addEventListener('pointermove',e=>{if(!row)return;const mx=e.clientX-x0,my=e.clientY-y0;
+  if(!on){if(Math.abs(my)>12&&Math.abs(my)>Math.abs(mx)){row=null;return}if(Math.abs(mx)<12)return;on=true;row.classList.add('swiping');try{row.setPointerCapture(e.pointerId)}catch(err){}}
+  const done=row.classList.contains('done');dx=done&&mx>0?mx*.25:mx;
+  row.style.transform='translateX('+dx+'px)';row.classList.toggle('sw-r',dx>0);row.classList.toggle('sw-l',dx<0);
+  row.dataset.sw=dx>0?(done?'':'Дууссан ✓'):'Маргааш →';row.classList.toggle('armed',Math.abs(dx)>90)});
+ const end=()=>{if(!row)return;const r=row;row=null;if(!on)return;swBlock=Date.now();r.classList.remove('swiping');
+  const it=S.items.find(i=>i.id===r.dataset.id);
+  if(it&&dx>90&&it.status!=='done'){const rc=r.querySelector('.chk').getBoundingClientRect();it.steps.forEach(s=>s.done=true);setSt(it,'done');commit();popDone(it.id,rc.left+rc.width/2,rc.top+rc.height/2);return}
+  if(it&&dx<-90){const old=it.due,nd=addD(it.due&&it.due>today()?it.due:today(),1);it.due=nd;commit();toast('«'+it.title.slice(0,24)+'» → '+shortDate(nd),()=>{it.due=old;commit()});return}
+  r.classList.add('swback');r.style.transform='';r.classList.remove('armed');setTimeout(()=>{r.classList.remove('swback','sw-r','sw-l');delete r.dataset.sw},260)};
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)})();
+
 /* global clicks */
 document.addEventListener('click',e=>{
+ if(Date.now()-swBlock<400&&e.target.closest('.trow'))return;
  const g=e.target.closest('[data-go]');if(g){let v=g.dataset.go;if(g.dataset.plans&&ui.planTab==='proj')v='proj';if(v==='plans'||v==='proj'){ui.planTab=v;try{localStorage.setItem('mn-plantab',v)}catch(err){}}go(v);return}
  if(e.target.closest('[data-padd]')){openPlan(null);return}
  if(e.target.closest('[data-cadd]')){openCh(null);return}
