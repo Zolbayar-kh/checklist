@@ -1188,7 +1188,7 @@ function norm(s){
  const cats=(Array.isArray(s.cats)&&s.cats.length?s.cats:DEF_CATS).map(c=>({...c,color:PAL[c.color]?c.color:(OLDC[c.color]||'sky')}));
  const items=s.items.map(i=>({id:i.id||uid(),title:String(i.title||''),desc:String(i.desc??i.note??''),cat:i.cat||'fin',due:i.due||'',time:i.time||'',amount:+i.amount||0,
   prio:PR[i.prio]?i.prio:(i.pri?'high':'med'),status:ST[i.status]?i.status:(i.done?'done':'todo'),
-  steps:Array.isArray(i.steps)?i.steps.map(x=>({id:x.id||uid(),t:String(x.t||''),done:!!x.done})):[],created:i.created||Date.now(),sample:!!i.sample,repeat:REP[i.repeat]?i.repeat:'',doneAt:+i.doneAt||0,spawned:!!i.spawned}));
+  steps:Array.isArray(i.steps)?i.steps.map(x=>({id:x.id||uid(),t:String(x.t||''),done:!!x.done})):[],created:i.created||Date.now(),sample:!!i.sample,repeat:REP[i.repeat]?i.repeat:'',doneAt:+i.doneAt||0,spawned:!!i.spawned,series:i.series||'',txId:i.txId||''}));
  const horizons=(Array.isArray(s.horizons)&&s.horizons.length?s.horizons:HZ_DEF).map(h=>({id:h.id,name:String(h.name||''),months:+h.months||12,color:PAL[h.color]?h.color:'sky'}));
  const plans=Array.isArray(s.plans)?s.plans.map(p=>({id:p.id||uid(),title:String(p.title||''),desc:String(p.desc||''),hz:p.hz||'short',start:p.start||today(),end:p.end||'',cat:p.cat||'',
   ms:Array.isArray(p.ms)?p.ms.map(x=>({id:x.id||uid(),t:String(x.t||''),done:!!x.done})):[],archived:!!p.archived,result:p.result||'',archivedAt:p.archivedAt||'',created:p.created||Date.now(),sample:!!p.sample})):samplePlans();
@@ -1263,7 +1263,7 @@ function commit(){sweep();checkBadges();persist();render()}
 function nextDue(it){let n=it.due||today();const step=d=>it.repeat==='daily'?addD(d,1):it.repeat==='weekly'?addD(d,7):addM(d,1);n=step(n);let g=0;while(n<today()&&g++<500)n=step(n);return n}
 function afterDone(it){
  const parts=[];let fn=null,label='';
- if(it.repeat&&!it.spawned){const nd=nextDue(it);S.items.push({...JSON.parse(JSON.stringify(it)),id:uid(),due:nd,status:'todo',doneAt:0,spawned:false,sample:false,created:Date.now(),steps:it.steps.map(x=>({...x,id:uid(),done:false}))});it.spawned=true;parts.push('Дараагийнх: '+shortDate(nd))}
+ if(it.repeat&&!it.spawned){let nd=nextDue(it);const sr=serOf(it);it.series=sr;let g=0;while(S.items.some(x=>serOf(x)===sr&&x.due===nd&&x!==it)&&g++<400)nd=nextDue({...it,due:nd});S.items.push({...JSON.parse(JSON.stringify(it)),id:uid(),due:nd,series:sr,status:'todo',doneAt:0,spawned:false,sample:false,created:Date.now(),steps:it.steps.map(x=>({...x,id:uid(),done:false}))});it.spawned=true;parts.push('Дараагийнх: '+shortDate(nd))}
  if(it.cat==='fin'&&it.amount>0&&!it.txId){parts.push(money(it.amount)+'-ийг зарлагад бүртгэх үү?');label='Бүртгэх';fn=()=>{const x={id:uid(),type:'exp',amount:it.amount,cat:/зээл|төлбөр|түрээс/i.test(it.title)?'bills':'other',date:today(),note:it.title};S.tx.push(x);it.txId=x.id;toast('Зарлагад бүртгэгдлээ · Санхүү хэсэгт харагдана')}}
  if(parts.length)toast(parts.join(' · '),fn,label);
 }
@@ -1346,7 +1346,16 @@ function renderHome(){
  $('homeList').innerHTML=l.length?homeGroups(l):emptyHTML(ui.hst==='done'?'Дууссан ажил одоогоор алга.':ui.hst==='doing'?'Хийгдэж буй ажил алга.':'Хийх ажил алга. Сайн байна!');
  $('sample').hidden=!([...S.items,...S.plans,...S.challenges,...S.tx,...S.jars].some(i=>i.sample)||S.sb);
 }
-function dotsFor(ds){const cs=[...new Set(S.items.filter(i=>i.due===ds&&(ui.ccat==='all'||i.cat===ui.ccat)).map(i=>i.cat))].slice(0,3);return'<span class="dots">'+cs.map(c=>'<s style="--c:'+col(catOf(c))+'"></s>').join('')+'</span>'}
+const serOf=i=>i.series||i.id;
+function repHits(i,d){if(!i.repeat||i.spawned||!i.due||d<=i.due)return false;
+ if(i.repeat==='daily')return true;if(i.repeat==='weekly')return dDiff(i.due,d)%7===0;
+ let n=i.due,g=0;while(n<d&&g++<600)n=addM(n,1);return n===d}
+function virtFor(d){return S.items.filter(i=>repHits(i,d)&&!S.items.some(x=>x!==i&&serOf(x)===serOf(i)&&x.due===d)).map(i=>({...i,id:'v:'+i.id+':'+d,due:d,status:'todo',doneAt:0,steps:i.steps.map(x=>({...x,done:false})),_v:1}))}
+const dayItems=d=>S.items.filter(i=>i.due===d).concat(virtFor(d));
+function materialize(vid){const[,sid,d]=vid.split(':');const src=S.items.find(i=>i.id===sid);if(!src)return null;
+ const it={...JSON.parse(JSON.stringify(src)),id:uid(),due:d,status:'todo',doneAt:0,spawned:true,series:serOf(src),sample:false,created:Date.now(),txId:'',steps:src.steps.map(x=>({...x,id:uid(),done:false}))};
+ if(!src.series)src.series=src.id;S.items.push(it);return it}
+function dotsFor(ds){const cs=[...new Set(dayItems(ds).filter(i=>ui.ccat==='all'||i.cat===ui.ccat).map(i=>i.cat))].slice(0,3);return'<span class="dots">'+cs.map(c=>'<s style="--c:'+col(catOf(c))+'"></s>').join('')+'</span>'}
 function renderCal(){
  const t=today(),sel=ui.sel;
  $('calDate').textContent=longDate(sel);
@@ -1363,7 +1372,7 @@ function renderCal(){
   $('wLabel').textContent=(a.getMonth()+1)+'/'+a.getDate()+' – '+(b.getMonth()+1)+'/'+b.getDate();
  }
  $('calCats').innerHTML='<button type="button" class="chip plain" data-ccat="all" aria-pressed="'+(ui.ccat==='all')+'">Бүгд</button>'+S.cats.map(c=>'<button type="button" class="chip plain" data-ccat="'+esc(c.id)+'" aria-pressed="'+(ui.ccat===c.id)+'"><span class="dot" style="--c:'+col(c)+'"></span>'+esc(c.name)+'</button>').join('');
- const l=S.items.filter(i=>i.due===sel&&(ui.ccat==='all'||i.cat===ui.ccat)).sort(sortT);
+ const l=dayItems(sel).filter(i=>ui.ccat==='all'||i.cat===ui.ccat).sort(sortT);
  if(!l.length){$('timeline').innerHTML='<div style="margin-top:14px">'+emptyHTML('Энэ өдөр төлөвлөсөн ажил алга.',sel)+'</div>';return}
  const slots=[['Өглөө',i=>i.time&&i.time<'12:00'],['Өдөр',i=>i.time&&i.time>='12:00'&&i.time<'18:00'],['Орой',i=>i.time&&i.time>='18:00'],['Цаг заагаагүй',i=>!i.time]];
  $('timeline').innerHTML=slots.map(([nm,f],si)=>{const g=l.filter(f);if(!g.length)return'';return'<div class="slot"><svg class="i"><use href="#i-'+(si===3?'list':si===2?'clock':'sun')+'"/></svg>'+nm+'<span>'+g.length+' ажил</span></div>'+
@@ -1668,7 +1677,9 @@ document.addEventListener('click',e=>{
  const add=e.target.closest('[data-add]');
  if(add){openSheet(null,{due:add.dataset.date||(ui.view==='cal'?ui.sel:''),cat:ui.view==='cats'&&ui.acat!=='all'?ui.acat:(ui.view==='cal'&&ui.ccat!=='all'?ui.ccat:undefined)});return}
  const task=e.target.closest('.task');
- if(task){const it=S.items.find(i=>i.id===task.dataset.id);if(!it)return;const act=e.target.closest('[data-act]');
+ if(task){let it=S.items.find(i=>i.id===task.dataset.id);const act=e.target.closest('[data-act]');
+  if(!it&&String(task.dataset.id).startsWith('v:')){if(!act){const src=S.items.find(i=>i.id===task.dataset.id.split(':')[1]);if(src)openSheet(src);return}it=materialize(task.dataset.id)}
+  if(!it)return;
   if(act&&act.dataset.act==='tog'){const st=it.status==='done'?'todo':'done';if(st==='done')it.steps.forEach(s=>s.done=true);setSt(it,st);const rc=act.getBoundingClientRect();commit();if(st==='done')popDone(it.id,rc.left+rc.width/2,rc.top+rc.height/2)}
   else if(act&&act.dataset.act==='cyc'){const nx={todo:'doing',doing:'done',done:'todo'}[it.status];setSt(it,nx);const rc=act.getBoundingClientRect();commit();if(nx==='done')popDone(it.id,rc.left+rc.width/2,rc.top+rc.height/2)}
   else openSheet(it);
@@ -2385,7 +2396,7 @@ async function boot(){
  else if(pref==='local')startLocal();
  else showAuth();
 }
-window.__app={get S(){return S},get uid(){return uidCur},pull:()=>pull()};
+window.__app={get S(){return S},get uid(){return uidCur},pull:()=>pull(),today,addD,commit,render,ui};
 renderInstallBar();
 boot();
 
