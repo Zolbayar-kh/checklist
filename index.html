@@ -515,6 +515,9 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
 .rm-row.late .rm-m span:last-child{color:var(--high);font-weight:600}
 .rm-row.late .rm-tr i{box-shadow:inset 0 0 0 1.5px var(--high)}
 @media(hover:hover){.rm-row:hover .rm-t b{text-decoration:underline;text-underline-offset:3px}}
+.calg{margin-top:12px}
+.calg .tgh{cursor:default}.calg .tgh .i{width:18px;height:18px;color:var(--soft)}
+.calg .trow .tw-rm b{display:inline-block;min-width:38px;padding:1px 6px;border-radius:6px;background:var(--g3);text-align:center;font-variant-numeric:tabular-nums}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -1400,8 +1403,8 @@ function renderCal(){
  const l=dayItems(sel).filter(i=>ui.ccat==='all'||i.cat===ui.ccat).sort(sortT);
  if(!l.length){$('timeline').innerHTML='<div style="margin-top:14px">'+emptyHTML('Энэ өдөр төлөвлөсөн ажил алга.',sel)+'</div>';return}
  const slots=[['Өглөө',i=>i.time&&i.time<'12:00'],['Өдөр',i=>i.time&&i.time>='12:00'&&i.time<'18:00'],['Орой',i=>i.time&&i.time>='18:00'],['Цаг заагаагүй',i=>!i.time]];
- $('timeline').innerHTML=slots.map(([nm,f],si)=>{const g=l.filter(f);if(!g.length)return'';return'<div class="slot"><svg class="i"><use href="#i-'+(si===3?'list':si===2?'clock':'sun')+'"/></svg>'+nm+'<span>'+g.length+' ажил</span></div>'+
-  g.map(i=>'<div class="tl" style="margin-bottom:10px"><div class="tm">'+(i.time?esc(i.time):'—')+'</div>'+taskHTML(i)+'</div>').join('')}).join('');
+ $('timeline').innerHTML=slots.map(([nm,f],si)=>{const g=l.filter(f).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));if(!g.length)return'';const dn=g.filter(i=>i.status==='done').length;
+  return'<div class="tgroup calg"><div class="tgh"><svg class="i"><use href="#i-'+(si===3?'list':si===2?'clock':'sun')+'"/></svg><b>'+nm+'</b><span>'+dn+'/'+g.length+'</span></div>'+g.map(rowHTML).join('')+'</div>'}).join('');
 }
 function renderCats(){
  const sAll=stats(S.items);
