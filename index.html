@@ -490,6 +490,31 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
 .tw-st.s-doing{background:var(--doingBg);color:var(--doing)}.tw-st.s-done{background:var(--lowBg);color:var(--low)}
 .trow.pt::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:var(--c);opacity:.8}
 @media(min-width:1040px){.pgroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}.pgroups .tgroup{margin:0}}
+.rm2{background:var(--card);border-radius:24px;padding:16px 16px 10px;margin:4px 0 8px}
+.rm-hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.rm-hd h3{margin:0;font-size:16px;font-weight:600}.rm-hd span{font-size:12.5px;color:var(--soft)}
+.rm-ax{position:relative;height:30px;margin:0 6px;font-size:11.5px;color:var(--soft)}
+.rm-ax span{position:absolute;bottom:6px;transform:translateX(-50%);white-space:nowrap}
+.rm-ax span:first-child{transform:none}
+.rm-ax em{position:absolute;bottom:2px;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--high);padding:3px 8px;border-radius:999px;white-space:nowrap;z-index:2;box-shadow:0 4px 10px -4px color-mix(in srgb,var(--high) 70%,transparent)}
+.rm-body{position:relative;margin:0 6px;padding:4px 0 2px}
+.rm-g{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.6}
+.rm-tn{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:2px;background:var(--high);z-index:2}
+.rm-ax em::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-4px;border:4px solid transparent;border-top-color:var(--high)}
+.rm-now{position:absolute;top:-4px;bottom:0;width:0;border-left:2px dashed var(--high);z-index:1;opacity:.75}
+.rm-row{display:block;width:100%;border:0;background:none;font:inherit;color:var(--ink);text-align:left;padding:9px 0 8px;position:relative;cursor:pointer;animation:rise .45s var(--d) cubic-bezier(.2,.8,.2,1) both}
+.rm-row+.rm-row{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.rm-t{display:flex;align-items:center;gap:8px;position:relative;z-index:2}
+.rm-t .dot{width:9px;height:9px;flex:none;background:var(--c)}
+.rm-t b{font-size:15px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-t em{font-style:normal;font-size:13px;font-weight:700;color:var(--c);font-variant-numeric:tabular-nums;filter:brightness(.8)}
+.rm-tr{position:relative;height:16px;margin:7px 0 5px}
+.rm-tr i{position:absolute;top:0;height:100%;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent);overflow:hidden;transform-origin:left;animation:barIn .8s var(--d) cubic-bezier(.2,.8,.2,1) both}
+.rm-tr i b{display:block;height:100%;border-radius:999px;background:var(--c);min-width:0}
+.rm-m{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--soft);position:relative;z-index:2}
+.rm-row.late .rm-m span:last-child{color:var(--high);font-weight:600}
+.rm-row.late .rm-tr i{box-shadow:inset 0 0 0 1.5px var(--high)}
+@media(hover:hover){.rm-row:hover .rm-t b{text-decoration:underline;text-underline-offset:3px}}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -1421,9 +1446,18 @@ function renderPlans(){
  const rl=l.filter(p=>p.end);
  if(rl.length){
   const t=today(),lo=rl.reduce((m,p)=>p.start<m?p.start:m,t),hi=rl.reduce((m,p)=>p.end>m?p.end:m,t),span=Math.max(1,dDiff(lo,hi)),x=d=>dDiff(lo,d)/span*100;
-  $('road').innerHTML='<div class="road" style="--now:'+x(t)+'%"><h3>Замын зураг</h3>'+rl.map(p=>{const h=hzOf(p.hz),a=x(p.start),w=Math.max(2,x(p.end)-a);
-   return'<div class="rr"><span class="rn" title="'+esc(p.title)+'">'+esc(p.title)+'</span><div class="rt"><i style="--c:'+col(h)+';left:'+a+'%;width:'+w+'%"><b style="width:'+pProg(p)*100+'%"></b></i></div></div>'}).join('')+
-   '<div class="rax"><span></span><div><span>'+esc(dotDate(lo).slice(0,7))+'</span><span>'+esc(dotDate(hi).slice(0,7))+'</span></div></div><div class="rleg"><s></s>Өнөөдөр · бараан хэсэг нь биелэлт</div></div>';
+  const MN=['1-р','2-р','3-р','4-р','5-р','6-р','7-р','8-р','9-р','10-р','11-р','12-р'];
+  const months=Math.max(1,Math.round(span/30.4)),stepM=months<=5?1:months<=14?3:months<=36?6:12;
+  let tk=[],c=lo.slice(0,7)+'-01';if(c<lo)c=addM(c,1);let g=0;while(c<=hi&&g++<60){if((+c.slice(5,7)-1)%stepM===0||stepM===1)tk.push(c);c=addM(c,1)}
+  const tl=d=>{const m=+d.slice(5,7);return stepM>=12?d.slice(0,4):stepM>1?d.slice(0,7).replace('-','.'):MN[m-1]+' сар'};
+  $('road').innerHTML='<div class="rm2"><div class="rm-hd"><h3>Замын зураг</h3><span>'+rl.length+' төлөвлөгөө</span></div>'+
+   '<div class="rm-ax">'+(()=>{let last=-99;return tk.filter(d=>{const v=x(d);if(v>88||Math.abs(v-x(t))<13||v-last<20)return false;last=v;return true})})().map(d=>'<span style="left:'+x(d)+'%">'+esc(tl(d))+'</span>').join('')+'<em style="left:'+x(t)+'%">Өнөөдөр</em></div>'+
+   '<div class="rm-body">'+tk.map(d=>'<s class="rm-g" style="left:'+x(d)+'%"></s>').join('')+
+   rl.map((p,k)=>{const h=hzOf(p.hz),a=x(p.start),w=Math.max(5,x(p.end)-a),pr=Math.round(pProg(p)*100),late=p.end<t&&pr<100,left=dDiff(t,p.end);
+    return'<button type="button" class="rm-row'+(late?' late':'')+'" data-rmp="'+esc(p.id)+'" style="--c:'+col(h)+';--d:'+(k*.06)+'s"><div class="rm-t"><span class="dot"></span><b>'+esc(p.title)+'</b><em>'+pr+'%</em></div>'+
+     '<div class="rm-tr"><s class="rm-tn" style="left:'+x(t)+'%"></s><i style="left:'+a+'%;width:'+w+'%"><b style="width:'+pr+'%"></b></i></div>'+
+     '<div class="rm-m"><span>'+esc(shortDate(p.start))+' → '+esc(shortDate(p.end))+'</span><span>'+(late?'Хугацаа хэтэрсэн':left===0?'Өнөөдөр дуусна':left+' өдөр үлдсэн')+'</span></div></button>'}).join('')+
+   '</div></div>';
  }else $('road').innerHTML='';
  $('planList').innerHTML=l.length?l.map(planHTML).join(''):'<div class="empty">Энэ хугацаанд төлөвлөгөө алга.<br><button class="chip plain" type="button" data-padd><svg class="i"><use href="#i-plus"/></svg>Төлөвлөгөө нэмэх</button></div>';
 }
@@ -1652,6 +1686,7 @@ let swBlock=0;
 /* global clicks */
 document.addEventListener('click',e=>{
  if(Date.now()-swBlock<400&&e.target.closest('.trow'))return;
+ const rmp=e.target.closest('[data-rmp]');if(rmp){const pl=S.plans.find(x=>x.id===rmp.dataset.rmp);if(pl)openPlan(pl);return}
  const g=e.target.closest('[data-go]');if(g){let v=g.dataset.go;if(g.dataset.plans&&ui.planTab==='proj')v='proj';if(v==='plans'||v==='proj'){ui.planTab=v;try{localStorage.setItem('mn-plantab',v)}catch(err){}}go(v);return}
  if(e.target.closest('[data-padd]')){openPlan(null);return}
  if(e.target.closest('[data-cadd]')){openCh(null);return}
