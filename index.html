@@ -518,6 +518,17 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
 .calg{margin-top:12px}
 .calg .tgh{cursor:default}.calg .tgh .i{width:18px;height:18px;color:var(--soft)}
 .calg .trow .tw-rm b{display:inline-block;min-width:38px;padding:1px 6px;border-radius:6px;background:var(--g3);text-align:center;font-variant-numeric:tabular-nums}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+.trow.doing .chk span{border-color:transparent;position:relative}
+.trow.doing .chk span::before{content:"";position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(from 0deg,#8a5ad8,#ef8fb6,#f6a37f,#f5d36b,#7cc6f2,#8a5ad8);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));animation:ringSpin 1.8s linear infinite}
+.trow.doing .chk span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--doing);animation:floaty 1.8s ease-in-out infinite;opacity:.85}
+.trow.doing .chk svg{display:none}
+.trow.done{opacity:.5}
+.trow.done .tw-rt{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--soft)}
+.trow.done .tw-rm b{background:none!important;color:var(--soft)!important}
+.trow.done .chk span{background:var(--low);border-color:var(--low)}
+.trow.done .chk svg{opacity:1}
+.trow.done:hover{opacity:.8}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -1345,8 +1356,8 @@ function catCard(c,l,extra=''){
 function rowHTML(i){
  const c=catOf(i.cat),late=i.due&&i.due<today()&&i.status!=='done',dn=i.status==='done';
  const st=i.steps.length?i.steps.filter(x=>x.done).length+'/'+i.steps.length:'';
- const meta=[i.time?'<b>'+esc(i.time)+'</b>':'','<span class="tw-rc"><span class="dot"></span>'+esc(c.name)+'</span>',i.repeat?'<svg class="i"><use href="#i-rep"/></svg>':'',st?'<span>'+st+' алхам</span>':'',i.amount?'<span>'+money(i.amount)+'</span>':'',i.status==='doing'?'<span class="tw-rdo">Хийгдэж буй</span>':''].filter(Boolean).join('');
- return'<article class="task trow'+(dn?' done':'')+(late?' late':'')+'" data-id="'+esc(i.id)+'" style="--c:'+col(c)+'" tabindex="0">'+
+ const meta=[i.time?'<b>'+esc(i.time)+'</b>':'','<span class="tw-rc"><span class="dot"></span>'+esc(c.name)+'</span>',i.repeat?'<svg class="i"><use href="#i-rep"/></svg>':'',st?'<span>'+st+' алхам</span>':'',i.amount?'<span>'+money(i.amount)+'</span>':''].filter(Boolean).join('');
+ return'<article class="task trow'+(dn?' done':'')+(i.status==='doing'?' doing':'')+(late?' late':'')+'" data-id="'+esc(i.id)+'" style="--c:'+col(c)+'" tabindex="0"'+(i.status==='doing'?' title="Хийгдэж буй"':'')+'>'+
   '<button class="chk" type="button" data-act="tog" role="checkbox" aria-checked="'+dn+'" aria-label="Дууссан гэж тэмдэглэх"><span>'+okSvg+'</span></button>'+
   '<div class="tw-rb"><div class="tw-rt">'+esc(i.title)+'</div><div class="tw-rm">'+meta+'</div></div><span class="tw-rp" style="--c:var(--'+i.prio+')" title="'+PR[i.prio]+'"></span></article>';
 }
@@ -2270,7 +2281,7 @@ function ptRow(t,pid){
  const m=memOf(pid,t.assignee),late=t.status!=='done'&&t.due_date&&t.due_date<today(),dn=t.status==='done',pl=num(t.planned),ac=num(t.actual);
  const when=t.due_date?(t.start_date&&t.start_date!==t.due_date?shortDate(t.start_date)+' → ':'')+shortDate(t.due_date):'';
  const meta=[m?'<span class="tw-as">'+avHTML(m,18)+esc(memName(m))+'</span>':'<span class="tw-na">Хуваарилаагүй</span>',when?'<b>'+esc(when)+(late?' · хоцорсон':'')+'</b>':'',(pl||ac)?'<span class="'+(pl&&ac>pl?'tw-ov':'')+'">'+money(ac)+(pl?' / '+money(pl):'')+'</span>':''].filter(Boolean).join('');
- return'<article class="task trow pt'+(dn?' done':'')+(late?' late':'')+'" data-ptid="'+esc(t.id)+'" style="--c:var(--'+esc(t.priority)+')" tabindex="0">'+
+ return'<article class="task trow pt'+(dn?' done':'')+(t.status==='doing'?' doing':'')+(late?' late':'')+'" data-ptid="'+esc(t.id)+'" style="--c:var(--'+esc(t.priority)+')" tabindex="0">'+
   '<button class="chk" type="button" data-pact2="tog" role="checkbox" aria-checked="'+dn+'" aria-label="Дууссан гэж тэмдэглэх"><span>'+okSvg+'</span></button>'+
   '<div class="tw-rb"><div class="tw-rt">'+esc(t.title)+'</div><div class="tw-rm">'+meta+'</div></div>'+
   '<button type="button" class="tw-st s-'+esc(t.status)+'" data-pact2="cyc" title="Төлөв солих">'+PST[t.status]+'</button></article>';
