@@ -530,6 +530,11 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
 .trow.done .chk span{background:var(--low);border-color:var(--low)}
 .trow.done .chk svg{opacity:1}
 .trow.done:hover{opacity:.8}
+.rm-row[disabled]{cursor:default;opacity:1}
+.rm-t .pav{flex:none}
+.rm-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--soft);margin:8px 6px 2px}
+.rm-leg span{display:inline-flex;align-items:center;gap:6px}.rm-leg span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.rm-ax em.l{transform:translateX(-6px)}.rm-ax em.l::after{left:10px}.rm-ax em.r{transform:translateX(calc(-100% + 6px))}.rm-ax em.r::after{left:auto;right:6px}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -1466,7 +1471,7 @@ function renderPlans(){
   let tk=[],c=lo.slice(0,7)+'-01';if(c<lo)c=addM(c,1);let g=0;while(c<=hi&&g++<60){if((+c.slice(5,7)-1)%stepM===0||stepM===1)tk.push(c);c=addM(c,1)}
   const tl=d=>{const m=+d.slice(5,7);return stepM>=12?d.slice(0,4):stepM>1?d.slice(0,7).replace('-','.'):MN[m-1]+' сар'};
   $('road').innerHTML='<div class="rm2"><div class="rm-hd"><h3>Замын зураг</h3><span>'+rl.length+' төлөвлөгөө</span></div>'+
-   '<div class="rm-ax">'+(()=>{let last=-99;return tk.filter(d=>{const v=x(d);if(v>88||Math.abs(v-x(t))<13||v-last<20)return false;last=v;return true})})().map(d=>'<span style="left:'+x(d)+'%">'+esc(tl(d))+'</span>').join('')+'<em style="left:'+x(t)+'%">Өнөөдөр</em></div>'+
+   '<div class="rm-ax">'+(()=>{let last=-99;return tk.filter(d=>{const v=x(d);if(v>88||Math.abs(v-x(t))<13||v-last<20)return false;last=v;return true})})().map(d=>'<span style="left:'+x(d)+'%">'+esc(tl(d))+'</span>').join('')+'<em class="'+(x(t)<9?'l':x(t)>91?'r':'')+'" style="left:'+x(t)+'%">Өнөөдөр</em></div>'+
    '<div class="rm-body">'+tk.map(d=>'<s class="rm-g" style="left:'+x(d)+'%"></s>').join('')+
    rl.map((p,k)=>{const h=hzOf(p.hz),a=x(p.start),w=Math.max(5,x(p.end)-a),pr=Math.round(pProg(p)*100),late=p.end<t&&pr<100,left=dDiff(t,p.end);
     return'<button type="button" class="rm-row'+(late?' late':'')+'" data-rmp="'+esc(p.id)+'" style="--c:'+col(h)+';--d:'+(k*.06)+'s"><div class="rm-t"><span class="dot"></span><b>'+esc(p.title)+'</b><em>'+pr+'%</em></div>'+
@@ -2314,12 +2319,25 @@ function renderPd(){
   const dated=t.filter(x=>x.due_date||x.start_date),und=t.filter(x=>!x.due_date&&!x.start_date);
   if(dated.length){
    const ds=dated.flatMap(x=>[x.start_date||x.due_date,x.due_date||x.start_date]).concat([p.start_date,p.end_date,today()].filter(Boolean)).sort();
-   const lo=ds[0],hi=ds[ds.length-1],span=Math.max(1,dDiff(lo,hi)),x=d=>dDiff(lo,d)/span*100;
+   const lo=ds[0],hi=ds[ds.length-1],span=Math.max(1,dDiff(lo,hi)),x=d=>dDiff(lo,d)/span*100,td=today();
    const rows=dated.slice().sort((a,b)=>(a.start_date||a.due_date).localeCompare(b.start_date||b.due_date));
-   h='<div class="road" style="--now:'+x(today())+'%"><h3>Ажлын хуваарь</h3>'+(p.end_date?'<div class="rr"><span class="rn" style="color:var(--soft)">Төслийн хугацаа</span><div class="rt"><i style="--c:'+esc(p.color)+';left:'+x(p.start_date||lo)+'%;width:'+Math.max(1.5,x(p.end_date)-x(p.start_date||lo))+'%;opacity:.35"></i></div></div>':'')+
-    rows.map(r=>{const a=r.start_date||r.due_date,b=r.due_date||r.start_date,m=memOf(p.id,r.assignee),c=r.status==='done'?'var(--low)':r.status==='doing'?'var(--doing)':(b<today()?'var(--high)':'var(--soft)');
-     return'<div class="rr" data-ptid="'+esc(r.id)+'" style="cursor:pointer"><span class="rn" title="'+esc(r.title)+'">'+(m?avHTML(m,18)+' ':'')+esc(r.title)+'</span><div class="rt"><i style="--c:'+c+';left:'+x(a)+'%;width:'+Math.max(2,x(b)-x(a))+'%"><b style="width:100%"></b></i></div></div>'}).join('')+
-    '<div class="rax"><span></span><div><span>'+esc(dotDate(lo))+'</span><span>'+esc(dotDate(hi))+'</span></div></div><div class="rleg"><s></s>Өнөөдөр · <span style="color:var(--low)">■</span> дууссан <span style="color:var(--doing)">■</span> хийгдэж буй <span style="color:var(--high)">■</span> хоцорсон</div></div>';
+   const MN=['1-р','2-р','3-р','4-р','5-р','6-р','7-р','8-р','9-р','10-р','11-р','12-р'];
+   let tk=[];if(span<=45){let c=lo;const st=span<=14?2:7;for(let g=0;g<40&&c<=hi;g++){tk.push(c);c=addD(c,st)}}else{let c=lo.slice(0,7)+'-01';if(c<lo)c=addM(c,1);for(let g=0;g<60&&c<=hi;g++){tk.push(c);c=addM(c,1)}}
+   const tl=d=>span<=45?(+d.slice(5,7))+'/'+(+d.slice(8,10)):MN[+d.slice(5,7)-1]+' сар';
+   const lab=(()=>{let last=-99;return tk.filter(d=>{const v=x(d);if(v>88||Math.abs(v-x(td))<13||v-last<20)return false;last=v;return true})})();
+   const row=(o,k)=>'<button type="button" class="rm-row'+(o.late?' late':'')+'"'+(o.id?' data-ptid="'+esc(o.id)+'"':' disabled')+' style="--c:'+o.c+';--d:'+(k*.05)+'s"><div class="rm-t">'+(o.av||'<span class="dot"></span>')+'<b>'+esc(o.title)+'</b><em>'+esc(o.tag)+'</em></div>'+
+    '<div class="rm-tr"><s class="rm-tn" style="left:'+x(td)+'%"></s><i style="left:'+x(o.a)+'%;width:'+Math.max(5,x(o.b)-x(o.a))+'%"><b style="width:'+o.f+'%"></b></i></div>'+
+    '<div class="rm-m"><span>'+esc(shortDate(o.a))+(o.b!==o.a?' → '+esc(shortDate(o.b)):'')+'</span><span>'+esc(o.right)+'</span></div></button>';
+   const left=d=>{const n=dDiff(td,d);return n>0?n+' өдөр үлдсэн':n===0?'Өнөөдөр':Math.abs(n)+' өдөр хэтэрсэн'};
+   let k=0;
+   h='<div class="rm2"><div class="rm-hd"><h3>Ажлын хуваарь</h3><span>'+rows.length+' ажил</span></div>'+
+    '<div class="rm-ax">'+lab.map(d=>'<span style="left:'+x(d)+'%">'+esc(tl(d))+'</span>').join('')+'<em class="'+(x(td)<9?'l':x(td)>91?'r':'')+'" style="left:'+x(td)+'%">Өнөөдөр</em></div>'+
+    '<div class="rm-body">'+tk.map(d=>'<s class="rm-g" style="left:'+x(d)+'%"></s>').join('')+
+    (p.end_date?row({title:'Төслийн хугацаа',tag:s.pct+'%',c:esc(p.color),a:p.start_date||lo,b:p.end_date,f:s.pct,right:left(p.end_date)},k++):'')+
+    rows.map(r=>{const a=r.start_date||r.due_date,b=r.due_date||r.start_date,m=memOf(p.id,r.assignee),late=r.status!=='done'&&b<td;
+     const c=r.status==='done'?'var(--low)':r.status==='doing'?'var(--doing)':late?'var(--high)':'#9a93a3';
+     return row({id:r.id,title:r.title,av:m?avHTML(m,20):'',tag:PST[r.status],c,a,b,f:r.status==='done'?100:r.status==='doing'?50:0,late,right:r.status==='done'?'Дууссан':left(b)},k++)}).join('')+
+    '</div><div class="rm-leg"><span style="--c:var(--low)">Дууссан</span><span style="--c:var(--doing)">Хийгдэж буй</span><span style="--c:#9a93a3">Хийх</span><span style="--c:var(--high)">Хоцорсон</span></div></div>';
   }else h='<div class="empty">Огноотой ажил алга. Ажилд эхлэх, дуусах огноо тавихад энд харагдана.</div>';
   if(und.length)h+='<div class="sechead"><h2>Огноогүй</h2><span class="link" style="cursor:default">'+und.length+'</span></div><div class="tgroup">'+und.map(x=>ptRow(x,p.id)).join('')+'</div>';
  }else if(ui.ptab==='budget'){
