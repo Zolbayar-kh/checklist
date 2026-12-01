@@ -520,8 +520,9 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
 .calg .trow .tw-rm b{display:inline-block;min-width:38px;padding:1px 6px;border-radius:6px;background:var(--g3);text-align:center;font-variant-numeric:tabular-nums}
 @keyframes ringSpin{to{transform:rotate(360deg)}}
 .trow.doing .chk span{border-color:transparent;position:relative}
-.trow.doing .chk span::before{content:"";position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(from 0deg,#8a5ad8,#ef8fb6,#f6a37f,#f5d36b,#7cc6f2,#8a5ad8);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));animation:ringSpin 1.8s linear infinite}
-.trow.doing .chk span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--doing);animation:floaty 1.8s ease-in-out infinite;opacity:.85}
+.trow.doing .chk span::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 0deg,#9b6cf0,#e98bd0,#ffb38a,#ffe08a,#8fd3ff,#9b6cf0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px));animation:ringSpin 2.4s linear infinite;filter:saturate(1.15) drop-shadow(0 0 3px rgba(155,108,240,.45))}
+.trow.doing .chk span::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 200deg,transparent 0 62%,rgba(255,255,255,.9) 70%,transparent 78%),radial-gradient(farthest-side,transparent calc(100% - 5px),rgba(255,255,255,.35) calc(100% - 4px),transparent calc(100% - 2.5px));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px));animation:ringSpin 1.6s linear infinite reverse;mix-blend-mode:screen}
+.trow .tw-rdo{flex-basis:100%;color:var(--doing);font-weight:600}
 .trow.doing .chk svg{display:none}
 .trow.done{opacity:.5}
 .trow.done .tw-rt{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--soft)}
@@ -1356,7 +1357,7 @@ function catCard(c,l,extra=''){
 function rowHTML(i){
  const c=catOf(i.cat),late=i.due&&i.due<today()&&i.status!=='done',dn=i.status==='done';
  const st=i.steps.length?i.steps.filter(x=>x.done).length+'/'+i.steps.length:'';
- const meta=[i.time?'<b>'+esc(i.time)+'</b>':'','<span class="tw-rc"><span class="dot"></span>'+esc(c.name)+'</span>',i.repeat?'<svg class="i"><use href="#i-rep"/></svg>':'',st?'<span>'+st+' алхам</span>':'',i.amount?'<span>'+money(i.amount)+'</span>':''].filter(Boolean).join('');
+ const meta=[i.time?'<b>'+esc(i.time)+'</b>':'','<span class="tw-rc"><span class="dot"></span>'+esc(c.name)+'</span>',i.repeat?'<svg class="i"><use href="#i-rep"/></svg>':'',st?'<span>'+st+' алхам</span>':'',i.amount?'<span>'+money(i.amount)+'</span>':''].filter(Boolean).join('')+(i.status==='doing'?'<span class="tw-rdo">Хийгдэж буй</span>':'');
  return'<article class="task trow'+(dn?' done':'')+(i.status==='doing'?' doing':'')+(late?' late':'')+'" data-id="'+esc(i.id)+'" style="--c:'+col(c)+'" tabindex="0"'+(i.status==='doing'?' title="Хийгдэж буй"':'')+'>'+
   '<button class="chk" type="button" data-act="tog" role="checkbox" aria-checked="'+dn+'" aria-label="Дууссан гэж тэмдэглэх"><span>'+okSvg+'</span></button>'+
   '<div class="tw-rb"><div class="tw-rt">'+esc(i.title)+'</div><div class="tw-rm">'+meta+'</div></div><span class="tw-rp" style="--c:var(--'+i.prio+')" title="'+PR[i.prio]+'"></span></article>';
