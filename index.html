@@ -999,7 +999,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   </div>
   <div class="pick" id="xType"><button type="button" class="s" data-v="exp">Зарлага</button><button type="button" class="s" data-v="inc">Орлого</button></div>
   <label class="fl" for="xA">Дүн (₮)</label>
-  <input class="inp bigamt" id="xA" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
+  <input class="inp bigamt" id="xA" type="number" inputmode="numeric" min="0" step="any" placeholder="0">
   <span class="fl">Ангилал</span>
   <div class="pick cats" id="xCat"></div>
   <div class="hzrow" id="xNewCat" hidden><input class="inp" id="xNcName" maxlength="30" placeholder="Шинэ ангиллын нэр, жишээ нь Хүүхэд" aria-label="Шинэ ангиллын нэр" style="flex:1"><button class="circle dark" type="button" id="xNcAdd" aria-label="Ангилал нэмэх"><svg class="i"><use href="#i-ok"/></svg></button></div>
@@ -1018,7 +1018,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   </div>
   <label class="fl" for="jN">Савны нэр</label>
   <input class="inp" id="jN" maxlength="60" placeholder="Жишээ нь: Аяллын сан">
-  <div class="two"><div><label class="fl" for="jT">Зорилтот дүн (₮)</label><input class="inp" id="jT" type="number" min="0" step="1000" inputmode="numeric"></div><div><label class="fl" for="jS">Одоо байгаа (₮)</label><input class="inp" id="jS" type="number" min="0" step="1000" inputmode="numeric"></div></div>
+  <div class="two"><div><label class="fl" for="jT">Зорилтот дүн (₮)</label><input class="inp" id="jT" type="number" min="0" step="any" inputmode="numeric"></div><div><label class="fl" for="jS">Одоо байгаа (₮)</label><input class="inp" id="jS" type="number" min="0" step="any" inputmode="numeric"></div></div>
   <label class="fl" for="jD">Хугацаа (заавал биш)</label>
   <input class="inp" id="jD" type="date">
   <span class="fl">Өнгө</span>
@@ -1099,7 +1099,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   <span class="fl">Төлөв</span>
   <div class="pick" id="fStatus"><button type="button" class="s" data-v="todo">Хийх</button><button type="button" class="s" data-v="doing">Хийгдэж буй</button><button type="button" class="s" data-v="done">Дууссан</button></div>
   <label class="fl" for="fA">Дүн (₮)</label>
-  <input class="inp" id="fA" type="number" inputmode="numeric" min="0" step="1000" placeholder="0">
+  <input class="inp" id="fA" type="number" inputmode="numeric" min="0" step="any" placeholder="0">
   <span class="fl">Алхамууд</span>
   <div class="stepper" id="fStepper" hidden></div>
   <div class="steps" id="fSteps" style="margin-top:10px"></div>
@@ -1122,7 +1122,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   <span class="fl">Эхлэх ба дуусах огноо</span>
   <div class="two"><input class="inp" id="ppS" type="date" aria-label="Эхлэх огноо"><input class="inp" id="ppE" type="date" aria-label="Дуусах огноо"></div>
   <label class="fl" for="ppB">Нийт төсөв (₮, заавал биш)</label>
-  <input class="inp" id="ppB" type="number" inputmode="numeric" min="0" step="10000" placeholder="Хоосон бол ажлуудын төлөвлөсөн дүнгээр тооцно">
+  <input class="inp" id="ppB" type="number" inputmode="numeric" min="0" step="any" placeholder="Хоосон бол ажлуудын төлөвлөсөн дүнгээр тооцно">
   <span class="fl">Өнгө</span>
   <div class="sw" id="ppCol"></div>
   <button class="big" type="submit" id="ppSave">Төсөл үүсгэх</button>
@@ -1146,7 +1146,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   <div class="pick cats" id="ptAs"></div>
   <span class="fl">Эхлэх ба дуусах огноо</span>
   <div class="two"><input class="inp" id="ptS" type="date" aria-label="Эхлэх огноо"><input class="inp" id="ptE" type="date" aria-label="Дуусах огноо"></div>
-  <div class="two"><div><label class="fl" for="ptPl">Төлөвлөсөн (₮)</label><input class="inp" id="ptPl" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><div><label class="fl" for="ptAc">Гарсан (₮)</label><input class="inp" id="ptAc" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div></div>
+  <div class="two"><div><label class="fl" for="ptPl">Төлөвлөсөн (₮)</label><input class="inp" id="ptPl" type="number" inputmode="numeric" min="0" step="any" placeholder="0"></div><div><label class="fl" for="ptAc">Гарсан (₮)</label><input class="inp" id="ptAc" type="number" inputmode="numeric" min="0" step="any" placeholder="0"></div></div>
   <span class="fl">Төлөв</span>
   <div class="pick" id="ptSt"><button type="button" class="s" data-v="todo">Хийх</button><button type="button" class="s" data-v="doing">Хийгдэж буй</button><button type="button" class="s" data-v="done">Дууссан</button></div>
   <span class="fl">Чухалчлал</span>
@@ -1805,7 +1805,7 @@ function renderFin(){
     '<div><div class="jamt">'+money(j.saved)+'</div><div class="jt">'+money(j.target)+'-аас</div></div>'+
     '<div><div class="jtrack"><i style="width:'+Math.min(100,p)+'%"></i><s style="left:25%"></s><s style="left:50%"></s><s style="left:75%"></s></div>'+note+'</div>'+
     '<div class="jfoot"><div class="qk">'+[10000,50000,100000].map(v=>'<button type="button" data-jq="'+v+'" data-jid="'+esc(j.id)+'">+'+(v/1000)+'мян</button>').join('')+'</div>'+
-    '<div class="jadd"><input type="number" inputmode="numeric" min="0" step="1000" placeholder="Өөр дүн" aria-label="'+esc(j.name)+' дүн" data-jin="'+esc(j.id)+'"><button class="pill-btn dark" type="button" data-jput="'+esc(j.id)+'">Нэмэх</button><button class="pill-btn" type="button" data-jout="'+esc(j.id)+'">Гаргах</button></div></div></div>'}).join('')+
+    '<div class="jadd"><input type="number" inputmode="numeric" min="0" step="any" placeholder="Өөр дүн" aria-label="'+esc(j.name)+' дүн" data-jin="'+esc(j.id)+'"><button class="pill-btn dark" type="button" data-jput="'+esc(j.id)+'">Нэмэх</button><button class="pill-btn" type="button" data-jout="'+esc(j.id)+'">Гаргах</button></div></div></div>'}).join('')+
   '<button type="button" class="jar add" data-jadd><svg class="i" style="width:28px;height:28px"><use href="#i-plus"/></svg>Шинэ сав</button>';
  const spent={};list.filter(x=>x.type==='exp').forEach(x=>spent[x.cat]=(spent[x.cat]||0)+x.amount);
  $('budEdit').textContent=ui.budEdit?'Болсон':'Засах';
@@ -1814,9 +1814,9 @@ function renderFin(){
   const all=finList('exp'),bt=Object.values(S.budgets).reduce((a,v)=>a+v,0),hid=finList('exp',true).filter(c=>S.fhidden.includes(c[0]));
   $('budget').innerHTML=all.map(([k,n,c,cu])=>'<div class="brow edit" style="--c:'+c+'"><button type="button" class="bdot" data-bcol="'+esc(k)+'" aria-label="'+esc(n)+' өнгө солих"><span class="dot"></span></button>'+
     '<input class="bname" value="'+esc(n)+'" maxlength="30" data-bname="'+esc(k)+'" aria-label="Ангиллын нэр">'+
-    '<input type="number" inputmode="numeric" min="0" step="10000" value="'+(S.budgets[k]||'')+'" placeholder="Төсөв ₮" data-bud="'+esc(k)+'" aria-label="'+esc(n)+' төсөв">'+
+    '<input type="number" inputmode="numeric" min="0" step="any" value="'+(S.budgets[k]||'')+'" placeholder="Төсөв ₮" data-bud="'+esc(k)+'" aria-label="'+esc(n)+' төсөв">'+
     '<button type="button" class="bdel" data-bdel="'+esc(k)+'"'+(k==='other'?' disabled title="«Бусад» ангиллыг устгах боломжгүй"':'')+' aria-label="'+esc(n)+' устгах">×</button></div>').join('')+
-   '<div class="brow edit add"><span class="bdot"><svg class="i" style="width:16px;height:16px"><use href="#i-plus"/></svg></span><input class="bname" id="bnNew" maxlength="30" placeholder="Шинэ ангилал" aria-label="Шинэ ангиллын нэр"><input type="number" inputmode="numeric" min="0" step="10000" id="bnAmt" placeholder="Төсөв ₮" aria-label="Шинэ ангиллын төсөв"><button type="button" class="bdel addb" id="bnAdd" aria-label="Ангилал нэмэх">+</button></div>'+
+   '<div class="brow edit add"><span class="bdot"><svg class="i" style="width:16px;height:16px"><use href="#i-plus"/></svg></span><input class="bname" id="bnNew" maxlength="30" placeholder="Шинэ ангилал" aria-label="Шинэ ангиллын нэр"><input type="number" inputmode="numeric" min="0" step="any" id="bnAmt" placeholder="Төсөв ₮" aria-label="Шинэ ангиллын төсөв"><button type="button" class="bdel addb" id="bnAdd" aria-label="Ангилал нэмэх">+</button></div>'+
    '<div class="bfoot"><span>Нийт төсөв: <b style="color:var(--ink)">'+money(bt)+'</b></span><span>Өнгөт цэг дээр дарж өнгө солино</span></div>'+
    (hid.length?'<div class="bfoot" style="justify-content:flex-start">Нуусан: '+hid.map(([k,n])=>'<button type="button" class="pill-btn" data-bunhide="'+esc(k)+'">'+esc(n)+' ↺</button>').join('')+'</div>':'');
  }else{
