@@ -535,6 +535,16 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
 .rm-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--soft);margin:8px 6px 2px}
 .rm-leg span{display:inline-flex;align-items:center;gap:6px}.rm-leg span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
 .rm-ax em.l{transform:translateX(-6px)}.rm-ax em.l::after{left:10px}.rm-ax em.r{transform:translateX(calc(-100% + 6px))}.rm-ax em.r::after{left:auto;right:6px}
+.mineg{margin:6px 0 16px}
+.mineg .tgh{cursor:default}.mineg .tgh .i{width:18px;height:18px;color:var(--soft)}
+.mine-sum{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 6px}
+.mine-sum em{font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--g3);color:var(--soft)}
+.mine-sum em.bad{background:color-mix(in srgb,var(--high) 14%,transparent);color:var(--high)}
+.mrow2 .chk span{border-color:var(--c)}
+.mrow2 .tw-rm b.late{color:var(--high)}
+.mrow2 .mchev{width:16px;height:16px;color:var(--soft);transform:rotate(-90deg);flex:none}
+.mine-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--doing);padding:10px 0 6px;cursor:pointer;border-top:1px solid var(--line);margin-top:2px}
+.mine-more .i{width:16px;height:16px;transition:transform .2s}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -2264,7 +2274,18 @@ function renderProj(){
  $('pjAdd').hidden=!cloud||PJ.err==='setup';
  if(!cloud||PJ.err==='setup'||!PJ.loaded){$('pjMine').innerHTML='';$('pjChips').innerHTML='';$('pjList').innerHTML='';return}
  const mine=PJ.list.filter(p=>!p.archived).flatMap(p=>pjTasks(p.id).filter(t=>t.assignee===uidCur&&t.status!=='done').map(t=>({t,p}))).sort((a,b)=>(a.t.due_date||'9999').localeCompare(b.t.due_date||'9999'));
- $('pjMine').innerHTML=mine.length?'<div class="sechead"><h2>Надад оноогдсон</h2><span class="link" style="cursor:default">'+mine.length+' ажил</span></div><div class="minel">'+mine.slice(0,6).map(({t,p})=>{const late=t.due_date&&t.due_date<today();return'<button type="button" class="mine" data-pjt="'+esc(p.id)+'" data-tid="'+esc(t.id)+'" style="--c:'+esc(p.color)+'"><span class="dot"></span><span class="mn"><b>'+esc(t.title)+'</b><small>'+esc(p.name)+'</small></span><span class="when'+(late?' late':'')+'">'+(t.due_date?esc(shortDate(t.due_date)):'')+'</span></button>'}).join('')+'</div>':'';
+ const td=today(),wk=addD(td,7),nLate=mine.filter(m=>m.t.due_date&&m.t.due_date<td).length,nWk=mine.filter(m=>m.t.due_date&&m.t.due_date>=td&&m.t.due_date<=wk).length;
+ mine.sort((a,b)=>(a.t.due_date||'9999').localeCompare(b.t.due_date||'9999'));
+ const lim=ui.mineAll?mine.length:3;
+ $('pjMine').innerHTML=mine.length?'<div class="tgroup mineg"><div class="tgh"><svg class="i"><use href="#i-team"/></svg><b>Надад оноогдсон</b><span>'+mine.length+'</span></div>'+
+  ((nLate||nWk)?'<div class="mine-sum">'+(nLate?'<em class="bad">'+nLate+' хоцорсон</em>':'')+(nWk?'<em>'+nWk+' нь 7 хоногт</em>':'')+'</div>':'')+
+  mine.slice(0,lim).map(({t,p})=>{const late=t.due_date&&t.due_date<td,dl=t.due_date?dDiff(td,t.due_date):null;
+   const when=dl==null?'Хугацаагүй':late?Math.abs(dl)+' өдөр хоцорсон':dl===0?'Өнөөдөр':dl===1?'Маргааш':shortDate(t.due_date);
+   return'<article class="task trow mrow2'+(t.status==='doing'?' doing':'')+(late?' late':'')+'" data-pjt="'+esc(p.id)+'" data-tid="'+esc(t.id)+'" style="--c:'+esc(p.color)+'" tabindex="0">'+
+    '<button class="chk" type="button" data-mdone="1" aria-label="Дууссан гэж тэмдэглэх"><span>'+okSvg+'</span></button>'+
+    '<div class="tw-rb"><div class="tw-rt">'+esc(t.title)+'</div><div class="tw-rm"><span class="tw-rc"><span class="dot"></span>'+esc(p.name)+'</span><b class="'+(late?'late':'')+'">'+esc(when)+'</b>'+(t.status==='doing'?'<span class="tw-rdo">Хийгдэж буй</span>':'')+'</div></div>'+
+    '<svg class="i mchev"><use href="#i-chev"/></svg></article>'}).join('')+
+  (mine.length>3?'<button type="button" class="mine-more" data-mineall>'+(ui.mineAll?'Хураах':'Бүгдийг харах ('+mine.length+')')+'<svg class="i" style="transform:rotate('+(ui.mineAll?180:0)+'deg)"><use href="#i-chev"/></svg></button>':'')+'</div>':'';
  const act=PJ.list.filter(p=>!p.archived),arc=PJ.list.filter(p=>p.archived);
  $('pjChips').innerHTML=[['active','Идэвхтэй ('+act.length+')'],['arch','Архив ('+arc.length+')']].map(([k,v])=>'<button type="button" class="chip plain" data-pf="'+k+'" aria-pressed="'+(ui.pf===k)+'">'+v+'</button>').join('');
  const l=(ui.pf==='arch'?arc:act).slice().sort((a,b)=>(a.end_date||'9999').localeCompare(b.end_date||'9999'));
@@ -2431,6 +2452,8 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('#pjLogin')){aTab='in';showAuth();return}
  if(e.target.closest('[data-pjadd]')){openPP(null);return}
  const pf=e.target.closest('[data-pf]');if(pf){ui.pf=pf.dataset.pf;renderProj();return}
+ const mall=e.target.closest('[data-mineall]');if(mall){ui.mineAll=!ui.mineAll;renderProj();return}
+ const md=e.target.closest('[data-mdone]');if(md){const r=md.closest('[data-pjt]'),t=pjTasks(r.dataset.pjt).find(x=>x.id===r.dataset.tid);if(t){const rc=md.getBoundingClientRect();ptSet(t,'done');burst(rc.left+rc.width/2,rc.top+rc.height/2);toast('«'+t.title.slice(0,26)+'» дууслаа',()=>ptSet(t,'todo'))}return}
  const mine=e.target.closest('[data-pjt]');if(mine){ui.pid=mine.dataset.pjt;ui.ptab='tasks';go('pd');const t=pjTasks(ui.pid).find(x=>x.id===mine.dataset.tid);if(t)openPT(t);return}
  const pc=e.target.closest('.pjc[data-pj]');if(pc){ui.pid=pc.dataset.pj;ui.ptab='tasks';ui.pst='all';go('pd');return}
  if(ui.view!=='pd')return;
@@ -2464,7 +2487,7 @@ async function boot(){
  else if(pref==='local')startLocal();
  else showAuth();
 }
-window.__app={get S(){return S},get uid(){return uidCur},pull:()=>pull(),today,addD,commit,render,ui};
+window.__app={get S(){return S},get uid(){return uidCur},pull:()=>pull(),today,addD,commit,render,ui,get PJ(){return PJ}};
 renderInstallBar();
 boot();
 
