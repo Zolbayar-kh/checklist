@@ -590,6 +590,37 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
 .dweek small{font-size:11px;color:var(--soft)}.dweek span{font-size:19px;line-height:1.2;color:var(--soft)}
 .dweek button.cur{box-shadow:inset 0 0 0 2px var(--ink)}
 #veilD .big{margin-top:18px}
+.revc{margin:0 0 14px}
+.rvsheet{max-width:640px}
+.rvseg{margin:4px auto 10px;grid-template-columns:repeat(3,1fr)}
+.rvnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.rvnav b{font-size:16px;font-weight:600}
+.rvnav .circle[disabled]{opacity:.35;pointer-events:none}
+.rvk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rvk>div{background:var(--card);border-radius:18px;padding:12px 14px;display:grid;gap:2px}
+.rvk span{font-size:12.5px;color:var(--soft)}.rvk b{font-size:21px;font-weight:600;display:flex;align-items:baseline;gap:6px}.rvk b em{font-style:normal;font-size:13px;color:var(--soft)}
+.rvk b.neg{color:var(--high)}.rvk b.pos{color:var(--low)}.rvk small{font-size:12px;color:var(--soft)}
+#rvBody h4{display:flex;align-items:center;gap:8px;margin:20px 2px 8px;font-size:14px;font-weight:600;color:var(--soft)}
+#rvBody h4 span{font-size:12px;background:color-mix(in srgb,var(--high) 15%,transparent);color:var(--high);border-radius:999px;padding:1px 8px}
+.rvcard{background:var(--card);border-radius:18px;padding:12px 14px}
+.rvnone{color:var(--soft);font-size:14px}
+.rvch{width:100%;height:auto;display:block}
+.rvch rect{fill:color-mix(in srgb,var(--lime) 85%,var(--ink) 0%)}.rvch rect.e{fill:var(--line)}
+.rvch .ml{stroke:var(--doing);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.rvch .md{fill:var(--card);stroke:var(--doing);stroke-width:2}
+.rvch text{font-size:10px;fill:var(--soft);text-anchor:middle;font-family:inherit}
+.rvleg{display:flex;gap:16px;font-size:12px;color:var(--soft);margin-top:6px}.rvleg span{display:inline-flex;align-items:center;gap:6px}
+.rvleg .b::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--lime)}.rvleg .m::before{content:"";width:14px;height:3px;border-radius:2px;background:var(--doing)}
+.rvi{display:flex;gap:12px;background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:8px;animation:rise .4s ease both}
+.rvi-i{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:14px}
+.rvi.warn .rvi-i{background:color-mix(in srgb,var(--high) 15%,transparent);color:var(--high)}
+.rvi.good .rvi-i{background:var(--lowBg);color:var(--low)}.rvi.tip .rvi-i{background:var(--doingBg);color:var(--doing);font-style:italic;font-family:Georgia,serif}
+.rvi b{font-size:14.5px;font-weight:600;display:block;color:var(--ink)}.rvi p{margin:3px 0 0;font-size:13px;color:var(--soft);line-height:1.45}
+.rvbar{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:13px;padding:5px 0}
+.rvbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rvbar i{height:8px;border-radius:5px;background:var(--g3);overflow:hidden}.rvbar i b{display:block;height:100%;border-radius:5px}
+.rvbar em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.rvdays{display:grid;gap:8px}
+.rvd{display:flex;gap:12px;align-items:flex-start;border:0;background:var(--card);border-radius:18px;padding:12px 14px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.rvd>span{font-size:24px;line-height:1}.rvd b{font-size:14px;font-weight:600}.rvd p{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.rvai{margin:18px 4px 6px;font-size:12px;color:var(--soft);line-height:1.5}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -938,6 +969,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   </div>
   <div class="titlerow"><h1 id="statTitle" style="margin:0">Тойм</h1>
    <div class="chips" style="margin:0;padding:0" id="spChips"></div></div>
+  <button type="button" class="dayc revc" data-rev><span class="dc-i"><svg class="i"><use href="#i-chart"/></svg></span><span class="dc-t"><b>Сар, улирал, жилийн дүгнэлт</b><small>Биелэлт, сэтгэгдэл, санхүү, анхаарах зүйлсийн шинжилгээ</small></span><svg class="i dc-a"><use href="#i-chev"/></svg></button>
   <div class="figs" id="figs"></div>
   <div class="pgrid">
   <div class="panel2"><div class="ph"><b>Өдөр бүрийн идэвх</b><span id="actNote"></span></div><div class="bars" id="bars"></div></div>
@@ -1042,6 +1074,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
  <button type="button" data-go="fin"><svg class="i"><use href="#i-wallet"/></svg>Санхүү</button>
  <span class="nav-sep">Бусад</span>
  <button type="button" class="nav-x" data-go="stats"><svg class="i"><use href="#i-chart"/></svg>Тойм ба шагнал</button>
+ <button type="button" class="nav-x" data-rev><svg class="i"><use href="#i-moon"/></svg>Дүгнэлт ба шинжилгээ</button>
  <button type="button" class="nav-x" data-go="cats"><svg class="i"><use href="#i-grid"/></svg>Ангилал ба бүх ажил</button>
  <button type="button" class="nav-x nav-me" data-go="me"><span class="meav" id="navAv">·</span><span class="nm"><b id="navName">Профайл</b><small id="navSync"></small></span></button>
 </nav>
@@ -1065,6 +1098,17 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
  </form>
 </div>
 
+<div class="veil" id="veilR">
+ <div class="sheet rvsheet" role="dialog" aria-modal="true" aria-labelledby="rvT">
+  <div class="shead">
+   <button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button>
+   <b id="rvT">Дүгнэлт ба шинжилгээ</b><span style="width:48px"></span>
+  </div>
+  <div class="planseg rvseg" id="rvSeg"></div>
+  <div class="rvnav"><button class="circle" type="button" id="rvPrev" aria-label="Өмнөх"><svg class="i"><use href="#i-l"/></svg></button><b id="rvLbl"></b><button class="circle" type="button" id="rvNext" aria-label="Дараах"><svg class="i"><use href="#i-r"/></svg></button></div>
+  <div id="rvBody"></div>
+ </div>
+</div>
 <div class="veil" id="veilD">
  <form class="sheet" id="dSheet" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="shead">
@@ -1300,7 +1344,7 @@ function norm(s){
  const cats=(Array.isArray(s.cats)&&s.cats.length?s.cats:DEF_CATS).map(c=>({...c,color:PAL[c.color]?c.color:(OLDC[c.color]||'sky')}));
  const items=s.items.map(i=>({id:i.id||uid(),title:String(i.title||''),desc:String(i.desc??i.note??''),cat:i.cat||'fin',due:i.due||'',time:i.time||'',amount:+i.amount||0,
   prio:PR[i.prio]?i.prio:(i.pri?'high':'med'),status:ST[i.status]?i.status:(i.done?'done':'todo'),
-  steps:Array.isArray(i.steps)?i.steps.map(x=>({id:x.id||uid(),t:String(x.t||''),done:!!x.done})):[],created:i.created||Date.now(),sample:!!i.sample,repeat:REP[i.repeat]?i.repeat:'',doneAt:+i.doneAt||0,spawned:!!i.spawned,series:i.series||'',txId:i.txId||''}));
+  steps:Array.isArray(i.steps)?i.steps.map(x=>({id:x.id||uid(),t:String(x.t||''),done:!!x.done})):[],created:i.created||Date.now(),sample:!!i.sample,repeat:REP[i.repeat]?i.repeat:'',doneAt:+i.doneAt||0,spawned:!!i.spawned,series:i.series||'',txId:i.txId||'',moved:+i.moved||0}));
  const horizons=(Array.isArray(s.horizons)&&s.horizons.length?s.horizons:HZ_DEF).map(h=>({id:h.id,name:String(h.name||''),months:+h.months||12,color:PAL[h.color]?h.color:'sky'}));
  const plans=Array.isArray(s.plans)?s.plans.map(p=>({id:p.id||uid(),title:String(p.title||''),desc:String(p.desc||''),hz:p.hz||'short',start:p.start||today(),end:p.end||'',cat:p.cat||'',
   ms:Array.isArray(p.ms)?p.ms.map(x=>({id:x.id||uid(),t:String(x.t||''),done:!!x.done})):[],archived:!!p.archived,result:p.result||'',archivedAt:p.archivedAt||'',created:p.created||Date.now(),sample:!!p.sample})):samplePlans();
@@ -1707,7 +1751,7 @@ function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<to
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null}
+function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
@@ -1767,7 +1811,7 @@ let swBlock=0;
  const end=()=>{if(!row)return;const r=row;row=null;if(!on)return;swBlock=Date.now();r.classList.remove('swiping');
   const it=S.items.find(i=>i.id===r.dataset.id);
   if(it&&dx>90&&it.status!=='done'){const rc=r.querySelector('.chk').getBoundingClientRect();it.steps.forEach(s=>s.done=true);setSt(it,'done');commit();popDone(it.id,rc.left+rc.width/2,rc.top+rc.height/2);return}
-  if(it&&dx<-90){const old=it.due,nd=addD(it.due&&it.due>today()?it.due:today(),1);it.due=nd;commit();toast('«'+it.title.slice(0,24)+'» → '+shortDate(nd),()=>{it.due=old;commit()});return}
+  if(it&&dx<-90){const old=it.due,nd=addD(it.due&&it.due>today()?it.due:today(),1);it.due=nd;it.moved=(it.moved||0)+1;commit();toast('«'+it.title.slice(0,24)+'» → '+shortDate(nd),()=>{it.due=old;commit()});return}
   r.classList.add('swback');r.style.transform='';r.classList.remove('armed');setTimeout(()=>{r.classList.remove('swback','sw-r','sw-l');delete r.dataset.sw},260)};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)})();
 
@@ -1797,6 +1841,7 @@ function drawDay(){const d=dd.d,st=dayStats(d),fl=finList('exp',true),fn=id=>(fl
   '<h4>Тэмдэглэл</h4><textarea class="inp" id="dNote" rows="3" placeholder="Юу сайн болсон бэ? Юунаас суралцсан бэ? Юунд талархаж байна?">'+esc(dd.note)+'</textarea>'+
   '<h4>Маргаашийн гол зорилго</h4><input class="inp" id="dTop" placeholder="Маргааш заавал хийх нэг зүйл" value="'+esc(dd.top)+'">'+
   '<p class="dhint">Бичвэл маргаашийн ажлын жагсаалтад өндөр ач холбогдолтойгоор нэмэгдэнэ.</p>'+
+  '<button type="button" class="dayc revc" data-rev style="margin-top:16px"><span class="dc-i"><svg class="i"><use href="#i-chart"/></svg></span><span class="dc-t"><b>Сарын дүгнэлт ба шинжилгээ</b><small>Таны давтагдаж буй асуудал, сул талууд</small></span><svg class="i dc-a"><use href="#i-chev"/></svg></button>'+
   '<h4>Сүүлийн 7 хоног</h4><div class="dweek">'+wk.map(w=>{const m=S.days[w]&&S.days[w].mood,dw=new Date(w+'T00:00').getDay();return'<button type="button" class="'+(w===d?'cur':'')+'" data-dday="'+w+'"><small>'+['Ня','Да','Мя','Лх','Пү','Ба','Бя'][dw]+'</small><span>'+(m?MOODS[m-1][1]:'·')+'</span></button>'}).join('')+'</div>';
 }
 function saveDay(){if(!dd)return;dd.note=$('dNote').value.trim();dd.top=$('dTop').value.trim();const d=dd.d,prev=S.days[d]||{};
@@ -1806,8 +1851,8 @@ function saveDay(){if(!dd)return;dd.note=$('dNote').value.trim();dd.top=$('dTop'
 $('dSheet').addEventListener('submit',e=>{e.preventDefault();saveDay()});
 $('dBody').addEventListener('click',e=>{
  const m=e.target.closest('[data-dmood]');if(m){dd.mood=+m.dataset.dmood;dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay();return}
- const mv=e.target.closest('[data-dmv]');if(mv){const it=S.items.find(i=>i.id===mv.dataset.dmv);if(it){it.due=addD(today()>dd.d?today():dd.d,1);commit();dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay()}return}
- if(e.target.closest('[data-dmvall]')){const tm=addD(today()>dd.d?today():dd.d,1);dayStats(dd.d).open.forEach(i=>i.due=tm);commit();dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay();toast('Дуусаагүй ажлууд маргааш руу шилжлээ');return}
+ const mv=e.target.closest('[data-dmv]');if(mv){const it=S.items.find(i=>i.id===mv.dataset.dmv);if(it){it.due=addD(today()>dd.d?today():dd.d,1);it.moved=(it.moved||0)+1;commit();dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay()}return}
+ if(e.target.closest('[data-dmvall]')){const tm=addD(today()>dd.d?today():dd.d,1);dayStats(dd.d).open.forEach(i=>{i.due=tm;i.moved=(i.moved||0)+1});commit();dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay();toast('Дуусаагүй ажлууд маргааш руу шилжлээ');return}
  const ch=e.target.closest('[data-dch]');if(ch){const c=S.challenges.find(x=>x.id===ch.dataset.dch);if(c){const k=c.checks.indexOf(dd.d);if(k>-1)c.checks.splice(k,1);else c.checks.push(dd.d);commit();dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay()}return}
  const dy=e.target.closest('[data-dday]');if(dy){dd.note=$('dNote').value;dd.top=$('dTop').value;const v=S.days[dy.dataset.dday]||{};dd={d:dy.dataset.dday,mood:v.mood||0,note:v.note||'',top:v.top||''};drawDay();$('dSheet').scrollTop=0}
 });
@@ -1815,9 +1860,102 @@ function renderDayCard(){const d=today(),v=S.days[d],st=dayStats(d),h=new Date()
  $('dayCard').className='dayc'+(v?' done':h>=17?' due':'');
  $('dayCard').innerHTML='<span class="dc-i">'+(v&&v.mood?MOODS[v.mood-1][1]:'<svg class="i"><use href="#i-moon"/></svg>')+'</span><span class="dc-t"><b>'+(v?'Өнөөдрийг дүгнэсэн':h>=17?'Өнөөдрөө дүгнэх үү?':'Өдрийн дүгнэлт')+'</b><small>'+st.done.length+'/'+st.its.length+' ажил · '+money(st.exp)+' зарцуулсан'+(dayStreak()?' · 🔥 '+dayStreak():'')+'</small></span><svg class="i dc-a"><use href="#i-chev"/></svg>'}
 
+/* ---- period review & analysis ---- */
+const NEG_W=[['ядар','ядаргаа'],['стресс','стресс'],['санаа зов','санаа зовнил'],['уур','уур бухимдал'],['бухимд','уур бухимдал'],['гуни','гуниг'],['өвд','эрүүл мэнд'],['нойр','нойр'],['унт','нойр'],['залхуу','залхуурал'],['хоцор','хоцрол'],['цаг хүрэхгүй','цаг хомс'],['завгүй','ачаалал'],['ачаал','ачаалал'],['мөнгө','мөнгө санхүү'],['өр','өр зээл'],['зээл','өр зээл'],['ганцаар','ганцаардал'],['маргаан','харилцаа'],['хэрүүл','харилцаа'],['мэдэхгүй','тодорхойгүй байдал'],['тодорхойгүй','тодорхойгүй байдал'],['айд','айдас'],['сэтгэл хөдөл','сэтгэл санаа']];
+const POS_W=[['талар','талархал'],['баяр','баяр баясгалан'],['амжилт','амжилт'],['сайхан','сайхан мөч'],['гэр бүл','гэр бүл'],['найз','найз нөхөд'],['залбир','сүнслэг амьдрал'],['библи','сүнслэг амьдрал'],['спорт','хөдөлгөөн'],['дасгал','хөдөлгөөн'],['гүй','хөдөлгөөн'],['сур','суралцах'],['ном','суралцах']];
+let rv={per:'month',ref:today()};
+function perRange(per,ref){const y=+ref.slice(0,4),m=+ref.slice(5,7);let a,b,label;
+ if(per==='month'){a=ref.slice(0,7)+'-01';b=addD(addM(a,1),-1);label=y+' оны '+m+'-р сар'}
+ else if(per==='quarter'){const q=Math.floor((m-1)/3);a=y+'-'+pad(q*3+1)+'-01';b=addD(addM(a,3),-1);label=y+' оны '+(q+1)+'-р улирал'}
+ else{a=y+'-01-01';b=y+'-12-31';label=y+' он'}
+ return{a,b,label,e:b<today()?b:today()}}
+function perShift(k){rv.ref=rv.per==='month'?addM(rv.ref.slice(0,7)+'-01',k):rv.per==='quarter'?addM(rv.ref.slice(0,7)+'-01',3*k):(+rv.ref.slice(0,4)+k)+'-01-01';drawRev()}
+function analyze(per,ref){
+ const R=perRange(per,ref),{a,e}=R,inR=d=>d&&d>=a&&d<=e,td=today();
+ const its=S.items.filter(i=>!i.sample&&inR(i.due)),done=its.filter(i=>i.status==='done'),rate=its.length?Math.round(done.length/its.length*100):0;
+ const days=Object.entries(S.days).filter(([d])=>inR(d)),moods=days.filter(([,v])=>v.mood),avgM=moods.length?moods.reduce((s,[,v])=>s+v.mood,0)/moods.length:0;
+ const elapsed=e>=a?dDiff(a,e)+1:0;
+ const tx=S.tx.filter(x=>!x.sample&&inR(x.date)),exp=tx.filter(x=>x.type==='exp'),inc=tx.filter(x=>x.type==='inc'),sum=l=>l.reduce((s,x)=>s+x.amount,0),E=sum(exp),I=sum(inc);
+ const fl=finList('exp',true),fn=id=>(fl.find(c=>c[0]===id)||[0,'Бусад','#8d8794']);
+ const byC={};exp.forEach(x=>byC[x.cat]=(byC[x.cat]||0)+x.amount);const topC=Object.entries(byC).sort((x,y)=>y[1]-x[1]);
+ const spendDay={};exp.forEach(x=>spendDay[x.date]=(spendDay[x.date]||0)+x.amount);
+ // per day stats
+ const dayRate={};its.forEach(i=>{const r=dayRate[i.due]||(dayRate[i.due]={n:0,d:0});r.n++;if(i.status==='done')r.d++});
+ const wd=[...Array(7)].map(()=>({n:0,d:0,m:0,mn:0}));its.forEach(i=>{const w=new Date(i.due+'T00:00').getDay();wd[w].n++;if(i.status==='done')wd[w].d++});moods.forEach(([d,v])=>{const w=new Date(d+'T00:00').getDay();wd[w].m+=v.mood;wd[w].mn++});
+ const cats={};its.forEach(i=>{const c=cats[i.cat]||(cats[i.cat]={n:0,d:0});c.n++;if(i.status==='done')c.d++});
+ const moved=its.filter(i=>i.moved>0).sort((x,y)=>y.moved-x.moved),movedN=moved.reduce((s,i)=>s+i.moved,0);
+ const overdue=its.filter(i=>i.status!=='done'&&i.due<td);
+ const chs=S.challenges.filter(c=>!c.sample&&c.start<=e&&addD(c.start,c.days-1)>=a).map(c=>{const s0=c.start>a?c.start:a,e0=addD(c.start,c.days-1)<e?addD(c.start,c.days-1):e,n=Math.max(0,dDiff(s0,e0)+1),k=c.checks.filter(d=>d>=s0&&d<=e0).length;return{c,n,k,r:n?Math.round(k/n*100):0}}).filter(x=>x.n>0);
+ // themes from notes
+ const th={},pth={};days.forEach(([d,v])=>{const t=(v.note||'').toLowerCase();if(!t)return;const seen=new Set(),ps=new Set();NEG_W.forEach(([w,n])=>{if(t.includes(w)&&!seen.has(n)){seen.add(n);(th[n]=th[n]||[]).push(d)}});POS_W.forEach(([w,n])=>{if(t.includes(w)&&!ps.has(n)){ps.add(n);(pth[n]=pth[n]||[]).push(d)}})});
+ const negT=Object.entries(th).sort((x,y)=>y[1].length-x[1].length),posT=Object.entries(pth).sort((x,y)=>y[1].length-x[1].length);
+ // correlations
+ const mOf=d=>S.days[d]&&S.days[d].mood||0;
+ const spendVals=Object.values(spendDay).sort((x,y)=>x-y),medS=spendVals.length?spendVals[Math.floor(spendVals.length/2)]:0;
+ const hiS=moods.filter(([d])=>(spendDay[d]||0)>medS&&medS>0),loS=moods.filter(([d])=>(spendDay[d]||0)<=medS);
+ const avg=l=>l.length?l.reduce((s,x)=>s+x,0)/l.length:0;
+ const mHi=avg(hiS.map(([,v])=>v.mood)),mLo=avg(loS.map(([,v])=>v.mood));
+ const rGood=avg(moods.filter(([d,v])=>v.mood>=4&&dayRate[d]).map(([d])=>dayRate[d].d/dayRate[d].n*100)),rBad=avg(moods.filter(([d,v])=>v.mood<=2&&dayRate[d]).map(([d])=>dayRate[d].d/dayRate[d].n*100));
+ const perDay=elapsed?its.length/Math.max(1,Object.keys(dayRate).length):0;
+ // budget (month only)
+ const over=per==='month'?Object.entries(S.budgets||{}).map(([k,v])=>({k,v,s:byC[k]||0})).filter(x=>x.s>x.v):[];
+ // insights
+ const W=[],G=[],T=[];const wn=k=>WDL[k];
+ if(its.length>=5&&rate<50)W.push(['Ажлын биелэлт '+rate+'% байна.',perDay>5?'Өдөрт дунджаар '+perDay.toFixed(1)+' ажил төлөвлөсөн нь хэт их байж магадгүй. Өдөрт 3–5 гол ажил төлөвлөж үзээрэй.':'Ажлаа жижиг алхмуудад хувааж, өглөө хамгийн чухлаасаа эхэлж үзээрэй.']);
+ if(its.length>=5&&rate>=75)G.push(['Ажлын биелэлт '+rate+'% байна.','Тогтвортой, бүтээлтэй үе байлаа.']);
+ const wv=wd.map((x,k)=>({k,r:x.n>=2?x.d/x.n*100:null,m:x.mn?x.m/x.mn:null}));const wr=wv.filter(x=>x.r!=null);
+ if(wr.length>=3){const lo=wr.reduce((x,y)=>y.r<x.r?y:x),hi=wr.reduce((x,y)=>y.r>x.r?y:x);if(hi.r-lo.r>=20){W.push([wn(lo.k)+' гарагт биелэлт хамгийн муу ('+Math.round(lo.r)+'%).','Тэр өдөр ажлаа цөөн төлөвлөх, эсвэл юу саад болдгийг ажиглаарай.']);G.push([wn(hi.k)+' гараг таны хамгийн бүтээлтэй өдөр ('+Math.round(hi.r)+'%).','Чухал ажлуудаа энэ өдөрт төвлөрүүлж болно.'])}}
+ const wm=wv.filter(x=>x.m!=null);if(wm.length>=3){const lo=wm.reduce((x,y)=>y.m<x.m?y:x);if(avgM-lo.m>=.8)W.push([wn(lo.k)+' гарагт сэтгэгдэл тань доогуур байдаг.','Тэр өдрийн ачаалал, нойр, харилцаагаа анхаараарай.'])}
+ const cr=Object.entries(cats).filter(([,c])=>c.n>=3).map(([k,c])=>({k,r:c.d/c.n*100}));if(cr.length>=2){const lo=cr.reduce((x,y)=>y.r<x.r?y:x);if(lo.r<rate-15)W.push(['«'+catOf(lo.k).name+'» ангилалд биелэлт сул ('+Math.round(lo.r)+'%).','Энэ чиглэлийн ажлуудыг илүү тодорхой, жижиг болгож хуваагаарай.'])}
+ if(movedN>=4)W.push([movedN+' удаа ажлаа хойшлуулсан.',(moved[0]?'Хамгийн их хойшлуулсан: «'+moved[0].title+'» ('+moved[0].moved+' удаа). ':'')+'Байнга хойшлогдож буй ажлыг жижиглэх, эсвэл хэрэгтэй эсэхийг дахин бодоорой.']);
+ if(overdue.length>=3)W.push([overdue.length+' ажил хугацаа хэтэрч дуусаагүй байна.','Эдгээрийг шинэ огноонд шилжүүлэх, эсвэл цуцлах шийдвэр гаргаарай.']);
+ if(moods.length>=3&&avgM<2.8)W.push(['Дундаж сэтгэгдэл тань доогуур ('+avgM.toFixed(1)+'/5).',negT.length?'Тэмдэглэлд «'+negT.slice(0,2).map(x=>x[0]).join('», «')+'» сэдэв давтагдаж байна. Ойр дотны хүнтэйгээ ярилцах, амрах цаг гаргахыг зөвлөе.':'Амрах, хөдөлгөөн хийх, ойр дотны хүнтэйгээ ярилцах цаг гаргаарай.']);
+ else if(moods.length>=3&&avgM>=3.8)G.push(['Сэтгэл санаа сайн байна ('+avgM.toFixed(1)+'/5).','Энэ хэмнэлээ хадгалаарай.']);
+ if(negT.length&&negT[0][1].length>=2&&!(moods.length>=3&&avgM<2.8))W.push(['Тэмдэглэлд «'+negT[0][0]+'» сэдэв '+negT[0][1].length+' удаа гарсан.','Энэ асуудал давтагдаж байна. Шалтгааныг нь тодорхойлж, нэг жижиг алхам төлөвлөөрэй.']);
+ if(posT.length)G.push(['Таныг баярлуулдаг зүйлс: '+posT.slice(0,3).map(x=>x[0]).join(', ')+'.','Эдгээрт илүү цаг гаргаарай.']);
+ if(E>I&&I>0)W.push(['Зарлага орлогоос '+money(E-I)+'-өөр их байна.','Хамгийн их зардал: '+(topC[0]?fn(topC[0][0])[1]+' ('+money(topC[0][1])+')':'')+'. Энэ ангилалд хязгаар тавиарай.']);
+ else if(I>0&&E<I)G.push(['Орлогын '+Math.round((I-E)/I*100)+'%-ийг хэмнэсэн.','Хуримтлалын сав руугаа шилжүүлэхээ мартуузай.']);
+ over.forEach(o=>W.push(['«'+fn(o.k)[1]+'» төсөв '+money(o.s-o.v)+'-өөр хэтэрсэн.','Төсөв '+money(o.v)+', зарцуулсан '+money(o.s)+'.']));
+ if(hiS.length>=2&&loS.length>=2&&mLo-mHi>=.7)W.push(['Их зарцуулсан өдрүүдэд сэтгэгдэл тань доогуур байна.','Сэтгэл санаа муу үедээ худалдан авалт хийх хандлага байж магадгүй. Ажиглаарай.']);
+ if(rGood&&rBad&&rGood-rBad>=15)T.push(['Сэтгэл сайхан өдрүүдэд биелэлт '+Math.round(rGood-rBad)+' пунктээр өндөр.','Нойр, амралт, хөдөлгөөн таны бүтээмжид шууд нөлөөлж байна.']);
+ chs.forEach(x=>{if(x.n>=5&&x.r<50)W.push(['«'+x.c.title+'» challenge '+x.r+'% биелсэн.','Тогтмол цаг товлож, сануулга тавиарай.']);else if(x.n>=5&&x.r>=80)G.push(['«'+x.c.title+'» challenge '+x.r+'% биелсэн.','Гайхалтай тууштай байна!'])});
+ if(elapsed>=5&&days.length/elapsed<.4)T.push(['Энэ хугацаанд '+days.length+'/'+elapsed+' өдөр дүгнэсэн.','Өдөр бүр дүгнэвэл шинжилгээ илүү оновчтой болно.']);
+ // trend buckets
+ let bk=[];if(per==='month'){for(let d=a;d<=R.b;d=addD(d,1))bk.push([d,d,String(+d.slice(8))])}
+ else if(per==='quarter'){let d=a;while(d<=R.b){const z=addD(d,6)>R.b?R.b:addD(d,6);bk.push([d,z,(+d.slice(5,7))+'/'+(+d.slice(8))]);d=addD(z,1)}}
+ else{for(let k=0;k<12;k++){const s0=addM(a,k);bk.push([s0,addD(addM(s0,1),-1),String(k+1)])}}
+ const trend=bk.map(([s0,e0,l])=>{const ii=its.filter(i=>i.due>=s0&&i.due<=e0),mm=moods.filter(([d])=>d>=s0&&d<=e0);return{l,r:ii.length?ii.filter(i=>i.status==='done').length/ii.length:null,m:mm.length?avg(mm.map(([,v])=>v.mood)):null,fut:s0>td}});
+ const best=moods.slice().sort((x,y)=>y[1].mood-x[1].mood||(y[1].note||'').length-(x[1].note||'').length).filter(([,v])=>v.mood>=4).slice(0,2);
+ const hard=moods.slice().sort((x,y)=>x[1].mood-y[1].mood).filter(([,v])=>v.mood<=2).slice(0,2);
+ return{R,its,done,rate,days,moods,avgM,elapsed,E,I,topC,fn,W,G,T,trend,best,hard,overdue,movedN,chs,negT,posT}}
+function drawRev(){const A=analyze(rv.per,rv.ref),R=A.R;
+ $('rvLbl').textContent=R.label;$('rvSeg').innerHTML=[['month','Сар'],['quarter','Улирал'],['year','Жил']].map(([k,v])=>'<button type="button" data-rvper="'+k+'" aria-pressed="'+(rv.per===k)+'">'+v+'</button>').join('');
+ $('rvNext').disabled=R.b>=today();
+ const W=380,H=120,n=A.trend.length,bw=W/n;
+ const pts=A.trend.map((t,k)=>t.m==null?null:[k*bw+bw/2,H-8-(t.m-1)/4*(H-24)]).filter(Boolean);
+ const chart='<svg viewBox="0 0 '+W+' '+(H+18)+'" class="rvch" role="img" aria-label="Биелэлт ба сэтгэгдлийн хандлага">'+
+  A.trend.map((t,k)=>'<rect x="'+(k*bw+bw*.18)+'" y="'+(t.r==null?H-2:H-2-t.r*(H-14))+'" width="'+(bw*.64)+'" height="'+(t.r==null?2:Math.max(2,t.r*(H-14)))+'" rx="'+Math.min(4,bw*.3)+'" class="'+(t.r==null?'e':'')+'"/>').join('')+
+  (pts.length>1?'<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="none" class="ml"/>':'')+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.2" class="md"/>').join('')+
+  A.trend.map((t,k)=>(n<=12||k%Math.ceil(n/8)===0)?'<text x="'+(k*bw+bw/2)+'" y="'+(H+14)+'">'+esc(t.l)+'</text>':'').join('')+'</svg>';
+ const ins=(l,cls,ic)=>l.map(([h,p])=>'<div class="rvi '+cls+'"><span class="rvi-i">'+ic+'</span><div><b>'+esc(h)+'</b><p>'+esc(p)+'</p></div></div>').join('');
+ const mood=A.avgM?MOODS[Math.max(0,Math.min(4,Math.round(A.avgM)-1))][1]:'—';
+ $('rvBody').innerHTML=(A.elapsed<=0?'<div class="empty">Энэ хугацаа хараахан эхлээгүй байна.</div>':
+  '<div class="rvk"><div><span>Биелэлт</span><b>'+A.rate+'%</b><small>'+A.done.length+'/'+A.its.length+' ажил</small></div><div><span>Сэтгэгдэл</span><b>'+mood+(A.avgM?' <em>'+A.avgM.toFixed(1)+'</em>':'')+'</b><small>'+A.days.length+'/'+A.elapsed+' өдөр дүгнэсэн</small></div><div><span>Зарлага</span><b class="neg">'+money(A.E)+'</b><small>Орлого '+money(A.I)+'</small></div><div><span>Үлдэгдэл</span><b class="'+(A.I-A.E>=0?'pos':'neg')+'">'+money(A.I-A.E)+'</b><small>'+(A.overdue.length?A.overdue.length+' ажил хоцорсон':'Хоцорсон ажил алга')+'</small></div></div>'+
+  '<h4>Хандлага</h4><div class="rvcard">'+chart+'<div class="rvleg"><span class="b">Ажлын биелэлт</span><span class="m">Сэтгэгдэл</span></div></div>'+
+  '<h4>Анхаарах зүйлс <span>'+A.W.length+'</span></h4>'+(A.W.length?ins(A.W,'warn','!'):'<div class="rvcard rvnone">Онцгой анхаарах асуудал илрээгүй. Сайн байна!</div>')+
+  (A.G.length?'<h4>Сайн талууд</h4>'+ins(A.G,'good','✓'):'')+(A.T.length?'<h4>Зөвлөмж</h4>'+ins(A.T,'tip','i'):'')+
+  (A.topC.length?'<h4>Зарлага ангиллаар</h4><div class="rvcard">'+A.topC.slice(0,5).map(([k,v])=>{const c=A.fn(k);return'<div class="rvbar"><span>'+esc(c[1])+'</span><i><b style="width:'+Math.round(v/A.topC[0][1]*100)+'%;background:'+c[2]+'"></b></i><em>'+money(v)+'</em></div>'}).join('')+'</div>':'')+
+  (A.best.length||A.hard.length?'<h4>Онцлох өдрүүд</h4><div class="rvdays">'+A.best.concat(A.hard).map(([d,v])=>'<button type="button" class="rvd" data-review="'+d+'"><span>'+MOODS[v.mood-1][1]+'</span><div><b>'+esc(longDate(d))+'</b><p>'+esc((v.note||'Тэмдэглэлгүй').slice(0,90))+'</p></div></button>').join('')+'</div>':'')+
+  '<p class="rvai">Энэ шинжилгээг таны ажил, дүгнэлт, тэмдэглэл, гүйлгээн дээр үндэслэн апп өөрөө гаргасан. AI туслах холбогдсоны дараа илүү гүнзгий, хувь хүнд тохирсон зөвлөгөө гарна.</p>')}
+function openRev(per){['veilD','veil','veilP','veilC','veilX','veilJ'].forEach(v=>$(v).classList.remove('on'));rv={per:per||rv.per||'month',ref:today()};drawRev();openVeil('veilR')}
+$('rvBody').addEventListener('click',e=>{const d=e.target.closest('[data-review]');if(d){e.stopPropagation();closeAll();openDay(d.dataset.review)}});
+$('veilR').addEventListener('click',e=>{const p=e.target.closest('[data-rvper]');if(p){rv.per=p.dataset.rvper;rv.ref=today();drawRev()}});
+$('rvPrev').onclick=()=>perShift(-1);$('rvNext').onclick=()=>perShift(1);
+
 /* global clicks */
 document.addEventListener('click',e=>{
  if(Date.now()-swBlock<400&&e.target.closest('.trow'))return;
+ if(e.target.closest('[data-rev]')){openRev();return}
  if(e.target.closest('[data-review]')){openDay(e.target.closest('[data-review]').dataset.review||today());return}
  const rmp=e.target.closest('[data-rmp]');if(rmp){const pl=S.plans.find(x=>x.id===rmp.dataset.rmp);if(pl)openPlan(pl);return}
  const g=e.target.closest('[data-go]');if(g){let v=g.dataset.go;if(g.dataset.plans&&ui.planTab==='proj')v='proj';if(v==='plans'||v==='proj'){ui.planTab=v;try{localStorage.setItem('mn-plantab',v)}catch(err){}}go(v);return}
