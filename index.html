@@ -838,7 +838,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
     <div><i><svg class="i" style="width:16px;height:16px"><use href="#i-clock"/></svg></i><span><b id="sOpen">0</b>Үлдсэн</span></div>
    </div>
   </div>
-  <button type="button" class="dayc" id="dayCard" data-day></button>
+  <button type="button" class="dayc" id="dayCard" data-review></button>
   <div class="hlinks">
    <button type="button" class="hl" data-go="stats"><span class="hl-i"><svg class="i"><use href="#i-chart"/></svg></span><span><b id="hlStats">Тойм</b><small id="hlStatsSub">Энэ 7 хоног</small></span></button>
    <button type="button" class="hl" data-go="stats" data-badges="1"><span class="hl-i"><svg class="i"><use href="#i-medal"/></svg></span><span><b id="hlBadges">Шагнал</b><small id="hlBadgesSub"></small></span></button>
@@ -1489,7 +1489,7 @@ function renderCal(){
  const slots=[['Өглөө',i=>i.time&&i.time<'12:00'],['Өдөр',i=>i.time&&i.time>='12:00'&&i.time<'18:00'],['Орой',i=>i.time&&i.time>='18:00'],['Цаг заагаагүй',i=>!i.time]];
  $('timeline').innerHTML=slots.map(([nm,f],si)=>{const g=l.filter(f).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));if(!g.length)return'';const dn=g.filter(i=>i.status==='done').length;
   return'<div class="tgroup calg"><div class="tgh"><svg class="i"><use href="#i-'+(si===3?'list':si===2?'clock':'sun')+'"/></svg><b>'+nm+'</b><span>'+dn+'/'+g.length+'</span></div>'+g.map(rowHTML).join('')+'</div>'}).join('');
- if(sel<=today()){const v=S.days[sel];$('timeline').insertAdjacentHTML('beforeend','<button type="button" class="dayc'+(v?' done':'')+'" data-day="'+sel+'"><span class="dc-i">'+(v&&v.mood?MOODS[v.mood-1][1]:'<svg class="i"><use href="#i-moon"/></svg>')+'</span><span class="dc-t"><b>'+(v?'Дүгнэлт харах':'Энэ өдрийг дүгнэх')+'</b><small>'+(v&&v.note?esc(v.note.slice(0,60)):'Сэтгэгдэл, тэмдэглэл, маргаашийн зорилго')+'</small></span><svg class="i dc-a"><use href="#i-chev"/></svg></button>')}
+ if(sel<=today()){const v=S.days[sel];$('timeline').insertAdjacentHTML('beforeend','<button type="button" class="dayc'+(v?' done':'')+'" data-review="'+sel+'"><span class="dc-i">'+(v&&v.mood?MOODS[v.mood-1][1]:'<svg class="i"><use href="#i-moon"/></svg>')+'</span><span class="dc-t"><b>'+(v?'Дүгнэлт харах':'Энэ өдрийг дүгнэх')+'</b><small>'+(v&&v.note?esc(v.note.slice(0,60)):'Сэтгэгдэл, тэмдэглэл, маргаашийн зорилго')+'</small></span><svg class="i dc-a"><use href="#i-chev"/></svg></button>')}
 }
 function renderCats(){
  const sAll=stats(S.items);
@@ -1818,7 +1818,7 @@ function renderDayCard(){const d=today(),v=S.days[d],st=dayStats(d),h=new Date()
 /* global clicks */
 document.addEventListener('click',e=>{
  if(Date.now()-swBlock<400&&e.target.closest('.trow'))return;
- if(e.target.closest('[data-day]')){openDay(e.target.closest('[data-day]').dataset.day||today());return}
+ if(e.target.closest('[data-review]')){openDay(e.target.closest('[data-review]').dataset.review||today());return}
  const rmp=e.target.closest('[data-rmp]');if(rmp){const pl=S.plans.find(x=>x.id===rmp.dataset.rmp);if(pl)openPlan(pl);return}
  const g=e.target.closest('[data-go]');if(g){let v=g.dataset.go;if(g.dataset.plans&&ui.planTab==='proj')v='proj';if(v==='plans'||v==='proj'){ui.planTab=v;try{localStorage.setItem('mn-plantab',v)}catch(err){}}go(v);return}
  if(e.target.closest('[data-padd]')){openPlan(null);return}
