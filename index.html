@@ -621,6 +621,24 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
 .rvd{display:flex;gap:12px;align-items:flex-start;border:0;background:var(--card);border-radius:18px;padding:12px 14px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
 .rvd>span{font-size:24px;line-height:1}.rvd b{font-size:14px;font-weight:600}.rvd p{margin:2px 0 0;font-size:13px;color:var(--soft)}
 .rvai{margin:18px 4px 6px;font-size:12px;color:var(--soft);line-height:1.5}
+.wkg{margin:12px 0 4px}
+.wkg .tgh{cursor:default}.wkg .tgh .i{width:18px;height:18px;color:var(--doing)}
+.wkg.all{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--low) 55%,transparent)}
+.wgr{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:16px;cursor:pointer;position:relative}
+.wgr+.wgr::before{content:"";position:absolute;left:58px;right:10px;top:0;height:1px;background:var(--line)}
+.wgr .chk{position:static;width:36px;height:36px;flex:none;background:none}
+.wgr .chk span{width:26px;height:26px;border-radius:9px;border-color:var(--doing)}
+.wgr.done .chk span{background:var(--low);border-color:var(--low)}.wgr.done .chk svg{opacity:1}
+.wgb{flex:1;min-width:0}.wgt{font-size:16px;font-weight:600}
+.wgr.done .wgt{text-decoration:line-through;color:var(--soft)}
+.wgp{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft);margin-top:2px}.wgp .dot{width:7px;height:7px;background:var(--c)}
+.wgadd{display:flex;align-items:center;gap:8px;width:calc(100% - 12px);margin:4px 6px 4px;border:1.5px dashed color-mix(in srgb,var(--doing) 45%,transparent);background:none;border-radius:14px;padding:11px 12px;font:inherit;font-size:14px;font-weight:600;color:var(--doing);cursor:pointer}
+.wgadd .i{width:16px;height:16px}
+.wkc{margin:0 6px 8px;padding:10px 12px;border-radius:14px;background:var(--medBg)}
+.wkc p{margin:0 0 8px;font-size:13.5px}.wkc div{display:flex;gap:8px;flex-wrap:wrap}
+.wkc button{border:0;border-radius:999px;background:var(--dark);color:var(--onDark);font:inherit;font-size:13px;font-weight:600;padding:7px 12px;cursor:pointer}
+.wkc button.ghost{background:none;color:var(--soft)}
+.plwg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);margin-top:10px}.plwg .i{width:15px;height:15px;color:var(--doing)}.plwg b{color:var(--ink)}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -904,6 +922,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
    <div class="week" id="week"></div>
    <div class="wknav"><button type="button" id="wPrev"><svg class="i" style="width:16px;height:16px"><use href="#i-l"/></svg>Өмнөх</button><span id="wLabel"></span><button type="button" id="wNext">Дараах<svg class="i" style="width:16px;height:16px"><use href="#i-r"/></svg></button></div>
   </div>
+  <div id="wkGoals"></div>
   <div class="chips" id="calCats"></div>
   </div><div class="col-b">
   <div id="timeline"></div>
@@ -1108,6 +1127,22 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   <div class="rvnav"><button class="circle" type="button" id="rvPrev" aria-label="Өмнөх"><svg class="i"><use href="#i-l"/></svg></button><b id="rvLbl"></b><button class="circle" type="button" id="rvNext" aria-label="Дараах"><svg class="i"><use href="#i-r"/></svg></button></div>
   <div id="rvBody"></div>
  </div>
+</div>
+<div class="veil" id="veilW">
+ <form class="sheet" id="wgForm" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="wgT">
+  <div class="shead">
+   <button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button>
+   <b id="wgT">7 хоногийн зорилго</b>
+   <button class="circle" type="submit" aria-label="Хадгалах"><svg class="i"><use href="#i-ok"/></svg></button>
+  </div>
+  <label class="fl" for="wgIn">Зорилго</label>
+  <input class="inp" id="wgIn" maxlength="140" placeholder="Жишээ: Rentu-д 10 компани нэмэх">
+  <p class="dhint">Энэ 7 хоногт заавал биелүүлэх, хэмжигдэхүйц нэг зүйл.</p>
+  <span class="fl">Төлөвлөгөөтэй холбох</span>
+  <div class="pick cats" id="wgPlans"></div>
+  <button class="big" type="submit">Хадгалах</button>
+  <button class="pill-btn red" type="button" id="wgDel" style="margin:12px auto 0;display:block" hidden>Устгах</button>
+ </form>
 </div>
 <div class="veil" id="veilD">
  <form class="sheet" id="dSheet" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="dTitle">
@@ -1355,7 +1390,7 @@ function norm(s){
  const budgets=seedFin?{food:600000,home:900000,trans:150000,bills:1250000,fun:200000}:(s.budgets&&typeof s.budgets==='object'?Object.fromEntries(Object.entries(s.budgets).filter(([k,v])=>+v>0).map(([k,v])=>[k,+v])):{});
  const jars=seedFin?sampleJars():(Array.isArray(s.jars)?s.jars:[]).map(j=>({id:j.id||uid(),name:String(j.name||''),target:Math.max(0,+j.target||0),saved:Math.max(0,+j.saved||0),due:j.due||'',color:PAL[j.color]?j.color:'teal',sample:!!j.sample}));
  const fc=s.fcats&&typeof s.fcats==='object'?s.fcats:{},fcl=a=>(Array.isArray(a)?a:[]).filter(c=>c&&c.id&&c.name).map(c=>({id:String(c.id),name:String(c.name).slice(0,30),color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#8d8794'}));
- return{cats,items,horizons,plans,challenges,tx,budgets,jars,fcats:{exp:fcl(fc.exp),inc:fcl(fc.inc)},fnames:objOf(s.fnames,v=>typeof v==='string'&&v.trim()?v.slice(0,30):null),fcolors:objOf(s.fcolors,v=>/^#[0-9a-f]{6}$/i.test(v)?v:null),fhidden:Array.isArray(s.fhidden)?s.fhidden.filter(x=>typeof x==='string'):[],earned:Array.isArray(s.earned)?s.earned:null,sb:seedFin?true:!!s.sb,fv:1,days:objOf(s.days,v=>v&&typeof v==='object'&&/./.test(JSON.stringify(v))?{mood:Math.max(0,Math.min(5,+v.mood||0)),note:String(v.note||'').slice(0,4000),top:String(v.top||'').slice(0,200),ts:+v.ts||0}:null),updated:s.updated||0};
+ return{cats,items,horizons,plans,challenges,tx,budgets,jars,fcats:{exp:fcl(fc.exp),inc:fcl(fc.inc)},fnames:objOf(s.fnames,v=>typeof v==='string'&&v.trim()?v.slice(0,30):null),fcolors:objOf(s.fcolors,v=>/^#[0-9a-f]{6}$/i.test(v)?v:null),fhidden:Array.isArray(s.fhidden)?s.fhidden.filter(x=>typeof x==='string'):[],earned:Array.isArray(s.earned)?s.earned:null,sb:seedFin?true:!!s.sb,fv:1,wgoals:Array.isArray(s.wgoals)?s.wgoals.filter(g=>g&&g.id&&g.t&&/^\d{4}-\d\d-\d\d$/.test(g.wk)).map(g=>({id:String(g.id),wk:g.wk,t:String(g.t).slice(0,140),pid:String(g.pid||''),done:!!g.done,carried:!!g.carried,ts:+g.ts||0})):[],days:objOf(s.days,v=>v&&typeof v==='object'&&/./.test(JSON.stringify(v))?{mood:Math.max(0,Math.min(5,+v.mood||0)),note:String(v.note||'').slice(0,4000),top:String(v.top||'').slice(0,200),ts:+v.ts||0}:null),updated:s.updated||0};
 }
 const REP={daily:'Өдөр бүр',weekly:'7 хоног бүр',monthly:'Сар бүр'};
 const EXP=[['food','Хоол хүнс','#f0844f'],['home','Орон байр','#9b6cf0'],['trans','Тээвэр','#4e9be8'],['bills','Төлбөр, зээл','#e866a0'],['health','Эрүүл мэнд','#2fb3a0'],['fun','Зугаа цэнгэл','#8fb83a'],['shop','Хувцас, бараа','#d9a21b'],['edu','Боловсрол','#5b6ee8'],['other','Бусад','#8d8794']];
@@ -1515,6 +1550,7 @@ function dotsFor(ds){const cs=[...new Set(dayItems(ds).filter(i=>ui.ccat==='all'
 function renderCal(){
  const t=today(),sel=ui.sel;
  $('calDate').textContent=longDate(sel);
+ renderWG();
  $('monthBtn').setAttribute('aria-pressed',ui.month);
  $('month').hidden=!ui.month;$('weekWrap').hidden=ui.month;
  if(ui.month){
@@ -1556,7 +1592,7 @@ function planHTML(p){
   '<div class="tt">'+esc(p.title)+'</div>'+(p.desc?'<div class="ds">'+esc(p.desc)+'</div>':'')+
   '<div class="meters2"><div class="m2"><div class="lb"><span>Биелэлт</span><b>'+Math.round(pp*100)+'%</b></div><div class="mbar"><i style="width:'+pp*100+'%"></i></div></div>'+
   (p.end?'<div class="m2 time"><div class="lb"><span>Хугацаа '+Math.round(tp*100)+'%</span><span>'+(p.archived?esc(dotDate(p.archivedAt))+' архивласан':left>0?left+' өдөр үлдсэн':left===0?'Өнөөдөр дуусна':'Хугацаа дууссан')+'</span></div><div class="mbar"><i style="width:'+tp*100+'%"></i></div></div>':'')+'</div>'+
-  stepperHTML(p.ms)+
+  stepperHTML(p.ms)+(()=>{const wg=S.wgoals.filter(g=>g.pid===p.id);if(!wg.length)return'';const cw=wkOf(today()),cur=wg.filter(g=>g.wk===cw);return'<div class="plwg"><svg class="i"><use href="#i-flag"/></svg><span>7 хоногийн зорилго: <b>'+wg.filter(g=>g.done).length+'/'+wg.length+'</b> биелсэн'+(cur.length?' · энэ 7 хоногт '+cur.filter(g=>g.done).length+'/'+cur.length:'')+'</span></div>'})()+
   '<div class="row3"><span class="when"><svg class="i" style="width:16px;height:16px"><use href="#i-cal"/></svg>'+esc(dotDate(p.start))+(p.end?' → '+esc(dotDate(p.end)):'')+'</span>'+state+
   (p.archived?'<span style="display:flex;gap:6px"><button class="pill-btn" type="button" data-pact="restore">Сэргээх</button><button class="pill-btn red" type="button" data-pact="del">Устгах</button></span>':'<button class="pill-btn" type="button" data-pact="arch"><svg class="i" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-arch"/></svg> Архивлах</button>')+
   '</div></article>';
@@ -1751,7 +1787,7 @@ function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<to
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null}
+function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
@@ -1919,6 +1955,8 @@ function analyze(per,ref){
  if(hiS.length>=2&&loS.length>=2&&mLo-mHi>=.7)W.push(['Их зарцуулсан өдрүүдэд сэтгэгдэл тань доогуур байна.','Сэтгэл санаа муу үедээ худалдан авалт хийх хандлага байж магадгүй. Ажиглаарай.']);
  if(rGood&&rBad&&rGood-rBad>=15)T.push(['Сэтгэл сайхан өдрүүдэд биелэлт '+Math.round(rGood-rBad)+' пунктээр өндөр.','Нойр, амралт, хөдөлгөөн таны бүтээмжид шууд нөлөөлж байна.']);
  chs.forEach(x=>{if(x.n>=5&&x.r<50)W.push(['«'+x.c.title+'» challenge '+x.r+'% биелсэн.','Тогтмол цаг товлож, сануулга тавиарай.']);else if(x.n>=5&&x.r>=80)G.push(['«'+x.c.title+'» challenge '+x.r+'% биелсэн.','Гайхалтай тууштай байна!'])});
+ const wgs=S.wgoals.filter(g=>g.wk>=wkOf(a)&&g.wk<=e&&g.wk<wkOf(td)),wgd=wgs.filter(g=>g.done).length;
+ if(wgs.length>=3){const r=Math.round(wgd/wgs.length*100);if(r<50)W.push(['7 хоногийн зорилгын '+r+'% нь биелсэн ('+wgd+'/'+wgs.length+').','Зорилгоо цөөн, илүү тодорхой, хэмжигдэхүйц болгоод, 7 хоногийн эхэнд өдрийн ажлууд болгон задлаарай.']);else if(r>=75)G.push(['7 хоногийн зорилгын '+r+'% нь биелсэн ('+wgd+'/'+wgs.length+').','Төлөвлөсөн зүйлээ хэрэгжүүлэх чадвар сайн байна.'])}
  if(elapsed>=5&&days.length/elapsed<.4)T.push(['Энэ хугацаанд '+days.length+'/'+elapsed+' өдөр дүгнэсэн.','Өдөр бүр дүгнэвэл шинжилгээ илүү оновчтой болно.']);
  // trend buckets
  let bk=[];if(per==='month'){for(let d=a;d<=R.b;d=addD(d,1))bk.push([d,d,String(+d.slice(8))])}
@@ -1951,6 +1989,33 @@ function openRev(per){['veilD','veil','veilP','veilC','veilX','veilJ'].forEach(v
 $('rvBody').addEventListener('click',e=>{const d=e.target.closest('[data-review]');if(d){e.stopPropagation();closeAll();openDay(d.dataset.review)}});
 $('veilR').addEventListener('click',e=>{const p=e.target.closest('[data-rvper]');if(p){rv.per=p.dataset.rvper;rv.ref=today();drawRev()}});
 $('rvPrev').onclick=()=>perShift(-1);$('rvNext').onclick=()=>perShift(1);
+
+/* ---- weekly goals ---- */
+function wkOf(d){return addD(d,-((parse(d).getDay()+6)%7))}
+let wgEdit=null;
+function renderWG(){const sel=ui.sel||today(),wk=wkOf(sel),cur=wkOf(today()),gs=S.wgoals.filter(g=>g.wk===wk),dn=gs.filter(g=>g.done).length;
+ const prevWk=addD(cur,-7),left=wk===cur?S.wgoals.filter(g=>g.wk===prevWk&&!g.done&&!g.carried):[];
+ const lbl=wk===cur?'Энэ 7 хоногийн гол зорилго':wk===addD(cur,7)?'Дараа 7 хоногийн зорилго':wk===prevWk?'Өнгөрсөн 7 хоногийн зорилго':shortDate(wk)+' – '+shortDate(addD(wk,6))+' зорилго';
+ $('wkGoals').innerHTML='<div class="tgroup wkg'+(gs.length&&dn===gs.length?' all':'')+'"><div class="tgh"><svg class="i"><use href="#i-flag"/></svg><b>'+esc(lbl)+'</b>'+(gs.length?'<span>'+dn+'/'+gs.length+'</span>':'')+'</div>'+
+  (left.length?'<div class="wkc"><p>Өмнөх 7 хоногийн <b>'+left.length+'</b> зорилго дуусаагүй үлдсэн.</p><div><button type="button" data-wgcarry="1">Энэ 7 хоног руу шилжүүлэх</button><button type="button" data-wgcarry="0" class="ghost">Үгүй</button></div></div>':'')+
+  gs.map(g=>{const p=g.pid&&S.plans.find(x=>x.id===g.pid);return'<div class="wgr'+(g.done?' done':'')+'" data-wgid="'+esc(g.id)+'"><button type="button" class="chk" data-wgtog aria-label="Биелсэн гэж тэмдэглэх" role="checkbox" aria-checked="'+g.done+'"><span>'+okSvg+'</span></button><div class="wgb"><div class="wgt">'+esc(g.t)+'</div>'+(p?'<div class="wgp" style="--c:'+col(hzOf(p.hz))+'"><span class="dot"></span>'+esc(p.title)+'</div>':'')+'</div></div>'}).join('')+
+  (gs.length<3?'<button type="button" class="wgadd" data-wgadd>'+'<svg class="i"><use href="#i-plus"/></svg>'+(gs.length?'Зорилго нэмэх':'7 хоногийн гол 1–3 зорилгоо тавих')+'</button>':'')+'</div>'}
+function openWG(g){const wk=wkOf(ui.sel||today());wgEdit=g?{...g}:{id:'',wk,t:'',pid:'',done:false};
+ $('wgT').textContent=g?'Зорилго засах':'7 хоногийн зорилго';$('wgIn').value=wgEdit.t;$('wgDel').hidden=!g;drawWGP();openVeil('veilW');setTimeout(()=>$('wgIn').focus(),250)}
+function drawWGP(){const ps=S.plans.filter(p=>!p.archived);$('wgPlans').innerHTML=ps.length?'<button type="button" data-wgp="" aria-pressed="'+!wgEdit.pid+'">Холбохгүй</button>'+ps.map(p=>'<button type="button" data-wgp="'+esc(p.id)+'" style="--c:'+col(hzOf(p.hz))+'" aria-pressed="'+(wgEdit.pid===p.id)+'"><span class="dot" style="display:inline-block;background:var(--c)"></span> '+esc(p.title)+'</button>').join(''):'<p class="dhint">Төлөвлөгөө үүсгэвэл энд холбож болно.</p>'}
+$('wgPlans').addEventListener('click',e=>{const b=e.target.closest('[data-wgp]');if(b){wgEdit.pid=b.dataset.wgp;drawWGP()}});
+$('wgForm').addEventListener('submit',e=>{e.preventDefault();const t=$('wgIn').value.trim();if(!t){$('wgIn').focus();return}
+ if(wgEdit.id){const g=S.wgoals.find(x=>x.id===wgEdit.id);if(g){g.t=t;g.pid=wgEdit.pid;g.ts=Date.now()}}
+ else S.wgoals.push({id:uid(),wk:wgEdit.wk,t,pid:wgEdit.pid,done:false,carried:false,ts:Date.now()});
+ wgEdit=null;commit();closeAll()});
+$('wgDel').onclick=()=>{const g=S.wgoals.find(x=>x.id===wgEdit.id);closeAll();if(g)removeWithUndo(S.wgoals,g,'зорилго устгагдлаа');persist();render()};
+$('wkGoals').addEventListener('click',e=>{
+ if(e.target.closest('[data-wgadd]')){openWG(null);return}
+ const c=e.target.closest('[data-wgcarry]');if(c){const cur=wkOf(today()),prev=S.wgoals.filter(g=>g.wk===addD(cur,-7)&&!g.done&&!g.carried);
+  prev.forEach(g=>{g.carried=true;g.ts=Date.now();if(c.dataset.wgcarry==='1'&&S.wgoals.filter(x=>x.wk===cur).length<5)S.wgoals.push({id:uid(),wk:cur,t:g.t,pid:g.pid,done:false,carried:false,ts:Date.now()})});commit();return}
+ const r=e.target.closest('[data-wgid]');if(!r)return;const g=S.wgoals.find(x=>x.id===r.dataset.wgid);if(!g)return;
+ if(e.target.closest('[data-wgtog]')){g.done=!g.done;g.ts=Date.now();const rc=r.querySelector('.chk').getBoundingClientRect();commit();if(g.done){burst(rc.left+rc.width/2,rc.top+rc.height/2,24);const all=S.wgoals.filter(x=>x.wk===g.wk);if(all.every(x=>x.done))setTimeout(()=>{burst(innerWidth/2,innerHeight*.35,44);toast('7 хоногийн бүх зорилгоо биелүүллээ! 🎉')},300)}return}
+ openWG(g)});
 
 /* global clicks */
 document.addEventListener('click',e=>{
@@ -2279,7 +2344,7 @@ function mergeStates(a,b){ // a,b normalized; union by id so nothing is lost
   const arr=[...m.values()],real=arr.some(i=>!i.sample),sx=new Set((x||[]).filter(i=>i.sample).map(i=>i.id)),sy=new Set((y||[]).filter(i=>i.sample).map(i=>i.id));
   return real?arr.filter(i=>!i.sample||(sx.has(i.id)&&sy.has(i.id))):arr};
  const r={...newer};
- ['items','plans','challenges','tx','jars','cats','horizons'].forEach(k=>r[k]=uni(older[k],newer[k]));
+ ['items','plans','challenges','tx','jars','cats','horizons','wgoals'].forEach(k=>r[k]=uni(older[k]||[],newer[k]||[]));
  r.fcats={exp:uni(older.fcats&&older.fcats.exp,newer.fcats&&newer.fcats.exp),inc:uni(older.fcats&&older.fcats.inc,newer.fcats&&newer.fcats.inc)};
  ['budgets','fnames','fcolors'].forEach(k=>r[k]={...(older[k]||{}),...(newer[k]||{})});
  r.fhidden=[...new Set([...(older.fhidden||[]),...(newer.fhidden||[])])];
