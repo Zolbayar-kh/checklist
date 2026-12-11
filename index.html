@@ -639,6 +639,18 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
 .wkc button{border:0;border-radius:999px;background:var(--dark);color:var(--onDark);font:inherit;font-size:13px;font-weight:600;padding:7px 12px;cursor:pointer}
 .wkc button.ghost{background:none;color:var(--soft)}
 .plwg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);margin-top:10px}.plwg .i{width:15px;height:15px;color:var(--doing)}.plwg b{color:var(--ink)}
+.calg .trow{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dghost{position:fixed!important;z-index:9998;pointer-events:none;background:var(--card)!important;border-radius:16px;box-shadow:0 18px 40px -12px rgba(40,20,70,.45),0 0 0 2px var(--doing);opacity:.97;transition:none!important;margin:0}
+.dghost::before{display:none!important}
+.dtime{position:absolute;right:10px;top:-14px;background:var(--doing);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;box-shadow:0 6px 14px -6px var(--doing)}
+.dsrc{opacity:.25}
+.dline{position:fixed;z-index:9997;height:3px;border-radius:2px;background:var(--doing);pointer-events:none;display:none}
+.dline::before,.dline::after{content:"";position:absolute;top:-4px;width:11px;height:11px;border-radius:50%;background:var(--doing)}.dline::before{left:-6px}.dline::after{right:-6px}
+body.dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
+body.dragging *{cursor:grabbing!important}
+.dday{box-shadow:0 0 0 3px var(--doing)!important;transform:scale(1.08);transition:transform .15s}
+.ddrop{animation:cardDone .6s ease;background:var(--doingBg)!important}
+@media(hover:hover){.calg .trow{cursor:grab}}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -1568,7 +1580,7 @@ function renderCal(){
  if(!l.length){$('timeline').innerHTML='<div style="margin-top:14px">'+emptyHTML('Энэ өдөр төлөвлөсөн ажил алга.',sel)+'</div>';return}
  const slots=[['Өглөө',i=>i.time&&i.time<'12:00'],['Өдөр',i=>i.time&&i.time>='12:00'&&i.time<'18:00'],['Орой',i=>i.time&&i.time>='18:00'],['Цаг заагаагүй',i=>!i.time]];
  $('timeline').innerHTML=slots.map(([nm,f],si)=>{const g=l.filter(f).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));if(!g.length)return'';const dn=g.filter(i=>i.status==='done').length;
-  return'<div class="tgroup calg"><div class="tgh"><svg class="i"><use href="#i-'+(si===3?'list':si===2?'clock':'sun')+'"/></svg><b>'+nm+'</b><span>'+dn+'/'+g.length+'</span></div>'+g.map(rowHTML).join('')+'</div>'}).join('');
+  return'<div class="tgroup calg" data-slot="'+si+'"><div class="tgh"><svg class="i"><use href="#i-'+(si===3?'list':si===2?'clock':'sun')+'"/></svg><b>'+nm+'</b><span>'+dn+'/'+g.length+'</span></div>'+g.map(rowHTML).join('')+'</div>'}).join('');
  if(sel<=today()){const v=S.days[sel];$('timeline').insertAdjacentHTML('beforeend','<button type="button" class="dayc'+(v?' done':'')+'" data-review="'+sel+'"><span class="dc-i">'+(v&&v.mood?MOODS[v.mood-1][1]:'<svg class="i"><use href="#i-moon"/></svg>')+'</span><span class="dc-t"><b>'+(v?'Дүгнэлт харах':'Энэ өдрийг дүгнэх')+'</b><small>'+(v&&v.note?esc(v.note.slice(0,60)):'Сэтгэгдэл, тэмдэглэл, маргаашийн зорилго')+'</small></span><svg class="i dc-a"><use href="#i-chev"/></svg></button>')}
 }
 function renderCats(){
@@ -1839,7 +1851,7 @@ $('qadd').addEventListener('submit',e=>{e.preventDefault();const v=$('qIn').valu
 let swBlock=0;
 (()=>{let row=null,x0=0,y0=0,dx=0,on=false;
  document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const r=e.target.closest('.trow');if(!r||!r.dataset.id||e.target.closest('.chk'))return;row=r;x0=e.clientX;y0=e.clientY;dx=0;on=false});
- document.addEventListener('pointermove',e=>{if(!row)return;const mx=e.clientX-x0,my=e.clientY-y0;
+ document.addEventListener('pointermove',e=>{if(dragOn){if(row){row.style.transform='';row.classList.remove('swiping','sw-r','sw-l','armed');delete row.dataset.sw;row=null}return}if(!row)return;const mx=e.clientX-x0,my=e.clientY-y0;
   if(!on){if(Math.abs(my)>12&&Math.abs(my)>Math.abs(mx)){row=null;return}if(Math.abs(mx)<12)return;on=true;row.classList.add('swiping');try{row.setPointerCapture(e.pointerId)}catch(err){}}
   const done=row.classList.contains('done');dx=done&&mx>0?mx*.25:mx;
   row.style.transform='translateX('+dx+'px)';row.classList.toggle('sw-r',dx>0);row.classList.toggle('sw-l',dx<0);
@@ -2016,6 +2028,59 @@ $('wkGoals').addEventListener('click',e=>{
  const r=e.target.closest('[data-wgid]');if(!r)return;const g=S.wgoals.find(x=>x.id===r.dataset.wgid);if(!g)return;
  if(e.target.closest('[data-wgtog]')){g.done=!g.done;g.ts=Date.now();const rc=r.querySelector('.chk').getBoundingClientRect();commit();if(g.done){burst(rc.left+rc.width/2,rc.top+rc.height/2,24);const all=S.wgoals.filter(x=>x.wk===g.wk);if(all.every(x=>x.done))setTimeout(()=>{burst(innerWidth/2,innerHeight*.35,44);toast('7 хоногийн бүх зорилгоо биелүүллээ! 🎉')},300)}return}
  openWG(g)});
+
+/* ---- drag to reschedule (schedule view): long-press on touch, drag with mouse ---- */
+let dragOn=false;
+(()=>{const $$=q=>[...document.querySelectorAll(q)],SL=[['00:00','11:55','09:00'],['12:00','17:55','14:00'],['18:00','23:55','19:00']];
+ const toM=t=>+t.slice(0,2)*60+ +t.slice(3,5),toT=m=>{m=Math.max(0,Math.min(1435,Math.round(m/5)*5));return pad(Math.floor(m/60))+':'+pad(m%60)};
+ let src=null,ghost=null,line=null,x0=0,y0=0,lp=null,lastY=0,lastX=0,tgt=null,raf=0;
+ function begin(row,x,y){dragOn=true;src=row;const r=row.getBoundingClientRect();
+  ghost=row.cloneNode(true);ghost.classList.add('dghost');ghost.style.cssText='width:'+r.width+'px;left:'+r.left+'px;top:'+r.top+'px';ghost.dataset.dy=y-r.top;ghost.insertAdjacentHTML('beforeend','<span class="dtime"></span>');document.body.appendChild(ghost);
+  line=document.createElement('div');line.className='dline';document.body.appendChild(line);
+  row.classList.add('dsrc');document.body.classList.add('dragging');if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}
+  move(x,y);loop()}
+ function loop(){raf=requestAnimationFrame(()=>{if(!dragOn)return;const h=innerHeight;if(lastY<90)scrollBy(0,-12);else if(lastY>h-150)scrollBy(0,12);if(lastY<90||lastY>h-150)calc();loop()})}
+ function calc(){const x=lastX,y=lastY;tgt=null;$$('.dday').forEach(e=>e.classList.remove('dday'));
+  // over a day in the week strip / month grid → change date
+  const el=document.elementFromPoint(x,y),day=el&&el.closest('#v-cal [data-day]');
+  if(day){day.classList.add('dday');tgt={day:day.dataset.day};line.style.display='none';ghost.querySelector('.dtime').textContent='→ '+shortDate(day.dataset.day);return}
+  const groups=$$('#timeline .calg');if(!groups.length)return;
+  let g=groups.find(gr=>{const r=gr.getBoundingClientRect();return y>=r.top-8&&y<=r.bottom+8});
+  if(!g)g=y<groups[0].getBoundingClientRect().top?groups[0]:groups[groups.length-1];
+  const slot=+g.dataset.slot,rows=[...g.querySelectorAll('.trow')].filter(r=>r!==src);
+  let k=rows.findIndex(r=>{const b=r.getBoundingClientRect();return y<b.top+b.height/2});if(k<0)k=rows.length;
+  const gr=g.getBoundingClientRect(),ly=rows.length?(k<rows.length?rows[k].getBoundingClientRect().top:rows[rows.length-1].getBoundingClientRect().bottom):gr.top+52;
+  line.style.cssText='display:block;left:'+(gr.left+14)+'px;width:'+(gr.width-28)+'px;top:'+(ly-1)+'px';
+  let time='';if(slot<3){const[lo,hi,def]=SL[slot].map(toM),tOf=r=>{const it=itemOf(r.dataset.id);return it&&it.time?toM(it.time):null};
+   const p=k>0?tOf(rows[k-1]):null,n=k<rows.length?tOf(rows[k]):null;let m;
+   if(p!=null&&n!=null)m=n-p>=10?(p+n)/2:p;else if(p!=null)m=Math.min(hi,p+30);else if(n!=null)m=Math.max(lo,n-30);else m=def;
+   time=toT(Math.max(lo,Math.min(hi,m)))}
+  tgt={time,slot};ghost.querySelector('.dtime').textContent=time?'→ '+time:'Цаг заагаагүй'}
+ const itemOf=id=>S.items.find(i=>i.id===id)||(String(id).startsWith('v:')?{time:(S.items.find(i=>i.id===id.split(':')[1])||{}).time}:null);
+ function move(x,y){lastX=x;lastY=y;ghost.style.transform='translateY('+(y-y0)+'px) scale(1.03)';calc()}
+ function end(cancel){clearTimeout(lp);lp=null;if(!dragOn){src=null;return}cancelAnimationFrame(raf);dragOn=false;swBlock=Date.now();
+  document.body.classList.remove('dragging');$$('.dday').forEach(e=>e.classList.remove('dday'));ghost&&ghost.remove();line&&line.remove();src&&src.classList.remove('dsrc');
+  const id=src&&src.dataset.id;src=null;if(cancel||!tgt||!id)return;
+  let it=S.items.find(i=>i.id===id);if(!it&&id.startsWith('v:'))it=materialize(id);if(!it)return;
+  const old={due:it.due,time:it.time};
+  if(tgt.day){if(tgt.day===it.due)return;it.due=tgt.day}else{if(tgt.time===it.time)return;it.time=tgt.time}
+  commit();toast('«'+it.title.slice(0,24)+'» → '+(tgt.day?shortDate(tgt.day)+(it.time?' · '+it.time:''):(it.time||'цаггүй')),()=>{it.due=old.due;it.time=old.time;commit()});
+  requestAnimationFrame(()=>{const r=document.querySelector('#timeline .trow[data-id="'+CSS.escape(it.id)+'"]');if(r){r.classList.add('ddrop');setTimeout(()=>r.classList.remove('ddrop'),700)}})}
+ const rowAt=t=>{const r=t.closest&&t.closest('#timeline .calg .trow');return r&&!t.closest('.chk')?r:null};
+ // touch: long-press
+ document.addEventListener('touchstart',e=>{const r=rowAt(e.target);if(!r||e.touches.length>1)return;const t=e.touches[0];x0=t.clientX;y0=t.clientY;
+  clearTimeout(lp);lp=setTimeout(()=>{lp=null;begin(r,x0,y0)},380)},{passive:true});
+ document.addEventListener('touchmove',e=>{const t=e.touches[0];if(lp&&(Math.abs(t.clientX-x0)>8||Math.abs(t.clientY-y0)>8)){clearTimeout(lp);lp=null}
+  if(dragOn){e.preventDefault();move(t.clientX,t.clientY)}},{passive:false});
+ document.addEventListener('touchend',()=>end(false));document.addEventListener('touchcancel',()=>end(true));
+ document.addEventListener('contextmenu',e=>{if(dragOn||rowAt(e.target))e.preventDefault()});
+ // mouse: press and move
+ let md=null;
+ document.addEventListener('mousedown',e=>{if(e.button!==0)return;const r=rowAt(e.target);if(!r)return;md=r;x0=e.clientX;y0=e.clientY});
+ document.addEventListener('mousemove',e=>{if(md&&!dragOn&&Math.hypot(e.clientX-x0,e.clientY-y0)>7){e.preventDefault();begin(md,x0,y0)}if(dragOn){e.preventDefault();move(e.clientX,e.clientY)}});
+ document.addEventListener('mouseup',()=>{md=null;end(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dragOn)end(true)});
+})();
 
 /* global clicks */
 document.addEventListener('click',e=>{
