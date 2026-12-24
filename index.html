@@ -676,6 +676,28 @@ body.dragging *{cursor:grabbing!important}
 .bd-xi{width:34px;height:34px;border-radius:11px;flex:none;display:grid;place-items:center;font-weight:700;font-size:14px;background:color-mix(in srgb,var(--c) 18%,transparent);color:color-mix(in srgb,var(--c) 70%,var(--ink))}
 .bd-xn{flex:1;min-width:0;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bd-x b{font-weight:600;font-variant-numeric:tabular-nums}
+.tw-pj .i{width:13px;height:13px;color:var(--c)}
+.tw-cc{display:inline-flex;align-items:center;gap:3px}.tw-cc .i{width:13px;height:13px}
+#ptSteps .steprow{display:flex;align-items:center;gap:8px;margin-top:6px}
+.pc-list{max-height:280px;overflow:auto;display:grid;gap:10px;padding:4px 2px 8px}
+.pc{display:flex;gap:10px;align-items:flex-start}
+.pc-b{flex:1;min-width:0;background:var(--card);border-radius:4px 16px 16px 16px;padding:8px 12px}
+.pc.me .pc-b{background:var(--doingBg)}
+.pc-h{display:flex;align-items:center;gap:8px}.pc-h b{font-size:13px;font-weight:600}.pc-h small{font-size:11.5px;color:var(--soft)}
+.pc-x{margin-left:auto;border:0;background:none;color:var(--soft);font-size:16px;cursor:pointer;padding:0 4px}
+.pc-b p{margin:3px 0 0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.pc-b p em{font-style:normal;color:var(--doing);font-weight:600}
+.pc-e{margin:4px 2px;font-size:13px;color:var(--soft)}
+.pc-in{display:flex;gap:8px;align-items:flex-end}.pc-in textarea{flex:1;resize:none;min-height:46px;max-height:120px}
+.pc-in .circle{flex:none;width:46px;height:46px}
+.wl{background:var(--card);border-radius:22px;padding:14px 16px;margin-bottom:12px}
+.wl-h{display:grid;gap:2px;margin-bottom:6px}.wl-h b{font-size:15px;font-weight:600}.wl-h span{font-size:12px;color:var(--soft)}
+.wl-r{display:flex;align-items:center;gap:12px;padding:8px 0}.wl-r+.wl-r{border-top:1px solid var(--line)}
+.wl-b{flex:1;min-width:0;display:grid;gap:5px}.wl-t{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}.wl-t b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wl-t span{color:var(--soft);white-space:nowrap;font-size:12.5px}
+.wl-bar{height:7px;border-radius:4px;background:var(--g3);overflow:hidden}.wl-bar i{display:block;height:100%;border-radius:4px;background:var(--doing);transform-origin:left;animation:barIn .7s cubic-bezier(.2,.8,.2,1) both}
+.wl-n{display:flex;gap:4px}.wl-n em{font-style:normal;min-width:26px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;font-weight:700;background:var(--g3);color:var(--soft)}
+.wl-n em.bad{background:color-mix(in srgb,var(--high) 15%,transparent);color:var(--high)}.wl-n em.ok{background:var(--lowBg);color:var(--low)}
+.wl-u{margin:8px 0 0;font-size:13px;color:var(--soft)}
+#ppTpl small{opacity:.55;margin-left:2px}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -888,7 +910,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
  <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
  <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
  <symbol id="i-list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></symbol>
- <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6 0-3.2 2.3-5 3.5-7.5.5 1.7 1.5 2.7 2.5 3 0-3 1.5-5.5 3.5-7.5.3 3 4.5 6 4.5 11 0 4-3 7-7.5 7z"/></symbol>
@@ -1317,6 +1339,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   <input class="inp" id="ppB" type="number" inputmode="numeric" min="0" step="any" placeholder="Хоосон бол ажлуудын төлөвлөсөн дүнгээр тооцно">
   <span class="fl">Өнгө</span>
   <div class="sw" id="ppCol"></div>
+  <div id="ppTplBox"><span class="fl">Загвараас эхлэх</span><div class="pick cats" id="ppTpl"></div><p class="dhint">Сонгосон загварын ажлууд төслийн хугацаанд тархаж автоматаар үүснэ.</p></div>
   <button class="big" type="submit" id="ppSave">Төсөл үүсгэх</button>
   <button class="del" type="button" id="ppArch" hidden style="color:var(--ink)">Архивлах</button>
   <button class="del" type="button" id="ppDel" hidden>Төсөл устгах</button>
@@ -1343,6 +1366,14 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   <div class="pick" id="ptSt"><button type="button" class="s" data-v="todo">Хийх</button><button type="button" class="s" data-v="doing">Хийгдэж буй</button><button type="button" class="s" data-v="done">Дууссан</button></div>
   <span class="fl">Чухалчлал</span>
   <div class="pick" id="ptPr"><button type="button" class="p-low" data-v="low">Бага</button><button type="button" class="p-med" data-v="med">Дунд</button><button type="button" class="p-high" data-v="high">Өндөр</button></div>
+  <span class="fl" id="ptStHd">Дэд алхмууд</span>
+  <div id="ptSteps"></div>
+  <button type="button" class="addstep" id="ptAddStep" style="width:100%;margin-top:6px">+ Алхам нэмэх</button>
+  <div id="ptCmBox" hidden>
+   <span class="fl">Сэтгэгдэл</span>
+   <div class="pc-list" id="ptCm"></div>
+   <div class="pc-in"><textarea class="inp" id="ptCmIn" rows="1" maxlength="2000" placeholder="Сэтгэгдэл бичих…"></textarea><button type="button" class="circle dark" id="ptCmSend" aria-label="Илгээх"><svg class="i"><use href="#i-r"/></svg></button></div>
+  </div>
   <button class="big" type="submit" id="ptSave">Ажил нэмэх</button>
   <button class="del" type="button" id="ptDel" hidden>Устгах</button>
  </form>
@@ -1552,10 +1583,10 @@ function catCard(c,l,extra=''){
 }
 
 function rowHTML(i){
- const c=catOf(i.cat),late=i.due&&i.due<today()&&i.status!=='done',dn=i.status==='done';
+ const c=i._pj?{name:i._pj.name,color:''}:catOf(i.cat),late=i.due&&i.due<today()&&i.status!=='done',dn=i.status==='done';
  const st=i.steps.length?i.steps.filter(x=>x.done).length+'/'+i.steps.length:'';
- const meta=[i.time?'<b>'+esc(i.time)+'</b>':'','<span class="tw-rc"><span class="dot"></span>'+esc(c.name)+'</span>',i.repeat?'<svg class="i"><use href="#i-rep"/></svg>':'',st?'<span>'+st+' алхам</span>':'',i.amount?'<span>'+money(i.amount)+'</span>':''].filter(Boolean).join('')+(i.status==='doing'?'<span class="tw-rdo">Хийгдэж буй</span>':'');
- return'<article class="task trow'+(dn?' done':'')+(i.status==='doing'?' doing':'')+(late?' late':'')+'" data-id="'+esc(i.id)+'" style="--c:'+col(c)+'" tabindex="0"'+(i.status==='doing'?' title="Хийгдэж буй"':'')+'>'+
+ const meta=[i.time?'<b>'+esc(i.time)+'</b>':'',(i._pj?'<span class="tw-rc tw-pj"><svg class="i"><use href="#i-team"/></svg>'+esc(c.name)+'</span>':'<span class="tw-rc"><span class="dot"></span>'+esc(c.name)+'</span>'),i.repeat?'<svg class="i"><use href="#i-rep"/></svg>':'',st?'<span>'+st+' алхам</span>':'',i.amount?'<span>'+money(i.amount)+'</span>':''].filter(Boolean).join('')+(i.status==='doing'?'<span class="tw-rdo">Хийгдэж буй</span>':'');
+ return'<article class="task trow'+(dn?' done':'')+(i.status==='doing'?' doing':'')+(late?' late':'')+'" data-id="'+esc(i.id)+'" style="--c:'+(i._pj?esc(i._pj.color):col(c))+'" tabindex="0"'+(i.status==='doing'?' title="Хийгдэж буй"':'')+'>'+
   '<button class="chk" type="button" data-act="tog" role="checkbox" aria-checked="'+dn+'" aria-label="Дууссан гэж тэмдэглэх"><span>'+okSvg+'</span></button>'+
   '<div class="tw-rb"><div class="tw-rt">'+esc(i.title)+'</div><div class="tw-rm">'+meta+'</div></div><span class="tw-rp" style="--c:var(--'+i.prio+')" title="'+PR[i.prio]+'"></span></article>';
 }
@@ -1579,7 +1610,7 @@ function renderHome(){renderDayCard();
  $('ringArc').style.strokeDashoffset=301.6*(1-s.pct/100);
  $('homeCats').innerHTML=S.cats.map(c=>catCard(c,S.items.filter(i=>i.cat===c.id),'data-jump="1"')).join('');
  $('stChips').innerHTML=Object.keys(ST).map(k=>'<button type="button" class="chip st" data-st="'+k+'" aria-pressed="'+(ui.hst===k)+'"><span class="num">'+S.items.filter(i=>i.status===k).length+'</span>'+ST[k]+'</button>').join('');
- const l=S.items.filter(i=>i.status===ui.hst).sort(sortT);
+ const l=S.items.filter(i=>i.status===ui.hst).concat(myPjItems().filter(i=>i.status===ui.hst)).sort(sortT);
  $('homeList').innerHTML=l.length?homeGroups(l):emptyHTML(ui.hst==='done'?'Дууссан ажил одоогоор алга.':ui.hst==='doing'?'Хийгдэж буй ажил алга.':'Хийх ажил алга. Сайн байна!');
  $('sample').hidden=!([...S.items,...S.plans,...S.challenges,...S.tx,...S.jars].some(i=>i.sample)||S.sb);
 }
@@ -1588,11 +1619,11 @@ function repHits(i,d){if(!i.repeat||i.spawned||!i.due||d<=i.due)return false;
  if(i.repeat==='daily')return true;if(i.repeat==='weekly')return dDiff(i.due,d)%7===0;
  let n=i.due,g=0;while(n<d&&g++<600)n=addM(n,1);return n===d}
 function virtFor(d){return S.items.filter(i=>repHits(i,d)&&!S.items.some(x=>x!==i&&serOf(x)===serOf(i)&&x.due===d)).map(i=>({...i,id:'v:'+i.id+':'+d,due:d,status:'todo',doneAt:0,steps:i.steps.map(x=>({...x,done:false})),_v:1}))}
-const dayItems=d=>S.items.filter(i=>i.due===d).concat(virtFor(d));
+const dayItems=d=>S.items.filter(i=>i.due===d).concat(virtFor(d),myPjItems().filter(i=>i.due===d));
 function materialize(vid){const[,sid,d]=vid.split(':');const src=S.items.find(i=>i.id===sid);if(!src)return null;
  const it={...JSON.parse(JSON.stringify(src)),id:uid(),due:d,status:'todo',doneAt:0,spawned:true,series:serOf(src),sample:false,created:Date.now(),txId:'',steps:src.steps.map(x=>({...x,id:uid(),done:false}))};
  if(!src.series)src.series=src.id;S.items.push(it);return it}
-function dotsFor(ds){const cs=[...new Set(dayItems(ds).filter(i=>ui.ccat==='all'||i.cat===ui.ccat).map(i=>i.cat))].slice(0,3);return'<span class="dots">'+cs.map(c=>'<s style="--c:'+col(catOf(c))+'"></s>').join('')+'</span>'}
+function dotsFor(ds){const its=dayItems(ds).filter(i=>ui.ccat==='all'||i.cat===ui.ccat),cs=[...new Set(its.filter(i=>!i._pj).map(i=>i.cat))].slice(0,3).map(c=>col(catOf(c)));if(cs.length<3)its.filter(i=>i._pj).slice(0,3-cs.length).forEach(i=>cs.push(i._pj.color));return'<span class="dots">'+cs.map(c=>'<s style="--c:'+esc(c)+'"></s>').join('')+'</span>'}
 function renderCal(){
  const t=today(),sel=ui.sel;
  $('calDate').textContent=longDate(sel);
@@ -2140,6 +2171,50 @@ $('bdBody').addEventListener('click',e=>{
  if(e.target.closest('[data-bdadd]')){$('veilB').classList.remove('on');openTx(null);xd.cat=bdCat;drawTx();return}
  const x=e.target.closest('[data-bdx]');if(x){const t=S.tx.find(y=>y.id===x.dataset.bdx);if(t){$('veilB').classList.remove('on');openTx(t)}}});
 
+/* ---- team project extras: my project tasks in personal lists, steps, comments, workload, templates ---- */
+function myPjItems(){if(mode!=='cloud'||!PJ.loaded||S.showPj===false)return[];const out=[];
+ PJ.list.filter(p=>!p.archived).forEach(p=>(PJ.tasks[p.id]||[]).forEach(t=>{if(t.assignee!==uidCur)return;
+  out.push({id:'p:'+t.id,title:t.title,due:t.due_date||'',time:'',status:t.status,prio:t.priority||'med',steps:Array.isArray(t.steps)?t.steps:[],amount:0,repeat:'',cat:'',_pj:p,_t:t,created:0})}));return out}
+function pjItemOpen(id){const tid=id.slice(2);for(const p of PJ.list){const t=(PJ.tasks[p.id]||[]).find(x=>x.id===tid);if(t){ui.pid=p.id;ui.ptab='tasks';go('pd');setTimeout(()=>openPT(t),60);return true}}return false}
+function pjItemTask(id){const tid=id.slice(2);for(const p of PJ.list){const t=(PJ.tasks[p.id]||[]).find(x=>x.id===tid);if(t)return t}return null}
+/* comments */
+let pcList=[],pcOk=true,pcTask=null;
+async function pcLoad(tid){pcTask=tid;$('ptCm').innerHTML='<p class="pc-e">Ачаалж байна…</p>';
+ const{data,error}=await sb.from('project_comments').select('*').eq('task_id',tid).order('created_at');
+ if(pcTask!==tid)return;if(error){pcOk=false;$('ptCmBox').hidden=false;$('ptCm').innerHTML='<p class="pc-e">Сэтгэгдэл ашиглахын тулд төслийн эзэн Supabase дээр <b>supabase-comments.sql</b>-ийг нэг удаа ажиллуулах хэрэгтэй.</p>';$('ptCmIn').disabled=true;return}
+ pcOk=true;$('ptCmIn').disabled=false;pcList=data||[];PJ.cc=PJ.cc||{};PJ.cc[tid]=pcList.length;drawPC()}
+function ago(ts){const s=(Date.now()-new Date(ts).getTime())/1000;return s<60?'Дөнгөж сая':s<3600?Math.floor(s/60)+' мин өмнө':s<86400?Math.floor(s/3600)+' цагийн өмнө':shortDate(new Date(ts).toLocaleDateString('sv-SE'))}
+function drawPC(){const pid=ptd.project_id,own=isOwner(pid);
+ $('ptCm').innerHTML=pcList.length?pcList.map(c=>{const m=memOf(pid,c.author),me=c.author===uidCur;return'<div class="pc'+(me?' me':'')+'">'+(m?avHTML(m,28):'<span class="pav" style="--as:28px;--ac:var(--soft)">?</span>')+'<div class="pc-b"><div class="pc-h"><b>'+esc(m?memName(m):'Гишүүн')+'</b><small>'+esc(ago(c.created_at))+'</small>'+((me||own)?'<button type="button" class="pc-x" data-pcx="'+esc(c.id)+'" aria-label="Устгах">×</button>':'')+'</div><p>'+esc(c.body).replace(/@(\S+)/g,'<em>@$1</em>')+'</p></div></div>'}).join(''):'<p class="pc-e">Сэтгэгдэл алга. Асуулт, мэдээллээ энд бичээрэй.</p>';
+ const box=$('ptCm');box.scrollTop=box.scrollHeight}
+async function pcSend(){const body=$('ptCmIn').value.trim();if(!body||!ptd.id||!pcOk)return;$('ptCmIn').value='';
+ const row={id:uuid(),project_id:ptd.project_id,task_id:ptd.id,author:uidCur,body,created_at:new Date().toISOString()};pcList.push(row);drawPC();
+ const{error}=await sb.from('project_comments').insert({id:row.id,project_id:row.project_id,task_id:row.task_id,author:uidCur,body});if(error){pcList=pcList.filter(x=>x!==row);drawPC();pjFail(error)}else{PJ.cc=PJ.cc||{};PJ.cc[ptd.id]=pcList.length}}
+$('ptCmSend').onclick=pcSend;
+$('ptCmIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();pcSend()}});
+$('ptCm').addEventListener('click',async e=>{const x=e.target.closest('[data-pcx]');if(!x)return;const id=x.dataset.pcx;pcList=pcList.filter(c=>c.id!==id);drawPC();const{error}=await sb.from('project_comments').delete().eq('id',id);if(error)pjFail(error)});
+/* steps in project task */
+function drawPTSteps(){const st=ptd.steps||(ptd.steps=[]),d=st.filter(x=>x.done).length;
+ $('ptStHd').textContent=st.length?'Дэд алхмууд · '+d+'/'+st.length:'Дэд алхмууд';
+ $('ptSteps').innerHTML=st.map((s,k)=>'<div class="steprow'+(s.done?' ok':'')+'" data-k="'+k+'"><button type="button" class="sc" data-ptsk aria-label="Алхам дууссан"><span>'+okSvg+'</span></button><input value="'+esc(s.t)+'" placeholder="Алхам '+(k+1)+'" maxlength="140" aria-label="Алхам '+(k+1)+'"><button type="button" class="x" data-ptsx aria-label="Алхам устгах">×</button></div>').join('')}
+$('ptAddStep').onclick=()=>{(ptd.steps=ptd.steps||[]).push({id:uid(),t:'',done:false});drawPTSteps();const ins=$('ptSteps').querySelectorAll('input');ins[ins.length-1].focus()};
+$('ptSteps').addEventListener('input',e=>{const r=e.target.closest('.steprow');if(r&&e.target.tagName==='INPUT')ptd.steps[+r.dataset.k].t=e.target.value});
+$('ptSteps').addEventListener('click',e=>{const r=e.target.closest('.steprow');if(!r)return;const k=+r.dataset.k;if(e.target.closest('[data-ptsk]')){ptd.steps[k].done=!ptd.steps[k].done;drawPTSteps()}else if(e.target.closest('[data-ptsx]')){ptd.steps.splice(k,1);drawPTSteps()}});
+$('ptSteps').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();$('ptAddStep').click()}});
+/* templates */
+const PJTPL={
+ event:['Арга хэмжээ',[['Зорилго, хамрах хүрээ, төсөв батлах',0,.05],['Байр, огноо тохирох',.05,.2],['Хөтөлбөр, илтгэгч тохирох',.1,.35],['Урилга, бүртгэлийн маягт',.2,.45],['Сурталчилгаа, пост',.3,.7],['Хоол, тоног төхөөрөмж захиалах',.4,.75],['Сайн дурынхны хуваарь',.6,.85],['Бэлтгэл шалгах, давтлага',.85,.95],['Арга хэмжээ',1,1],['Дүгнэлт, талархал илгээх',1,1]]],
+ web:['Вэб / апп',[['Шаардлага, хамрах хүрээ',0,.1],['Wireframe, бүтэц',.08,.2],['Дизайн (UI)',.15,.35],['Frontend хөгжүүлэлт',.3,.65],['Backend, өгөгдлийн сан',.3,.65],['Агуулга оруулах',.55,.75],['Тест, алдаа засах',.7,.9],['Хэрэглэгчийн баталгаажуулалт',.85,.95],['Нээлт (launch)',1,1]]],
+ mkt:['Маркетинг',[['Зорилт, хэмжүүр (KPI) тодорхойлох',0,.08],['Зорилтот хэрэглэгч, мессеж',.05,.15],['Контент төлөвлөгөө',.1,.25],['Дизайн, постер',.2,.4],['Видео, рийл',.25,.5],['Зар сурталчилгаа тохируулах',.4,.55],['Кампанит ажил явуулах',.5,.9],['Үр дүнгийн тайлан',.95,1]]],
+ home:['Засвар',[['Хэмжилт, төсөв гаргах',0,.1],['Материал сонгох, үнэ харьцуулах',.05,.25],['Ажилчин, гүйцэтгэгч олох',.1,.25],['Материал худалдаж авах',.2,.35],['Буулгах, бэлтгэл ажил',.3,.45],['Үндсэн засвар',.4,.8],['Цэвэрлэгээ, тавилга',.8,.95],['Эцсийн шалгалт',.95,1]]]};
+let ppTpl='';
+function drawTpl(){$('ppTpl').innerHTML='<button type="button" data-tpl="" aria-pressed="'+!ppTpl+'">Хоосон</button>'+Object.entries(PJTPL).map(([k,[n,l]])=>'<button type="button" data-tpl="'+k+'" aria-pressed="'+(ppTpl===k)+'">'+esc(n)+' <small>'+l.length+'</small></button>').join('')}
+$('ppTpl').addEventListener('click',e=>{const b=e.target.closest('[data-tpl]');if(!b)return;ppTpl=b.dataset.tpl;drawTpl();if(ppTpl&&!$('ppN').value.trim())$('ppN').value=PJTPL[ppTpl][0]});
+async function applyTpl(pid,sd,ed){if(!ppTpl)return;const T=PJTPL[ppTpl][1],s=sd||today(),e=ed||addM(s,1),span=Math.max(1,dDiff(s,e)),at=f=>addD(s,Math.round(span*f));
+ const rows=T.map(([title,a,b])=>({id:uuid(),project_id:pid,title,start_date:at(a),due_date:at(b),status:'todo',priority:'med'}));
+ (PJ.tasks[pid]=PJ.tasks[pid]||[]).push(...rows.map(r=>({...r,description:'',planned:0,actual:0,steps:[],created_at:new Date().toISOString()})));
+ const{error}=await sb.from('project_tasks').insert(rows);if(error)pjFail(error)}
+
 /* global clicks */
 document.addEventListener('click',e=>{
  if(Date.now()-swBlock<400&&e.target.closest('.trow'))return;
@@ -2172,6 +2247,7 @@ document.addEventListener('click',e=>{
  if(add){openSheet(null,{due:add.dataset.date||(ui.view==='cal'?ui.sel:''),cat:ui.view==='cats'&&ui.acat!=='all'?ui.acat:(ui.view==='cal'&&ui.ccat!=='all'?ui.ccat:undefined)});return}
  const task=e.target.closest('.task');
  if(task){let it=S.items.find(i=>i.id===task.dataset.id);const act=e.target.closest('[data-act]');
+  if(!it&&String(task.dataset.id).startsWith('p:')){const pt=pjItemTask(task.dataset.id);if(!pt)return;if(act&&(act.dataset.act==='tog'||act.dataset.act==='cyc')){const nx=act.dataset.act==='tog'?(pt.status==='done'?'todo':'done'):{todo:'doing',doing:'done',done:'todo'}[pt.status];const rc=act.getBoundingClientRect();ptSet(pt,nx);if(nx==='done')burst(rc.left+rc.width/2,rc.top+rc.height/2)}else pjItemOpen(task.dataset.id);return}
   if(!it&&String(task.dataset.id).startsWith('v:')){if(!act){const src=S.items.find(i=>i.id===task.dataset.id.split(':')[1]);if(src)openSheet(src);return}it=materialize(task.dataset.id)}
   if(!it)return;
   if(act&&act.dataset.act==='tog'){const st=it.status==='done'?'todo':'done';if(st==='done')it.steps.forEach(s=>s.done=true);setSt(it,st);const rc=act.getBoundingClientRect();commit();if(st==='done')popDone(it.id,rc.left+rc.width/2,rc.top+rc.height/2)}
@@ -2674,13 +2750,16 @@ async function pjLoad(silent){
   for(const r of[p,m,t,i])if(r.error)throw r.error;
   const g=(arr,k)=>{const o={};(arr||[]).forEach(x=>{(o[x[k]]=o[x[k]]||[]).push(x)});return o};
   PJ.list=p.data||[];PJ.members=g(m.data,'project_id');PJ.tasks=g(t.data,'project_id');PJ.invites=g(i.data,'project_id');PJ.loaded=true;PJ.err='';
+  try{const c=await sb.from('project_comments').select('task_id');if(!c.error){const cc={};(c.data||[]).forEach(x=>cc[x.task_id]=(cc[x.task_id]||0)+1);PJ.cc=cc}}catch(e){}
   try{localStorage.setItem('mn-pj:'+uidCur,JSON.stringify({list:PJ.list,members:PJ.members,tasks:PJ.tasks,invites:PJ.invites}))}catch(e){}
   pjSubscribe();
  }catch(e){const msg=String(e&&(e.message||e.code)||'');PJ.err=(e&&(e.code==='42P01'||e.code==='42501'||e.code==='PGRST205'||e.code==='PGRST200'))||/does not exist|schema cache|could not find|permission denied/i.test(msg)?'setup':'net'}
- if(ui.view==='proj'||ui.view==='pd')render();
+ if(ui.view==='proj'||ui.view==='pd'||ui.view==='home'||ui.view==='cal')render();
+ pcRefresh();
 }
 function pjCache(){try{const c=JSON.parse(localStorage.getItem('mn-pj:'+uidCur)||'null');if(c&&Array.isArray(c.list)){Object.assign(PJ,c);PJ.loaded=true}}catch(e){}}
-function pjSubscribe(){if(pjChan||!sb.channel)return;try{pjChan=sb.channel('pj-'+uidCur);['project_tasks','projects','project_members'].forEach(tb=>pjChan.on('postgres_changes',{event:'*',schema:'public',table:tb},()=>{clearTimeout(pjT);pjT=setTimeout(()=>pjLoad(true),500)}));pjChan.subscribe()}catch(e){pjChan=null}}
+function pjSubscribe(){if(pjChan||!sb.channel)return;try{pjChan=sb.channel('pj-'+uidCur);['project_tasks','projects','project_members','project_comments'].forEach(tb=>pjChan.on('postgres_changes',{event:'*',schema:'public',table:tb},()=>{clearTimeout(pjT);pjT=setTimeout(()=>pjLoad(true),500)}));pjChan.subscribe()}catch(e){pjChan=null}}
+function pcRefresh(){if(pcTask&&$('veilPT').classList.contains('on')&&ptd&&ptd.id===pcTask)pcLoad(pcTask)}
 function pjReset(){try{if(pjChan&&sb.removeChannel)sb.removeChannel(pjChan)}catch(e){}pjChan=null;PJ={list:[],members:{},tasks:{},invites:{},loaded:false,err:'',accepted:false}}
 
 /* list view */
@@ -2738,7 +2817,7 @@ function ptCard(t,pid){
 function ptRow(t,pid){
  const m=memOf(pid,t.assignee),late=t.status!=='done'&&t.due_date&&t.due_date<today(),dn=t.status==='done',pl=num(t.planned),ac=num(t.actual);
  const when=t.due_date?(t.start_date&&t.start_date!==t.due_date?shortDate(t.start_date)+' → ':'')+shortDate(t.due_date):'';
- const meta=[m?'<span class="tw-as">'+avHTML(m,18)+esc(memName(m))+'</span>':'<span class="tw-na">Хуваарилаагүй</span>',when?'<b>'+esc(when)+(late?' · хоцорсон':'')+'</b>':'',(pl||ac)?'<span class="'+(pl&&ac>pl?'tw-ov':'')+'">'+money(ac)+(pl?' / '+money(pl):'')+'</span>':''].filter(Boolean).join('');
+ const meta=[m?'<span class="tw-as">'+avHTML(m,18)+esc(memName(m))+'</span>':'<span class="tw-na">Хуваарилаагүй</span>',when?'<b>'+esc(when)+(late?' · хоцорсон':'')+'</b>':'',(pl||ac)?'<span class="'+(pl&&ac>pl?'tw-ov':'')+'">'+money(ac)+(pl?' / '+money(pl):'')+'</span>':'',Array.isArray(t.steps)&&t.steps.length?'<span>'+t.steps.filter(x=>x.done).length+'/'+t.steps.length+' алхам</span>':'',PJ.cc&&PJ.cc[t.id]?'<span class="tw-cc"><svg class="i"><use href="#i-chat"/></svg>'+PJ.cc[t.id]+'</span>':''].filter(Boolean).join('');
  return'<article class="task trow pt'+(dn?' done':'')+(t.status==='doing'?' doing':'')+(late?' late':'')+'" data-ptid="'+esc(t.id)+'" style="--c:var(--'+esc(t.priority)+')" tabindex="0">'+
   '<button class="chk" type="button" data-pact2="tog" role="checkbox" aria-checked="'+dn+'" aria-label="Дууссан гэж тэмдэглэх"><span>'+okSvg+'</span></button>'+
   '<div class="tw-rb"><div class="tw-rt">'+esc(t.title)+'</div><div class="tw-rm">'+meta+'</div></div>'+
@@ -2804,7 +2883,9 @@ function renderPd(){
     (unA||unP?'<div class="crow" style="--c:var(--soft);grid-template-columns:minmax(0,8em) minmax(0,1fr) auto"><span>Хуваарилаагүй</span><div class="mbar"><i style="width:'+unA/mx*100+'%"></i></div><b style="white-space:nowrap">'+money(unA)+' / '+money(unP)+'</b></div>':'')+'</div>'}
  }else{
   const inv=PJ.invites[p.id]||[],own=isOwner(p.id);
-  h='<div class="budget">'+mem.slice().sort((a,b)=>(a.role==='owner'?-1:0)-(b.role==='owner'?-1:0)).map(m=>{const me=m.user_id===uidCur,cnt=t.filter(x=>x.assignee===m.user_id&&x.status!=='done').length;
+  const wk=addD(today(),-7),wl=mem.map(m=>{const mt=t.filter(x=>x.assignee===m.user_id);return{m,a:mt.filter(x=>x.status!=='done').length,dg:mt.filter(x=>x.status==='doing').length,lt:mt.filter(x=>x.status!=='done'&&x.due_date&&x.due_date<today()).length,dn:mt.filter(x=>x.status==='done'&&x.done_at&&x.done_at.slice(0,10)>=wk).length}}),un=t.filter(x=>!x.assignee&&x.status!=='done').length,mxA=Math.max(1,...wl.map(w=>w.a));
+  h='<div class="wl"><div class="wl-h"><b>Ачаалал</b><span>Идэвхтэй · хоцорсон · 7 хоногт дуусгасан</span></div>'+wl.sort((x,y)=>y.a-x.a).map(w=>'<div class="wl-r">'+avHTML(w.m,30)+'<div class="wl-b"><div class="wl-t"><b>'+esc(memName(w.m))+'</b><span>'+w.a+' ажил'+(w.dg?' · '+w.dg+' хийгдэж буй':'')+'</span></div><div class="wl-bar"><i style="width:'+(w.a/mxA*100)+'%"></i></div></div><div class="wl-n">'+(w.lt?'<em class="bad">'+w.lt+'</em>':'<em>0</em>')+'<em class="ok">'+w.dn+'</em></div></div>').join('')+(un?'<p class="wl-u">'+un+' ажил хариуцагчгүй байна. <button type="button" class="link" data-ptab="tasks">Хуваарилах →</button></p>':'')+'</div>'+
+  '<div class="budget">'+mem.slice().sort((a,b)=>(a.role==='owner'?-1:0)-(b.role==='owner'?-1:0)).map(m=>{const me=m.user_id===uidCur,cnt=t.filter(x=>x.assignee===m.user_id&&x.status!=='done').length;
    return'<div class="mrow">'+avHTML(m,40)+'<div class="mi"><b>'+esc(memName(m))+(me?' (та)':'')+'</b><small>'+esc((m.profiles||{}).email||'')+' · '+cnt+' идэвхтэй ажил</small></div><span class="res '+(m.role==='owner'?'done':'manual')+'">'+(m.role==='owner'?'Эзэн':'Гишүүн')+'</span>'+
     (own&&!me?'<button class="bdel" type="button" data-mrm="'+esc(m.user_id)+'" aria-label="Хасах">×</button>':(!own&&me?'<button class="pill-btn red" type="button" data-mleave="1">Гарах</button>':''))+'</div>'}).join('')+
    inv.map(v=>'<div class="mrow"><span class="pav" style="--ac:var(--soft);--as:40px">@</span><div class="mi"><b>'+esc(v.email)+'</b><small>Урилга хүлээгдэж байна · бүртгүүлмэгц нэгдэнэ</small></div><button class="bdel" type="button" data-irm="'+esc(v.email)+'" aria-label="Урилга цуцлах">×</button></div>').join('')+'</div>'+
@@ -2822,7 +2903,7 @@ function openPP(p){
  $('ppArch').hidden=!p;$('ppArch').textContent=p&&p.archived?'Архиваас гаргах':'Архивлах';$('ppDel').hidden=!(p&&isOwner(p.id));$('ppDel').textContent='Төсөл устгах';
  $('ppN').value=ppd.name;$('ppD').value=ppd.description;$('ppS').value=ppd.start_date||'';$('ppE').value=ppd.end_date||'';$('ppB').value=num(ppd.budget)||'';
  $('ppCol').innerHTML=PJCOL.map(c=>'<button type="button" data-v="'+c+'" style="--c:'+c+'" aria-pressed="'+(ppd.color===c)+'" aria-label="Өнгө"></button>').join('');
- openVeil('veilPP');if(!p)setTimeout(()=>$('ppN').focus(),60);
+ ppTpl='';$('ppTplBox').hidden=!!p;if(!p)drawTpl();openVeil('veilPP');if(!p)setTimeout(()=>$('ppN').focus(),60);
 }
 $('ppCol').onclick=e=>{const b=e.target.closest('button');if(!b)return;ppd.color=b.dataset.v;$('ppCol').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===ppd.color))};
 $('ppSheet').addEventListener('submit',async e=>{
@@ -2832,7 +2913,7 @@ $('ppSheet').addEventListener('submit',async e=>{
  const btn=$('ppSave');btn.disabled=true;
  try{
   if(ppd.id){Object.assign(pjOf(ppd.id)||{},row);const{error}=await sb.from('projects').update(row).eq('id',ppd.id);if(error)throw error}
-  else{const id=uuid();const{error}=await sb.from('projects').insert({id,owner_id:uidCur,...row});if(error)throw error;ui.pid=id;ui.ptab='tasks';await pjLoad(true);closeAll();go('pd');toast('Төсөл үүслээ. Одоо ажлуудаа нэмж, гишүүдээ уриарай.');return}
+  else{const id=uuid();const{error}=await sb.from('projects').insert({id,owner_id:uidCur,...row});if(error)throw error;await applyTpl(id,sd,ed);ui.pid=id;ui.ptab='tasks';await pjLoad(true);closeAll();go('pd');toast('Төсөл үүслээ. Одоо ажлуудаа нэмж, гишүүдээ уриарай.');return}
   closeAll();render();pjLoad(true);
  }catch(err){toast('Хадгалж чадсангүй: '+pjErrMsg(err))}finally{btn.disabled=false}
 });
@@ -2843,10 +2924,10 @@ $('ppDel').onclick=async()=>{if(!pjDelArm){pjDelArm=true;$('ppDel').textContent=
 /* task sheet */
 function openPT(t,preset={}){
  const pid=ui.pid;
- ptd=t?{...t}:{id:null,project_id:pid,title:'',description:'',status:preset.status||'todo',priority:'med',assignee:null,start_date:null,due_date:null,planned:0,actual:0};
+ ptd=t?{...t,steps:JSON.parse(JSON.stringify(Array.isArray(t.steps)?t.steps:[]))}:{id:null,project_id:pid,title:'',description:'',status:preset.status||'todo',priority:'med',assignee:null,start_date:null,due_date:null,planned:0,actual:0,steps:[]};
  $('ptTitle').textContent=t?'Ажил засах':'Шинэ ажил';$('ptSave').textContent=t?'Хадгалах':'Ажил нэмэх';$('ptDel').hidden=!t;
  $('ptN').value=ptd.title;$('ptD').value=ptd.description||'';$('ptS').value=ptd.start_date||'';$('ptE').value=ptd.due_date||'';$('ptPl').value=num(ptd.planned)||'';$('ptAc').value=num(ptd.actual)||'';
- drawPT();openVeil('veilPT');if(!t)setTimeout(()=>$('ptN').focus(),60);
+ drawPT();drawPTSteps();$('ptCmBox').hidden=!t;$('ptCmIn').value='';if(t)pcLoad(t.id);else pcTask=null;openVeil('veilPT');if(!t)setTimeout(()=>$('ptN').focus(),60);
 }
 function drawPT(){
  document.querySelectorAll('#ptSt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ptd.status));
@@ -2859,7 +2940,7 @@ $('ptAs').onclick=e=>{const b=e.target.closest('button');if(b){ptd.assignee=b.da
 $('ptSheet').addEventListener('submit',async e=>{
  e.preventDefault();const title=$('ptN').value.trim();if(!title){$('ptN').focus();return}
  let sd=$('ptS').value||null,ed=$('ptE').value||null;if(sd&&ed&&ed<sd)ed=sd;
- const row={title,description:$('ptD').value.trim(),status:ptd.status,priority:ptd.priority,assignee:ptd.assignee||null,start_date:sd,due_date:ed,planned:num($('ptPl').value),actual:num($('ptAc').value)};
+ const row={title,description:$('ptD').value.trim(),status:ptd.status,priority:ptd.priority,assignee:ptd.assignee||null,start_date:sd,due_date:ed,planned:num($('ptPl').value),actual:num($('ptAc').value),steps:(ptd.steps||[]).filter(x=>x.t.trim()).map(x=>({id:x.id,t:x.t.trim().slice(0,140),done:!!x.done}))};
  const prev=ptd.id?(pjTasks(ptd.project_id).find(x=>x.id===ptd.id)||{}).status:null;
  if(row.status==='done'&&prev!=='done')row.done_at=new Date().toISOString();else if(row.status!=='done')row.done_at=null;
  const pid=ptd.project_id,id=ptd.id;closeAll();
