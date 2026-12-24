@@ -1375,7 +1375,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
    <div class="pc-in"><textarea class="inp" id="ptCmIn" rows="1" maxlength="2000" placeholder="Сэтгэгдэл бичих…"></textarea><button type="button" class="circle dark" id="ptCmSend" aria-label="Илгээх"><svg class="i"><use href="#i-r"/></svg></button></div>
   </div>
   <button class="big" type="submit" id="ptSave">Ажил нэмэх</button>
-  <button class="del" type="button" id="ptDel" hidden>Устгах</button>
+  <button class="del" type="button" id="ptDel" hidden style="margin-top:28px">Устгах</button>
  </form>
 </div>
 
@@ -2194,7 +2194,7 @@ $('ptCmSend').onclick=pcSend;
 $('ptCmIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();pcSend()}});
 $('ptCm').addEventListener('click',async e=>{const x=e.target.closest('[data-pcx]');if(!x)return;const id=x.dataset.pcx;pcList=pcList.filter(c=>c.id!==id);drawPC();const{error}=await sb.from('project_comments').delete().eq('id',id);if(error)pjFail(error)});
 /* steps in project task */
-function drawPTSteps(){const st=ptd.steps||(ptd.steps=[]),d=st.filter(x=>x.done).length;
+function drawPTSteps(){['ptStHd','ptSteps','ptAddStep'].forEach(k=>$(k).hidden=!!PJ.noSteps);const st=ptd.steps||(ptd.steps=[]),d=st.filter(x=>x.done).length;
  $('ptStHd').textContent=st.length?'Дэд алхмууд · '+d+'/'+st.length:'Дэд алхмууд';
  $('ptSteps').innerHTML=st.map((s,k)=>'<div class="steprow'+(s.done?' ok':'')+'" data-k="'+k+'"><button type="button" class="sc" data-ptsk aria-label="Алхам дууссан"><span>'+okSvg+'</span></button><input value="'+esc(s.t)+'" placeholder="Алхам '+(k+1)+'" maxlength="140" aria-label="Алхам '+(k+1)+'"><button type="button" class="x" data-ptsx aria-label="Алхам устгах">×</button></div>').join('')}
 $('ptAddStep').onclick=()=>{(ptd.steps=ptd.steps||[]).push({id:uid(),t:'',done:false});drawPTSteps();const ins=$('ptSteps').querySelectorAll('input');ins[ins.length-1].focus()};
@@ -2927,6 +2927,8 @@ function openPT(t,preset={}){
  ptd=t?{...t,steps:JSON.parse(JSON.stringify(Array.isArray(t.steps)?t.steps:[]))}:{id:null,project_id:pid,title:'',description:'',status:preset.status||'todo',priority:'med',assignee:null,start_date:null,due_date:null,planned:0,actual:0,steps:[]};
  $('ptTitle').textContent=t?'Ажил засах':'Шинэ ажил';$('ptSave').textContent=t?'Хадгалах':'Ажил нэмэх';$('ptDel').hidden=!t;
  $('ptN').value=ptd.title;$('ptD').value=ptd.description||'';$('ptS').value=ptd.start_date||'';$('ptE').value=ptd.due_date||'';$('ptPl').value=num(ptd.planned)||'';$('ptAc').value=num(ptd.actual)||'';
+ ptDelArm=false;$('ptDel').textContent='Устгах';
+ if(!t){try{const d=JSON.parse(localStorage.getItem('mn-ptdraft')||'null');if(d&&d.op==='insert'&&d.pid===pid&&Date.now()-d.ts<7*864e5){Object.assign(ptd,d.row,{id:null});$('ptN').value=d.row.title||'';$('ptD').value=d.row.description||'';$('ptS').value=d.row.start_date||'';$('ptE').value=d.row.due_date||'';$('ptPl').value=num(d.row.planned)||'';$('ptAc').value=num(d.row.actual)||'';setTimeout(()=>toast('Өмнө хадгалагдаагүй үлдсэн ажлыг сэргээлээ'),300)}}catch(e){}}
  drawPT();drawPTSteps();$('ptCmBox').hidden=!t;$('ptCmIn').value='';if(t)pcLoad(t.id);else pcTask=null;openVeil('veilPT');if(!t)setTimeout(()=>$('ptN').focus(),60);
 }
 function drawPT(){
@@ -2945,11 +2947,26 @@ $('ptSheet').addEventListener('submit',async e=>{
  if(row.status==='done'&&prev!=='done')row.done_at=new Date().toISOString();else if(row.status!=='done')row.done_at=null;
  const pid=ptd.project_id,id=ptd.id;closeAll();
  try{
-  if(id){const it=pjTasks(pid).find(x=>x.id===id);if(it)Object.assign(it,row);render();const{error}=await sb.from('project_tasks').update(row).eq('id',id);if(error)throw error}
-  else{const nid=uuid(),full={id:nid,project_id:pid,...row,created_at:new Date().toISOString()};(PJ.tasks[pid]=PJ.tasks[pid]||[]).push(full);render();const{error}=await sb.from('project_tasks').insert({id:nid,project_id:pid,...row});if(error)throw error}
- }catch(err){pjFail(err)}
+  if(id){const it=pjTasks(pid).find(x=>x.id===id);if(it)Object.assign(it,row);render();await ptWrite('update',row,id,pid)}
+  else{const nid=uuid(),full={id:nid,project_id:pid,...row,created_at:new Date().toISOString()};(PJ.tasks[pid]=PJ.tasks[pid]||[]).push(full);render();await ptWrite('insert',{id:nid,project_id:pid,...row},nid,pid)}
+ }catch(err){ptKeep(err)}
 });
-$('ptDel').onclick=async()=>{const id=ptd.id,pid=ptd.project_id,arr=PJ.tasks[pid]||[],it=arr.find(x=>x.id===id);closeAll();if(!it)return;arr.splice(arr.indexOf(it),1);render();toast('Ажил устгагдлаа');const{error}=await sb.from('project_tasks').delete().eq('id',id);if(error)pjFail(error)};
+/* never lose a task the user typed: retry without unknown columns, keep a draft on failure */
+const isColErr=e=>/steps/.test(String(e&&e.message||''))&&/column|schema cache|PGRST204/i.test(String(e&&(e.message+' '+(e.code||''))||''));
+async function ptWrite(op,row,id,pid){let r=PJ.noSteps?(({steps,...x})=>x)(row):row;
+ let q=op==='update'?sb.from('project_tasks').update(r).eq('id',id):sb.from('project_tasks').insert(r);let{error}=await q;
+ if(error&&isColErr(error)&&'steps' in r){PJ.noSteps=true;const{steps,...x}=r;r=x;({error}=await(op==='update'?sb.from('project_tasks').update(r).eq('id',id):sb.from('project_tasks').insert(r)))}
+ if(error){error._op=op;error._row=row;error._id=id;error._pid=pid;throw error}
+ try{localStorage.removeItem('mn-ptdraft')}catch(e){}}
+function ptKeep(err){const d={op:err._op,row:err._row,id:err._id,pid:err._pid,ts:Date.now()};try{localStorage.setItem('mn-ptdraft',JSON.stringify(d))}catch(e){}
+ toast('Хадгалж чадсангүй: '+pjErrMsg(err)+' Таны бичсэн зүйл хадгалагдсан.',()=>ptRetry(),'Дахин оролдох')}
+async function ptRetry(){let d;try{d=JSON.parse(localStorage.getItem('mn-ptdraft')||'null')}catch(e){}if(!d)return;
+ try{await ptWrite(d.op,d.row,d.id,d.pid);toast('Хадгалагдлаа');pjLoad(true)}catch(err){ptKeep(err)}}
+let ptDelArm=false;
+$('ptDel').onclick=async()=>{if(!ptDelArm){ptDelArm=true;$('ptDel').textContent='Дахин дарж устгахыг баталгаажуулна уу';setTimeout(()=>{ptDelArm=false;const b=$('ptDel');if(b)b.textContent='Устгах'},4000);return}
+ ptDelArm=false;$('ptDel').textContent='Устгах';const id=ptd.id,pid=ptd.project_id,arr=PJ.tasks[pid]||[],it=arr.find(x=>x.id===id);closeAll();if(!it)return;arr.splice(arr.indexOf(it),1);render();
+ const{error}=await sb.from('project_tasks').delete().eq('id',id);if(error){arr.push(it);render();toast('Устгаж чадсангүй: '+pjErrMsg(error));return}
+ toast('Ажил устгагдлаа',async()=>{const{created_at,updated_at,profiles,...row}=it;(PJ.tasks[pid]=PJ.tasks[pid]||[]).push(it);render();try{await ptWrite('insert',row,id,pid);toast('Сэргээгдлээ')}catch(err){ptKeep(err)}})};
 async function ptSet(t,st){const row={status:st,done_at:st==='done'?new Date().toISOString():null};Object.assign(t,row);render();const{error}=await sb.from('project_tasks').update(row).eq('id',t.id);if(error)pjFail(error)}
 async function pjInvite(){
  const em=$('invEmail').value.trim(),msg=$('invMsg');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.className='amsg bad';msg.textContent='Имэйл хаягаа зөв бичнэ үү.';$('invEmail').focus();return}
