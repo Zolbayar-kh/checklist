@@ -70,6 +70,10 @@ create table if not exists public.push_keys (
 insert into public.push_keys (id) values (1) on conflict (id) do nothing;
 alter table public.push_keys enable row level security;
 revoke all on public.push_keys, public.push_log, public.push_queue from anon, authenticated;
+-- серверийн функц (service_role) бүх push хүснэгт болон апп-ийн өгөгдлийг унших эрхтэй байх
+grant all on public.push_keys, public.push_log, public.push_queue, public.push_subs to service_role;
+grant usage, select on sequence public.push_queue_id_seq to service_role;
+grant select on public.app_state, public.project_tasks to service_role;
 
 -- Багийн ажил оноогдоход мэдэгдэх
 create or replace function public.push_on_assign() returns trigger
