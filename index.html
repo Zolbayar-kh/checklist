@@ -1020,6 +1020,12 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .madm{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 4px;border-radius:22px;background:#161412;color:#fff;text-decoration:none}
 .madm .mr-i{background:rgba(255,255,255,.12);color:#FF8A1F}.madm .mr-t small{color:rgba(255,255,255,.6)}.madm .mr-c{color:rgba(255,255,255,.5)}
 .madm[hidden]{display:none}
+.msgs{text-align:center;padding:26px 22px 22px!important}
+.msg-art{position:relative;width:110px;height:110px;margin:4px auto 10px}.msg-art .mz{width:100%;height:100%;filter:drop-shadow(0 14px 22px rgba(245,106,0,.35));animation:mzIn .7s cubic-bezier(.3,1.5,.5,1) both}
+.msg-gift{position:absolute;right:-14px;bottom:-6px;font-size:40px;animation:wlPop .6s .25s cubic-bezier(.3,1.6,.5,1) both}
+.msgs h2{margin:6px 0 6px;font-size:21px;letter-spacing:-.01em}.msgs p{margin:0 auto 14px;color:var(--soft);line-height:1.5;max-width:400px;white-space:pre-wrap}
+.msg-bd{display:inline-grid;gap:2px;background:linear-gradient(135deg,#34C27A,#1E9E5E);color:#fff;border-radius:18px;padding:10px 20px;margin-bottom:16px}.msg-bd b{font-size:18px}.msg-bd span{font-size:12.5px;opacity:.9}
+.msg-bd[hidden]{display:none}
 /* ---- compact plan cards ---- */
 .plc{background:var(--card);border-radius:22px;padding:14px 14px 12px 16px;cursor:pointer;position:relative;overflow:hidden;display:grid;gap:10px;animation:rise .45s ease both;transition:transform .15s,box-shadow .2s}
 .plc::before{content:"";position:absolute;left:0;top:16px;width:4px;height:36px;border-radius:0 4px 4px 0;background:var(--c)}
@@ -1704,6 +1710,13 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="payT">
   <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="payT">Эрх сунгах</b><span style="width:48px"></span></div>
   <div id="payBody"></div>
+ </div>
+</div>
+<div class="veil" id="veilMsg">
+ <div class="sheet msgs" role="dialog" aria-modal="true" aria-labelledby="msgT">
+  <div class="msg-art"><div class="mz" data-mz></div><span class="msg-gift" id="msgIc">🎁</span></div>
+  <h2 id="msgT"></h2><p id="msgB"></p><div class="msg-bd" id="msgBd" hidden></div>
+  <button class="big" type="button" id="msgOk">Баярлалаа!</button>
  </div>
 </div>
 <div class="veil" id="veilN">
@@ -2428,7 +2441,7 @@ function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<to
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null}
+function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
@@ -2985,6 +2998,14 @@ $('payBody').addEventListener('click',async e=>{const q=e.target.closest('[data-
  if(e.target.closest('#paySend')){const b=$('paySend');b.disabled=true;const{error}=await sb.from('payment_requests').insert({user_id:uidCur,email:emailCur,amount:PRICE,ref:$('payRef').value.trim().slice(0,200)});
   if(error){b.disabled=false;toast('Илгээж чадсангүй: '+pjErrMsg(error));return}ACC.pending=true;toast('Баярлалаа! Төлбөр баталгаажмагц эрх тань сунгагдана.');closeAll();render()}});
 var ISADM=false;
+/* ---- messages & rewards from Zulo (admin panel) ---- */
+var MSGS=[];
+async function msgLoad(){if(mode!=='cloud'||!sb)return;try{const{data,error}=await sb.from('user_messages').select('*').is('read_at',null).order('created_at');if(error)return;MSGS=data||[];ntfBadge();if(MSGS.length)setTimeout(msgShow,900)}catch(e){}}
+function msgShow(){const m=MSGS[0];if(!m||$('veilMsg').classList.contains('on'))return;const rw=m.kind==='reward';
+ $('msgIc').textContent=rw?'🎁':'✉️';$('msgT').textContent=m.title;$('msgB').textContent=m.body||'';$('msgB').hidden=!m.body;
+ $('msgBd').hidden=!m.months;if(m.months)$('msgBd').innerHTML='<b>+'+m.months+' сарын эрх</b>'+(m.paid_until?'<span>'+esc(shortDate(m.paid_until))+' хүртэл</span>':'');
+ $('msgOk').textContent=rw?'Баярлалаа!':'Ойлголоо';openVeil('veilMsg');if(rw)setTimeout(()=>burst(innerWidth/2,innerHeight*.35,40),250)}
+$('msgOk').onclick=async()=>{const m=MSGS.shift();closeAll();if(m){try{await sb.rpc('msg_read',{p_id:m.id})}catch(e){}if(m.months){await accLoad();render()}}ntfBadge();if(MSGS.length)setTimeout(msgShow,500)};
 /* ---- QPay (Supabase function "qpay") ---- */
 let QP={inv:null,timer:0,until:0};
 const QP_FN=()=>(window.APP_CONFIG||{}).SUPABASE_URL.replace(/\/$/,'')+'/functions/v1/qpay';
@@ -3076,6 +3097,7 @@ function ntfList(){
  if(hr>=19&&!(S.days[td]&&S.days[td].mood))out.push({k:'day:'+td,ic:'moon',tone:'li',t:'Өнөөдрөө дүгнэх цаг боллоо',s:'Сэтгэгдэл, тэмдэглэл, видео дурсамж',a:'day'});
  const wk=wkOf(td);if(!S.wgoals.some(g=>g.wk===wk)&&new Date().getDay()>=1&&new Date().getDay()<=2)out.push({k:'wg:'+wk,ic:'flag',tone:'gr',t:'Энэ 7 хоногийн зорилгоо тавиагүй байна',s:'3 хүртэл гол зорилго сонгоорой',a:'cal'});
  if(typeof ACC!=='undefined'&&mode==='cloud'){if(ACC.state==='expired')out.push({k:'acc:x:'+td,ic:'lock',tone:'bad',t:'Эрхийн хугацаа дууссан',s:'Сунгаад шинэ зүйл нэмэх боломжтой',a:'pay'});else if(ACC.state==='trial'&&ACC.left<=3)out.push({k:'acc:t:'+ACC.left,ic:'lock',tone:'or',t:'Үнэгүй туршилт '+ACC.left+' хоногийн дараа дуусна',s:'Жилд '+money(PRICE),a:'pay'})}
+ (typeof MSGS!=='undefined'?MSGS:[]).forEach(m=>out.unshift({k:'msg:'+m.id,ic:m.kind==='reward'?'flag':'bell',tone:m.kind==='reward'?'gr':'li',t:(m.kind==='reward'?'🎁 ':'')+m.title,s:m.months?'+'+m.months+' сарын эрх':(m.body||'').slice(0,60),a:'msg',id:m.id}));
  return out}
 const NIC={clock:'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 7v5l3 2',bell:'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0',sun:'M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',team:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14a6 6 0 0 1 3.5 6',flame:'M12 21c-3.9 0-7-2.8-7-6.5 0-3.5 3-5.5 4-9 2 1.3 3 3 3 5 1-1 1.6-2 1.8-3.3 2.4 1.8 4.2 4.6 4.2 7.3 0 3.7-3.1 6.5-7 6.5z',moon:'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',flag:'M5 21V4h11l-1.5 4L16 12H5',lock:'M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13z'};
 function ntfBadge(){let n=0;try{const seen=new Set(ntfSeen());n=ntfList().filter(x=>!seen.has(x.k)).length}catch(e){}document.querySelectorAll('.nb-n').forEach(b=>{b.hidden=!n;b.textContent=n>9?'9+':n})}
@@ -3090,7 +3112,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-ntf]')){openNtf();return}
  const b=e.target.closest('[data-ntfa]');if(!b)return;const x=ntfCur[+b.dataset.ntfa];if(!x)return;closeAll();
  if(x.a==='task'){const it=S.items.find(i=>i.id===x.id);if(it)openSheet(it)}else if(x.a==='pj'){ui.pid=x.id;ui.ptab=typeof isMk==='function'&&isMk(x.id)?'chk':'tasks';ui.pst='all';go('pd')}
- else if(x.a==='day')openDay();else if(x.a==='pay')openPay();else go(x.a)});
+ else if(x.a==='day')openDay();else if(x.a==='pay')openPay();else if(x.a==='msg'){const i=MSGS.findIndex(m=>m.id===x.id);if(i>0)MSGS.unshift(MSGS.splice(i,1)[0]);msgShow()}else go(x.a)});
 setInterval(()=>{if(!document.hidden)ntfBadge()},60000);
 
 /* ---- video diary (Supabase Storage bucket "memories") ---- */
@@ -3536,7 +3558,7 @@ function startSession(user){
  S=v||freshState();trkReset();
  if(moved){try{localStorage.setItem(LS,JSON.stringify(S));localStorage.removeItem(lsKey('local'));Object.keys(localStorage).filter(k=>k.startsWith('mn-snap:local:')).forEach(k=>localStorage.removeItem(k))}catch(e){}}
  try{localStorage.setItem('mn-mode','cloud')}catch(e){}
- enter();setStatus('Синк хийж байна…');pull();pjCache();pjLoad();accLoad();ISADM=false;sb.rpc('is_admin').then(r=>{ISADM=r&&r.data===true;if(ui.view==='me')renderMe()},()=>{});setTimeout(pushRefresh,1500);
+ enter();setStatus('Синк хийж байна…');pull();pjCache();pjLoad();accLoad();msgLoad();ISADM=false;sb.rpc('is_admin').then(r=>{ISADM=r&&r.data===true;if(ui.view==='me')renderMe()},()=>{});setTimeout(pushRefresh,1500);
 }
 function startLocal(){
  mode='local';uidCur=null;emailCur='';ref=null;LS=lsKey('local');S=loadLocal(LS)||freshState();trkReset();

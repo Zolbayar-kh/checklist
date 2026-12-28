@@ -11,7 +11,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ECECEC,#0f0d0c);--shell:light-dark(#F6F6F6,#171412);--card:light-dark(#FFFFFF,#211d1a);--ink:light-dark(#161412,#F5EFEA);--soft:light-dark(#7A7470,#A79F98);--line:light-dark(#EEEEEE,#2e2925);--tile:light-dark(#F4F4F4,#2a2521);--brand:#F2541B;--brand2:#FF7A3D;--ok:#22A35A;--bad:#E03B3B;--warn:#E0A100;--lav:#7b52e0}
 *{box-sizing:border-box}
 body{margin:0;font:14px/1.45 Onest,system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 .zw{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.045em;color:var(--brand)}
 .wrap{max-width:1320px;margin:24px auto;padding:22px;background:var(--shell);border-radius:34px;min-height:calc(100vh - 48px)}
@@ -94,6 +94,11 @@ tr:hover td{background:light-dark(#FAFAFA,#26211e)}
 .login{max-width:380px;margin:12vh auto;text-align:center}.login .zw{font-size:44px}.login input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:13px 16px;margin-top:10px;outline:none}
 .login .btn{width:100%;padding:14px;font-size:15px;margin-top:12px;background:var(--ink);color:var(--card)}
 .msg{color:var(--bad);font-size:13.5px;margin-top:10px}
+.fi{width:100%;border:1px solid var(--line);background:var(--tile);border-radius:14px;padding:11px 14px;outline:none;margin-top:8px;resize:vertical}
+.mrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.sbar{height:5px;border-radius:999px;background:var(--tile);margin-top:4px}.sbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FFB257,#F2541B)}
+.mdl{position:fixed;inset:0;z-index:50;background:rgba(10,8,6,.45);display:grid;place-items:center;padding:20px}.mdl[hidden]{display:none}
+.mdl-c{background:var(--card);border-radius:26px;padding:22px;width:min(520px,100%);box-shadow:0 30px 80px rgba(0,0,0,.3)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--card);border-radius:999px;padding:10px 18px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none}.toast.on{opacity:1}
 .empty{color:var(--soft);text-align:center;padding:30px}
 @media(max-width:1100px){.ov{grid-template-columns:1fr 1fr}.ov>.card:last-child{grid-column:1/-1}.ov2{grid-template-columns:1fr}}
@@ -137,13 +142,13 @@ const IC={ref:'<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.
 const ic=k=>'<svg viewBox="0 0 24 24">'+IC[k]+'</svg>';
 function draw(){const s=D.st||{},h=new Date().getHours();
  app.innerHTML='<header><div class="logo"><img src="icons/icon-192.png" alt=""><span class="zw">zulo</span><span class="tag">ADMIN</span></div><nav class="tabs">'+
-  [['overview','Тойм'],['users','Хэрэглэгчид'],['pay','Төлбөр',s.pending_manual],['fb','Санал хүсэлт',s.feedback_open]].map(([k,l,n])=>'<button type="button" data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+l+(n?'<em>'+n+'</em>':'')+'</button>').join('')+
+  [['overview','Тойм'],['users','Хэрэглэгчид'],['rw','Урамшуулал'],['pay','Төлбөр',s.pending_manual],['fb','Санал хүсэлт',s.feedback_open]].map(([k,l,n])=>'<button type="button" data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+l+(n?'<em>'+n+'</em>':'')+'</button>').join('')+
   '</nav><div class="hdr-r"><button class="ib" id="rf" title="Шинэчлэх">'+ic('ref')+'</button><a class="ib" href="./" title="Апп">'+ic('app')+'</a><button class="ib" id="lo" title="Гарах">'+ic('out')+'</button>'+
   '<div class="who"><span class="av">'+esc((me.email||'?')[0].toUpperCase())+'</span><span><b>Админ</b><small>'+esc(me.email)+'</small></span></div></div></header>'+
   (tab==='overview'?'<div class="hello"><h1>'+(h<11?'Өглөөний мэнд':h<18?'Өдрийн мэнд':'Оройн мэнд')+'</h1><p>Хэрэглэгч, төлбөр, санал хүсэлтээ нэг дороос хянаарай.</p></div>':'')+'<div id="tb"></div>';
  $('lo').onclick=async()=>{await sb.auth.signOut();login()};
  $('rf').onclick=async()=>{await load();draw();toast('Шинэчлэгдлээ')};
- ({overview:dOver,users:dUsers,pay:dPay,fb:dFb})[tab]()}
+ ({overview:dOver,users:dUsers,rw:dRw,pay:dPay,fb:dFb})[tab]()}
 
 function dOver(){const s=D.st,sg=D.sg.slice(-14),mx=Math.max(1,...sg.map(x=>+x.signups+ +x.payments)),tot=Math.max(1,s.paid+s.trial+s.expired),conv=s.paid+s.expired?Math.round(s.paid/(s.paid+s.expired)*100):0;
  const K=(l,v,i,sub,hi)=>'<div class="k'+(hi?' hi':'')+'"><div class="t">'+l+'<i>'+i+'</i></div><b>'+v+'</b><span class="muted">'+sub+'</span></div>';
@@ -184,6 +189,45 @@ document.addEventListener('click',async e=>{
  const g=e.target.closest('[data-grant]');if(g){const m=+g.dataset.m;if(!confirm((m>0?'+':'')+m+' сарын эрх '+(m>0?'нэмэх':'хасах')+' үү?'))return;g.disabled=true;try{const v=await rpc('admin_grant',{p_user:g.dataset.grant,p_months:m});toast('Эрх: '+d8(v)+' хүртэл');await load();draw()}catch(err){g.disabled=false;toast(err.message)}return}
  const r=e.target.closest('[data-rej]');if(r){if(!confirm('Энэ мэдэгдлийг татгалзах уу?'))return;try{await rpc('admin_reject',{p_request:r.dataset.rej});await load();draw()}catch(err){toast(err.message)}return}
  const b=e.target.closest('[data-fb]');if(b){try{await rpc('admin_feedback_done',{p_id:b.dataset.fb,p_done:b.dataset.done==='true'});await load();draw()}catch(err){toast(err.message)}return}
+});
+
+/* ---- rewards: leaderboard, gifts, messages ---- */
+let RW={days:30,leaders:null,msgs:null,err:'',seg:'',bm:0};
+async function rwLoad(){try{const[l,m]=await Promise.all([rpc('admin_leaders',{p_days:RW.days,p_limit:30}),rpc('admin_messages',{p_limit:100})]);RW.leaders=l||[];RW.msgs=m||[];RW.err=''}catch(e){RW.err=/admin_leaders|function|schema/i.test(e.message)?'supabase-rewards.sql-ийг SQL Editor дээр ажиллуулна уу.':e.message}}
+function dRw(){if(!RW.leaders&&!RW.err){$('tb').innerHTML='<div class="card empty">Ачаалж байна…</div>';rwLoad().then(()=>tab==='rw'&&dRw());return}
+ if(RW.err){$('tb').innerHTML='<div class="card empty">'+esc(RW.err)+'</div>';return}
+ const L=RW.leaders,mx=Math.max(1,...L.map(x=>+x.score)),med=k=>k<3?['🥇','🥈','🥉'][k]:'<span class="muted">'+(k+1)+'</span>';
+ $('tb').innerHTML='<div class="g ov2" style="margin-top:0"><div class="g">'+
+  '<div class="card"><h2>Олон нийтэд зурвас</h2><div class="sub">Шинэ боломж, баярын бэлэг, мэдээлэл</div>'+
+   '<div class="segs" style="margin:12px 0 8px">'+[['','Бүгд'],['trial','Туршилт'],['paid','Төлсөн'],['expired','Дууссан']].map(([k,l])=>'<button class="chip" data-seg="'+k+'" aria-pressed="'+(RW.seg===k)+'">'+l+'</button>').join(' ')+'</div>'+
+   '<input class="fi" id="bT" maxlength="120" placeholder="Гарчиг, жишээ нь: Шинэ жилийн мэнд! 🎄"><textarea class="fi" id="bB" rows="3" maxlength="2000" placeholder="Зурвас"></textarea>'+
+   '<div class="mrow"><span class="muted">Бэлэг эрх:</span>'+[0,1,3].map(m=>'<button class="chip" data-bm="'+m+'" aria-pressed="'+(RW.bm===m)+'">'+(m?'+'+m+' сар':'Үгүй')+'</button>').join(' ')+'</div>'+
+   '<button class="bt dark" id="bSend" style="width:100%;margin-top:10px">Илгээх</button></div>'+
+  '<div class="card"><h2>Илгээсэн түүх</h2>'+(RW.msgs.length?RW.msgs.map(m=>'<div class="lr" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+(m.kind==='reward'?'🎁 ':'✉️ ')+esc(m.title)+'</b><span class="muted">'+d8(m.created_at)+'</span></div><div class="muted">'+(m.email?esc(m.email):m.recipients+' хэрэглэгч')+(m.months?' · +'+m.months+' сар':'')+' · уншсан '+m.read+'/'+m.recipients+'</div></div>').join(''):'<div class="empty">Одоогоор илгээгээгүй</div>')+'</div></div>'+
+  '<div class="card"><div class="tools"><h2>Шилдэг хэрэглэгчид</h2>'+[7,30,90].map(d=>'<button class="chip" data-rwd="'+d+'" aria-pressed="'+(RW.days===d)+'">'+d+' хоног</button>').join('')+'</div>'+
+   '<p class="muted" style="margin:-4px 0 12px">Оноо = дууссан ажил + өдрийн дүгнэлт × 2 + challenge тэмдэглэгээ</p>'+
+   (L.length?'<div class="tbl"><table><thead><tr><th></th><th>Хэрэглэгч</th><th>Ажил</th><th>Дүгнэлт</th><th>Challenge</th><th>Оноо</th><th></th></tr></thead><tbody>'+
+   L.map((u,k)=>'<tr><td style="font-size:18px;text-align:center">'+med(k)+'</td><td><div class="em">'+esc(u.email)+'</div><span class="st '+esc(u.state)+'">'+esc(ST[u.state]||u.state)+'</span>'+(+u.rewards?' <span class="muted">· 🎁'+u.rewards+'</span>':'')+'</td><td>'+u.done+'</td><td>'+u.reviews+'</td><td>'+u.checks+'</td>'+
+    '<td style="min-width:120px"><b>'+u.score+'</b><div class="sbar"><i style="width:'+(u.score/mx*100)+'%"></i></div></td><td><button class="btn pri" data-gift="'+u.id+'" data-em="'+esc(u.email)+'" data-sc="'+u.score+'" data-rk="'+(k+1)+'">🎁 Шагнал</button></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Энэ хугацаанд идэвхтэй хэрэглэгч алга</div>')+'</div></div>'+
+  '<div class="mdl" id="gM" hidden><div class="mdl-c"><h2>🎁 Шагнал илгээх</h2><div class="sub" id="gTo"></div>'+
+   '<div class="mrow" style="margin-top:12px"><span class="muted">Бэлэг эрх:</span>'+[0,1,3,6,12].map(m=>'<button class="chip" data-gm="'+m+'" aria-pressed="'+(m===3)+'">'+(m?'+'+m+' сар':'Зөвхөн зурвас')+'</button>').join(' ')+'</div>'+
+   '<input class="fi" id="gT" maxlength="120"><textarea class="fi" id="gB" rows="4" maxlength="2000"></textarea>'+
+   '<div class="btns" style="margin:12px 0 0"><button class="bt" id="gX">Болих</button><button class="bt dark" id="gS">Илгээх</button></div></div></div>'}
+let GIFT={id:'',m:3};
+function giftText(){const rk=GIFT.rk,m=GIFT.m;$('gT').value=rk<=3?'Баяр хүргэе! Та шилдэг '+rk+'-т орлоо 🏆':'Баярлалаа! Таны хичээл зүтгэлд 🎉';
+ $('gB').value='Та сүүлийн '+RW.days+' хоногт Zulo-г хамгийн идэвхтэй ашигласан хэрэглэгчдийн нэг боллоо ('+GIFT.sc+' оноо).'+(m?' Танд '+m+' сарын эрхийг бэлэглэж байна.':'')+' Цаашид ч амжилт хүсье!'}
+document.addEventListener('click',async e=>{
+ const d=e.target.closest('[data-rwd]');if(d){RW.days=+d.dataset.rwd;RW.leaders=null;dRw();return}
+ const sg=e.target.closest('[data-seg]');if(sg){RW.seg=sg.dataset.seg;document.querySelectorAll('[data-seg]').forEach(b=>b.setAttribute('aria-pressed',b===sg));return}
+ const bm=e.target.closest('[data-bm]');if(bm){RW.bm=+bm.dataset.bm;document.querySelectorAll('[data-bm]').forEach(b=>b.setAttribute('aria-pressed',b===bm));return}
+ const g=e.target.closest('[data-gift]');if(g){GIFT={id:g.dataset.gift,m:3,rk:+g.dataset.rk,sc:g.dataset.sc};$('gTo').textContent=g.dataset.em;document.querySelectorAll('[data-gm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gm==='3'));giftText();$('gM').hidden=false;return}
+ const gm=e.target.closest('[data-gm]');if(gm){GIFT.m=+gm.dataset.gm;document.querySelectorAll('[data-gm]').forEach(b=>b.setAttribute('aria-pressed',b===gm));giftText();return}
+ if(e.target.closest('#gX')||e.target.id==='gM'){$('gM').hidden=true;return}
+ if(e.target.closest('#gS')){const t=$('gT').value.trim();if(!t)return $('gT').focus();const b=e.target.closest('#gS');b.disabled=true;
+  try{const v=await rpc('admin_reward',{p_user:GIFT.id,p_months:GIFT.m,p_title:t,p_body:$('gB').value.trim()});toast('Илгээлээ'+(v?' · эрх '+d8(v)+' хүртэл':''));RW.leaders=null;await load();draw()}catch(err){b.disabled=false;toast(err.message)}return}
+ if(e.target.closest('#bSend')){const t=$('bT').value.trim();if(!t)return $('bT').focus();const seg={'':'бүх',trial:'туршилтын',paid:'төлсөн',expired:'эрх нь дууссан'}[RW.seg];
+  if(!confirm(seg+' хэрэглэгчид «'+t+'» зурвас'+(RW.bm?' болон +'+RW.bm+' сарын эрх':'')+' илгээх үү?'))return;const b=e.target.closest('#bSend');b.disabled=true;
+  try{const n=await rpc('admin_broadcast',{p_state:RW.seg,p_months:RW.bm,p_title:t,p_body:$('bB').value.trim()});toast(n+' хэрэглэгчид илгээлээ');RW.leaders=null;await load();draw()}catch(err){b.disabled=false;toast(err.message)}return}
 });
 boot().catch(e=>{app.innerHTML='<div class="empty">Алдаа: '+esc(e.message||e)+'</div>'});
 })();
