@@ -9,5 +9,16 @@
 */
 window.APP_CONFIG = {
   SUPABASE_URL: "https://ywiwvssodziuxmpssdnt.supabase.co",
-  SUPABASE_ANON_KEY: "sb_publishable_p3Ox3rA1VQNK7EAMiMGH2w_AbXgDI_2"
+  SUPABASE_ANON_KEY: "sb_publishable_p3Ox3rA1VQNK7EAMiMGH2w_AbXgDI_2",
+
+  // Холбоо барих имэйл (нууцлалын бодлого, төлбөрийн цонхонд харагдана)
+  CONTACT_EMAIL: "",
+
+  // Жилийн эрхийн төлбөр. Данс бөглөөгүй бол "Төлбөрийн мэдээлэл удахгүй" гэж харагдана.
+  PAY: {
+    amount: 29000,
+    bank: "",      // жишээ: "Хаан банк"
+    account: "",   // дансны дугаар
+    name: ""       // хүлээн авагчийн нэр
+  }
 };

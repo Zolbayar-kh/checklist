@@ -393,7 +393,7 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
 .planseg button[aria-pressed=true]{background:var(--dark);color:var(--onDark)}
 @media(max-width:1039px){
  #v-home .cols{display:flex;flex-direction:column}#v-home .col-a{display:contents}
- #v-home .col-a>h1{order:1}#v-home .prog{order:2}#v-home .dayc{order:2}#v-home .col-b{order:3}#v-home .hlinks{order:4;margin-top:22px}#v-home .deskbar{order:5}#v-home .col-a>.sechead{order:6}#v-home #homeCats{order:7}
+ #v-home .col-a>h1{order:1}#v-home .prog{order:2}#v-home .dayc{order:2}#v-home #accBan{order:2}#v-home .col-b{order:3}#v-home .hlinks{order:4;margin-top:22px}#v-home .deskbar{order:5}#v-home .col-a>.sechead{order:6}#v-home #homeCats{order:7}
  #v-home .col-b>.sechead.first{margin-top:26px}
  #v-home .col-a>h1{font-size:30px}
 }
@@ -698,6 +698,24 @@ body.dragging *{cursor:grabbing!important}
 .wl-n em.bad{background:color-mix(in srgb,var(--high) 15%,transparent);color:var(--high)}.wl-n em.ok{background:var(--lowBg);color:var(--low)}
 .wl-u{margin:8px 0 0;font-size:13px;color:var(--soft)}
 #ppTpl small{opacity:.55;margin-left:2px}
+.accb{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:20px;padding:12px 14px;margin:12px 0 0;font:inherit;text-align:left;cursor:pointer;background:var(--doingBg);color:var(--ink)}
+.accb span{flex:1;display:grid;gap:2px}.accb b{font-size:15px;font-weight:600}.accb small{font-size:12.5px;color:var(--soft)}
+.accb em{font-style:normal;font-weight:700;font-size:13.5px;background:var(--doing);color:#fff;border-radius:999px;padding:7px 12px}
+.accb.bad{background:color-mix(in srgb,var(--high) 12%,var(--card))}.accb.bad em{background:var(--high)}
+.accme{margin:12px 0 0}.accme .dc-i{font-weight:700;font-size:18px}
+.melegal{font-size:12.5px;color:var(--soft);margin:10px 0 0}.melegal a,.alegal a{color:inherit;text-decoration:underline}
+.alegal{text-align:center;font-size:12px;margin:12px 0 4px}
+.pay-hero{background:var(--dark);color:var(--onDark);border-radius:24px;padding:18px;display:grid;gap:6px}
+.pay-hero b{font-size:15px;color:#cdc8d2;font-weight:600}.pay-p{font-size:32px;font-weight:700;letter-spacing:-.02em}.pay-p small{font-size:15px;font-weight:500;color:#bdb8c2}
+.pay-hero p{margin:0;font-size:13.5px;color:#cdc8d2}
+.pay-f{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.pay-f li{display:flex;gap:10px;font-size:14.5px}.pay-f li::before{content:"✓";color:var(--low);font-weight:800}
+.pay-wait{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--medBg);font-size:14px}
+#payBody h4{margin:20px 2px 8px;font-size:14px;color:var(--soft);font-weight:600}
+.pay-acc{background:var(--card);border-radius:18px;padding:4px 14px}
+.pay-acc div{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 0}.pay-acc div+div{border-top:1px solid var(--line)}
+.pay-acc span{font-size:13px;color:var(--soft)}.pay-acc b{font-weight:600;overflow-wrap:anywhere}
+.pay-cp{border:0;border-radius:999px;background:var(--g3);font:inherit;font-size:12.5px;font-weight:600;padding:6px 10px;cursor:pointer;color:var(--ink)}
+#payRef{margin:10px 0 4px}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -980,6 +998,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
     <div><i><svg class="i" style="width:16px;height:16px"><use href="#i-clock"/></svg></i><span><b id="sOpen">0</b>Үлдсэн</span></div>
    </div>
   </div>
+  <div id="accBan"></div>
   <button type="button" class="dayc" id="dayCard" data-review></button>
   <div class="hlinks">
    <button type="button" class="hl" data-go="stats"><span class="hl-i"><svg class="i"><use href="#i-chart"/></svg></span><span><b id="hlStats">Тойм</b><small id="hlStatsSub">Энэ 7 хоног</small></span></button>
@@ -1126,6 +1145,12 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
    <div class="hi"><b>Профайл</b><span>Бүртгэл, синк, нөөц</span></div>
   </div>
   <div class="mecard"><span class="meav" id="meAv">·</span><div style="min-width:0"><b id="meName"></b><span id="meSub"></span></div></div>
+  <button type="button" class="dayc accme" id="meAcc" data-pay hidden></button>
+  <div class="msec">
+   <h3>Тусламж</h3>
+   <div class="row"><button class="ghostbtn" type="button" data-fb>Санал хүсэлт · алдаа мэдэгдэх</button></div>
+   <p class="melegal"><a href="privacy.html" target="_blank" rel="noopener">Нууцлалын бодлого</a> · <a href="terms.html" target="_blank" rel="noopener">Үйлчилгээний нөхцөл</a> · <span id="meVer"></span></p>
+  </div>
   <div class="msec">
    <h3>Синк</h3>
    <p id="meSync"></p>
@@ -1245,6 +1270,21 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   </div>
   <div id="bdBody"></div>
  </div>
+</div>
+<div class="veil" id="veilPay">
+ <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="payT">
+  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="payT">Эрх сунгах</b><span style="width:48px"></span></div>
+  <div id="payBody"></div>
+ </div>
+</div>
+<div class="veil" id="veilFb">
+ <form class="sheet" id="fbForm" role="dialog" aria-modal="true" aria-labelledby="fbT" autocomplete="off">
+  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="fbT">Санал хүсэлт</b><span style="width:48px"></span></div>
+  <div class="pick cats" id="fbKinds"></div>
+  <textarea class="inp" id="fbIn" rows="5" maxlength="4000" placeholder="Юу таалагдсан, юу дутуу байна, ямар алдаа гарсан бэ? Алдаа бол юу хийх үед гарсныг бичээрэй." style="margin-top:12px"></textarea>
+  <p class="dhint">Апп-ийн хувилбар, төхөөрөмжийн төрөл, сүүлийн алдааны мэдээлэл хамт илгээгдэнэ. Таны ажил, санхүүгийн мэдээлэл илгээгдэхгүй.</p>
+  <button class="big" type="submit" id="fbSend">Илгээх</button>
+ </form>
 </div>
 <div class="veil" id="veilD">
  <form class="sheet" id="dSheet" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="dTitle">
@@ -1432,6 +1472,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
     </div>
     <div class="aor">эсвэл</div>
    </div>
+   <p class="amsg alegal">Бүртгүүлснээр та <a href="terms.html" target="_blank" rel="noopener">Үйлчилгээний нөхцөл</a>, <a href="privacy.html" target="_blank" rel="noopener">Нууцлалын бодлого</a>-г зөвшөөрнө. Эхний 14 хоног үнэгүй.</p>
    <button class="ghostbtn" type="button" id="aLocal">Бүртгэлгүйгээр ашиглах</button>
    <p class="amsg" style="text-align:center">Бүртгэлгүй үед өгөгдөл зөвхөн энэ төхөөрөмжид хадгалагдана. Дараа нь бүртгүүлэхэд хамт шилжинэ.</p>
   </form>
@@ -1634,7 +1675,7 @@ function homeGroups(l){
   return'<div class="tgroup g-'+k+(o?'':' shut')+'"><button type="button" class="tgh" data-hg="'+k+'" aria-expanded="'+o+'"><b>'+n+'</b>'+(sub?'<small>'+sub+'</small>':'')+'<span>'+it.length+'</span><svg class="i chev"><use href="#i-chev"/></svg></button>'+
    (o?(it.length?it.map(rowHTML).join(''):'<p class="tg0">Өнөөдөрт ажил алга. <button type="button" class="link" data-add data-date="'+t+'">+ Нэмэх</button></p>'):'')+'</div>'}).join('');
 }
-function renderHome(){renderDayCard();
+function renderHome(){renderDayCard();$('accBan').innerHTML=accBanner();
  const h=new Date().getHours();
  $('greet').textContent=h<11?'Өглөөний мэнд':h<18?'Өдрийн мэнд':'Оройн мэнд';
  $('todayTxt').textContent=longDate(today());
@@ -1783,6 +1824,7 @@ function popDone(id,x,y){burst(x,y);if(navigator.vibrate)try{navigator.vibrate(1
 
 /* sheet */
 function openSheet(item,preset={}){
+ if(!item&&!canCreate())return;
  draft=item?JSON.parse(JSON.stringify(item)):{id:null,title:'',desc:'',cat:preset.cat||S.cats[0].id,due:preset.due||'',time:'',amount:0,prio:'med',status:'todo',steps:[],repeat:''};
  $('sTitle').textContent=item?'Ажил засах':'Шинэ ажил';$('fSave').textContent=item?'Хадгалах':'Ажил үүсгэх';$('fDel').hidden=!item;
  $('fT').value=draft.title;$('fD').value=draft.desc;$('fDate').value=draft.due;$('fTime').value=draft.time;$('fA').value=draft.amount||'';
@@ -1831,6 +1873,7 @@ $('undo').onclick=()=>{if(undoFn){const f=undoFn;undoFn=null;f();persist();rende
 
 /* plan sheet */
 function openPlan(p){
+ if(!p&&!canCreate())return;
  const hz=ui.pz!=='all'&&ui.pz!=='arch'?ui.pz:'short';
  pd=p?JSON.parse(JSON.stringify(p)):{id:null,title:'',desc:'',hz,start:today(),end:addM(today(),hzOf(hz).months),cat:'',ms:[]};
  pd._autoEnd=!p;
@@ -1870,6 +1913,7 @@ $('pDel').onclick=()=>{const p=S.plans.find(x=>x.id===pd.id);closeAll();if(p)rem
 /* challenge sheet */
 const TPL=[['30 хоног кофе худалдаж авахгүй',30,'coral'],['21 хоног өглөө эрт босох',21,'lav'],['30 хоног өдөрт 20 хуудас ном',30,'sky'],['7 хоног элсэн чихэргүй',7,'lime'],['66 хоног өдөр бүр хуримтлал',66,'teal'],['100 хоног 10,000 алхам',100,'pink']];
 function openCh(c){
+ if(!c&&!canCreate())return;
  cd=c?JSON.parse(JSON.stringify(c)):{id:null,title:'',days:30,start:today(),checks:[],color:PKEYS[S.challenges.length%PKEYS.length]};
  $('cTitle').textContent=c?'Challenge засах':'Шинэ challenge';$('cSave').textContent=c?'Хадгалах':'Challenge эхлүүлэх';
  $('cTplWrap').hidden=!!c;$('cArch').hidden=!c||c.archived;$('cDel').hidden=!c;
@@ -1898,7 +1942,7 @@ function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<to
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null}
+function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
@@ -1938,7 +1982,7 @@ function parseQuick(raw){
 function qPreview(){const v=$('qIn').value.trim();if(!v){$('qPrev').innerHTML='';return}const q=parseQuick(v);
  $('qPrev').innerHTML=(q.title?'<span class="q-t">'+esc(q.title)+'</span>':'')+(q.due?'<span><svg class="i" style="width:13px;height:13px"><use href="#i-cal"/></svg>'+esc(shortDate(q.due))+'</span>':'')+(q.time?'<span><svg class="i" style="width:13px;height:13px"><use href="#i-clock"/></svg>'+q.time+'</span>':'')+(q.amount?'<span>'+money(q.amount)+'</span>':'')+(q.cat?'<span>'+esc(catOf(q.cat).name)+'</span>':'')+(q.prio?'<span>Өндөр ач холбогдол</span>':'')}
 $('qIn').addEventListener('input',qPreview);
-$('qadd').addEventListener('submit',e=>{e.preventDefault();const v=$('qIn').value.trim();if(!v){$('qIn').focus();return}
+$('qadd').addEventListener('submit',e=>{e.preventDefault();const v=$('qIn').value.trim();if(!v){$('qIn').focus();return}if(!canCreate())return;
  const q=parseQuick(v),title=q.title||v;
  const it={id:uid(),title,desc:'',cat:q.cat||S.cats[0].id,due:q.due,time:q.time,amount:q.amount,prio:q.prio||'med',status:'todo',steps:[],repeat:'',created:Date.now()};
  S.items.push(it);ui.hst='todo';$('qIn').value='';qPreview();
@@ -2111,7 +2155,7 @@ function renderWG(){const sel=ui.sel||today(),wk=wkOf(sel),cur=wkOf(today()),gs=
   (left.length?'<div class="wkc"><p>Өмнөх 7 хоногийн <b>'+left.length+'</b> зорилго дуусаагүй үлдсэн.</p><div><button type="button" data-wgcarry="1">Энэ 7 хоног руу шилжүүлэх</button><button type="button" data-wgcarry="0" class="ghost">Үгүй</button></div></div>':'')+
   gs.map(g=>{const p=g.pid&&S.plans.find(x=>x.id===g.pid);return'<div class="wgr'+(g.done?' done':'')+'" data-wgid="'+esc(g.id)+'"><button type="button" class="chk" data-wgtog aria-label="Биелсэн гэж тэмдэглэх" role="checkbox" aria-checked="'+g.done+'"><span>'+okSvg+'</span></button><div class="wgb"><div class="wgt">'+esc(g.t)+'</div>'+(p?'<div class="wgp" style="--c:'+col(hzOf(p.hz))+'"><span class="dot"></span>'+esc(p.title)+'</div>':'')+'</div></div>'}).join('')+
   (gs.length<3?'<button type="button" class="wgadd" data-wgadd>'+'<svg class="i"><use href="#i-plus"/></svg>'+(gs.length?'Зорилго нэмэх':'7 хоногийн гол 1–3 зорилгоо тавих')+'</button>':'')+'</div>'}
-function openWG(g){const wk=wkOf(ui.sel||today());wgEdit=g?{...g}:{id:'',wk,t:'',pid:'',done:false};
+function openWG(g){if(!g&&!canCreate())return;const wk=wkOf(ui.sel||today());wgEdit=g?{...g}:{id:'',wk,t:'',pid:'',done:false};
  $('wgT').textContent=g?'Зорилго засах':'7 хоногийн зорилго';$('wgIn').value=wgEdit.t;$('wgDel').hidden=!g;drawWGP();openVeil('veilW');setTimeout(()=>$('wgIn').focus(),250)}
 function drawWGP(){const ps=S.plans.filter(p=>!p.archived);$('wgPlans').innerHTML=ps.length?'<button type="button" data-wgp="" aria-pressed="'+!wgEdit.pid+'">Холбохгүй</button>'+ps.map(p=>'<button type="button" data-wgp="'+esc(p.id)+'" style="--c:'+col(hzOf(p.hz))+'" aria-pressed="'+(wgEdit.pid===p.id)+'"><span class="dot" style="display:inline-block;background:var(--c)"></span> '+esc(p.title)+'</button>').join(''):'<p class="dhint">Төлөвлөгөө үүсгэвэл энд холбож болно.</p>'}
 $('wgPlans').addEventListener('click',e=>{const b=e.target.closest('[data-wgp]');if(b){wgEdit.pid=b.dataset.wgp;drawWGP()}});
@@ -2386,9 +2430,53 @@ async function applyTpl(pid,sd,ed){if(!ppTpl)return;const T=PJTPL[ppTpl][1],s=sd
  (PJ.tasks[pid]=PJ.tasks[pid]||[]).push(...rows.map(r=>({description:'',planned:0,actual:0,steps:[],...r,created_at:new Date().toISOString()})));
  const{error}=await sb.from('project_tasks').insert(rows);if(error)pjFail(error)}
 
+/* ---- access: 14-day trial, then yearly plan (manual payment until QPay) ---- */
+const APP_VERSION='1.0.0-beta';
+const PRICE=((window.APP_CONFIG||{}).PAY&&+window.APP_CONFIG.PAY.amount)||29000;
+let ACC={state:'off'};
+async function accLoad(){if(mode!=='cloud'||!sb){ACC={state:'off'};return}
+ try{const{data,error}=await sb.rpc('my_access');if(error||!data){ACC={state:'off'};return}
+  const td=data.server_today||today(),pu=data.paid_until,te=data.trial_end;
+  ACC=pu&&pu>=td?{state:'paid',until:pu,left:dDiff(td,pu)}:td<=te?{state:'trial',until:te,left:dDiff(td,te)}:{state:'expired',until:pu||te};
+  try{const r=await sb.from('payment_requests').select('id,status,created_at').eq('status','pending');ACC.pending=!r.error&&(r.data||[]).length>0}catch(e){}
+ }catch(e){ACC={state:'off'}}
+ render()}
+function canCreate(){if(ACC.state!=='expired')return true;openPay();return false}
+function accBanner(){const a=ACC;if(a.state==='trial'&&a.left<=3)return'<button type="button" class="accb" data-pay><span><b>Үнэгүй хугацаа '+(a.left?a.left+' хоногийн дараа':'өнөөдөр')+' дуусна</b><small>Жилд '+money(PRICE)+' · бүх боломж</small></span><em>Сунгах</em></button>';
+ if(a.state==='expired')return'<button type="button" class="accb bad" data-pay><span><b>'+(a.pending?'Төлбөр шалгагдаж байна':'Эрхийн хугацаа дууссан')+'</b><small>'+(a.pending?'Баталгаажмагц бүрэн нээгдэнэ':'Мэдээлэл тань хадгалагдсан. Шинээр нэмэхийн тулд сунгана уу.')+'</small></span><em>'+(a.pending?'Харах':'Сунгах')+'</em></button>';return''}
+function accLine(){const a=ACC;return a.state==='paid'?'Жилийн эрх · '+shortDate(a.until)+' хүртэл':a.state==='trial'?'Үнэгүй туршилт · '+a.left+' хоног үлдсэн':a.state==='expired'?'Хугацаа дууссан':''}
+function openPay(){const P=(window.APP_CONFIG||{}).PAY||{},CFGc=window.APP_CONFIG||{},a=ACC,ready=!!(P.account&&P.bank);
+ $('payBody').innerHTML='<div class="pay-hero"><b>Zulo · жилийн эрх</b><div class="pay-p">'+money(PRICE)+'<small> / жил</small></div><p>'+(a.state==='trial'?'Үнэгүй хугацаа '+a.left+' хоног үлдсэн. Одоо төлбөл үлдсэн өдрүүд тань алдагдахгүй.':a.state==='paid'?shortDate(a.until)+' хүртэл идэвхтэй. Сунгавал тэр өдрөөс 1 жил нэмэгдэнэ.':'Хугацаа дууссан ч таны бүх мэдээлэл хадгалагдсан.')+'</p></div>'+
+  '<ul class="pay-f"><li>Ажил, хуваарь, төлөвлөгөө, challenge хязгааргүй</li><li>Санхүү, төсөв, хуримтлал</li><li>Багийн төсөл, гишүүд, сэтгэгдэл</li><li>Өдөр, сар, жилийн дүгнэлт ба шинжилгээ</li><li>Бүх төхөөрөмж дээр синк</li></ul>'+
+  (a.pending?'<div class="pay-wait">Таны төлбөрийн мэдэгдэл хүлээгдэж байна. Ихэвчлэн 24 цагийн дотор идэвхжинэ.</div>':'')+
+  (ready?'<h4>Дансаар шилжүүлэх</h4><div class="pay-acc">'+[['Банк',P.bank],['Данс',P.account],['Хүлээн авагч',P.name||''],['Дүн',money(PRICE)],['Гүйлгээний утга',emailCur]].filter(r=>r[1]).map(([k,v])=>'<div><span>'+k+'</span><b>'+esc(v)+'</b><button type="button" class="pay-cp" data-cp="'+esc(String(v).replace(/[₮,]/g,''))+'">Хуулах</button></div>').join('')+'</div>'+
+   '<p class="dhint">Гүйлгээний утгад имэйлээ заавал бичээрэй. Төлсний дараа доорх товчийг дарна уу.</p>'+
+   '<input class="inp" id="payRef" maxlength="200" placeholder="Гүйлгээний дугаар эсвэл тайлбар (заавал биш)"><button class="big" type="button" id="paySend"'+(a.pending?' disabled':'')+'>'+(a.pending?'Мэдэгдэл илгээсэн':'Төлбөр шилжүүлсэн')+'</button>'
+   :'<div class="pay-wait">Төлбөрийн мэдээлэл удахгүй нэмэгдэнэ. Одоогоор санал хүсэлтээр бидэнтэй холбогдоно уу.</div>')+
+  (CFGc.CONTACT_EMAIL?'<p class="dhint" style="text-align:center;margin-top:14px">Асуулт байвал: '+esc(CFGc.CONTACT_EMAIL)+'</p>':'');
+ openVeil('veilPay')}
+$('payBody').addEventListener('click',async e=>{const c=e.target.closest('[data-cp]');if(c){try{await navigator.clipboard.writeText(c.dataset.cp);toast('Хуулагдлаа')}catch(err){toast(c.dataset.cp)}return}
+ if(e.target.closest('#paySend')){const b=$('paySend');b.disabled=true;const{error}=await sb.from('payment_requests').insert({user_id:uidCur,email:emailCur,amount:PRICE,ref:$('payRef').value.trim().slice(0,200)});
+  if(error){b.disabled=false;toast('Илгээж чадсангүй: '+pjErrMsg(error));return}ACC.pending=true;toast('Баярлалаа! Төлбөр баталгаажмагц эрх тань сунгагдана.');closeAll();render()}});
+/* feedback + error log */
+const ERRS=[];
+addEventListener('error',e=>{ERRS.push(String(e.message||'').slice(0,200)+' @'+(e.lineno||''));if(ERRS.length>10)ERRS.shift()});
+addEventListener('unhandledrejection',e=>{ERRS.push('promise: '+String(e.reason&&e.reason.message||e.reason||'').slice(0,200));if(ERRS.length>10)ERRS.shift()});
+let fbKind='idea';
+function openFb(kind){fbKind=kind||'idea';$('fbIn').value='';drawFb();openVeil('veilFb');setTimeout(()=>$('fbIn').focus(),250)}
+function drawFb(){$('fbKinds').innerHTML=[['idea','Санал'],['bug','Алдаа'],['other','Бусад']].map(([k,v])=>'<button type="button" data-fbk="'+k+'" aria-pressed="'+(fbKind===k)+'">'+v+'</button>').join('')}
+$('fbKinds').addEventListener('click',e=>{const b=e.target.closest('[data-fbk]');if(b){fbKind=b.dataset.fbk;drawFb()}});
+$('fbForm').addEventListener('submit',async e=>{e.preventDefault();const body=$('fbIn').value.trim();if(!body){$('fbIn').focus();return}
+ if(mode!=='cloud'){toast('Санал илгээхийн тулд нэвтэрнэ үү');return}
+ const btn=$('fbSend');btn.disabled=true;
+ const{error}=await sb.from('feedback').insert({user_id:uidCur,email:emailCur,kind:fbKind,body:body.slice(0,4000),meta:{v:APP_VERSION,ua:navigator.userAgent.slice(0,200),w:innerWidth,view:ui.view,errs:ERRS.slice(-5)}});
+ btn.disabled=false;if(error){toast('Илгээж чадсангүй: '+pjErrMsg(error));return}closeAll();toast('Баярлалаа! Таны санал бидэнд хүрлээ.')});
+
 /* global clicks */
 document.addEventListener('click',e=>{
  if(Date.now()-swBlock<400&&e.target.closest('.trow'))return;
+ if(e.target.closest('[data-pay]')){openPay();return}
+ if(e.target.closest('[data-fb]')){openFb();return}
  if(e.target.closest('[data-rev]')){openRev();return}
  if(e.target.closest('[data-review]')){openDay(e.target.closest('[data-review]').dataset.review||today());return}
  const rmp=e.target.closest('[data-rmp]');if(rmp){const pl=S.plans.find(x=>x.id===rmp.dataset.rmp);if(pl)openPlan(pl);return}
@@ -2526,6 +2614,7 @@ function renderFin(){
   :'<div class="empty">Гүйлгээ алга.<br><button class="chip plain" type="button" data-xadd><svg class="i"><use href="#i-plus"/></svg>Гүйлгээ нэмэх</button></div>';
 }
 function openTx(x){
+ if(!x&&!canCreate())return;
  const tm=today().slice(0,7);
  xd=x?{...x}:{id:null,type:'exp',amount:0,cat:'food',date:ui.fm===tm?today():ui.fm+'-01',note:''};
  $('xTitle').textContent=x?'Гүйлгээ засах':'Гүйлгээ нэмэх';$('xDel').hidden=!x;
@@ -2557,6 +2646,7 @@ $('xSheet').addEventListener('submit',e=>{
 });
 $('xDel').onclick=()=>{const x=S.tx.find(t=>t.id===xd.id);closeAll();if(x){const k=S.tx.indexOf(x);S.tx.splice(k,1);toast('Гүйлгээ устгагдлаа',()=>S.tx.splice(Math.min(k,S.tx.length),0,x))}commit()};
 function openJar(j){
+ if(!j&&!canCreate())return;
  jd=j?{...j}:{id:null,name:'',target:0,saved:0,due:'',color:PKEYS[S.jars.length%PKEYS.length]};
  $('jTitle').textContent=j?'Сав засах':'Шинэ хуримтлалын сав';$('jDel').hidden=!j;
  $('jN').value=jd.name;$('jT').value=jd.target||'';$('jS').value=jd.saved||'';$('jD').value=jd.due;drawJar();openVeil('veilJ');if(!j)setTimeout(()=>$('jN').focus(),60);
@@ -2763,7 +2853,7 @@ function startSession(user){
  S=v||freshState();
  if(moved){try{localStorage.setItem(LS,JSON.stringify(S));localStorage.removeItem(lsKey('local'));Object.keys(localStorage).filter(k=>k.startsWith('mn-snap:local:')).forEach(k=>localStorage.removeItem(k))}catch(e){}}
  try{localStorage.setItem('mn-mode','cloud')}catch(e){}
- enter();setStatus('Синк хийж байна…');pull();pjCache();pjLoad();
+ enter();setStatus('Синк хийж байна…');pull();pjCache();pjLoad();accLoad();
 }
 function startLocal(){
  mode='local';uidCur=null;emailCur='';ref=null;LS=lsKey('local');S=loadLocal(LS)||freshState();
@@ -2860,6 +2950,8 @@ function renderMe(){
  $('meName').textContent=cloud?emailCur:'Бүртгэлгүй горим';
  $('meSub').textContent=cloud?'Утас, компьютер бүх төхөөрөмж дээрээ ижил өгөгдөлтэй':'Өгөгдөл зөвхөн энэ төхөөрөмжид хадгалагдаж байна';
  $('meSync').textContent=$('status').textContent;
+ $('meVer').textContent='Хувилбар '+APP_VERSION;
+ $('meAcc').hidden=!(cloud&&ACC.state!=='off');if(!$('meAcc').hidden)$('meAcc').innerHTML='<span class="dc-i">'+(ACC.state==='paid'?'★':ACC.state==='expired'?'!':ACC.left)+'</span><span class="dc-t"><b>'+esc(accLine())+'</b><small>'+(ACC.pending?'Төлбөр шалгагдаж байна':ACC.state==='paid'?'Сунгах бол энд дарна уу':'Жилд '+money(PRICE)+' · бүх боломж')+'</small></span><svg class="i dc-a"><use href="#i-chev"/></svg>';
  $('recList').innerHTML='';$('recFind').textContent='Хуучин хуулбар хайх';
  $('meSyncNow').hidden=!cloud;$('meOut').hidden=!cloud;$('meIn').hidden=cloud||!sb;$('pwBox').hidden=!cloud;
  const n={i:S.items.length,p:S.plans.length,c:S.challenges.length,t:S.tx.length};
@@ -3071,6 +3163,7 @@ function renderPd(){
 
 /* project sheet */
 function openPP(p){
+ if(!p&&!canCreate())return;
  ppd=p?{...p}:{id:null,name:'',description:'',color:PJCOL[PJ.list.length%PJCOL.length],start_date:today(),end_date:addM(today(),1),budget:0,archived:false};
  pjDelArm=false;$('ppTitle').textContent=p?'Төсөл засах':'Шинэ төсөл';$('ppSave').textContent=p?'Хадгалах':'Төсөл үүсгэх';
  $('ppArch').hidden=!p;$('ppArch').textContent=p&&p.archived?'Архиваас гаргах':'Архивлах';$('ppDel').hidden=!(p&&isOwner(p.id));$('ppDel').textContent='Төсөл устгах';
@@ -3096,6 +3189,7 @@ $('ppDel').onclick=async()=>{if(!pjDelArm){pjDelArm=true;$('ppDel').textContent=
 
 /* task sheet */
 function openPT(t,preset={}){
+ if(!t&&!canCreate())return;
  const pid=ui.pid;
  ptd=t?{...t,steps:JSON.parse(JSON.stringify(Array.isArray(t.steps)?t.steps:[]))}:{id:null,project_id:pid,title:'',description:'',status:preset.status||'todo',priority:'med',assignee:null,start_date:null,due_date:null,planned:0,actual:0,steps:[]};
  $('ptTitle').textContent=t?'Ажил засах':'Шинэ ажил';$('ptSave').textContent=t?'Хадгалах':'Ажил нэмэх';$('ptDel').hidden=!t;
