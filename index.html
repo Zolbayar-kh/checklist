@@ -1050,6 +1050,11 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .aso-b:active{transform:scale(.94)}.aso-b:disabled{opacity:.5}
 .aso-b[hidden]{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chal{position:relative}.chal .row1{padding-right:84px;min-height:34px}
+.ch-ic{position:absolute;top:16px;right:16px;display:flex;gap:6px}
+.ch-ic button{width:34px!important;height:34px!important;min-height:0!important;padding:0!important;margin:0!important;flex:none;border-radius:50%!important;border:0;background:var(--g3);color:var(--soft);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.ch-ic button .i{width:16px;height:16px}
+.ch-ic button:hover{color:var(--ink)}.ch-ic button.del:hover,.ch-ic button.del:active{background:var(--highBg);color:var(--high)}
 /* ---- compact plan cards ---- */
 .plc{background:var(--card);border-radius:22px;padding:14px 14px 12px 16px;cursor:pointer;position:relative;overflow:hidden;display:grid;gap:10px;animation:rise .45s ease both;transition:transform .15s,box-shadow .2s}
 .plc::before{content:"";position:absolute;left:0;top:16px;width:4px;height:36px;border-radius:0 4px 4px 0;background:var(--c)}
@@ -2314,11 +2319,12 @@ function chHTML(c){
  let cells='';for(let k=0;k<c.days;k++){const ds=addD(c.start,k);cells+='<button type="button" data-cd="'+ds+'" class="'+(set.has(ds)?'on ':'')+(ds===t?'td':'')+'"'+(ds>t||c.archived?' disabled':'')+' aria-label="'+(k+1)+'-р өдөр" title="'+esc(dotDate(ds))+'">'+(k+1)+'</button>'}
  const todayIn=t>=c.start&&t<=e,doneToday=set.has(t);
  return'<article class="card chal'+(c.archived?' arch':'')+'" data-cid="'+esc(c.id)+'" style="--c:'+(PAL[c.color]||PAL.coral)+'">'+
-  '<div class="row1"><span class="badge cat"><span class="dot"></span>'+c.days+' өдөр</span>'+(c.archived?'<span class="res '+esc(c.result||'manual')+'">'+(RES[c.result]||RES.manual)+'</span>':(t<c.start?'<span class="badge">'+dDiff(t,c.start)+' өдрийн дараа эхэлнэ</span>':'<span class="badge">'+day+'-р өдөр</span>'))+(st&&!c.archived?'<span class="streak"><svg class="i" style="width:16px;height:16px"><use href="#i-flame"/></svg>'+st+' өдөр дараалан</span>':'')+'</div>'+
+  '<div class="row1"><span class="badge cat"><span class="dot"></span>'+c.days+' өдөр</span>'+(c.archived?'<span class="res '+esc(c.result||'manual')+'">'+(RES[c.result]||RES.manual)+'</span>':(t<c.start?'<span class="badge">'+dDiff(t,c.start)+' өдрийн дараа эхэлнэ</span>':'<span class="badge">'+day+'-р өдөр</span>'))+(st&&!c.archived?'<span class="streak"><svg class="i" style="width:16px;height:16px"><use href="#i-flame"/></svg>'+st+' өдөр дараалан</span>':'')+
+  '<span class="ch-ic">'+(c.archived?'':'<button type="button" data-cedit="1" aria-label="Засах" title="Засах"><svg class="i"><use href="#i-edit"/></svg></button>')+'<button type="button" class="del" data-cact="del" aria-label="Устгах" title="Устгах"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></span></div>'+
   '<div class="tt" data-cedit="1" style="cursor:pointer">'+esc(c.title)+'</div>'+
   '<div class="cgrid" style="grid-template-columns:repeat('+cols+',minmax(0,1fr))">'+cells+'</div>'+
   '<div class="row3"><span class="when">'+d+' / '+c.days+' · '+pct+'%</span>'+
-  (c.archived?'<span style="display:flex;gap:6px"><button class="pill-btn" type="button" data-cact="restore">Сэргээх</button><button class="pill-btn red" type="button" data-cact="del">Устгах</button></span>':
+  (c.archived?'<button class="pill-btn" type="button" data-cact="restore">Сэргээх</button>':
    todayIn?'<button class="pill-btn '+(doneToday?'lime':'dark')+'" type="button" data-cact="today">'+(doneToday?'Өнөөдөр хийсэн ✓':'Өнөөдөр хийлээ')+'</button>':'<button class="pill-btn" type="button" data-cedit="1">Засах</button>')+
   '</div></article>';
 }
