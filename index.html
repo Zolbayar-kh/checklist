@@ -775,6 +775,25 @@ body.dragging *{cursor:grabbing!important}
 .m3-d.now{background:color-mix(in srgb,var(--brand2) 16%,transparent);color:var(--brand)}
 .m3-d.soon{background:var(--doingBg);color:var(--doing)}
 .m3-more{display:block;width:100%;border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--brand);padding:9px 0 4px;cursor:pointer}
+#pjList.grid2{gap:10px}
+.pjc2{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:22px;padding:14px 14px 14px 16px;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,box-shadow .2s;animation:rise .45s ease both}
+.pjc2::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--c)}
+.pjc2:active{transform:scale(.985)}
+@media(hover:hover){.pjc2:hover{transform:translateY(-2px);box-shadow:0 12px 26px -16px rgba(80,40,10,.4)}}
+.pj2-ring{position:relative;width:52px;height:52px;flex:none}
+.pj2-ring svg{width:52px;height:52px;transform:rotate(-90deg)}
+.pj2-ring circle{fill:none;stroke-width:5.5}.pj2-ring .bg{stroke:var(--g3)}.pj2-ring .fg{stroke:var(--c);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.pj2-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}.pj2-ring small{font-size:9px}
+.pj2-b{flex:1;min-width:0;display:grid;gap:3px}
+.pj2-t{font-size:16px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pj2-a{font-size:11px;font-weight:600;color:var(--soft);background:var(--g3);border-radius:999px;padding:1px 7px;vertical-align:2px}
+.pj2-m{display:flex;gap:10px;font-size:12.5px;color:var(--soft);white-space:nowrap}.pj2-m span+span::before{content:"·";margin-right:10px}.pj2-m .bad{color:var(--high);font-weight:600}
+.pj2-c{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}.pj2-c:empty{display:none}
+.pj2-c em{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--g3);color:var(--soft)}
+.pj2-c em.bad{background:color-mix(in srgb,var(--high) 13%,transparent);color:var(--high)}.pj2-c em.do{background:var(--doingBg);color:var(--doing)}.pj2-c em.ok{background:var(--lowBg);color:var(--low)}
+.pj2-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:none}
+.pj2-r .pavs .pav{box-shadow:0 0 0 2px var(--card)}
+.pj2-r>.i{width:16px;height:16px;color:var(--soft);transform:rotate(-90deg)}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -3114,13 +3133,15 @@ function pjReset(){try{if(pjChan&&sb.removeChannel)sb.removeChannel(pjChan)}catc
 
 /* list view */
 function pjCard(p){
- const s=pjStats(p.id),mem=pjMembers(p.id);
- return'<article class="card pjc" data-pj="'+esc(p.id)+'" style="--c:'+esc(p.color)+'" tabindex="0"><div class="pjstrip"></div>'+
-  '<div class="row1"><span class="badge cat"><span class="dot"></span>'+mem.length+' гишүүн</span>'+(s.late?'<span class="badge" style="color:var(--high);border-color:var(--highBg)">'+s.late+' хоцорсон</span>':'')+(p.archived?'<span class="res manual">Архив</span>':'')+'</div>'+
-  '<div class="tt">'+esc(p.name)+'</div>'+(p.description?'<div class="ds">'+esc(p.description)+'</div>':'')+
-  '<div class="meters2"><div class="m2"><div class="lb"><span>Ажил '+s.d+' / '+s.n+'</span><b>'+s.pct+'%</b></div><div class="mbar"><i style="width:'+s.pct+'%"></i></div></div>'+
-  (s.base?'<div class="m2'+(s.over?' over':'')+'"><div class="lb"><span>Зарцуулалт '+money(s.ac)+' / '+money(s.base)+'</span><b>'+Math.round(s.ac/s.base*100)+'%</b></div><div class="mbar"><i style="width:'+Math.min(100,s.ac/s.base*100)+'%;background:'+(s.over?'var(--high)':'var(--ink)')+';opacity:.8"></i></div></div>':'')+'</div>'+
-  '<div class="row3"><span class="when"><svg class="i" style="width:16px;height:16px"><use href="#i-cal"/></svg>'+(p.end_date?(s.left>0?s.left+' өдөр үлдсэн':s.left===0?'Өнөөдөр дуусна':'Хугацаа хэтэрсэн'):'Хугацаагүй')+'</span><span class="pavs">'+mem.slice(0,5).map(m=>avHTML(m)).join('')+(mem.length>5?'<span class="pav more">+'+(mem.length-5)+'</span>':'')+'</span></div></article>';
+ const s=pjStats(p.id),mem=pjMembers(p.id),t=pjTasks(p.id),dg=t.filter(x=>x.status==='doing').length,mk=typeof isMk==='function'&&isMk(p.id),C=2*Math.PI*21;
+ const when=p.end_date?(s.left>0?s.left+' өдөр үлдсэн':s.left===0?'Өнөөдөр дуусна':Math.abs(s.left)+' өдөр хэтэрсэн'):'Хугацаагүй';
+ const pace=s.tp==null||!s.n?'':(s.pct-s.tp*100<=-10?'bad':s.pct-s.tp*100>=5?'ok':'mid');
+ return'<article class="pjc2" data-pj="'+esc(p.id)+'" style="--c:'+esc(p.color)+'" tabindex="0" role="button">'+
+  '<div class="pj2-ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" class="bg"/><circle cx="26" cy="26" r="21" class="fg" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-s.pct/100)).toFixed(1)+'"/></svg><b>'+s.pct+'<small>%</small></b></div>'+
+  '<div class="pj2-b"><div class="pj2-t">'+esc(p.name)+(p.archived?' <span class="pj2-a">Архив</span>':'')+'</div>'+
+   '<div class="pj2-m"><span>'+(mk?'Чагт · ':'')+s.d+'/'+s.n+' ажил</span><span class="'+(s.left!=null&&s.left<0?'bad':'')+'">'+when+'</span></div>'+
+   '<div class="pj2-c">'+(s.late?'<em class="bad">'+s.late+' хоцорсон</em>':'')+(dg?'<em class="do">'+dg+' хийгдэж буй</em>':'')+(pace==='bad'?'<em class="bad">Хоцорч байна</em>':pace==='ok'?'<em class="ok">Түрүүлж байна</em>':'')+(s.base?'<em class="'+(s.over?'bad':'')+'">Төсөв '+Math.round(s.ac/s.base*100)+'%</em>':'')+(!s.late&&!dg&&!pace&&!s.base&&s.n&&s.d===s.n?'<em class="ok">Бүгд дууссан</em>':'')+'</div></div>'+
+  '<div class="pj2-r"><span class="pavs">'+mem.slice(0,3).map(m=>avHTML(m,26)).join('')+(mem.length>3?'<span class="pav more" style="--as:26px">+'+(mem.length-3)+'</span>':'')+'</span><svg class="i"><use href="#i-chev"/></svg></div></article>';
 }
 function renderProj(){
  const cloud=mode==='cloud';
@@ -3342,7 +3363,7 @@ document.addEventListener('click',async e=>{
  const mall=e.target.closest('[data-mineall]');if(mall){ui.mineAll=!ui.mineAll;renderProj();return}
  const md=e.target.closest('[data-mdone]');if(md){const r=md.closest('[data-pjt]'),t=pjTasks(r.dataset.pjt).find(x=>x.id===r.dataset.tid);if(t){const rc=md.getBoundingClientRect();ptSet(t,'done');burst(rc.left+rc.width/2,rc.top+rc.height/2);toast('«'+t.title.slice(0,26)+'» дууслаа',()=>ptSet(t,'todo'))}return}
  const mine=e.target.closest('[data-pjt]');if(mine){ui.pid=mine.dataset.pjt;ui.ptab='tasks';go('pd');const t=pjTasks(ui.pid).find(x=>x.id===mine.dataset.tid);if(t)openPT(t);return}
- const pc=e.target.closest('.pjc[data-pj]');if(pc){ui.pid=pc.dataset.pj;ui.ptab=isMk(ui.pid)?'chk':'tasks';ui.pst='all';go('pd');return}
+ const pc=e.target.closest('.pjc[data-pj],.pjc2[data-pj]');if(pc){ui.pid=pc.dataset.pj;ui.ptab=isMk(ui.pid)?'chk':'tasks';ui.pst='all';go('pd');return}
  if(ui.view!=='pd')return;
  if(e.target.closest('[data-pedit]')){openPP(pjOf(ui.pid));return}
  if(e.target.closest('[data-ptadd]')){openPT(null);return}
