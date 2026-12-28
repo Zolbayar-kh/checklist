@@ -52,14 +52,14 @@ create policy fb_select on public.feedback for select to authenticated using (us
 revoke all on public.feedback from anon, authenticated;
 grant select, insert on public.feedback to authenticated;
 
--- 4) Миний эрх. Туршилт = бүртгүүлсэн өдөр (нээлтээс өмнө бүртгүүлсэн бол нээлтийн өдөр) + 14 хоног.
+-- 4) Миний эрх. Туршилт = бүртгүүлсэн өдрөөс хойш 14 хоног.
 create or replace function public.my_access()
 returns json language sql stable security definer set search_path = public, auth as $$
   select json_build_object(
-    'trial_end',  (greatest(u.created_at, timestamptz '2026-12-31 00:00:00+08') + interval '14 days')::date,
+    'trial_end',  ((u.created_at at time zone 'Asia/Ulaanbaatar')::date + 14),
     'paid_until', s.paid_until,
     'server_today', (now() at time zone 'Asia/Ulaanbaatar')::date,
-    'active', (now() at time zone 'Asia/Ulaanbaatar')::date <= (greatest(u.created_at, timestamptz '2026-12-31 00:00:00+08') + interval '14 days')::date
+    'active', (now() at time zone 'Asia/Ulaanbaatar')::date <= ((u.created_at at time zone 'Asia/Ulaanbaatar')::date + 14)
               or coalesce(s.paid_until >= (now() at time zone 'Asia/Ulaanbaatar')::date, false)
   )
   from auth.users u left join public.subscriptions s on s.user_id = u.id
@@ -72,14 +72,13 @@ grant execute on function public.my_access() to authenticated;
 --    Жишээ:  select public.grant_access('user@example.com', 12);   -- 12 сар сунгана
 create or replace function public.grant_access(p_email text, p_months int default 12)
 returns date language plpgsql security definer set search_path = public, auth as $$
-declare v_uid uuid; v_until date; v_base date; v_trial date; v_today date := (now() at time zone 'Asia/Ulaanbaatar')::date;
+declare v_uid uuid; v_until date; v_base date; v_today date := (now() at time zone 'Asia/Ulaanbaatar')::date;
 begin
-  select id, (greatest(created_at, timestamptz '2026-12-31 00:00:00+08') + interval '14 days')::date
-    into v_uid, v_trial from auth.users where lower(email) = lower(trim(p_email));
+  select id into v_uid from auth.users where lower(email) = lower(trim(p_email));
   if v_uid is null then raise exception 'Ийм имэйлтэй хэрэглэгч олдсонгүй: %', p_email; end if;
-  -- үлдсэн үнэгүй өдрүүд болон өмнө төлсөн хугацаа алдагдахгүй: хамгийн сүүлийн огнооноос сунгана
-  select greatest(v_today, v_trial, coalesce(paid_until, v_today)) into v_base from public.subscriptions where user_id = v_uid;
-  v_base := coalesce(v_base, greatest(v_today, v_trial));
+  -- эрх төлбөр баталгаажсан өдрөөс эхэлнэ; хугацаа нь дуусаагүй байхад сунгавал үлдсэн хугацаа дээр нэмэгдэнэ
+  select greatest(v_today, coalesce(paid_until, v_today)) into v_base from public.subscriptions where user_id = v_uid;
+  v_base := coalesce(v_base, v_today);
   insert into public.subscriptions (user_id, paid_until, updated_at)
   values (v_uid, v_base + make_interval(months => p_months), now())
   on conflict (user_id) do update set paid_until = excluded.paid_until, updated_at = now()
