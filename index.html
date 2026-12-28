@@ -1017,6 +1017,9 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 @keyframes a2Thumb{from{left:0;opacity:0}}
 @keyframes a2Pulse{0%,100%{box-shadow:0 0 0 3px #0b0b0d,0 0 10px 1px color-mix(in srgb,var(--c) 50%,transparent)}50%{box-shadow:0 0 0 3px #0b0b0d,0 0 22px 6px color-mix(in srgb,var(--c) 85%,transparent)}}
 @media(prefers-reduced-motion:reduce){.a2-bar i,.a2-bar em{animation:none!important}}
+.madm{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 4px;border-radius:22px;background:#161412;color:#fff;text-decoration:none}
+.madm .mr-i{background:rgba(255,255,255,.12);color:#FF8A1F}.madm .mr-t small{color:rgba(255,255,255,.6)}.madm .mr-c{color:rgba(255,255,255,.5)}
+.madm[hidden]{display:none}
 /* ---- compact plan cards ---- */
 .plc{background:var(--card);border-radius:22px;padding:14px 14px 12px 16px;cursor:pointer;position:relative;overflow:hidden;display:grid;gap:10px;animation:rise .45s ease both;transition:transform .15s,box-shadow .2s}
 .plc::before{content:"";position:absolute;left:0;top:16px;width:4px;height:36px;border-radius:0 4px 4px 0;background:var(--c)}
@@ -1567,6 +1570,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
    <div class="mh-st" id="meCounts"></div>
   </div>
   <button type="button" class="dayc accme" id="meAcc" data-pay hidden></button>
+  <a class="madm" id="meAdmin" href="admin.html" hidden><span class="mr-i"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="mr-t"><b>Админ самбар</b><small>Хэрэглэгч, төлбөр, санал хүсэлт</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></a>
   <h4 class="mgh">Миний ахиц</h4>
   <div class="mlist">
    <button class="mr" type="button" data-go="stats"><span class="mr-i t-or"><svg class="i"><use href="#i-chart"/></svg></span><span class="mr-t"><b>Тойм ба шагнал</b><small id="meStatsSub">Ахиц, цуврал, медалиуд</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
@@ -2980,6 +2984,7 @@ function openPay(){const P=(window.APP_CONFIG||{}).PAY||{},CFGc=window.APP_CONFI
 $('payBody').addEventListener('click',async e=>{const q=e.target.closest('[data-qp]');if(q){q.dataset.qp==='create'?qpCreate():qpCheck(true);return}const c=e.target.closest('[data-cp]');if(c){try{await navigator.clipboard.writeText(c.dataset.cp);toast('Хуулагдлаа')}catch(err){toast(c.dataset.cp)}return}
  if(e.target.closest('#paySend')){const b=$('paySend');b.disabled=true;const{error}=await sb.from('payment_requests').insert({user_id:uidCur,email:emailCur,amount:PRICE,ref:$('payRef').value.trim().slice(0,200)});
   if(error){b.disabled=false;toast('Илгээж чадсангүй: '+pjErrMsg(error));return}ACC.pending=true;toast('Баярлалаа! Төлбөр баталгаажмагц эрх тань сунгагдана.');closeAll();render()}});
+var ISADM=false;
 /* ---- QPay (Supabase function "qpay") ---- */
 let QP={inv:null,timer:0,until:0};
 const QP_FN=()=>(window.APP_CONFIG||{}).SUPABASE_URL.replace(/\/$/,'')+'/functions/v1/qpay';
@@ -3531,7 +3536,7 @@ function startSession(user){
  S=v||freshState();trkReset();
  if(moved){try{localStorage.setItem(LS,JSON.stringify(S));localStorage.removeItem(lsKey('local'));Object.keys(localStorage).filter(k=>k.startsWith('mn-snap:local:')).forEach(k=>localStorage.removeItem(k))}catch(e){}}
  try{localStorage.setItem('mn-mode','cloud')}catch(e){}
- enter();setStatus('Синк хийж байна…');pull();pjCache();pjLoad();accLoad();setTimeout(pushRefresh,1500);
+ enter();setStatus('Синк хийж байна…');pull();pjCache();pjLoad();accLoad();ISADM=false;sb.rpc('is_admin').then(r=>{ISADM=r&&r.data===true;if(ui.view==='me')renderMe()},()=>{});setTimeout(pushRefresh,1500);
 }
 function startLocal(){
  mode='local';uidCur=null;emailCur='';ref=null;LS=lsKey('local');S=loadLocal(LS)||freshState();trkReset();
@@ -3667,7 +3672,7 @@ function renderMe(){
  $('meSyncNow').hidden=!cloud;$('meOut').hidden=!cloud;$('meIn').hidden=cloud||!sb;$('pwBox').hidden=!cloud;
  const n={i:S.items.length,p:S.plans.length,c:S.challenges.length,t:S.tx.length};
  const rn=realCount(S);$('meCounts').innerHTML=[[rn.i,'ажил'],[rn.p,'төлөвлөгөө'],[rn.c,'challenge'],[rn.t,'гүйлгээ']].map(([v,l])=>'<div><b>'+v+'</b><small>'+l+'</small></div>').join('');
- $('impBox').hidden=!pendingImport;pushDraw();
+ $('impBox').hidden=!pendingImport;pushDraw();$('meAdmin').hidden=!(cloud&&ISADM);
  const st=isStandalone();$('instBox').hidden=st;
  $('instBtn').hidden=!deferredPrompt;$('instIos').hidden=!(isIos()&&!deferredPrompt);$('instOther').hidden=!!deferredPrompt||isIos();
 }

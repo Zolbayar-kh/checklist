@@ -75,18 +75,18 @@ header{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wra
 .srch input{border:0;background:none;outline:none;padding:10px 0;flex:1}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;color:var(--soft);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.tbl{border:1px solid var(--line);border-radius:18px;overflow:auto}
+.tbl{border:1px solid var(--line);border-radius:18px;overflow-x:auto;scrollbar-width:none}.tbl::-webkit-scrollbar{display:none}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-size:12px;color:var(--soft);font-weight:500;padding:11px 14px;background:var(--tile);white-space:nowrap}
-td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+th{text-align:left;font-size:12px;color:var(--soft);font-weight:500;padding:11px 12px;background:var(--tile)}
+td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:middle}
 tr:hover td{background:light-dark(#FAFAFA,#26211e)}
 .st{display:inline-flex;align-items:center;font-size:12.5px}
 .st::before{content:"";width:7px;height:7px;border-radius:50%;margin-right:7px;background:var(--soft)}
 .st.paid::before,.st.approved::before{background:var(--ok)}.st.trial::before,.st.pending::before{background:var(--warn)}.st.expired::before,.st.rejected::before,.st.cancelled::before{background:var(--bad)}
 .tg{display:inline-block;font-size:11.5px;font-weight:600;border-radius:8px;padding:2px 8px;background:var(--tile)}
 .tg.qpay{background:light-dark(#E8F0FE,#172438);color:#1E5FD8}.tg.bug{background:light-dark(#FDE8E8,#3a1717);color:var(--bad)}.tg.idea{background:light-dark(#EFE7FD,#261c3c);color:var(--lav)}
-.em{font-weight:500}
-.act{display:flex;gap:5px}
+.em{font-weight:500;word-break:break-all}
+.act{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
 .btn{border:0;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;background:var(--tile);white-space:nowrap}
 .btn.pri{background:var(--ink);color:var(--card)}.btn.ok{background:var(--ok);color:#fff}.btn.no{color:var(--bad)}.btn:disabled{opacity:.5}
 .fb{display:grid;gap:10px}.fbi{border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:6px}.fbi.done{opacity:.5}
@@ -165,8 +165,8 @@ function dOver(){const s=D.st,sg=D.sg.slice(-14),mx=Math.max(1,...sg.map(x=>+x.s
 
 function dUsers(){
  $('tb').innerHTML='<div class="card"><div class="tools"><h2>Хэрэглэгчид <span class="muted">'+D.us.length+'</span></h2><label class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="uq" placeholder="Имэйлээр хайх…" value="'+esc(q)+'"></label>'+[['','Бүгд'],['trial','Туршилт'],['paid','Төлсөн'],['expired','Дууссан']].map(([k,l])=>'<button class="chip" data-fst="'+k+'" aria-pressed="'+(fst===k)+'">'+l+'</button>').join('')+'</div>'+
-  (D.us.length?'<div class="tbl"><table><thead><tr><th>Имэйл</th><th>Бүртгүүлсэн</th><th>Сүүлд синк</th><th>Төлөв</th><th>Дуусах</th><th>Ажил / Төлөвлөгөө / Гүйлгээ</th><th>Төсөл</th><th>Push</th><th>Төлсөн</th><th></th></tr></thead><tbody>'+
-  D.us.map(u=>'<tr><td class="em">'+esc(u.email)+'</td><td>'+d8(u.created_at)+'</td><td><span class="muted">'+ago(u.last_sync)+'</span></td><td>'+pill(u.state)+'</td><td>'+d8(u.state==='paid'?u.paid_until:u.trial_end)+'</td><td>'+u.items+' / '+u.plans+' / '+u.tx+'</td><td>'+u.projects+'</td><td>'+u.devices+'</td><td>'+(+u.paid_total?money(u.paid_total):'—')+'</td>'+
+  (D.us.length?'<div class="tbl"><table><thead><tr><th>Хэрэглэгч</th><th>Төлөв</th><th>Дуусах</th><th>Ажил · Төлөвлөгөө · Гүйлгээ</th><th>Төсөл · Push</th><th>Төлсөн</th><th></th></tr></thead><tbody>'+
+  D.us.map(u=>'<tr><td><div class="em">'+esc(u.email)+'</div><span class="muted">'+d8(u.created_at)+' · синк '+ago(u.last_sync)+'</span></td><td><span class="st '+esc(u.state)+'">'+esc(ST[u.state]||u.state)+'</span></td><td>'+d8(u.state==='paid'?u.paid_until:u.trial_end)+'</td><td>'+u.items+' · '+u.plans+' · '+u.tx+'</td><td>'+u.projects+' · '+u.devices+'</td><td>'+(+u.paid_total?money(u.paid_total):'—')+'</td>'+
    '<td><div class="act"><button class="btn pri" data-grant="'+u.id+'" data-m="12">+1 жил</button><button class="btn" data-grant="'+u.id+'" data-m="1">+1 сар</button>'+(u.paid_until?'<button class="btn no" data-grant="'+u.id+'" data-m="-1">−1 сар</button>':'')+'</div></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Хэрэглэгч олдсонгүй</div>')+'</div>';
  let t;$('uq').oninput=e=>{clearTimeout(t);t=setTimeout(async()=>{q=e.target.value.trim();D.us=await rpc('admin_users',{p_q:q,p_state:fst,p_limit:300,p_offset:0});dUsers();const i=$('uq');i.focus();i.setSelectionRange(i.value.length,i.value.length)},300)}}
 
