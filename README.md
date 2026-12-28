@@ -194,3 +194,21 @@ SQL Editor дээр `supabase-rewards.sql`-ийг ажиллуулна. Адми
 - **🎁 Шагнал**: тухайн хэрэглэгчид зурвас болон +1…12 сарын эрх илгээнэ.
 - **Олон нийтэд зурвас**: бүх / туршилтын / төлсөн / дууссан хэрэглэгчид зурвас (сонголтоор +1 эсвэл +3 сарын бэлэг).
 Хэрэглэгч апп-аа нээхэд баярын цонх гарч, мэдэгдлийн жагсаалтад орно; push асаалттай бол утсанд ч ирнэ.
+
+## Google / Apple-ээр нэвтрэх
+
+**Google**
+1. https://console.cloud.google.com → APIs & Services → **OAuth consent screen** (External, нэр: Zulo, имэйл).
+2. **Credentials → Create credentials → OAuth client ID → Web application**
+   - Authorized JavaScript origins: `https://zolbayar-kh.github.io`
+   - Authorized redirect URIs: `https://ywiwvssodziuxmpssdnt.supabase.co/auth/v1/callback`
+3. Supabase → **Authentication → Sign In / Providers → Google** → Enable, Client ID ба Client Secret-ийг оруулж Save.
+
+**Apple** (Apple Developer Program шаардлагатай)
+1. developer.apple.com → Identifiers → **Services ID** үүсгэж "Sign in with Apple" идэвхжүүлнэ.
+   Domain: `ywiwvssodziuxmpssdnt.supabase.co`, Return URL: `https://ywiwvssodziuxmpssdnt.supabase.co/auth/v1/callback`.
+2. Keys → "Sign in with Apple" түлхүүр (.p8) үүсгэнэ.
+3. Supabase → Providers → **Apple** → Services ID, Team ID, Key ID, .p8-аас secret үүсгэж оруулна (6 сар тутам шинэчилнэ).
+
+**Аль алинд нь:** Supabase → Authentication → **URL Configuration**: Site URL `https://zolbayar-kh.github.io/checklist/`,
+Redirect URLs-д `https://zolbayar-kh.github.io/checklist/**` нэмнэ. Идэвхжүүлээгүй үйлчилгээг `config.js`-ийн `OAUTH` жагсаалтаас хасвал товч нь нуугдана.
