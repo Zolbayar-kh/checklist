@@ -999,21 +999,23 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .qp-done b{font-size:18px}.qp-done span{color:var(--soft);font-size:14px}
 .pay-alt{margin-top:10px}.pay-alt summary{cursor:pointer;list-style:none;text-align:center;color:var(--soft);font-weight:600;font-size:14px;padding:10px}.pay-alt[open] summary{margin-bottom:6px}
 /* ---- plan time left: island-style bar ---- */
-.acc2{display:grid;gap:12px;width:100%;border:0;margin:0 0 12px;padding:16px 18px 18px;border-radius:30px;background:#0b0b0d;color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 18px 36px -20px rgba(0,0,0,.6);transition:transform .15s}
+.acc2{display:grid;gap:12px;width:100%;border:0;margin:0 0 12px;padding:14px 18px 15px;border-radius:24px;background:#0b0b0d;color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 14px 30px -20px rgba(0,0,0,.6);transition:transform .15s}
 .acc2:active{transform:scale(.985)}
 .a2-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
-.a2-l{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c)}.a2-l svg{width:16px;height:16px}
-.a2-r{color:rgba(255,255,255,.6);font-weight:600}
-.a2-row{display:flex;align-items:center;gap:14px}
-.a2-row>b{flex:none;color:var(--c);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
-.a2-bar{position:relative;flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,.14)}
-.a2-bar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:999px;background:var(--c);box-shadow:0 0 14px var(--c);animation:a2Grow 1s cubic-bezier(.2,.8,.2,1) both}
-.a2-bar em{position:absolute;top:50%;left:var(--p);transform:translate(calc(var(--p) * -1),-50%);display:inline-flex;align-items:center;gap:2px;font-style:normal;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;color:#fff;background:var(--c);border-radius:999px;padding:4px 9px 4px 6px;box-shadow:0 0 0 3px #0b0b0d,0 0 22px 4px color-mix(in srgb,var(--c) 70%,transparent);animation:a2Thumb 1s cubic-bezier(.2,.8,.2,1) both}
-.a2-bar em svg{width:13px;height:13px}
+.a2-l{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--c)}.a2-l svg{width:14px;height:14px}
+.a2-r{color:rgba(255,255,255,.55);font-weight:500;font-size:12.5px}
+.a2-row{display:flex;align-items:center;gap:16px}
+.a2-row>b{flex:none;display:inline-flex;align-items:baseline;gap:4px;color:#fff;font-size:20px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.a2-row>b small{font-size:12.5px;font-weight:500;color:rgba(255,255,255,.55);letter-spacing:0}
+.a2-bar{position:relative;flex:1;height:4px;border-radius:999px;background:rgba(255,255,255,.14)}
+.a2-bar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:999px;background:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent);animation:a2Grow 1s cubic-bezier(.2,.8,.2,1) both}
+.a2-bar em{position:absolute;top:50%;left:var(--p);width:22px;height:22px;margin-left:-11px;transform:translateY(-50%);display:grid;place-items:center;font-style:normal;color:#0b0b0d;background:var(--c);border-radius:50%;box-shadow:0 0 0 3px #0b0b0d,0 0 16px 2px color-mix(in srgb,var(--c) 60%,transparent);animation:a2Thumb 1s cubic-bezier(.2,.8,.2,1) both}
+.a2-bar em svg{width:12px;height:12px}
 .acc2.low .a2-bar em{animation:a2Thumb 1s cubic-bezier(.2,.8,.2,1) both,a2Pulse 1.6s 1s ease-in-out infinite}
+.acc2.low .a2-row>b{color:var(--c)}
 @keyframes a2Grow{from{width:0}}
 @keyframes a2Thumb{from{left:0;opacity:0}}
-@keyframes a2Pulse{0%,100%{box-shadow:0 0 0 3px #0b0b0d,0 0 16px 2px color-mix(in srgb,var(--c) 60%,transparent)}50%{box-shadow:0 0 0 3px #0b0b0d,0 0 30px 8px color-mix(in srgb,var(--c) 85%,transparent)}}
+@keyframes a2Pulse{0%,100%{box-shadow:0 0 0 3px #0b0b0d,0 0 10px 1px color-mix(in srgb,var(--c) 50%,transparent)}50%{box-shadow:0 0 0 3px #0b0b0d,0 0 22px 6px color-mix(in srgb,var(--c) 85%,transparent)}}
 @media(prefers-reduced-motion:reduce){.a2-bar i,.a2-bar em{animation:none!important}}
 /* ---- compact plan cards ---- */
 .plc{background:var(--card);border-radius:22px;padding:14px 14px 12px 16px;cursor:pointer;position:relative;overflow:hidden;display:grid;gap:10px;animation:rise .45s ease both;transition:transform .15s,box-shadow .2s}
@@ -3655,12 +3657,12 @@ function renderMe(){
  $('meSub').textContent=cloud?'Бүх төхөөрөмж дээр синк хийгдэнэ':'Өгөгдөл зөвхөн энэ төхөөрөмжид хадгалагдаж байна';
  $('meSync').textContent=$('status').textContent;
  $('meVer').textContent='Хувилбар '+APP_VERSION;
- $('meAcc').hidden=!(cloud&&ACC.state!=='off');if(!$('meAcc').hidden){const a=ACC,tot=a.state==='paid'?365:14,left=Math.max(0,a.left||0),pct=a.state==='expired'?0:Math.max(4,Math.min(100,left/tot*100)),
+ $('meAcc').hidden=!(cloud&&ACC.state!=='off');if(!$('meAcc').hidden){const a=ACC,tot=a.state==='paid'?365:14,left=Math.max(0,a.left||0),pct=a.state==='expired'?0:Math.max(3,Math.min(97,left/tot*100)),
   low=a.state==='expired'||left<=3,col=low?'#FF453A':a.state==='paid'?'#30D158':'#FF9F0A',lbl=a.state==='paid'?'Жилийн эрх':a.state==='trial'?'Үнэгүй туршилт':'Эрх дууссан',
   bolt='<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>';
   $('meAcc').className='acc2'+(low?' low':'');$('meAcc').style.setProperty('--c',col);$('meAcc').style.setProperty('--p',pct+'%');
   $('meAcc').innerHTML='<span class="a2-top"><span class="a2-l">'+bolt+lbl+'</span><span class="a2-r">'+(a.state==='expired'?'Сунгах':a.pending?'Шалгагдаж байна':a.state==='paid'?esc(shortDate(a.until))+' хүртэл':'Жилд '+money(PRICE))+' ›</span></span>'+
-   '<span class="a2-row"><span class="a2-bar"><i></i><em>'+bolt+left+'</em></span><b>'+(a.state==='expired'?'0 хоног':'~'+left+' хоног')+'</b></span>'}
+   '<span class="a2-row"><span class="a2-bar"><i></i><em>'+bolt+'</em></span><b>'+left+'<small>хоног</small></b></span>'}
  $('recList').innerHTML='';$('recFind').textContent='Хуучин хуулбар хайх';
  $('meSyncNow').hidden=!cloud;$('meOut').hidden=!cloud;$('meIn').hidden=cloud||!sb;$('pwBox').hidden=!cloud;
  const n={i:S.items.length,p:S.plans.length,c:S.challenges.length,t:S.tx.length};
