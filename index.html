@@ -750,6 +750,31 @@ body.dragging *{cursor:grabbing!important}
 @media(prefers-color-scheme:dark){#splash{background:linear-gradient(160deg,#2a1a12,#1f1611 45%,#15100c)}}
 .authcard .mz.logo{margin-bottom:14px;cursor:pointer}
 .nav-brand .mz{cursor:pointer}
+.mine3{background:var(--card);border-radius:22px;padding:12px 12px 8px;margin:6px 0 16px}
+.m3-h{display:flex;align-items:center;gap:8px;padding:0 4px 8px}.m3-h b{font-size:15px;font-weight:600}.m3-h span{font-size:12px;font-weight:600;background:var(--g3);border-radius:999px;padding:1px 8px}
+.m3-f{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 2px 8px}.m3-f::-webkit-scrollbar{display:none}
+.m3-f button{flex:none;border:0;border-radius:999px;background:var(--g3);color:var(--soft);font:inherit;font-size:12.5px;font-weight:600;padding:6px 11px;cursor:pointer}
+.m3-f button em{font-style:normal;opacity:.7;margin-left:2px}
+.m3-f button.bad{color:var(--high)}
+.m3-f button[aria-pressed=true]{background:var(--dark);color:var(--onDark)}
+.m3-r{display:flex;align-items:center;gap:10px;padding:8px 4px;border-radius:12px;cursor:pointer;position:relative}
+.m3-r+.m3-r{border-top:1px solid var(--line)}
+@media(hover:hover){.m3-r:hover{background:var(--g3)}}
+.m3-k{border:0;background:none;padding:0;width:26px;height:26px;flex:none;display:grid;place-items:center;cursor:pointer}
+.m3-k span{width:22px;height:22px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center}
+.m3-k svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+.m3-k:active span{transform:scale(.85)}
+.m3-r.doing .m3-k span{border-color:transparent;background:conic-gradient(from 0deg,#9b6cf0,#e98bd0,#ffb38a,#ffe08a,#8fd3ff,#9b6cf0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));animation:ringSpin 2.4s linear infinite}
+.m3-b{flex:1;min-width:0;display:grid;gap:1px}
+.m3-b b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m3-b small{font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px}
+.m3-b small i{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.m3-do{color:var(--doing);font-weight:600}
+.m3-d{flex:none;font-style:normal;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--g3);color:var(--soft);white-space:nowrap}
+.m3-d.bad{background:color-mix(in srgb,var(--high) 13%,transparent);color:var(--high)}
+.m3-d.now{background:color-mix(in srgb,var(--brand2) 16%,transparent);color:var(--brand)}
+.m3-d.soon{background:var(--doingBg);color:var(--doing)}
+.m3-more{display:block;width:100%;border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--brand);padding:9px 0 4px;cursor:pointer}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -3101,18 +3126,21 @@ function renderProj(){
  $('pjAdd').hidden=!cloud||PJ.err==='setup';
  if(!cloud||PJ.err==='setup'||!PJ.loaded){$('pjMine').innerHTML='';$('pjChips').innerHTML='';$('pjList').innerHTML='';return}
  const mine=PJ.list.filter(p=>!p.archived).flatMap(p=>pjTasks(p.id).filter(t=>t.assignee===uidCur&&t.status!=='done').map(t=>({t,p}))).sort((a,b)=>(a.t.due_date||'9999').localeCompare(b.t.due_date||'9999'));
- const td=today(),wk=addD(td,7),nLate=mine.filter(m=>m.t.due_date&&m.t.due_date<td).length,nWk=mine.filter(m=>m.t.due_date&&m.t.due_date>=td&&m.t.due_date<=wk).length;
+ const td=today(),wk=addD(td,7);
  mine.sort((a,b)=>(a.t.due_date||'9999').localeCompare(b.t.due_date||'9999'));
- const lim=ui.mineAll?mine.length:3;
- $('pjMine').innerHTML=mine.length?'<div class="tgroup mineg"><div class="tgh"><svg class="i"><use href="#i-team"/></svg><b>Надад оноогдсон</b><span>'+mine.length+'</span></div>'+
-  ((nLate||nWk)?'<div class="mine-sum">'+(nLate?'<em class="bad">'+nLate+' хоцорсон</em>':'')+(nWk?'<em>'+nWk+' нь 7 хоногт</em>':'')+'</div>':'')+
-  mine.slice(0,lim).map(({t,p})=>{const late=t.due_date&&t.due_date<td,dl=t.due_date?dDiff(td,t.due_date):null;
-   const when=dl==null?'Хугацаагүй':late?Math.abs(dl)+' өдөр хоцорсон':dl===0?'Өнөөдөр':dl===1?'Маргааш':shortDate(t.due_date);
-   return'<article class="task trow mrow2'+(t.status==='doing'?' doing':'')+(late?' late':'')+'" data-pjt="'+esc(p.id)+'" data-tid="'+esc(t.id)+'" style="--c:'+esc(p.color)+'" tabindex="0">'+
-    '<button class="chk" type="button" data-mdone="1" aria-label="Дууссан гэж тэмдэглэх"><span>'+okSvg+'</span></button>'+
-    '<div class="tw-rb"><div class="tw-rt">'+esc(t.title)+'</div><div class="tw-rm"><span class="tw-rc"><span class="dot"></span>'+esc(p.name)+'</span><b class="'+(late?'late':'')+'">'+esc(when)+'</b>'+(t.status==='doing'?'<span class="tw-rdo">Хийгдэж буй</span>':'')+'</div></div>'+
-    '<svg class="i mchev"><use href="#i-chev"/></svg></article>'}).join('')+
-  (mine.length>3?'<button type="button" class="mine-more" data-mineall>'+(ui.mineAll?'Хураах':'Бүгдийг харах ('+mine.length+')')+'<svg class="i" style="transform:rotate('+(ui.mineAll?180:0)+'deg)"><use href="#i-chev"/></svg></button>':'')+'</div>':'';
+ const F={late:m=>m.t.due_date&&m.t.due_date<td,today:m=>m.t.due_date===td,week:m=>m.t.due_date&&m.t.due_date>td&&m.t.due_date<=wk,all:()=>true};
+ const cnt=k=>mine.filter(F[k]).length;
+ if(mine.length&&(!ui.mineFU||!cnt(ui.mineF)))ui.mineF=['late','today','week'].find(k=>cnt(k))||'all';ui.mineF=ui.mineF||'all';
+ const list=mine.filter(F[ui.mineF]),lim=ui.mineAll?list.length:4;
+ const due=d=>{if(!d)return['','—'];const n=dDiff(td,d);return n<0?['bad','−'+Math.abs(n)+' өдөр']:n===0?['now','Өнөөдөр']:n===1?['soon','Маргааш']:['',shortDate(d)]};
+ $('pjMine').innerHTML=mine.length?'<div class="mine3"><div class="m3-h"><b>Надад оноогдсон</b><span>'+mine.length+'</span></div>'+
+  '<div class="m3-f">'+[['late','Хоцорсон'],['today','Өнөөдөр'],['week','7 хоногт'],['all','Бүгд']].map(([k,v])=>{const c=cnt(k);return(c||k==='all')?'<button type="button" data-minef="'+k+'" class="'+(k==='late'?'bad':'')+'" aria-pressed="'+(ui.mineF===k)+'">'+v+' <em>'+c+'</em></button>':''}).join('')+'</div>'+
+  list.slice(0,lim).map(({t,p})=>{const[dc,dt]=due(t.due_date);
+   return'<div class="m3-r'+(t.status==='doing'?' doing':'')+'" data-pjt="'+esc(p.id)+'" data-tid="'+esc(t.id)+'" role="button" tabindex="0" style="--c:'+esc(p.color)+'">'+
+    '<button class="m3-k" type="button" data-mdone="1" aria-label="Дууссан гэж тэмдэглэх"><span>'+okSvg+'</span></button>'+
+    '<div class="m3-b"><b>'+esc(t.title)+'</b><small><i></i>'+esc(p.name)+(t.status==='doing'?' · <span class="m3-do">Хийгдэж буй</span>':'')+'</small></div>'+
+    '<em class="m3-d '+dc+'">'+esc(dt)+'</em></div>'}).join('')+
+  (list.length>4?'<button type="button" class="m3-more" data-mineall>'+(ui.mineAll?'Хураах':'Дахиад '+(list.length-4)+' ажил')+'</button>':'')+'</div>':'';
  const act=PJ.list.filter(p=>!p.archived),arc=PJ.list.filter(p=>p.archived);
  $('pjChips').innerHTML=[['active','Идэвхтэй ('+act.length+')'],['arch','Архив ('+arc.length+')']].map(([k,v])=>'<button type="button" class="chip plain" data-pf="'+k+'" aria-pressed="'+(ui.pf===k)+'">'+v+'</button>').join('');
  const l=(ui.pf==='arch'?arc:act).slice().sort((a,b)=>(a.end_date||'9999').localeCompare(b.end_date||'9999'));
@@ -3302,6 +3330,7 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('#pjLogin')){aTab='in';showAuth();return}
  if(e.target.closest('[data-pjadd]')){openPP(null);return}
  const pf=e.target.closest('[data-pf]');if(pf){ui.pf=pf.dataset.pf;renderProj();return}
+ const mf=e.target.closest('[data-minef]');if(mf){ui.mineF=mf.dataset.minef;ui.mineFU=true;ui.mineAll=false;renderProj();return}
  const mall=e.target.closest('[data-mineall]');if(mall){ui.mineAll=!ui.mineAll;renderProj();return}
  const md=e.target.closest('[data-mdone]');if(md){const r=md.closest('[data-pjt]'),t=pjTasks(r.dataset.pjt).find(x=>x.id===r.dataset.tid);if(t){const rc=md.getBoundingClientRect();ptSet(t,'done');burst(rc.left+rc.width/2,rc.top+rc.height/2);toast('«'+t.title.slice(0,26)+'» дууслаа',()=>ptSet(t,'todo'))}return}
  const mine=e.target.closest('[data-pjt]');if(mine){ui.pid=mine.dataset.pjt;ui.ptab='tasks';go('pd');const t=pjTasks(ui.pid).find(x=>x.id===mine.dataset.tid);if(t)openPT(t);return}
