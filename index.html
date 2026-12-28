@@ -856,6 +856,47 @@ body.dragging *{cursor:grabbing!important}
 .vdbusy small{color:var(--soft);font-size:12.5px}
 .vd-spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--g3);border-top-color:var(--brand);animation:ringSpin .8s linear infinite}
 .rv-vd{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* ---- compact centered sign-in with expressive mascot ---- */
+.ac2{width:min(360px,100%);text-align:center;position:relative}
+.ac2 .mz.logo{width:104px;height:104px;margin:0 auto 10px;display:block}
+.ac2 h1.zw{font-size:38px;margin:0 0 6px}
+.ac2 .lead{font-size:14.5px;line-height:1.45;margin:0 auto 20px;max-width:290px}
+.ac2 .seg2{margin-bottom:4px}.ac2 .seg2 button{min-height:40px;font-size:14.5px}
+.ac2 .inp{min-height:50px;font-size:16px}
+.ac2 .big{min-height:52px;margin-top:2px}
+.ac2 .alink{justify-self:center;font-size:14px}
+.ac2 .aor{margin:4px 0}
+.ac2 .ghostbtn{min-height:48px;font-size:15px}
+.ac2 .amsg{text-align:center}
+.ac2 .alegal{font-size:12px;line-height:1.5;order:9;margin:6px 0 0}
+.ac2 #aForm>p.amsg:last-child{font-size:12px;margin:0}
+.mz-bub{position:absolute;top:-6px;left:calc(50% + 42px);display:flex;gap:4px;padding:7px 9px;border-radius:14px;background:var(--card);box-shadow:0 6px 16px -6px rgba(120,60,10,.35);opacity:0;transform:scale(.4) translateY(10px);transform-origin:0 100%;transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.mz-bub::after{content:"";position:absolute;left:-4px;bottom:-5px;width:9px;height:9px;border-radius:50%;background:var(--card)}
+.mz-bub b{width:6px;height:6px;border-radius:50%;background:var(--brand2);animation:bubDot 1.1s ease-in-out infinite}
+.mz-bub b:nth-child(2){animation-delay:.15s}.mz-bub b:nth-child(3){animation-delay:.3s}
+@keyframes bubDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+.mz-auth[data-st=think]+.mz-bub,.mz-auth[data-st=wait]+.mz-bub{opacity:1;transform:none}
+.mz-bl,.mz-br{transform-box:fill-box;transform-origin:center;transition:transform .3s ease}
+.mz-mouth path{opacity:0;transition:opacity .2s}
+.mz-auth[data-st] .mz-eyes,.mz-auth[data-st] .mz-brows{animation:none;transition:transform .22s ease-out}
+.mz-auth[data-st=look] .mz-eyes{transform:translate(var(--tx,0px),17px)}
+.mz-auth[data-st=look] .mz-brows{transform:translateY(7px)}
+.mz-auth[data-st=shy] .mz-eye{animation:none;transform:scaleY(.1);transition:transform .2s}
+.mz-auth[data-st=shy] .mz-brows{transform:translateY(-8px)}
+.mz-auth[data-st=shy] .mm-s{opacity:1}
+.mz-auth[data-st=think] .mz-eyes,.mz-auth[data-st=wait] .mz-eyes{transform:translate(11px,-13px)}
+.mz-auth[data-st=think] .mz-bl{transform:translateY(-4px) rotate(-6deg)}
+.mz-auth[data-st=think] .mz-br,.mz-auth[data-st=wait] .mz-brows{transform:translateY(-12px)}
+.mz-auth[data-st=think] .mm-o{opacity:1}
+.mz-auth[data-st=think] .mz-float{animation:mzPonder 3s ease-in-out infinite}
+.mz-auth[data-st=no] .mz-float{animation:mzNo .75s ease-in-out}
+.mz-auth[data-st=no] .mz-eyes{transform:translateY(8px)}
+.mz-auth[data-st=no] .mz-bl{transform:translateY(-6px) rotate(-24deg)}
+.mz-auth[data-st=no] .mz-br{transform:translateY(-6px) rotate(24deg)}
+.mz-auth[data-st=no] .mm-f{opacity:1}
+@keyframes mzNo{0%,100%{transform:none}15%{transform:translateX(-18px) rotate(-6deg)}35%{transform:translateX(16px) rotate(5deg)}55%{transform:translateX(-12px) rotate(-4deg)}75%{transform:translateX(7px) rotate(2deg)}}
+@keyframes mzPonder{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.mz-auth[data-st] .mz-float{animation:none}}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -1617,8 +1658,8 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 </div>
 
 <div class="auth" id="auth">
- <div class="authcard">
-  <div class="mz mz-auth logo" data-mz role="img" aria-label="Zulo"></div>
+ <div class="authcard ac2">
+  <div class="mz mz-auth logo" data-mz role="img" aria-label="Zulo"></div><i class="mz-bub" aria-hidden="true"><b></b><b></b><b></b></i>
   <h1 class="zw">zulo</h1>
   <p class="lead">Ажил, хуваарь, төлөвлөгөө, санхүү, багийн төсөл — нэг дор.</p>
   <div class="acfg" id="aCfg" hidden>Синк тохируулагдаагүй байна: <b>config.js</b> файлд Supabase-ийн URL болон түлхүүрээ оруулна уу. Түр зуур бүртгэлгүйгээр ашиглаж болно.</div>
@@ -2660,6 +2701,22 @@ $('fbForm').addEventListener('submit',async e=>{e.preventDefault();const body=$(
 /* ---- animated mascot ---- */
 const MZ='<svg viewBox="0 0 512 512" class="mz-svg"><rect width="512" height="512" rx="115" fill="url(#mzBg)"/><g class="mz-float"><path class="mz-cloud" fill="url(#mzCl)" d="M128 318c-30-6-50-34-44-66 5-28 28-46 54-48 4-34 33-58 68-56 18-22 46-32 74-26 24 5 42 20 51 40 34-4 64 18 70 52 32 8 52 38 46 70-6 34-37 56-72 54-34 22-82 30-130 28-46-2-90-14-117-48z"/><g class="mz-face"><g class="mz-brows"><path d="M196 214q22-20 44 0" fill="none" stroke="#F07A1C" stroke-width="11" stroke-linecap="round"/><path d="M280 206q22-20 44 0" fill="none" stroke="#F07A1C" stroke-width="11" stroke-linecap="round"/></g><g class="mz-eyes"><g class="mz-eye" style="transform-origin:218px 270px"><circle cx="218" cy="270" r="36" fill="url(#mzEy)"/><g class="mz-pup"><circle cx="230" cy="256" r="10" fill="#fff"/><circle cx="206" cy="285" r="4.5" fill="#fff" opacity=".8"/></g></g><g class="mz-eye" style="transform-origin:302px 262px"><circle cx="302" cy="262" r="36" fill="url(#mzEy)"/><g class="mz-pup"><circle cx="314" cy="248" r="10" fill="#fff"/><circle cx="290" cy="277" r="4.5" fill="#fff" opacity=".8"/></g></g></g></g></g></svg>';
 document.querySelectorAll('[data-mz]').forEach(el=>el.innerHTML=MZ);
+/* sign-in mascot: looks at what you type, covers eyes for the password, shakes its head on a mistake, ponders when you stop */
+(()=>{const A=document.querySelector('.mz-auth');if(!A)return;
+ A.innerHTML=MZ.replace('d="M196 214','class="mz-bl" d="M196 214').replace('d="M280 206','class="mz-br" d="M280 206')
+  .replace(/<\/g><\/g><\/svg>$/,'<g class="mz-mouth" fill="none" stroke="#3a2418" stroke-width="9" stroke-linecap="round"><path class="mm-s" d="M246 316q14 13 28 0"/><path class="mm-f" d="M244 328q16-13 32 0"/><path class="mm-o" d="M276 322q6-5 12 0"/></g></g></g></svg>');
+ let idleT=0,lock=0;const E=$('aEmail'),P=$('aPass'),F=[E,P];
+ const cur=()=>{const a=document.activeElement;if(a===E)return'look';if(a===P)return P.type==='password'?'shy':'look';return''};
+ const set=s=>{if(Date.now()<lock)return;if(s)A.dataset.st=s;else delete A.dataset.st};
+ const track=el=>{const n=Math.min((el.value||'').length,26);A.style.setProperty('--tx',(-13+n/26*26).toFixed(1)+'px')};
+ const idle=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{const st=A.dataset.st;if(!$('auth').hidden&&!$('aForm').hidden&&(!st||st==='look'||st==='shy'))set('think')},6000)};
+ const act=e=>{track(e.target);set(cur());idle()};
+ F.forEach(el=>{['focus','input','keyup','click'].forEach(ev=>el.addEventListener(ev,act));el.addEventListener('blur',()=>setTimeout(()=>{set(cur());idle()},60))});
+ document.querySelector('[data-eye="aPass"]').addEventListener('click',()=>setTimeout(()=>{if(document.activeElement!==E){track(P);set(P.type==='password'?'shy':'look')}idle()},0));
+ window.amood=s=>{clearTimeout(idleT);if(s==='no'){lock=0;A.dataset.st='no';lock=Date.now()+1500;setTimeout(()=>{lock=0;set(cur());idle()},1500)}
+  else if(s==='yay'){lock=0;set('');A.classList.remove('happy');void A.offsetWidth;A.classList.add('happy');setTimeout(()=>A.classList.remove('happy'),900);idle()}
+  else if(s==='wait'){lock=0;A.dataset.st='wait'}else{lock=0;set(cur());idle()}};
+ idle()})();
 (()=>{let t=0;const follow=(x,y)=>{document.querySelectorAll('.mz').forEach(m=>{const r=m.getBoundingClientRect();if(!r.width)return;const cx=r.left+r.width/2,cy=r.top+r.height/2,dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/260);
   m.style.setProperty('--lx',(dx/d*k*14).toFixed(1)+'px');m.style.setProperty('--ly',(dy/d*k*10).toFixed(1)+'px');m.classList.add('follow')});
   clearTimeout(t);t=setTimeout(()=>document.querySelectorAll('.mz.follow').forEach(m=>m.classList.remove('follow')),1800)};
@@ -3131,7 +3188,7 @@ function showAuth(view){
 }
 function hideAuth(){$('auth').hidden=true;document.body.style.overflow=''}
 function drawTab(){document.querySelectorAll('#aTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===aTab));$('aSubmit').textContent=aTab==='in'?'Нэвтрэх':'Бүртгүүлэх';$('aPass').autocomplete=aTab==='in'?'current-password':'new-password';$('aForgot').hidden=aTab!=='in';$('aMsg').textContent=''}
-function aSay(t,bad){$('aMsg').textContent=t;$('aMsg').className='amsg'+(bad?' bad':'')}
+function aSay(t,bad){$('aMsg').textContent=t;$('aMsg').className='amsg'+(bad?' bad':'');if(window.amood)amood(bad?'no':t==='Түр хүлээнэ үү…'?'wait':/илгээлээ/.test(t)?'yay':'')}
 const authErr=e=>{const m=String(e&&e.message||e||'');
  if(/invalid login/i.test(m))return'Имэйл эсвэл нууц үг буруу байна. Нүдний дүрс дээр дарж нууц үгээ шалгана уу. Энэ имэйлээр бүртгүүлээгүй бол «Бүртгүүлэх» хэсгээр орно.';
  if(/not confirmed/i.test(m))return'Имэйлээ баталгаажуулаагүй байна. Ирсэн захидлын холбоос дээр дарна уу.';
@@ -3144,7 +3201,7 @@ $('aTabs').onclick=e=>{const b=e.target.closest('button');if(b){aTab=b.dataset.v
 $('aForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!sb)return;
  const email=$('aEmail').value.trim(),password=$('aPass').value;
- if(!email){$('aEmail').focus();return}if(password.length<6){aSay('Нууц үг хамгийн багадаа 6 тэмдэгт байна.',true);$('aPass').focus();return}
+ if(!email){$('aEmail').focus();window.amood&&amood('no');return}if(password.length<6){aSay('Нууц үг хамгийн багадаа 6 тэмдэгт байна.',true);$('aPass').focus();return}
  const btn=$('aSubmit');btn.disabled=true;aSay('Түр хүлээнэ үү…');
  try{
   if(aTab==='in'){const{data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;startSession(data.user)}
