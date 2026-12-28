@@ -228,7 +228,7 @@ document.addEventListener('click',async e=>{
  const gm=e.target.closest('[data-gm]');if(gm){GIFT.m=+gm.dataset.gm;document.querySelectorAll('[data-gm]').forEach(b=>b.setAttribute('aria-pressed',b===gm));giftText();return}
  if(e.target.closest('#gX')||e.target.id==='gM'){$('gM').hidden=true;return}
  if(e.target.closest('#gS')){const t=$('gT').value.trim();if(!t)return $('gT').focus();const b=e.target.closest('#gS');b.disabled=true;
-  try{const v=await rpc('admin_reward',{p_user:GIFT.id,p_months:GIFT.m,p_title:t,p_body:$('gB').value.trim()});toast('Илгээлээ'+(v?' · эрх '+d8(v)+' хүртэл':''));RW.leaders=null;await load();draw()}catch(err){b.disabled=false;toast(err.message)}return}
+  try{const v=await rpc('admin_reward',{p_user:GIFT.id,p_months:GIFT.m,p_title:t,p_body:$('gB').value.trim(),p_kind:'greet',p_cta:''});toast('Илгээлээ'+(v?' · эрх '+d8(v)+' хүртэл':''));RW.leaders=null;await load();draw()}catch(err){b.disabled=false;toast(err.message)}return}
  if(e.target.closest('#bSend')){const t=$('bT').value.trim();if(!t)return $('bT').focus();const seg={'':'бүх',trial:'туршилтын',paid:'төлсөн',expired:'эрх нь дууссан'}[RW.seg];
   if(!confirm(seg+' хэрэглэгчид «'+t+'» зурвас'+(RW.bk==='reward'&&RW.bm?' болон +'+RW.bm+' сарын эрх':'')+' илгээх үү?'))return;const b=e.target.closest('#bSend');b.disabled=true;
   try{const n=await rpc('admin_broadcast',{p_state:RW.seg,p_months:RW.bk==='reward'?RW.bm:0,p_title:t,p_body:$('bB').value.trim(),p_kind:RW.bk==='reward'?null:RW.bk,p_cta:$('bC').value.trim()});toast(n+' хэрэглэгчид илгээлээ');RW.leaders=null;await load();draw()}catch(err){b.disabled=false;toast(err.message)}return}
