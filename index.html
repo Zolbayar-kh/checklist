@@ -871,6 +871,14 @@ body.dragging *{cursor:grabbing!important}
 .ntf-e{display:grid;justify-items:center;gap:6px;text-align:center;padding:26px 0 18px}.ntf-e b{font-size:16px}.ntf-e span{color:var(--soft);font-size:14px}
 .mz-ntf{width:84px;height:84px;margin-bottom:6px}
 @media(min-width:1040px){.tact .js-av{display:none}}
+.ptg{display:grid;gap:2px;margin-top:2px}
+.ptg-r{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}.ptg-r:first-child{border-top:0}
+.ptg-r span{flex:1;min-width:0}.ptg-r b{display:block;font-weight:600;font-size:14.5px}.ptg-r small{color:var(--soft);font-size:12.5px}
+input.sw{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:background .2s;margin:0}
+input.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:transform .2s}
+input.sw:checked{background:var(--brand2)}input.sw:checked::after{transform:translateX(18px)}
+.ntf-push{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;width:100%;border:0;border-radius:20px;padding:14px 16px;margin-bottom:12px;background:linear-gradient(135deg,#FFB257,#F56A00);color:#fff;text-align:left;font:inherit;cursor:pointer}
+.ntf-push b{font-size:15px}.ntf-push span{grid-column:1;font-size:12.5px;opacity:.9}.ntf-push i{grid-row:1/3;grid-column:2;font-style:normal;font-weight:700;background:#fff;color:var(--brand);border-radius:999px;padding:8px 14px}
 /* ---- compact plan cards ---- */
 .plc{background:var(--card);border-radius:22px;padding:14px 14px 12px 16px;cursor:pointer;position:relative;overflow:hidden;display:grid;gap:10px;animation:rise .45s ease both;transition:transform .15s,box-shadow .2s}
 .plc::before{content:"";position:absolute;left:0;top:16px;width:4px;height:36px;border-radius:0 4px 4px 0;background:var(--c)}
@@ -1446,6 +1454,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   </div>
   <h4 class="mgh">Апп</h4>
   <div class="mlist">
+   <details class="mdet" id="pushBox"><summary class="mr"><span class="mr-i t-bad"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></span><span class="mr-t"><b>Утсан дээр мэдэгдэл авах</b><small id="pushSub">Цаг нь болсон ажлаа сануулна</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></summary><div class="mdb" id="pushBody"></div></details>
    <details class="mdet" id="instBox"><summary class="mr"><span class="mr-i t-or"><svg class="i" viewBox="0 0 24 24"><path d="M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5zM11 18.5h2"/></svg></span><span class="mr-t"><b>Утсанд апп болгон суулгах</b></span><svg class="i mr-c"><use href="#i-chev"/></svg></summary><div class="mdb">
     <button class="big" type="button" id="instBtn" style="margin-top:0">Апп суулгах</button>
     <div id="instIos"><p>iPhone, iPad дээр Safari-аар нээгээд:</p><ol class="steps-ol"><li>Доод хэсгийн <b>Хуваалцах</b> товч (дээшээ сумтай дөрвөлжин)</li><li><b>Add to Home Screen</b> (Нүүр дэлгэцэнд нэмэх)</li><li>Баруун дээд буланд <b>Add</b></li></ol></div>
@@ -1838,7 +1847,7 @@ function norm(s){
  const budgets=seedFin?{food:600000,home:900000,trans:150000,bills:1250000,fun:200000}:(s.budgets&&typeof s.budgets==='object'?Object.fromEntries(Object.entries(s.budgets).filter(([k,v])=>+v>0).map(([k,v])=>[k,+v])):{});
  const jars=seedFin?sampleJars():(Array.isArray(s.jars)?s.jars:[]).map(j=>({id:j.id||uid(),name:String(j.name||''),target:Math.max(0,+j.target||0),saved:Math.max(0,+j.saved||0),due:j.due||'',color:PAL[j.color]?j.color:'teal',sample:!!j.sample,mt:+j.mt||0}));
  const fc=s.fcats&&typeof s.fcats==='object'?s.fcats:{},fcl=a=>(Array.isArray(a)?a:[]).filter(c=>c&&c.id&&c.name).map(c=>({id:String(c.id),name:String(c.name).slice(0,30),color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#8d8794'}));
- return{cats,items,horizons,plans,challenges,tx,budgets,jars,fcats:{exp:fcl(fc.exp),inc:fcl(fc.inc)},fnames:objOf(s.fnames,v=>typeof v==='string'&&v.trim()?v.slice(0,30):null),fcolors:objOf(s.fcolors,v=>/^#[0-9a-f]{6}$/i.test(v)?v:null),fhidden:Array.isArray(s.fhidden)?s.fhidden.filter(x=>typeof x==='string'):[],earned:Array.isArray(s.earned)?s.earned:null,sb:seedFin?true:!!s.sb,fv:1,wgoals:Array.isArray(s.wgoals)?s.wgoals.filter(g=>g&&g.id&&g.t&&/^\d{4}-\d\d-\d\d$/.test(g.wk)).map(g=>({id:String(g.id),wk:g.wk,t:String(g.t).slice(0,140),pid:String(g.pid||''),done:!!g.done,carried:!!g.carried,ts:+g.ts||0,mt:+g.mt||0})):[],days:objOf(s.days,v=>v&&typeof v==='object'&&/./.test(JSON.stringify(v))?{mood:Math.max(0,Math.min(5,+v.mood||0)),note:String(v.note||'').slice(0,4000),top:String(v.top||'').slice(0,200),ts:+v.ts||0,media:Array.isArray(v.media)?v.media.filter(m=>m&&m.id&&m.path).slice(0,50).map(m=>({id:String(m.id),path:String(m.path),thumb:String(m.thumb||''),type:m.type==='image'?'image':'video',dur:+m.dur||0,ts:+m.ts||0})):[]}:null),del,updated:s.updated||0};
+ return{cats,items,horizons,plans,challenges,tx,budgets,jars,fcats:{exp:fcl(fc.exp),inc:fcl(fc.inc)},fnames:objOf(s.fnames,v=>typeof v==='string'&&v.trim()?v.slice(0,30):null),fcolors:objOf(s.fcolors,v=>/^#[0-9a-f]{6}$/i.test(v)?v:null),fhidden:Array.isArray(s.fhidden)?s.fhidden.filter(x=>typeof x==='string'):[],earned:Array.isArray(s.earned)?s.earned:null,sb:seedFin?true:!!s.sb,fv:1,wgoals:Array.isArray(s.wgoals)?s.wgoals.filter(g=>g&&g.id&&g.t&&/^\d{4}-\d\d-\d\d$/.test(g.wk)).map(g=>({id:String(g.id),wk:g.wk,t:String(g.t).slice(0,140),pid:String(g.pid||''),done:!!g.done,carried:!!g.carried,ts:+g.ts||0,mt:+g.mt||0})):[],days:objOf(s.days,v=>v&&typeof v==='object'&&/./.test(JSON.stringify(v))?{mood:Math.max(0,Math.min(5,+v.mood||0)),note:String(v.note||'').slice(0,4000),top:String(v.top||'').slice(0,200),ts:+v.ts||0,media:Array.isArray(v.media)?v.media.filter(m=>m&&m.id&&m.path).slice(0,50).map(m=>({id:String(m.id),path:String(m.path),thumb:String(m.thumb||''),type:m.type==='image'?'image':'video',dur:+m.dur||0,ts:+m.ts||0})):[]}:null),del,push:objOf(s.push,v=>typeof v==='boolean'?v:null),updated:s.updated||0};
 }
 const REP={daily:'Өдөр бүр',weekly:'7 хоног бүр',monthly:'Сар бүр'};
 const EXP=[['food','Хоол хүнс','#f0844f'],['home','Орон байр','#9b6cf0'],['trans','Тээвэр','#4e9be8'],['bills','Төлбөр, зээл','#e866a0'],['health','Эрүүл мэнд','#2fb3a0'],['fun','Зугаа цэнгэл','#8fb83a'],['shop','Хувцас, бараа','#d9a21b'],['edu','Боловсрол','#5b6ee8'],['other','Бусад','#8d8794']];
@@ -2865,6 +2874,7 @@ function ntfBadge(){let n=0;try{const seen=new Set(ntfSeen());n=ntfList().filter
 function openNtf(){const L=ntfList(),seen=new Set(ntfSeen());
  $('ntfBody').innerHTML=L.length?'<div class="mlist ntl">'+L.map((x,k)=>'<button type="button" class="mr'+(seen.has(x.k)?'':' new')+'" data-ntfa="'+k+'"><span class="mr-i t-'+x.tone+'"><svg class="i" viewBox="0 0 24 24"><path d="'+NIC[x.ic]+'"/></svg></span><span class="mr-t"><b>'+esc(x.t)+'</b>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</span><svg class="i mr-c"><use href="#i-chev"/></svg></button>').join('')+'</div><p class="ntf-f">Апп нээлттэй үед шинэчлэгдэнэ.</p>'
   :'<div class="ntf-e"><div class="mz mz-ntf">'+MZ+'</div><b>Шинэ мэдэгдэл алга</b><span>Бүх юм хяналтад байна. Сайн байна!</span></div>';
+ if(mode==='cloud'&&!pushState.on&&(pushOk()||pushNeedsInstall()))$('ntfBody').insertAdjacentHTML('afterbegin','<button type="button" class="ntf-push" data-push="'+(pushNeedsInstall()?'ios':'on')+'"><b>Утсан дээрээ мэдэгдэл авах</b><span>'+(pushNeedsInstall()?'Эхлээд Home Screen-д суулгана':'Апп хаалттай байсан ч сануулна')+'</span><i>'+(pushNeedsInstall()?'Заавар':'Асаах')+'</i></button>');
  openVeil('veilN');ntfCur=L;
  try{localStorage.setItem(NTF_K,JSON.stringify([...new Set([...ntfSeen(),...L.map(x=>x.k)])].slice(-200)))}catch(e){}ntfBadge()}
 let ntfCur=[];
@@ -3306,7 +3316,7 @@ async function pull(){
   setStatus('Синк хийгдсэн · '+timeNow());
  }catch(e){syncErr(e)}
 }
-function enter(){hideAuth();hideSplash();sweep();checkBadges();go('home')}
+function enter(){hideAuth();hideSplash();sweep();checkBadges();go('home');if(typeof navPending!=='undefined'&&navPending){const q=navPending;navPending='';setTimeout(()=>{navTo(q);try{history.replaceState(null,'',location.pathname)}catch(e){}},400)}}
 function startSession(user){
  if(mode==='cloud'&&uidCur===user.id){hideAuth();return}
  mode='cloud';uidCur=user.id;emailCur=user.email||'';LS=lsKey(uidCur);ref=true;
@@ -3318,7 +3328,7 @@ function startSession(user){
  S=v||freshState();trkReset();
  if(moved){try{localStorage.setItem(LS,JSON.stringify(S));localStorage.removeItem(lsKey('local'));Object.keys(localStorage).filter(k=>k.startsWith('mn-snap:local:')).forEach(k=>localStorage.removeItem(k))}catch(e){}}
  try{localStorage.setItem('mn-mode','cloud')}catch(e){}
- enter();setStatus('Синк хийж байна…');pull();pjCache();pjLoad();accLoad();
+ enter();setStatus('Синк хийж байна…');pull();pjCache();pjLoad();accLoad();setTimeout(pushRefresh,1500);
 }
 function startLocal(){
  mode='local';uidCur=null;emailCur='';ref=null;LS=lsKey('local');S=loadLocal(LS)||freshState();trkReset();
@@ -3431,7 +3441,7 @@ function renderMe(){
  $('meSyncNow').hidden=!cloud;$('meOut').hidden=!cloud;$('meIn').hidden=cloud||!sb;$('pwBox').hidden=!cloud;
  const n={i:S.items.length,p:S.plans.length,c:S.challenges.length,t:S.tx.length};
  const rn=realCount(S);$('meCounts').innerHTML=[[rn.i,'ажил'],[rn.p,'төлөвлөгөө'],[rn.c,'challenge'],[rn.t,'гүйлгээ']].map(([v,l])=>'<div><b>'+v+'</b><small>'+l+'</small></div>').join('');
- $('impBox').hidden=!pendingImport;
+ $('impBox').hidden=!pendingImport;pushDraw();
  const st=isStandalone();$('instBox').hidden=st;
  $('instBtn').hidden=!deferredPrompt;$('instIos').hidden=!(isIos()&&!deferredPrompt);$('instOther').hidden=!!deferredPrompt||isIos();
 }
@@ -3439,6 +3449,7 @@ const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigat
 const isIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 $('meSyncNow').onclick=()=>{setStatus('Синк хийж байна…');renderMe();pull().then(renderMe)};
 $('meOut').onclick=async()=>{clearTimeout(saveT);setStatus('Гарч байна…');try{await flush()}catch(e){}
+ try{const sub=pushState.on||(window.Notification&&Notification.permission==='granted')?await pushSub():null;if(sub){await sb.from('push_subs').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}pushState.on=false;
  try{await sb.auth.signOut()}catch(e){}try{localStorage.removeItem(LS);localStorage.removeItem(baseKey());localStorage.removeItem('mn-mode')}catch(e){}
  pjReset();mode=null;uidCur=null;ref=null;aTab='in';showAuth()};
 $('meIn').onclick=()=>{aTab='up';showAuth()};
@@ -3466,6 +3477,56 @@ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){
  // a newer version took over: offer a one-tap refresh (never reload by surprise)
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl)return;toast('Zulo-гийн шинэ хувилбар бэлэн',()=>location.reload(),'Шинэчлэх')});
 }
+
+/* ===== push notifications (Web Push via Supabase function "push") ===== */
+const PUSH_FN=()=>CFG.SUPABASE_URL.replace(/\/$/,'')+'/functions/v1/push';
+const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&/^https:|^http:\/\/localhost/.test(location.href);
+const pushNeedsInstall=()=>isIos()&&!isStandalone();
+const u8b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64u8=s=>{const p=s.replace(/-/g,'+').replace(/_/g,'/'),r=atob(p+'==='.slice((p.length+3)%4));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+let pushState={on:false,busy:false,err:''};
+async function pushSub(){if(!pushOk())return null;try{const reg=await Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(()=>r(null),2000))]);return reg?await reg.pushManager.getSubscription():null}catch(e){return null}}
+async function pushSave(sub){const j=sub.toJSON(),{error}=await sb.rpc('push_register',{p_endpoint:sub.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Ulaanbaatar',p_ua:navigator.userAgent.slice(0,300)});if(error)throw error}
+async function pushEnable(){
+ if(mode!=='cloud'){toast('Мэдэгдэл авахын тулд эхлээд нэвтэрнэ үү');return}
+ if(pushNeedsInstall()){toast('iPhone дээр эхлээд Home Screen-д суулгаад, тэндээс нээж асаана уу');return}
+ if(!pushOk()){toast('Энэ хөтөч push мэдэгдэл дэмжихгүй байна');return}
+ pushState.busy=true;pushState.err='';pushDraw();
+ try{
+  const perm=await Notification.requestPermission();
+  if(perm!=='granted')throw new Error(perm==='denied'?'denied':'dismissed');
+  const r=await fetch(PUSH_FN(),{headers:{apikey:CFG.SUPABASE_ANON_KEY}});const k=r.ok?await r.json():null;
+  if(!k||!k.key)throw new Error('nofn');
+  const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,j)=>setTimeout(()=>j(new Error('Service worker бэлэн биш байна. Аппаа хаагаад дахин нээнэ үү.')),8000))]);let sub=await reg.pushManager.getSubscription();
+  if(sub&&sub.options&&sub.options.applicationServerKey&&u8b64(sub.options.applicationServerKey)!==k.key){await sub.unsubscribe();sub=null}
+  sub=sub||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u8(k.key)});
+  await pushSave(sub);pushState.on=true;toast('Мэдэгдэл асаалаа');
+ }catch(e){const m=String(e&&e.message||e);pushState.err=m==='denied'?'Мэдэгдлийг хориглосон байна. Утасны Тохиргоо → Мэдэгдэл (Notifications) → Zulo хэсгээс зөвшөөрнө үү.':m==='dismissed'?'Зөвшөөрөл өгөөгүй байна. Дахин оролдоно уу.':m==='nofn'?'Серверийн "push" функц тохируулагдаагүй байна (README-г үзнэ үү).':/push_register|function|schema cache/i.test(m)?'supabase-push.sql ажиллуулаагүй байна.':'Асааж чадсангүй: '+m}
+ pushState.busy=false;pushDraw();ntfBadge()}
+async function pushDisable(){pushState.busy=true;pushDraw();try{const sub=await pushSub();if(sub){try{await sb.from('push_subs').delete().eq('endpoint',sub.endpoint)}catch(e){}await sub.unsubscribe()}pushState.on=false;toast('Мэдэгдэл унтраалаа')}catch(e){}pushState.busy=false;pushDraw()}
+async function pushTest(){try{const{data}=await sb.auth.getSession(),t=data&&data.session&&data.session.access_token;
+ const r=await fetch(PUSH_FN(),{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.SUPABASE_ANON_KEY,Authorization:'Bearer '+t},body:JSON.stringify({test:true})});const j=await r.json().catch(()=>({}));
+ toast(j.sent?'Туршилтын мэдэгдэл илгээлээ':'Илгээж чадсангүй'+(j.error?': '+j.error:''))}catch(e){toast('Илгээж чадсангүй')}}
+async function pushRefresh(){if(mode!=='cloud'||!pushOk()||Notification.permission!=='granted')return;const sub=await pushSub();pushState.on=!!sub;if(sub){try{await pushSave(sub)}catch(e){}}pushDraw()}
+const PUSH_T=[['tasks','Цагтай ажил','Эхлэхээс 10 минутын өмнө'],['morning','Өглөөний тойм','08:30 · өнөөдрийн ажил, хоцорсон'],['challenge','Challenge','20:00 · тэмдэглээгүй бол'],['review','Оройн дүгнэлт','21:00 · дүгнээгүй бол'],['week','7 хоногийн зорилго','Даваа 09:00']];
+function pushDraw(){const b=$('pushBody');if(!b)return;const pr=S.push||{};
+ $('pushSub').textContent=pushState.on?'Асаалттай':'Цаг нь болсон ажлаа сануулна';
+ if(mode!=='cloud'){b.innerHTML='<p>Мэдэгдэл авахын тулд нэвтэрсэн байх хэрэгтэй.</p>';return}
+ if(pushNeedsInstall()){b.innerHTML='<p>iPhone дээр мэдэгдэл авахын тулд Zulo-г <b>Home Screen</b>-д суулгаад, тэндээс нээнэ: Safari → <b>Хуваалцах</b> → <b>Add to Home Screen</b>.</p>';return}
+ if(!pushOk()){b.innerHTML='<p>Энэ хөтөч push мэдэгдэл дэмжихгүй байна.</p>';return}
+ b.innerHTML=(pushState.on
+  ?'<div class="row"><button class="ghostbtn" type="button" data-push="test">Туршилт илгээх</button><button class="ghostbtn" type="button" data-push="off" style="color:var(--high)">Унтраах</button></div>'+
+   '<div class="ptg">'+PUSH_T.map(([k,l,d])=>'<label class="ptg-r"><span><b>'+l+'</b><small>'+d+'</small></span><input type="checkbox" class="sw" data-pushk="'+k+'"'+(pr[k]!==false?' checked':'')+'></label>').join('')+'</div>'
+  :'<p>Апп хаалттай байсан ч цаг нь болсон ажил, багийн шинэ ажил, оройн дүгнэлтийг утсан дээр тань сануулна.</p><button class="big" type="button" data-push="on" style="margin-top:0"'+(pushState.busy?' disabled':'')+'>'+(pushState.busy?'Түр хүлээнэ үү…':'Мэдэгдэл асаах')+'</button>')+
+  (pushState.err?'<p class="amsg bad" style="text-align:left">'+esc(pushState.err)+'</p>':'')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-push]');if(!b)return;const a=b.dataset.push;if(a==='ios'){closeAll();go('me');setTimeout(()=>{$('instBox').open=true;$('instBox').scrollIntoView({behavior:'smooth',block:'center'})},300);return}if(a==='on')pushEnable();else if(a==='off')pushDisable();else if(a==='test')pushTest()});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-pushk]');if(!c)return;S.push={...(S.push||{}),[c.dataset.pushk]:c.checked};persist()});
+/* open what a notification points to: ?n=task:<id> | pj:<id> | day | ch | cal | home */
+function navTo(q){const m=/[?&]n=([^&]+)/.exec(q||'');if(!m)return false;const v=decodeURIComponent(m[1]),[k,id]=v.split(/:(.*)/);
+ if(k==='task'){const it=S.items.find(i=>i.id===id);go('home');if(it)openSheet(it)}else if(k==='pj'&&id){ui.pid=id;ui.ptab=typeof isMk==='function'&&isMk(id)?'chk':'tasks';ui.pst='all';go('pd')}
+ else if(k==='day'){go('home');openDay()}else if(['ch','cal','home','fin','plans'].includes(k))go(k);else return false;return true}
+var navPending=location.search;
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='nav'&&mode)navTo(e.data.url)});
 
 /* ===== team projects ===== */
 let PJ={list:[],members:{},tasks:{},invites:{},loaded:false,err:'',accepted:false};
