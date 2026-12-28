@@ -856,6 +856,7 @@ body.dragging *{cursor:grabbing!important}
 .vdbusy small{color:var(--soft);font-size:12.5px}
 .vd-spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--g3);border-top-color:var(--brand);animation:ringSpin .8s linear infinite}
 .rv-vd{grid-template-columns:repeat(4,minmax(0,1fr))}
+#recList .mrow{flex-wrap:wrap;gap:8px}.rec-b{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
 /* ---- compact centered sign-in with expressive mascot ---- */
 .ac2{width:min(360px,100%);text-align:center;position:relative}
 .ac2 .mz.logo{width:104px;height:104px;margin:0 auto 10px;display:block}
@@ -1346,7 +1347,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   </div>
   <div class="msec" id="recBox">
    <h3>Өгөгдөл сэргээх</h3>
-   <p>Энэ төхөөрөмж болон серверт хадгалагдсан хуучин хуулбаруудыг хайж, одоогийн өгөгдөлтэй <b>нэгтгэнэ</b>. Одоо байгаа зүйл устахгүй.</p>
+   <p>Энэ төхөөрөмж болон серверт хадгалагдсан хуучин хуулбаруудыг хайна. <b>Нэгтгэх</b> нь алга болсон зүйлсийг буцааж нэмнэ. <b>Цэвэрлэх</b> нь тэр үед байгаагүй хэрнээ хожим дахин гарч ирсэн хуучин ажил, төлөвлөгөөг арилгана (буцаах боломжтой).</p>
    <button class="ghostbtn" type="button" id="recFind">Хуучин хуулбар хайх</button>
    <div id="recList"></div>
   </div>
@@ -1733,20 +1734,21 @@ function sample(){
 function norm(s){
  if(!s||!Array.isArray(s.items))return null;
  const cats=(Array.isArray(s.cats)&&s.cats.length?s.cats:DEF_CATS).map(c=>({...c,color:PAL[c.color]?c.color:(OLDC[c.color]||'sky')}));
+ const delCut=Date.now()-400*864e5,del=objOf(s.del,v=>+v>delCut?+v:null);
  const items=s.items.map(i=>({id:i.id||uid(),title:String(i.title||''),desc:String(i.desc??i.note??''),cat:i.cat||'fin',due:i.due||'',time:i.time||'',amount:+i.amount||0,
   prio:PR[i.prio]?i.prio:(i.pri?'high':'med'),status:ST[i.status]?i.status:(i.done?'done':'todo'),
-  steps:Array.isArray(i.steps)?i.steps.map(x=>({id:x.id||uid(),t:String(x.t||''),done:!!x.done})):[],created:i.created||Date.now(),sample:!!i.sample,repeat:REP[i.repeat]?i.repeat:'',doneAt:+i.doneAt||0,spawned:!!i.spawned,series:i.series||'',txId:i.txId||'',moved:+i.moved||0}));
+  steps:Array.isArray(i.steps)?i.steps.map(x=>({id:x.id||uid(),t:String(x.t||''),done:!!x.done})):[],created:i.created||Date.now(),sample:!!i.sample,repeat:REP[i.repeat]?i.repeat:'',doneAt:+i.doneAt||0,spawned:!!i.spawned,series:i.series||'',txId:i.txId||'',moved:+i.moved||0,mt:+i.mt||0}));
  const horizons=(Array.isArray(s.horizons)&&s.horizons.length?s.horizons:HZ_DEF).map(h=>({id:h.id,name:String(h.name||''),months:+h.months||12,color:PAL[h.color]?h.color:'sky'}));
  const plans=Array.isArray(s.plans)?s.plans.map(p=>({id:p.id||uid(),title:String(p.title||''),desc:String(p.desc||''),hz:p.hz||'short',start:p.start||today(),end:p.end||'',cat:p.cat||'',
-  ms:Array.isArray(p.ms)?p.ms.map(x=>({id:x.id||uid(),t:String(x.t||''),done:!!x.done})):[],archived:!!p.archived,result:p.result||'',archivedAt:p.archivedAt||'',created:p.created||Date.now(),sample:!!p.sample})):samplePlans();
+  ms:Array.isArray(p.ms)?p.ms.map(x=>({id:x.id||uid(),t:String(x.t||''),done:!!x.done})):[],archived:!!p.archived,result:p.result||'',archivedAt:p.archivedAt||'',created:p.created||Date.now(),sample:!!p.sample,mt:+p.mt||0})):samplePlans();
  const challenges=Array.isArray(s.challenges)?s.challenges.map(c=>({id:c.id||uid(),title:String(c.title||''),days:Math.max(1,Math.min(365,+c.days||30)),start:c.start||today(),checks:Array.isArray(c.checks)?c.checks.filter(x=>typeof x==='string'):[],
-  color:PAL[c.color]?c.color:'coral',archived:!!c.archived,result:c.result||'',archivedAt:c.archivedAt||'',created:c.created||Date.now(),sample:!!c.sample})):sampleCh();
+  color:PAL[c.color]?c.color:'coral',archived:!!c.archived,result:c.result||'',archivedAt:c.archivedAt||'',created:c.created||Date.now(),sample:!!c.sample,mt:+c.mt||0})):sampleCh();
  const seedFin=!s.fv;
- const tx=seedFin?sampleTx():(Array.isArray(s.tx)?s.tx:[]).map(x=>({id:x.id||uid(),type:x.type==='inc'?'inc':'exp',amount:Math.max(0,+x.amount||0),cat:String(x.cat||'other'),date:x.date||today(),note:String(x.note||''),sample:!!x.sample}));
+ const tx=seedFin?sampleTx():(Array.isArray(s.tx)?s.tx:[]).map(x=>({id:x.id||uid(),type:x.type==='inc'?'inc':'exp',amount:Math.max(0,+x.amount||0),cat:String(x.cat||'other'),date:x.date||today(),note:String(x.note||''),sample:!!x.sample,mt:+x.mt||0}));
  const budgets=seedFin?{food:600000,home:900000,trans:150000,bills:1250000,fun:200000}:(s.budgets&&typeof s.budgets==='object'?Object.fromEntries(Object.entries(s.budgets).filter(([k,v])=>+v>0).map(([k,v])=>[k,+v])):{});
- const jars=seedFin?sampleJars():(Array.isArray(s.jars)?s.jars:[]).map(j=>({id:j.id||uid(),name:String(j.name||''),target:Math.max(0,+j.target||0),saved:Math.max(0,+j.saved||0),due:j.due||'',color:PAL[j.color]?j.color:'teal',sample:!!j.sample}));
+ const jars=seedFin?sampleJars():(Array.isArray(s.jars)?s.jars:[]).map(j=>({id:j.id||uid(),name:String(j.name||''),target:Math.max(0,+j.target||0),saved:Math.max(0,+j.saved||0),due:j.due||'',color:PAL[j.color]?j.color:'teal',sample:!!j.sample,mt:+j.mt||0}));
  const fc=s.fcats&&typeof s.fcats==='object'?s.fcats:{},fcl=a=>(Array.isArray(a)?a:[]).filter(c=>c&&c.id&&c.name).map(c=>({id:String(c.id),name:String(c.name).slice(0,30),color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#8d8794'}));
- return{cats,items,horizons,plans,challenges,tx,budgets,jars,fcats:{exp:fcl(fc.exp),inc:fcl(fc.inc)},fnames:objOf(s.fnames,v=>typeof v==='string'&&v.trim()?v.slice(0,30):null),fcolors:objOf(s.fcolors,v=>/^#[0-9a-f]{6}$/i.test(v)?v:null),fhidden:Array.isArray(s.fhidden)?s.fhidden.filter(x=>typeof x==='string'):[],earned:Array.isArray(s.earned)?s.earned:null,sb:seedFin?true:!!s.sb,fv:1,wgoals:Array.isArray(s.wgoals)?s.wgoals.filter(g=>g&&g.id&&g.t&&/^\d{4}-\d\d-\d\d$/.test(g.wk)).map(g=>({id:String(g.id),wk:g.wk,t:String(g.t).slice(0,140),pid:String(g.pid||''),done:!!g.done,carried:!!g.carried,ts:+g.ts||0})):[],days:objOf(s.days,v=>v&&typeof v==='object'&&/./.test(JSON.stringify(v))?{mood:Math.max(0,Math.min(5,+v.mood||0)),note:String(v.note||'').slice(0,4000),top:String(v.top||'').slice(0,200),ts:+v.ts||0,media:Array.isArray(v.media)?v.media.filter(m=>m&&m.id&&m.path).slice(0,50).map(m=>({id:String(m.id),path:String(m.path),thumb:String(m.thumb||''),type:m.type==='image'?'image':'video',dur:+m.dur||0,ts:+m.ts||0})):[]}:null),updated:s.updated||0};
+ return{cats,items,horizons,plans,challenges,tx,budgets,jars,fcats:{exp:fcl(fc.exp),inc:fcl(fc.inc)},fnames:objOf(s.fnames,v=>typeof v==='string'&&v.trim()?v.slice(0,30):null),fcolors:objOf(s.fcolors,v=>/^#[0-9a-f]{6}$/i.test(v)?v:null),fhidden:Array.isArray(s.fhidden)?s.fhidden.filter(x=>typeof x==='string'):[],earned:Array.isArray(s.earned)?s.earned:null,sb:seedFin?true:!!s.sb,fv:1,wgoals:Array.isArray(s.wgoals)?s.wgoals.filter(g=>g&&g.id&&g.t&&/^\d{4}-\d\d-\d\d$/.test(g.wk)).map(g=>({id:String(g.id),wk:g.wk,t:String(g.t).slice(0,140),pid:String(g.pid||''),done:!!g.done,carried:!!g.carried,ts:+g.ts||0,mt:+g.mt||0})):[],days:objOf(s.days,v=>v&&typeof v==='object'&&/./.test(JSON.stringify(v))?{mood:Math.max(0,Math.min(5,+v.mood||0)),note:String(v.note||'').slice(0,4000),top:String(v.top||'').slice(0,200),ts:+v.ts||0,media:Array.isArray(v.media)?v.media.filter(m=>m&&m.id&&m.path).slice(0,50).map(m=>({id:String(m.id),path:String(m.path),thumb:String(m.thumb||''),type:m.type==='image'?'image':'video',dur:+m.dur||0,ts:+m.ts||0})):[]}:null),del,updated:s.updated||0};
 }
 const REP={daily:'Өдөр бүр',weekly:'7 хоног бүр',monthly:'Сар бүр'};
 const EXP=[['food','Хоол хүнс','#f0844f'],['home','Орон байр','#9b6cf0'],['trans','Тээвэр','#4e9be8'],['bills','Төлбөр, зээл','#e866a0'],['health','Эрүүл мэнд','#2fb3a0'],['fun','Зугаа цэнгэл','#8fb83a'],['shop','Хувцас, бараа','#d9a21b'],['edu','Боловсрол','#5b6ee8'],['other','Бусад','#8d8794']];
@@ -1800,8 +1802,18 @@ let draft=null;
 const catOf=id=>S.cats.find(c=>c.id===id)||{id,name:'Бусад',color:'sky'};
 const col=c=>PAL[c.color]||PAL.sky;
 function setStatus(t){$('status').textContent=t}
+/* deletions and edits are recorded per record, so a device with an old copy can never bring deleted things back */
+const TRK=['items','plans','challenges','tx','jars','wgoals','cats'];
+let known=null;
+const trkSig=x=>{const{mt,...r}=x;return JSON.stringify(r)};
+function trkMap(){const m=new Map();TRK.forEach(k=>(S[k]||[]).forEach(x=>{if(x&&x.id)m.set(k+':'+x.id,trkSig(x))}));return m}
+function trkReset(){known=trkMap()}
+function track(){const now=Date.now(),cur=new Map();if(!S.del)S.del={};
+ TRK.forEach(k=>(S[k]||[]).forEach(x=>{if(!x||!x.id)return;const key=k+':'+x.id,g=trkSig(x);cur.set(key,g);if(known&&known.get(key)!==g)x.mt=now}));
+ if(known)known.forEach((g,key)=>{if(!cur.has(key))S.del[key]=now});
+ known=cur}
 function persist(){
- S.updated=Date.now();
+ track();S.updated=Date.now();
  try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
  clearTimeout(saveT);
  if(ref){setStatus('Хадгалж байна…');saveT=setTimeout(flush,500)}
@@ -1810,7 +1822,7 @@ function commit(){sweep();checkBadges();persist();render()}
 function nextDue(it){let n=it.due||today();const step=d=>it.repeat==='daily'?addD(d,1):it.repeat==='weekly'?addD(d,7):addM(d,1);n=step(n);let g=0;while(n<today()&&g++<500)n=step(n);return n}
 function afterDone(it){
  const parts=[];let fn=null,label='';
- if(it.repeat&&!it.spawned){let nd=nextDue(it);const sr=serOf(it);it.series=sr;let g=0;while(S.items.some(x=>serOf(x)===sr&&x.due===nd&&x!==it)&&g++<400)nd=nextDue({...it,due:nd});S.items.push({...JSON.parse(JSON.stringify(it)),id:uid(),due:nd,series:sr,status:'todo',doneAt:0,spawned:false,sample:false,created:Date.now(),steps:it.steps.map(x=>({...x,id:uid(),done:false}))});it.spawned=true;parts.push('Дараагийнх: '+shortDate(nd))}
+ if(it.repeat&&!it.spawned){let nd=nextDue(it);const sr=serOf(it);it.series=sr;let g=0;while(S.items.some(x=>serOf(x)===sr&&x.due===nd&&x!==it)&&g++<400)nd=nextDue({...it,due:nd});S.items.push({...JSON.parse(JSON.stringify(it)),id:'r'+String(sr).replace(/[^\w-]/g,'')+'-'+nd,due:nd,series:sr,status:'todo',doneAt:0,spawned:false,sample:false,created:Date.now(),steps:it.steps.map(x=>({...x,id:uid(),done:false}))});it.spawned=true;parts.push('Дараагийнх: '+shortDate(nd))}
  if(it.cat==='fin'&&it.amount>0&&!it.txId){parts.push(money(it.amount)+'-ийг зарлагад бүртгэх үү?');label='Бүртгэх';fn=()=>{const x={id:uid(),type:'exp',amount:it.amount,cat:/зээл|төлбөр|түрээс/i.test(it.title)?'bills':'other',date:today(),note:it.title};S.tx.push(x);it.txId=x.id;toast('Зарлагад бүртгэгдлээ · Санхүү хэсэгт харагдана')}}
  if(parts.length)toast(parts.join(' · '),fn,label);
 }
@@ -3116,11 +3128,15 @@ function snapshot(st,why){try{if(!st||!hasReal(st))return;const k='mn-snap:'+(ui
 function mergeStates(a,b){ // a,b normalized; union by id so nothing is lost
  if(!b||!hasReal(b))return a;if(!a||!hasReal(a))return b;
  const newer=(b.updated||0)>=(a.updated||0)?b:a,older=newer===a?b:a;
- const uni=(x,y)=>{const m=new Map();(x||[]).forEach(i=>m.set(i.id,i));(y||[]).forEach(i=>m.set(i.id,i));
+ const del={...(older.del||{})};Object.entries(newer.del||{}).forEach(([k,v])=>{if(!(del[k]>=v))del[k]=v});
+ const pick=(m,i)=>{const o=m.get(i.id);if(!o||(i.mt||0)>=(o.mt||0))m.set(i.id,i)};
+ const live=k=>i=>!(del[k+':'+i.id]>=(i.mt||0));
+ const uni=(x,y)=>{const m=new Map();(x||[]).forEach(i=>m.set(i.id,i));(y||[]).forEach(i=>pick(m,i));
   const arr=[...m.values()],real=arr.some(i=>!i.sample),sx=new Set((x||[]).filter(i=>i.sample).map(i=>i.id)),sy=new Set((y||[]).filter(i=>i.sample).map(i=>i.id));
   return real?arr.filter(i=>!i.sample||(sx.has(i.id)&&sy.has(i.id))):arr};
  const r={...newer};
- ['items','plans','challenges','tx','jars','cats','horizons','wgoals'].forEach(k=>r[k]=uni(older[k]||[],newer[k]||[]));
+ ['items','plans','challenges','tx','jars','cats','horizons','wgoals'].forEach(k=>r[k]=uni(older[k]||[],newer[k]||[]).filter(live(k)));
+ if(!r.cats.length)r.cats=newer.cats;r.del=del;
  r.fcats={exp:uni(older.fcats&&older.fcats.exp,newer.fcats&&newer.fcats.exp),inc:uni(older.fcats&&older.fcats.inc,newer.fcats&&newer.fcats.inc)};
  ['budgets','fnames','fcolors'].forEach(k=>r[k]={...(older[k]||{}),...(newer[k]||{})});
  r.fhidden=[...new Set([...(older.fhidden||[]),...(newer.fhidden||[])])];
@@ -3129,7 +3145,7 @@ function mergeStates(a,b){ // a,b normalized; union by id so nothing is lost
  r.sb=!!(older.sb&&newer.sb);r.updated=Date.now();
  return norm(r);
 }
-function adopt(next,why){snapshot(S,why);S=next;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}sweep();checkBadges();render()}
+function adopt(next,why){snapshot(S,why);S=next;trkReset();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}sweep();checkBadges();render()}
 async function fetchRemote(){const{data,error}=await sb.from('app_state').select('data,updated_at').eq('user_id',uidCur).maybeSingle();if(error)throw error;return data&&data.data?norm(data.data):null}
 async function upsertRemote(){const{error}=await sb.from('app_state').upsert({user_id:uidCur,data:JSON.parse(JSON.stringify(S)),updated_at:new Date(S.updated||Date.now()).toISOString()},{onConflict:'user_id'});if(error)throw error;setBase(S.updated||0)}
 const syncErr=e=>setStatus(navigator.onLine===false?'Интернетгүй байна. Өөрчлөлт энэ төхөөрөмжид хадгалагдаж, холбогдох үед синк хийгдэнэ.':/permission denied/i.test(String(e&&e.message))?'Синк хийж чадсангүй: Supabase-д хандах эрх тохируулагдаагүй (supabase.sql-ийг дахин ажиллуулна уу)':'Синк хийж чадсангүй. Дараа дахин оролдоно.');
@@ -3165,13 +3181,13 @@ function startSession(user){
  const prev=(()=>{try{return localStorage.getItem('mn-mode')}catch(e){return null}})();
  // guest data moves only into the account created/signed in straight from guest mode, then leaves the guest slot
  if(prev==='local'){const loc=loadLocal(lsKey('local'));if(loc&&hasReal(loc)){v=v?mergeStates(v,loc):loc;moved=true}}
- S=v||freshState();
+ S=v||freshState();trkReset();
  if(moved){try{localStorage.setItem(LS,JSON.stringify(S));localStorage.removeItem(lsKey('local'));Object.keys(localStorage).filter(k=>k.startsWith('mn-snap:local:')).forEach(k=>localStorage.removeItem(k))}catch(e){}}
  try{localStorage.setItem('mn-mode','cloud')}catch(e){}
  enter();setStatus('Синк хийж байна…');pull();pjCache();pjLoad();accLoad();
 }
 function startLocal(){
- mode='local';uidCur=null;emailCur='';ref=null;LS=lsKey('local');S=loadLocal(LS)||freshState();
+ mode='local';uidCur=null;emailCur='';ref=null;LS=lsKey('local');S=loadLocal(LS)||freshState();trkReset();
  try{localStorage.setItem('mn-mode','local')}catch(e){}
  enter();setStatus('Зөвхөн энэ төхөөрөмжид хадгалагдаж байна');
 }
@@ -3235,9 +3251,18 @@ $('recFind').onclick=async()=>{
  const{out,histNote}=await findCopies();recFound=out;btn.disabled=false;btn.textContent='Дахин хайх';
  const cur=realCount(S);
  $('recList').innerHTML='<p style="margin-top:6px">Одоогийн өгөгдөл: <b>'+cntTxt(cur)+'</b></p>'+(out.length?out.map((r,k)=>{const c=realCount(r.st);
-   return'<div class="mrow"><div class="mi"><b>'+esc(whenTxt(r.at))+'</b><small>'+esc(r.src)+' · '+esc(cntTxt(c))+'</small></div><button class="pill-btn dark" type="button" data-rec="'+k+'">Нэгтгэх</button></div>'}).join(''):'<p>Энэ төхөөрөмж дээр хуучин хуулбар олдсонгүй.</p>')+(histNote?'<p style="font-size:13px">'+esc(histNote)+'</p>':'');
+   const x=extraOf(r).length;
+   return'<div class="mrow"><div class="mi"><b>'+esc(whenTxt(r.at))+'</b><small>'+esc(r.src)+' · '+esc(cntTxt(c))+'</small></div><div class="rec-b">'+(x?'<button class="pill-btn" type="button" data-recx="'+k+'">Цэвэрлэх · '+x+'</button>':'')+'<button class="pill-btn dark" type="button" data-rec="'+k+'">Нэгтгэх</button></div></div>'}).join(''):'<p>Энэ төхөөрөмж дээр хуучин хуулбар олдсонгүй.</p>')+(histNote?'<p style="font-size:13px">'+esc(histNote)+'</p>':'');
 };
-$('recList').addEventListener('click',e=>{const b=e.target.closest('[data-rec]');if(!b)return;const r=recFound[+b.dataset.rec];if(!r)return;
+/* records that exist now but were not in that copy although they are older than it: things deleted earlier that came back */
+const EXK=['items','plans','challenges'];
+function extraOf(r){const out=[];EXK.forEach(k=>{const ids=new Set((r.st[k]||[]).map(x=>x.id));(S[k]||[]).forEach(x=>{if(!x.sample&&!ids.has(x.id)&&(x.created||0)<r.at-60000&&(x.mt||0)<r.at)out.push([k,x])})});return out}
+$('recList').addEventListener('click',e=>{const bx=e.target.closest('[data-recx]');if(bx){const r=recFound[+bx.dataset.recx];if(!r)return;const ex=extraOf(r);if(!ex.length)return;
+  snapshot(S,'before-clean');const gone=new Set(ex.map(([k,x])=>k+':'+x.id));EXK.forEach(k=>S[k]=S[k].filter(x=>!gone.has(k+':'+x.id)));commit();
+  bx.textContent='Цэвэрлэсэн';bx.disabled=true;
+  toast(ex.length+' хуучин зүйл арилгагдлаа',()=>{ex.forEach(([k,x])=>{if(!S[k].some(y=>y.id===x.id))S[k].push(x)});commit();toast('Буцаалаа')},'Буцаах');return}
+ const b=e.target.closest('[data-rec]');if(!b)return;const r=recFound[+b.dataset.rec];if(!r)return;
+ const keep=new Set();TRK.forEach(k=>(r.st[k]||[]).forEach(x=>keep.add(k+':'+x.id)));S.del=Object.fromEntries(Object.entries(S.del||{}).filter(([k])=>!keep.has(k)));
  const before=realCount(S);snapshot(S,'before-restore');S=mergeStates(r.st,S);S.earned=null;commit();const after=realCount(S);
  const d=['i','p','c','t','j'].map(k=>after[k]-before[k]);
  toast(d.some(x=>x>0)?'Нэгтгэлээ: '+cntTxt({i:d[0],p:d[1],c:d[2],t:d[3],j:d[4]})+' нэмэгдлээ':'Шинэ зүйл нэмэгдсэнгүй, бүгд аль хэдийн байна');
@@ -3613,7 +3638,7 @@ async function boot(){
  else if(pref==='local')startLocal();
  else showAuth();
 }
-window.__app={get S(){return S},get uid(){return uidCur},pull:()=>pull(),today,addD,commit,render,ui,get PJ(){return PJ}};
+window.__app={get S(){return S},setSt:(i,s)=>setSt(i,s),get uid(){return uidCur},pull:()=>pull(),today,addD,commit,render,ui,get PJ(){return PJ}};
 renderInstallBar();
 boot();
 
