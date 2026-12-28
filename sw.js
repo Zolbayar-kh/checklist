@@ -1,6 +1,6 @@
 // Network-first service worker: always tries the latest version online,
 // falls back to the saved copy when there is no internet.
-const CACHE = 'checklist-v15';
+const CACHE = 'checklist-v16';
 const CORE = ['./', 'index.html', 'config.js', 'vendor/supabase.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
@@ -20,7 +20,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // Supabase, fonts etc. go straight to the network
   e.respondWith(
-    fetch(req).then(res => {
+    // no-cache: always revalidate with GitHub Pages (ETag), so a new version shows right after it is published
+    fetch(req, { cache: 'no-cache' }).then(res => {
       if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: true })

@@ -3061,7 +3061,15 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;r
 addEventListener('appinstalled',()=>{deferredPrompt=null;renderInstallBar();toast('Апп суулгагдлаа')});
 addEventListener('online',()=>{if(mode==='cloud'){pull();pjLoad(true)}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&mode==='cloud'){pull();pjLoad(true)}});
-if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){
+ const hadCtl=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register('sw.js').then(reg=>{
+  const chk=()=>{try{reg.update()}catch(e){}};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});setInterval(chk,30*60*1000);
+ }).catch(()=>{});
+ // a newer version took over: offer a one-tap refresh (never reload by surprise)
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl)return;toast('Zulo-гийн шинэ хувилбар бэлэн',()=>location.reload(),'Шинэчлэх')});
+}
 
 /* ===== team projects ===== */
 let PJ={list:[],members:{},tasks:{},invites:{},loaded:false,err:'',accepted:false};
