@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Миний checklist</title>
-<meta name="description" content="Санхүү, төлөвлөгөө, зорилго, challenge — нэг дор">
+<title>Zulo</title>
+<meta name="description" content="Zulo — ажил, хуваарь, төлөвлөгөө, санхүү, багийн төсөл нэг дор">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f7e4dc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#211a24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFE9D6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a1a12" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Checklist">
+<meta name="apple-mobile-web-app-title" content="Zulo">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Manrope:wght@800&display=swap">
 <style>
 /* VOICE everyday: a soft, friendly personal planner app
    IDEA a polished phone app: pastel glass ground, pill controls, one dark progress card
@@ -24,9 +25,9 @@
    TYPE Onest 600/700 for titles and figures, Onest 400/500 for text
    LAYOUT one app column up to 520px centred, floating bottom nav, add/edit as a bottom sheet */
 :root{color-scheme:light dark;
---g1:light-dark(#f7e4dc,#211a24);--g2:light-dark(#ece2f7,#1b1724);--g3:light-dark(#f3f1f4,#141217);
---card:light-dark(#ffffff,#26212c);--pill:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.07));--ink:light-dark(#151317,#f3eff6);--soft:light-dark(#6d6873,#a8a1b0);--line:light-dark(#ebe7ee,#38313f);
---dark:light-dark(#1b1a1d,#0d0c0f);--onDark:#f6f4f8;--lime:#c9dc8a;
+--g1:light-dark(#FFE6CF,#2a1a12);--g2:light-dark(#FFF4E8,#1f1611);--g3:light-dark(#FFF6EE,#15100c);
+--card:light-dark(#ffffff,#2a1f18);--pill:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.07));--ink:light-dark(#2A1A10,#FFF1E4);--soft:light-dark(#8A6E5C,#BFA796);--line:light-dark(#F2E4D6,#3d2e24);
+--dark:light-dark(#2A1A10,#0f0a07);--onDark:#FFF6EE;--lime:#FF8A1F;--brand:#F56A00;--brand2:#FF8A1F;
 --low:light-dark(#2f8a4e,#6fd396);--lowBg:light-dark(#dcefdf,#1f3a29);--med:light-dark(#c07012,#f2ad55);--medBg:light-dark(#fbe7cf,#3d2c17);--high:light-dark(#cf3a3a,#ff8a8a);--highBg:light-dark(#fadada,#432225);
 --doing:light-dark(#8a5ad8,#c3a2ff);--doingBg:light-dark(#ece2fb,#30264a)}
 :root[data-theme=light]{color-scheme:light}
@@ -78,8 +79,8 @@ h2{font-size:20px;font-weight:600;margin:0;letter-spacing:-.01em}
 .chip .num{width:34px;height:34px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:600;font-size:15px}
 .chip.plain{padding:0 18px}
 .chip[aria-pressed=true]{background:var(--dark);color:var(--onDark)}
-.chip.st[aria-pressed=true]{background:var(--lime);color:#1b1a1d}
-.chip.st[aria-pressed=true] .num{background:#fff}
+.chip.st[aria-pressed=true]{background:var(--lime);color:#fff}
+.chip.st[aria-pressed=true] .num{background:#fff;color:var(--brand)}
 .list{display:grid;gap:12px}
 .task{background:var(--card);border-radius:24px;padding:16px;cursor:pointer;position:relative;border:0;text-align:left;width:100%}
 .task .row1{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-right:52px}
@@ -191,7 +192,7 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
 .status{text-align:center;font-size:13px;color:var(--soft);margin-top:10px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--dark);color:var(--onDark);padding:6px 6px 6px 18px;border-radius:999px;display:none;align-items:center;gap:10px;z-index:20;max-width:calc(100% - 32px);font-size:15px}
 .toast.on{display:flex}
-.toast button{border:0;background:var(--lime);color:#1b1a1d;border-radius:999px;font-weight:600;min-height:40px;padding:0 14px}
+.toast button{border:0;background:var(--lime);color:#fff;border-radius:999px;font-weight:600;min-height:40px;padding:0 14px}
 .nav{grid-template-columns:repeat(5,1fr)}
 .card{background:var(--card);border-radius:24px;padding:16px;position:relative;cursor:pointer}
 .card .tt{font-size:18px;font-weight:600;margin:10px 0 2px;overflow-wrap:anywhere;letter-spacing:-.01em;padding-right:4px}
@@ -207,7 +208,7 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
 .okk{color:var(--low);font-weight:600}
 .pill-btn{border:0;border-radius:999px;padding:0 14px;min-height:38px;font-size:14px;font-weight:600;background:var(--g3);white-space:nowrap}
 .pill-btn.dark{background:var(--dark);color:var(--onDark)}
-.pill-btn.lime{background:var(--lime);color:#1b1a1d}
+.pill-btn.lime{background:var(--lime);color:#fff}
 .pill-btn.red{color:var(--high)}
 .road{background:var(--card);border-radius:24px;padding:14px 14px 10px;margin:4px 0 6px}
 .road h3{margin:0 0 8px;font-size:15px;font-weight:600}
@@ -716,6 +717,10 @@ body.dragging *{cursor:grabbing!important}
 .pay-acc span{font-size:13px;color:var(--soft)}.pay-acc b{font-weight:600;overflow-wrap:anywhere}
 .pay-cp{border:0;border-radius:999px;background:var(--g3);font:inherit;font-size:12.5px;font-weight:600;padding:6px 10px;cursor:pointer;color:var(--ink)}
 #payRef{margin:10px 0 4px}
+.zw{font-family:Manrope,"Onest",system-ui,sans-serif;font-weight:800;letter-spacing:-.045em;color:var(--brand);text-transform:lowercase}
+.auth h1.zw{font-size:52px;line-height:1;margin:6px 0 8px}
+.authcard img.logo{border-radius:24px;box-shadow:0 14px 30px -12px rgba(245,106,0,.55)}
+.nav-brand b.zw{font-size:24px}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -804,7 +809,7 @@ body{padding-left:260px}
 .nav{left:16px;top:16px;bottom:16px;transform:none;width:228px;border-radius:28px;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:18px 12px;box-shadow:0 10px 40px rgba(40,20,60,.10)}
 .nav button{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:48px;padding:0 14px;font-size:15px;text-align:left}
 .nav .nav-brand{display:flex;align-items:center;gap:10px;padding:2px 8px 18px;font-size:16px}
-.nav-brand svg{width:38px;height:38px;flex:none}
+.nav-brand img{width:38px;height:38px;flex:none;border-radius:11px}
 .nav-brand b{font-weight:700;letter-spacing:-.01em}
 .nav .nav-sep{display:block;font-size:12.5px;color:var(--soft);padding:18px 14px 6px}
 .nav-x{display:flex!important}
@@ -1203,7 +1208,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 </main>
 
 <nav class="nav" aria-label="Цэс">
- <div class="nav-brand"><svg viewBox="0 0 84 84" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d9cc"/><stop offset="1" stop-color="#d9c6f5"/></linearGradient></defs><rect width="84" height="84" rx="22" fill="url(#lg2)"/><circle cx="42" cy="42" r="26" fill="#1b1a1d"/><circle cx="42" cy="42" r="18" fill="none" stroke="#fff" stroke-width="5"/><path d="M42 24a18 18 0 1 1-17.6 21.8" fill="none" stroke="#c9dc8a" stroke-width="5" stroke-linecap="round"/><path d="M34 43l6 6 10-12" fill="none" stroke="#c9dc8a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Миний checklist</b></div>
+ <div class="nav-brand"><img src="icons/icon-192.png" alt="" width="38" height="38"><b class="zw">zulo</b></div>
  <button type="button" data-go="home" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Нүүр</button>
  <button type="button" data-go="cal"><svg class="i"><use href="#i-cal"/></svg>Хуваарь</button>
  <button type="button" data-go="plans" data-plans="1"><svg class="i"><use href="#i-flag"/></svg>Төлөвлөгөө</button>
@@ -1455,9 +1460,9 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 
 <div class="auth" id="auth">
  <div class="authcard">
-  <svg class="logo" viewBox="0 0 84 84" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d9cc"/><stop offset="1" stop-color="#d9c6f5"/></linearGradient></defs><rect width="84" height="84" rx="22" fill="url(#lg)"/><circle cx="42" cy="42" r="26" fill="#1b1a1d"/><circle cx="42" cy="42" r="18" fill="none" stroke="#fff" stroke-width="5"/><path d="M42 24a18 18 0 1 1-17.6 21.8" fill="none" stroke="#c9dc8a" stroke-width="5" stroke-linecap="round"/><path d="M34 43l6 6 10-12" fill="none" stroke="#c9dc8a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <h1>Миний<strong>checklist</strong></h1>
-  <p class="lead">Санхүү, төлөвлөгөө, зорилго, challenge — нэг дор.</p>
+  <img class="logo" src="icons/icon-192.png" alt="" width="84" height="84">
+  <h1 class="zw">zulo</h1>
+  <p class="lead">Ажил, хуваарь, төлөвлөгөө, санхүү, багийн төсөл — нэг дор.</p>
   <div class="acfg" id="aCfg" hidden>Синк тохируулагдаагүй байна: <b>config.js</b> файлд Supabase-ийн URL болон түлхүүрээ оруулна уу. Түр зуур бүртгэлгүйгээр ашиглаж болно.</div>
   <div id="aLoading"><div class="spin"></div></div>
   <form id="aForm" autocomplete="on" hidden novalidate>
@@ -2967,7 +2972,7 @@ $('meOut').onclick=async()=>{clearTimeout(saveT);setStatus('Гарч байна�
  try{await sb.auth.signOut()}catch(e){}try{localStorage.removeItem(LS);localStorage.removeItem(baseKey());localStorage.removeItem('mn-mode')}catch(e){}
  pjReset();mode=null;uidCur=null;ref=null;aTab='in';showAuth()};
 $('meIn').onclick=()=>{aTab='up';showAuth()};
-$('expBtn').onclick=()=>{const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='checklist-noots-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Нөөц файл татагдлаа')};
+$('expBtn').onclick=()=>{const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zulo-noots-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Нөөц файл татагдлаа')};
 $('impFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
  try{const v=norm(JSON.parse(await f.text()));if(!v)throw 0;pendingImport=v;$('impTxt').textContent='«'+f.name+'»: '+v.items.length+' ажил, '+v.plans.length+' төлөвлөгөө, '+v.challenges.length+' challenge, '+v.tx.length+' гүйлгээ. Одоогийн өгөгдлийг үүгээр солих уу?';renderMe()}
  catch(err){pendingImport=null;toast('Энэ файлыг уншиж чадсангүй. Энэ апп-аас татсан нөөц файл эсэхийг шалгана уу.')}});
