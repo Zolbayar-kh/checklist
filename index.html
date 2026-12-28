@@ -857,6 +857,47 @@ body.dragging *{cursor:grabbing!important}
 .vd-spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--g3);border-top-color:var(--brand);animation:ringSpin .8s linear infinite}
 .rv-vd{grid-template-columns:repeat(4,minmax(0,1fr))}
 #recList .mrow{flex-wrap:wrap;gap:8px}.rec-b{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+/* ---- header brand + profile ---- */
+.tbrand{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+.tbrand .zw{font-size:28px;line-height:1}
+.mz-hd{width:42px;height:42px;filter:drop-shadow(0 6px 12px rgba(245,106,0,.3));cursor:pointer}
+.hiline{margin:-6px 0 4px;color:var(--soft);font-size:14px}.hiline b{color:var(--ink);font-weight:600}
+@media(min-width:1040px){.tbrand{visibility:hidden}}
+.mehero{position:relative;overflow:hidden;border-radius:28px;padding:18px;margin-bottom:12px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#FFB257 0%,#FF8A1F 45%,#F56A00 100%);box-shadow:0 18px 36px -18px rgba(245,106,0,.7)}
+.mh-top{display:flex;align-items:center;gap:12px}
+.mehero .meav{width:58px;height:58px;font-size:24px;background:rgba(255,255,255,.95);color:var(--brand)}
+.mh-n{flex:1;min-width:0}.mh-n b{display:block;font-size:17px;font-weight:700;overflow-wrap:anywhere}.mh-n span{display:block;font-size:13px;opacity:.88;line-height:1.35;margin-top:2px}
+.mz-me{width:64px;height:64px;margin:-10px -6px -6px 0;filter:drop-shadow(0 8px 14px rgba(120,40,0,.35))}
+.mh-sync{display:inline-flex;align-items:center;gap:7px;margin-top:12px;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:600}
+.mh-sync i{width:7px;height:7px;border-radius:50%;background:#B8F5A0;box-shadow:0 0 0 3px rgba(184,245,160,.3)}
+.mh-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.mh-st div{background:rgba(255,255,255,.16);border-radius:16px;padding:9px 4px;text-align:center}
+.mh-st b{display:block;font-size:19px;font-weight:700;line-height:1.1}.mh-st small{font-size:11px;opacity:.9}
+.mgh{margin:18px 6px 7px;font-size:13.5px;font-weight:600;color:var(--soft)}
+.mlist{background:var(--card);border-radius:22px;padding:4px 0;overflow:hidden}
+.mr{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 14px;font:inherit;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer;min-height:56px;position:relative}
+.mlist>.mr+.mr::before,.mlist>*+.mr::before,.mlist>*+.mdet>.mr::before{content:"";position:absolute;top:0;left:60px;right:0;border-top:1px solid var(--line)}
+.mr:active{background:var(--g3)}
+.mr-i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none}
+.mr-i .i{width:19px;height:19px;stroke-width:1.9}
+.t-or{background:#FFE9D6;color:#F56A00}.t-gr{background:#E2F5E4;color:#2f9a4f}.t-bl{background:#E3EDFC;color:#3d78d8}.t-li{background:#EFE7FD;color:#7b52e0}
+@media(prefers-color-scheme:dark){.t-or{background:#3a2414}.t-gr{background:#173020}.t-bl{background:#172438}.t-li{background:#261c3c}}
+.mr-t{flex:1;min-width:0}.mr-t b{display:block;font-weight:600;font-size:15px}.mr-t small{display:block;color:var(--soft);font-size:12.5px;margin-top:1px}
+.mr-c{width:18px;height:18px;color:var(--soft);transform:rotate(-90deg);transition:transform .2s;flex:none}
+.mdet>summary{list-style:none}.mdet>summary::-webkit-details-marker{display:none}
+.mdet[open]>summary .mr-c{transform:none}
+.mdb{display:grid;gap:10px;padding:2px 14px 14px 60px}
+.mdb p{margin:0;color:var(--soft);font-size:14px;line-height:1.45}.mdb .inp{background:var(--g3)}.mdb .row{display:flex;gap:8px;flex-wrap:wrap}
+.mlist .mr.filebtn{display:flex;flex-direction:row;justify-content:flex-start;border:0;border-radius:0;background:none;padding:10px 14px;min-height:56px;text-align:left}
+.mr.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mr[hidden],.mdet[hidden]{display:none}
+.mout{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;min-height:52px;border:0;border-radius:22px;background:var(--card);color:var(--high);font:inherit;font-weight:600;cursor:pointer}
+.mout .i{width:19px;height:19px}.mout[hidden]{display:none}
+.mver{text-align:center;color:var(--soft);font-size:12.5px;margin:14px 0 4px}.mver .zw{font-size:15px}
+@media(max-width:400px){.mdb{padding-left:14px}}
+.vd-live{object-fit:contain!important;background:transparent!important}.vd-back{object-fit:contain!important}
+.vd-livebg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1) scale(1.15);filter:blur(28px) brightness(.55);background:#000}
+.vdrec[data-st=review] .vd-livebg{display:none}
 /* ---- compact centered sign-in with expressive mascot ---- */
 .ac2{width:min(360px,100%);text-align:center;position:relative}
 .ac2 .mz.logo{width:104px;height:104px;margin:0 auto 10px;display:block}
@@ -1170,12 +1211,13 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
  <!-- HOME -->
  <section id="v-home">
   <div class="top">
-   <button class="meav" type="button" id="meBtn" data-go="me" aria-label="Профайл">·</button>
-   <div class="hi"><b id="greet">Сайн байна уу</b><span id="todayTxt"></span></div>
+   <div class="tbrand"><div class="mz mz-hd" data-mz></div><b class="zw">zulo</b></div>
    <button class="circle homecal" type="button" data-go="cal" aria-label="Хуваарь"><svg class="i"><use href="#i-cal"/></svg></button>
+   <button class="meav" type="button" id="meBtn" data-go="me" aria-label="Профайл">·</button>
    <button class="circle dark" type="button" data-add aria-label="Шинэ ажил нэмэх"><svg class="i"><use href="#i-plus"/></svg></button>
   </div>
   <div class="cols"><div class="col-a">
+  <p class="hiline"><b id="greet">Сайн байна уу</b> · <span id="todayTxt"></span></p>
   <h1>Өнөөдрийг<strong>бүтээлтэй өнгөрүүлье</strong></h1>
   <div class="prog">
    <h3>Нийт ахиц</h3>
@@ -1330,48 +1372,49 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
  <section id="v-me" hidden>
   <div class="top">
    <button class="circle" type="button" data-go="home" aria-label="Буцах"><svg class="i"><use href="#i-l"/></svg></button>
-   <div class="hi"><b>Профайл</b><span>Бүртгэл, синк, нөөц</span></div>
+   <div class="hi"><b>Профайл</b></div>
   </div>
-  <div class="mecard"><span class="meav" id="meAv">·</span><div style="min-width:0"><b id="meName"></b><span id="meSub"></span></div></div>
+  <div class="mehero">
+   <div class="mh-top"><span class="meav" id="meAv">·</span><div class="mh-n"><b id="meName"></b><span id="meSub"></span></div><div class="mz mz-me" data-mz></div></div>
+   <div class="mh-sync"><i></i><span id="meSync"></span></div>
+   <div class="mh-st" id="meCounts"></div>
+  </div>
   <button type="button" class="dayc accme" id="meAcc" data-pay hidden></button>
-  <div class="msec">
-   <h3>Тусламж</h3>
-   <div class="row"><button class="ghostbtn" type="button" data-fb>Санал хүсэлт · алдаа мэдэгдэх</button></div>
-   <p class="melegal"><a href="privacy.html" target="_blank" rel="noopener">Нууцлалын бодлого</a> · <a href="terms.html" target="_blank" rel="noopener">Үйлчилгээний нөхцөл</a> · <span id="meVer"></span></p>
-  </div>
-  <div class="msec">
-   <h3>Синк</h3>
-   <p id="meSync"></p>
-   <p id="meCounts"></p>
-   <div class="row"><button class="ghostbtn" type="button" id="meSyncNow">Одоо синк хийх</button><button class="ghostbtn" type="button" id="meIn">Нэвтрэх / бүртгүүлэх</button><button class="ghostbtn" type="button" id="meOut" style="color:var(--high)">Гарах</button></div>
-  </div>
-  <div class="msec" id="recBox">
-   <h3>Өгөгдөл сэргээх</h3>
-   <p>Энэ төхөөрөмж болон серверт хадгалагдсан хуучин хуулбаруудыг хайна. <b>Нэгтгэх</b> нь алга болсон зүйлсийг буцааж нэмнэ. <b>Цэвэрлэх</b> нь тэр үед байгаагүй хэрнээ хожим дахин гарч ирсэн хуучин ажил, төлөвлөгөөг арилгана (буцаах боломжтой).</p>
-   <button class="ghostbtn" type="button" id="recFind">Хуучин хуулбар хайх</button>
-   <div id="recList"></div>
-  </div>
-  <div class="msec" id="pwBox">
-   <h3>Нууц үг солих</h3>
+  <h4 class="mgh">Бүртгэл</h4>
+  <div class="mlist">
+   <button class="mr" type="button" id="meSyncNow"><span class="mr-i t-or"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></span><span class="mr-t"><b>Одоо синк хийх</b><small>Бүх төхөөрөмжөө шинэчлэх</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
+   <details class="mdet" id="pwBox"><summary class="mr"><span class="mr-i t-li"><svg class="i" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13zM12 15v2"/></svg></span><span class="mr-t"><b>Нууц үг солих</b></span><svg class="i mr-c"><use href="#i-chev"/></svg></summary><div class="mdb">
    <div class="pwrap"><input class="inp" id="meCur" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Одоогийн нууц үг (мэдэхгүй бол хоосон орхино)" aria-label="Одоогийн нууц үг"><button type="button" class="peye" data-eye="meCur" aria-label="Нууц үгийг харуулах" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
    <div class="pwrap"><input class="inp" id="meNew" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Шинэ нууц үг (6+ тэмдэгт)" aria-label="Шинэ нууц үг (6+ тэмдэгт)"><button type="button" class="peye" data-eye="meNew" aria-label="Нууц үгийг харуулах" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
    <div class="pwrap"><input class="inp" id="meNew2" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Шинэ нууц үгээ давтах" aria-label="Шинэ нууц үгээ давтах"><button type="button" class="peye" data-eye="meNew2" aria-label="Нууц үгийг харуулах" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
    <button class="big" type="button" id="meSavePw" style="margin-top:0">Нууц үг солих</button>
    <div class="amsg" id="mePwMsg" role="status"></div>
    <p>Одоогийн нууц үгээ мэдэхгүй бол эхний нүдийг хоосон орхиод шинэ нууц үгээ тохируулна. Энэ нь зөвхөн нэвтэрсэн төхөөрөмж дээр боломжтой.</p>
+  </div></details>
+   <button class="mr" type="button" id="meIn"><span class="mr-i t-or"><svg class="i" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13zM12 15v2"/></svg></span><span class="mr-t"><b>Нэвтрэх / бүртгүүлэх</b><small>Өгөгдлөө бүх төхөөрөмждөө синк хийх</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
   </div>
-  <div class="msec" id="instBox">
-   <h3>Утсанд апп болгон суулгах</h3>
-   <button class="big" type="button" id="instBtn" style="margin-top:0">Апп суулгах</button>
-   <div id="instIos"><p>iPhone, iPad дээр Safari-аар нээгээд:</p><ol class="steps-ol"><li>Доод хэсгийн <b>Хуваалцах</b> товч (дээшээ сумтай дөрвөлжин)</li><li><b>Add to Home Screen</b> (Нүүр дэлгэцэнд нэмэх)</li><li>Баруун дээд буланд <b>Add</b></li></ol></div>
-   <div id="instOther"><p>Android Chrome: баруун дээд ⋮ цэс → <b>Add to Home screen</b> эсвэл <b>Install app</b>. Компьютерийн Chrome, Edge: хаягийн мөрний баруун талд байгаа суулгах дүрс.</p></div>
+  <h4 class="mgh">Өгөгдөл</h4>
+  <div class="mlist">
+   <button class="mr" type="button" id="expBtn"><span class="mr-i t-gr"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span class="mr-t"><b>Нөөц файл татах</b><small>Бүх өгөгдлөө файлаар хадгалах</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
+   <label class="mr filebtn"><span class="mr-i t-bl"><svg class="i" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg></span><span class="mr-t"><b>Нөөцөөс сэргээх</b><small>Татсан файлаасаа сэргээх</small></span><svg class="i mr-c"><use href="#i-chev"/></svg><input type="file" id="impFile" accept="application/json,.json"></label>
+   <div id="impBox" class="mdb" hidden><p id="impTxt"></p><div class="row" style="margin-top:8px"><button class="big" type="button" id="impYes" style="margin-top:0">Тийм, сэргээх</button><button class="ghostbtn" type="button" id="impNo">Болих</button></div></div>
+   <details class="mdet" id="recBox"><summary class="mr"><span class="mr-i t-li"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 8v4l3 2"/></svg></span><span class="mr-t"><b>Өгөгдөл сэргээх, цэвэрлэх</b><small>Хуучин хуулбараас</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></summary><div class="mdb">
+    <p><b>Нэгтгэх</b> нь алга болсон зүйлсийг буцааж нэмнэ. <b>Цэвэрлэх</b> нь тэр үед байгаагүй хэрнээ хожим дахин гарч ирсэн хуучин ажил, төлөвлөгөөг арилгана (буцаах боломжтой).</p>
+    <button class="ghostbtn" type="button" id="recFind">Хуучин хуулбар хайх</button>
+    <div id="recList"></div></div></details>
   </div>
-  <div class="msec">
-   <h3>Нөөц</h3>
-   <p>Бүх өгөгдлөө файл болгон татаж хадгалах, эсвэл файлаас сэргээх.</p>
-   <div class="row"><button class="ghostbtn" type="button" id="expBtn">Нөөц файл татах</button><label class="ghostbtn filebtn">Нөөцөөс сэргээх<input type="file" id="impFile" accept="application/json,.json"></label></div>
-   <div id="impBox" hidden><p id="impTxt"></p><div class="row" style="margin-top:8px"><button class="big" type="button" id="impYes" style="margin-top:0">Тийм, сэргээх</button><button class="ghostbtn" type="button" id="impNo">Болих</button></div></div>
+  <h4 class="mgh">Апп</h4>
+  <div class="mlist">
+   <details class="mdet" id="instBox"><summary class="mr"><span class="mr-i t-or"><svg class="i" viewBox="0 0 24 24"><path d="M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5zM11 18.5h2"/></svg></span><span class="mr-t"><b>Утсанд апп болгон суулгах</b></span><svg class="i mr-c"><use href="#i-chev"/></svg></summary><div class="mdb">
+    <button class="big" type="button" id="instBtn" style="margin-top:0">Апп суулгах</button>
+    <div id="instIos"><p>iPhone, iPad дээр Safari-аар нээгээд:</p><ol class="steps-ol"><li>Доод хэсгийн <b>Хуваалцах</b> товч (дээшээ сумтай дөрвөлжин)</li><li><b>Add to Home Screen</b> (Нүүр дэлгэцэнд нэмэх)</li><li>Баруун дээд буланд <b>Add</b></li></ol></div>
+    <div id="instOther"><p>Android Chrome: баруун дээд ⋮ цэс → <b>Add to Home screen</b> эсвэл <b>Install app</b>. Компьютерийн Chrome, Edge: хаягийн мөрний баруун талд байгаа суулгах дүрс.</p></div></div></details>
+   <button class="mr" type="button" data-fb><span class="mr-i t-gr"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="mr-t"><b>Санал хүсэлт, алдаа мэдэгдэх</b><small>Таны санал аппыг сайжруулна</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
+   <a class="mr" href="privacy.html" target="_blank" rel="noopener"><span class="mr-i t-bl"><svg class="i" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="mr-t"><b>Нууцлалын бодлого</b></span><svg class="i mr-c"><use href="#i-chev"/></svg></a>
+   <a class="mr" href="terms.html" target="_blank" rel="noopener"><span class="mr-i t-bl"><svg class="i" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="mr-t"><b>Үйлчилгээний нөхцөл</b></span><svg class="i mr-c"><use href="#i-chev"/></svg></a>
   </div>
+  <button class="mout" type="button" id="meOut"><svg class="i" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Гарах</button>
+  <p class="mver"><b class="zw">zulo</b> · <span id="meVer"></span></p>
  </section>
 
  <!-- CATEGORIES -->
@@ -1475,7 +1518,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
  </form>
 </div>
 <div id="vdRecUI" class="vdrec" hidden data-st="pre" role="dialog" aria-modal="true" aria-label="Видео тэмдэглэл бичих">
- <video id="vdLive" class="vd-live" playsinline muted autoplay></video>
+ <video id="vdLiveBg" class="vd-livebg" playsinline muted autoplay aria-hidden="true"></video><video id="vdLive" class="vd-live" playsinline muted autoplay></video>
  <video id="vdBack" class="vd-back" playsinline controls></video>
  <div class="vd-top"><button type="button" class="vd-x" data-vda="close" aria-label="Хаах">×</button><span id="vdTime" class="vd-time">0:00 / 3:00</span></div>
  <div class="vd-qbox"><small>Асуулт <span id="vdQn"></span></small><p id="vdQ"></p><button type="button" class="vd-nq" data-vda="next">Дараагийн асуулт →</button></div>
@@ -2775,7 +2818,7 @@ async function vdSave(blob,durHint){if(!canCreate())return;if(blob.size>VD_MAX_B
 let vdStream=null,vdRec=null,vdChunks=[],vdT0=0,vdTimer=0,vdBlob=null,vdQi=0;
 async function vdOpen(){if(!canCreate())return;if(!navigator.mediaDevices||!window.MediaRecorder){toast('Энэ төхөөрөмж апп дотроос бичлэг хийхийг дэмжихгүй байна. "Файлаас" товчоор утасныхаа камераар бичсэн видеог сонгоно уу.');return}
  vdBlob=null;vdQi=0;$('vdRecUI').hidden=false;document.body.style.overflow='hidden';vdState('pre');vdQshow();
- try{vdStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:720},height:{ideal:1280}},audio:true});const v=$('vdLive');v.srcObject=vdStream;v.muted=true;await v.play().catch(()=>{})}
+ try{vdStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1080},height:{ideal:1920},aspectRatio:{ideal:9/16}},audio:true});try{const tr=vdStream.getVideoTracks()[0],cp=tr.getCapabilities?tr.getCapabilities():{};if(cp.zoom&&cp.zoom.min!=null)await tr.applyConstraints({advanced:[{zoom:cp.zoom.min}]})}catch(e){}const v=$('vdLive'),vb=$('vdLiveBg');v.srcObject=vdStream;v.muted=true;vb.srcObject=vdStream;vb.muted=true;await v.play().catch(()=>{});vb.play().catch(()=>{})}
  catch(e){vdClose();toast('Камер, микрофон ашиглах зөвшөөрөл хэрэгтэй. Тохиргооноос зөвшөөрнө үү.')}}
 function vdQshow(){const q=vdQ(dd&&dd.mood);$('vdQ').textContent=q[vdQi%q.length];$('vdQn').textContent=(vdQi%q.length+1)+'/'+q.length}
 function vdState(st){$('vdRecUI').dataset.st=st}
@@ -2785,7 +2828,7 @@ function vdStart(){if(!vdStream)return;vdChunks=[];const types=['video/mp4;codec
  vdRec.onstop=()=>{vdBlob=new Blob(vdChunks,{type:(vdRec.mimeType||'video/mp4').split(';')[0]});const v=$('vdBack');v.src=URL.createObjectURL(vdBlob);vdState('review')};
  vdRec.start(1000);vdT0=Date.now();vdState('rec');clearInterval(vdTimer);vdTimer=setInterval(()=>{const s=(Date.now()-vdT0)/1000;$('vdTime').textContent=fmtDur(s)+' / '+fmtDur(VD_MAX_S);if(s>=VD_MAX_S)vdStop()},250)}
 function vdStop(){clearInterval(vdTimer);if(vdRec&&vdRec.state!=='inactive')vdRec.stop()}
-function vdClose(){clearInterval(vdTimer);try{if(vdRec&&vdRec.state!=='inactive')vdRec.stop()}catch(e){}if(vdStream)vdStream.getTracks().forEach(t=>t.stop());vdStream=null;vdRec=null;$('vdRecUI').hidden=true;document.body.style.overflow=$('veilD').classList.contains('on')?'hidden':'';const b=$('vdBack');if(b.src){URL.revokeObjectURL(b.src);b.removeAttribute('src')}}
+function vdClose(){clearInterval(vdTimer);try{if(vdRec&&vdRec.state!=='inactive')vdRec.stop()}catch(e){}if(vdStream)vdStream.getTracks().forEach(t=>t.stop());vdStream=null;vdRec=null;$('vdLiveBg').srcObject=null;$('vdRecUI').hidden=true;document.body.style.overflow=$('veilD').classList.contains('on')?'hidden':'';const b=$('vdBack');if(b.src){URL.revokeObjectURL(b.src);b.removeAttribute('src')}}
 $('vdRecUI').addEventListener('click',async e=>{const a=e.target.closest('[data-vda]');if(!a)return;const k=a.dataset.vda;
  if(k==='close')vdClose();else if(k==='go')vdStart();else if(k==='stop')vdStop();else if(k==='next'){vdQi++;vdQshow()}
  else if(k==='retake'){vdBlob=null;vdState('pre')}else if(k==='save'&&vdBlob){const b=vdBlob,dur=(vdChunks.length||0);vdClose();await vdSave(b,dur)}});
@@ -3289,14 +3332,14 @@ function renderMe(){
  const cloud=mode==='cloud';
  $('meAv').textContent=cloud?(emailCur[0]||'?').toUpperCase():'·';
  $('meName').textContent=cloud?emailCur:'Бүртгэлгүй горим';
- $('meSub').textContent=cloud?'Утас, компьютер бүх төхөөрөмж дээрээ ижил өгөгдөлтэй':'Өгөгдөл зөвхөн энэ төхөөрөмжид хадгалагдаж байна';
+ $('meSub').textContent=cloud?'Бүх төхөөрөмж дээр синк хийгдэнэ':'Өгөгдөл зөвхөн энэ төхөөрөмжид хадгалагдаж байна';
  $('meSync').textContent=$('status').textContent;
  $('meVer').textContent='Хувилбар '+APP_VERSION;
  $('meAcc').hidden=!(cloud&&ACC.state!=='off');if(!$('meAcc').hidden)$('meAcc').innerHTML='<span class="dc-i">'+(ACC.state==='paid'?'★':ACC.state==='expired'?'!':ACC.left)+'</span><span class="dc-t"><b>'+esc(accLine())+'</b><small>'+(ACC.pending?'Төлбөр шалгагдаж байна':ACC.state==='paid'?'Сунгах бол энд дарна уу':'Жилд '+money(PRICE)+' · бүх боломж')+'</small></span><svg class="i dc-a"><use href="#i-chev"/></svg>';
  $('recList').innerHTML='';$('recFind').textContent='Хуучин хуулбар хайх';
  $('meSyncNow').hidden=!cloud;$('meOut').hidden=!cloud;$('meIn').hidden=cloud||!sb;$('pwBox').hidden=!cloud;
  const n={i:S.items.length,p:S.plans.length,c:S.challenges.length,t:S.tx.length};
- $('meCounts').textContent=n.i+' ажил · '+n.p+' төлөвлөгөө · '+n.c+' challenge · '+n.t+' гүйлгээ';
+ const rn=realCount(S);$('meCounts').innerHTML=[[rn.i,'ажил'],[rn.p,'төлөвлөгөө'],[rn.c,'challenge'],[rn.t,'гүйлгээ']].map(([v,l])=>'<div><b>'+v+'</b><small>'+l+'</small></div>').join('');
  $('impBox').hidden=!pendingImport;
  const st=isStandalone();$('instBox').hidden=st;
  $('instBtn').hidden=!deferredPrompt;$('instIos').hidden=!(isIos()&&!deferredPrompt);$('instOther').hidden=!!deferredPrompt||isIos();
