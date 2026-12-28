@@ -895,7 +895,6 @@ input.sw:checked{background:var(--brand2)}input.sw:checked::after{transform:tran
 @media(max-width:360px){.nav button:not(.nav-x){font-size:12.5px;padding:0 5px}.nav button[aria-current=page]{padding:0 11px}}
 @media(prefers-color-scheme:dark){.nav{border-color:rgba(255,255,255,.08)}}
 /* ---- desktop: soft aurora + frosted glass ---- */
-.peek{display:none}
 @media(min-width:1040px){
 body{background:var(--g3)}
 body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;filter:blur(60px) saturate(1.1);
@@ -911,17 +910,6 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .app{position:relative;--card:light-dark(rgba(255,255,255,.72),rgba(40,29,22,.72))}
 .app>section{position:relative;z-index:1;background:light-dark(rgba(255,255,255,.36),rgba(30,22,17,.42));backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);border:1px solid light-dark(rgba(255,255,255,.8),rgba(255,255,255,.07));border-radius:34px;padding:26px 30px 34px;box-shadow:0 30px 80px -40px rgba(120,70,30,.35),inset 0 1px 0 rgba(255,255,255,.55)}
 .app .card,.app .mlist,.app .tgroup,.app .pjc2,.app .plc,.app .catc,.app .hl,.app .mine3,.app .dayc{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 8px 24px -18px rgba(120,70,30,.35)}
-.app:has(#v-home:not([hidden])){padding-top:96px}
-.app:has(#v-home:not([hidden])) .peek{display:flex}
-.peek{position:absolute;top:4px;right:80px;z-index:0;gap:6px;align-items:flex-end;pointer-events:auto}
-.pk{display:block;width:96px;height:84px;cursor:pointer;transform-origin:50% 100%;animation:pkBob 3.6s ease-in-out infinite var(--d)}
-.pk svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 14px rgba(120,60,20,.22))}
-.pk1{width:84px;margin-bottom:-4px}.pk2{width:112px;height:96px}.pk4{width:80px}
-.pk:hover{animation-play-state:paused;transform:translateY(-10px) rotate(-4deg)}
-.pk.hop{animation:pkHop .7s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pkBob{0%,100%{transform:translateY(14px)}50%{transform:translateY(4px)}}
-@keyframes pkHop{0%{transform:translateY(14px) scale(1)}30%{transform:translateY(18px) scale(1.08,.9)}60%{transform:translateY(-22px) scale(.95,1.06)}100%{transform:translateY(14px)}}
-@media(prefers-reduced-motion:reduce){.pk{animation:none}}
 }
 /* ---- compact plan cards ---- */
 .plc{background:var(--card);border-radius:22px;padding:14px 14px 12px 16px;cursor:pointer;position:relative;overflow:hidden;display:grid;gap:10px;animation:rise .45s ease both;transition:transform .15s,box-shadow .2s}
@@ -1297,7 +1285,6 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 </svg>
 
 <main class="app">
- <div class="peek" aria-hidden="true"></div>
  <!-- HOME -->
  <section id="v-home">
   <div class="top">
@@ -2895,9 +2882,6 @@ document.querySelectorAll('[data-mz]').forEach(el=>el.innerHTML=MZ);
  addEventListener('pointerdown',e=>{follow(e.clientX,e.clientY)},{passive:true});
  document.addEventListener('click',e=>{const m=e.target.closest('.mz');if(!m)return;m.classList.remove('happy');void m.offsetWidth;m.classList.add('happy');setTimeout(()=>m.classList.remove('happy'),900)});
 })();
-/* desktop: mood friends peeking over the main glass panel */
-(()=>{const pk=document.querySelector('.peek');if(!pk||typeof moodSVG!=='function')return;pk.innerHTML=[4,1,5,3,2].map((v,k)=>'<i class="pk pk'+k+'" style="--d:'+(k*.35)+'s">'+moodSVG(v)+'</i>').join('');
- pk.addEventListener('click',e=>{const i=e.target.closest('.pk');if(!i)return;i.classList.remove('hop');void i.offsetWidth;i.classList.add('hop')})})();
 let splashT0=Date.now();
 (()=>{const f=document.querySelector('#splash .sp-fr');if(!f)return;const P=[[5,'6%','9%',84,-12,0],[2,'74%','14%',62,14,.15],[1,'8%','70%',70,10,.3],[4,'70%','74%',90,-8,.1],[3,'40%','86%',46,6,.25]];
  f.innerHTML=P.map(([v,x,y,w,r,d])=>'<i class="sp-m" style="left:'+x+';top:'+y+';width:'+w+'px;--r:'+r+'deg;--d:'+d+'s">'+moodSVG(v)+'</i>').join('')+[['18%','28%','#FFC27A',22],['82%','40%','#F2897A',16],['30%','62%','#B7BEEA',14],['62%','58%','#FF8A1F',20],['88%','64%','#FFE3A3',14],['14%','46%','#FF8A1F',12]].map(([x,y,c,w],k)=>'<s class="sp-s" style="left:'+x+';top:'+y+';width:'+w+'px;height:'+w+'px;background:'+c+';--d:'+(k*.12)+'s"></s>').join('')})();
