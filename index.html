@@ -1050,11 +1050,22 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .aso-b:active{transform:scale(.94)}.aso-b:disabled{opacity:.5}
 .aso-b[hidden]{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.chal{position:relative}.chal .row1{padding-right:84px;min-height:34px}
+.chal{position:relative}.chal .row1{padding-right:124px;min-height:34px}.chal.arch .row1{padding-right:44px}
 .ch-ic{position:absolute;top:16px;right:16px;display:flex;gap:6px}
 .ch-ic button{width:34px!important;height:34px!important;min-height:0!important;padding:0!important;margin:0!important;flex:none;border-radius:50%!important;border:0;background:var(--g3);color:var(--soft);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
 .ch-ic button .i{width:16px;height:16px}
 .ch-ic button:hover{color:var(--ink)}.ch-ic button.del:hover,.ch-ic button.del:active{background:var(--highBg);color:var(--high)}
+.cfm{position:fixed;inset:0;z-index:9995;display:grid;place-items:center;padding:24px;background:rgba(20,12,8,0);transition:background .2s}
+.cfm[hidden]{display:none}.cfm.on{background:rgba(20,12,8,.45)}
+.cfm-c{width:min(360px,100%);background:var(--card);border-radius:28px;padding:22px 20px 16px;text-align:center;transform:scale(.92);opacity:0;transition:transform .25s cubic-bezier(.3,1.4,.5,1),opacity .2s;box-shadow:0 30px 70px -20px rgba(0,0,0,.45)}
+.cfm.on .cfm-c{transform:none;opacity:1}
+.cfm-i{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:var(--medBg);color:var(--med)}.cfm-i.danger{background:var(--highBg);color:var(--high)}.cfm-i .i{width:24px;height:24px}
+.cfm h3{margin:0 0 6px;font-size:18px}.cfm p{margin:0 0 16px;color:var(--soft);font-size:14.5px;line-height:1.45}
+.cfm-b{display:grid;gap:8px}
+.cfm-b button{border:0;border-radius:999px;min-height:48px;font:inherit;font-weight:600;font-size:15.5px;cursor:pointer}
+.cfm-ok{background:var(--dark);color:var(--onDark)}.cfm-ok.danger{background:#E5383B;color:#fff}
+.cfm-alt{background:var(--g3);color:var(--ink)}.cfm-no{background:none;color:var(--soft)}
+.cfm-b button[hidden]{display:none}
 /* ---- compact plan cards ---- */
 .plc{background:var(--card);border-radius:22px;padding:14px 14px 12px 16px;cursor:pointer;position:relative;overflow:hidden;display:grid;gap:10px;animation:rise .45s ease both;transition:transform .15s,box-shadow .2s}
 .plc::before{content:"";position:absolute;left:0;top:16px;width:4px;height:36px;border-radius:0 4px 4px 0;background:var(--c)}
@@ -1750,6 +1761,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   <button class="big" type="button" id="msgOk">Баярлалаа!</button>
  </div>
 </div>
+<div class="cfm" id="cfm" hidden role="alertdialog" aria-modal="true" aria-labelledby="cfmT"><div class="cfm-c"><div class="cfm-i" id="cfmI"></div><h3 id="cfmT"></h3><p id="cfmX"></p><div class="cfm-b"><button type="button" class="cfm-ok" id="cfmOk"></button><button type="button" class="cfm-alt" id="cfmAlt" hidden></button><button type="button" class="cfm-no" id="cfmNo">Болих</button></div></div></div>
 <div class="veil" id="veilN">
  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ntfT">
   <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="ntfT">Мэдэгдэл</b><span style="width:48px"></span></div>
@@ -2320,7 +2332,7 @@ function chHTML(c){
  const todayIn=t>=c.start&&t<=e,doneToday=set.has(t);
  return'<article class="card chal'+(c.archived?' arch':'')+'" data-cid="'+esc(c.id)+'" style="--c:'+(PAL[c.color]||PAL.coral)+'">'+
   '<div class="row1"><span class="badge cat"><span class="dot"></span>'+c.days+' өдөр</span>'+(c.archived?'<span class="res '+esc(c.result||'manual')+'">'+(RES[c.result]||RES.manual)+'</span>':(t<c.start?'<span class="badge">'+dDiff(t,c.start)+' өдрийн дараа эхэлнэ</span>':'<span class="badge">'+day+'-р өдөр</span>'))+(st&&!c.archived?'<span class="streak"><svg class="i" style="width:16px;height:16px"><use href="#i-flame"/></svg>'+st+' өдөр дараалан</span>':'')+
-  '<span class="ch-ic">'+(c.archived?'':'<button type="button" data-cedit="1" aria-label="Засах" title="Засах"><svg class="i"><use href="#i-edit"/></svg></button>')+'<button type="button" class="del" data-cact="del" aria-label="Устгах" title="Устгах"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></span></div>'+
+  '<span class="ch-ic">'+(c.archived?'':'<button type="button" data-cedit="1" aria-label="Засах" title="Засах"><svg class="i"><use href="#i-edit"/></svg></button><button type="button" data-cact="arch" aria-label="Архивлах" title="Архивлах"><svg class="i"><use href="#i-arch"/></svg></button>')+'<button type="button" class="del" data-cact="del" aria-label="Устгах" title="Устгах"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></span></div>'+
   '<div class="tt" data-cedit="1" style="cursor:pointer">'+esc(c.title)+'</div>'+
   '<div class="cgrid" style="grid-template-columns:repeat('+cols+',minmax(0,1fr))">'+cells+'</div>'+
   '<div class="row3"><span class="when">'+d+' / '+c.days+' · '+pct+'%</span>'+
@@ -2471,6 +2483,13 @@ $('cSheet').addEventListener('submit',e=>{
  else{cd.id=uid();cd.created=Date.now();cd.archived=false;cd.result='';cd.archivedAt='';S.challenges.push(cd);ui.cz='active'}
  closeAll();commit();
 });
+/* confirmation dialog: resolves 'ok', 'alt' or '' */
+function askConfirm(o){return new Promise(res=>{const el=$('cfm');$('cfmT').textContent=o.title||'Итгэлтэй байна уу?';$('cfmX').textContent=o.text||'';$('cfmX').hidden=!o.text;
+ $('cfmOk').textContent=o.ok||'Тийм';$('cfmOk').classList.toggle('danger',!!o.danger);$('cfmAlt').hidden=!o.alt;$('cfmAlt').textContent=o.alt||'';
+ $('cfmI').innerHTML=o.danger?'<svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>':'<svg class="i" viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5M12 3l9.5 17h-19z"/></svg>';$('cfmI').classList.toggle('danger',!!o.danger);
+ el.hidden=false;requestAnimationFrame(()=>el.classList.add('on'));const done=v=>{el.classList.remove('on');setTimeout(()=>el.hidden=true,200);[$('cfmOk'),$('cfmAlt'),$('cfmNo')].forEach(b=>b.onclick=null);el.onclick=null;document.removeEventListener('keydown',kd);res(v)};
+ const kd=e=>{if(e.key==='Escape')done('')};document.addEventListener('keydown',kd);
+ $('cfmOk').onclick=()=>done('ok');$('cfmAlt').onclick=()=>done('alt');$('cfmNo').onclick=()=>done('');el.onclick=e=>{if(e.target===el)done('')};setTimeout(()=>$('cfmNo').focus(),50)})}
 function archiveCh(c){c.archived=true;c.result=cDone(c)>=c.days?'done':'manual';c.archivedAt=today();toast('«'+c.title.slice(0,30)+'» архивлагдлаа',()=>{c.archived=false;c.result='';c.archivedAt=''})}
 function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<today()||cDone(c)>=c.days){c.start=today();c.checks=[]}toast('«'+c.title.slice(0,30)+'» дахин эхэллээ')}
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
@@ -3242,7 +3261,8 @@ document.addEventListener('click',e=>{
   if(cell&&!cell.disabled)flip(cell.dataset.cd);
   else if(a&&a.dataset.cact==='today')flip(today());
   else if(a&&a.dataset.cact==='restore'){restoreCh(c);commit()}
-  else if(a&&a.dataset.cact==='del'){removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()}
+  else if(a&&a.dataset.cact==='arch'){archiveCh(c);commit()}
+  else if(a&&a.dataset.cact==='del'){askConfirm({title:'Challenge устгах уу?',text:'«'+c.title+'» болон '+c.checks.length+' өдрийн тэмдэглэгээ устна.',ok:'Устгах',danger:true,alt:c.archived?'':'Архивлах'}).then(r=>{if(r==='ok'){removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()}else if(r==='alt'){archiveCh(c);commit()}})}
   else if(e.target.closest('[data-cedit]'))openCh(c);
   return}
  const add=e.target.closest('[data-add]');
