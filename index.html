@@ -1021,6 +1021,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .madm .mr-i{background:rgba(255,255,255,.12);color:#FF8A1F}.madm .mr-t small{color:rgba(255,255,255,.6)}.madm .mr-c{color:rgba(255,255,255,.5)}
 .madm[hidden]{display:none}
 .msgs{text-align:center;padding:26px 22px 22px!important}
+#veilMsg[data-k=greet] .msgs{background:radial-gradient(80% 60% at 50% 0%,light-dark(#FFE3C8,#3a2416),transparent 70%),linear-gradient(170deg,var(--g1),var(--g2) 40%,var(--g3))}
 .msg-art{position:relative;width:110px;height:110px;margin:4px auto 10px}.msg-art .mz{width:100%;height:100%;filter:drop-shadow(0 14px 22px rgba(245,106,0,.35));animation:mzIn .7s cubic-bezier(.3,1.5,.5,1) both}
 .msg-gift{position:absolute;right:-14px;bottom:-6px;font-size:40px;animation:wlPop .6s .25s cubic-bezier(.3,1.6,.5,1) both}
 .msgs h2{margin:6px 0 6px;font-size:21px;letter-spacing:-.01em}.msgs p{margin:0 auto 14px;color:var(--soft);line-height:1.5;max-width:400px;white-space:pre-wrap}
@@ -3013,10 +3014,11 @@ var ISADM=false;
 /* ---- messages & rewards from Zulo (admin panel) ---- */
 var MSGS=[];
 async function msgLoad(){if(mode!=='cloud'||!sb)return;try{const{data,error}=await sb.from('user_messages').select('*').is('read_at',null).order('created_at');if(error)return;MSGS=data||[];ntfBadge();if(MSGS.length)setTimeout(msgShow,900)}catch(e){}}
-function msgShow(){const m=MSGS[0];if(!m||$('veilMsg').classList.contains('on'))return;const rw=m.kind==='reward';
- $('msgIc').textContent=rw?'🎁':'✉️';$('msgT').textContent=m.title;$('msgB').textContent=m.body||'';$('msgB').hidden=!m.body;
+const MSGK={reward:['🎁','Баярлалаа!',1],greet:['🎉','Баярлалаа 🎉',1],info:['📢','Ойлголоо',0]};
+function msgShow(){const m=MSGS[0];if(!m||$('veilMsg').classList.contains('on'))return;const K=MSGK[m.kind]||MSGK.info,rw=!!K[2];
+ $('msgIc').textContent=K[0];$('veilMsg').dataset.k=m.kind;$('msgT').textContent=m.title;$('msgB').textContent=m.body||'';$('msgB').hidden=!m.body;
  $('msgBd').hidden=!m.months;if(m.months)$('msgBd').innerHTML='<b>+'+m.months+' сарын эрх</b>'+(m.paid_until?'<span>'+esc(shortDate(m.paid_until))+' хүртэл</span>':'');
- $('msgOk').textContent=rw?'Баярлалаа!':'Ойлголоо';openVeil('veilMsg');if(rw)setTimeout(()=>burst(innerWidth/2,innerHeight*.35,40),250)}
+ $('msgOk').textContent=m.cta||K[1];openVeil('veilMsg');if(rw)setTimeout(()=>burst(innerWidth/2,innerHeight*.35,40),250)}
 $('msgOk').onclick=async()=>{const m=MSGS.shift();closeAll();if(m){try{await sb.rpc('msg_read',{p_id:m.id})}catch(e){}if(m.months){await accLoad();render()}}ntfBadge();if(MSGS.length)setTimeout(msgShow,500)};
 /* ---- QPay (Supabase function "qpay") ---- */
 let QP={inv:null,timer:0,until:0};
@@ -3109,7 +3111,7 @@ function ntfList(){
  if(hr>=19&&!(S.days[td]&&S.days[td].mood))out.push({k:'day:'+td,ic:'moon',tone:'li',t:'Өнөөдрөө дүгнэх цаг боллоо',s:'Сэтгэгдэл, тэмдэглэл, видео дурсамж',a:'day'});
  const wk=wkOf(td);if(!S.wgoals.some(g=>g.wk===wk)&&new Date().getDay()>=1&&new Date().getDay()<=2)out.push({k:'wg:'+wk,ic:'flag',tone:'gr',t:'Энэ 7 хоногийн зорилгоо тавиагүй байна',s:'3 хүртэл гол зорилго сонгоорой',a:'cal'});
  if(typeof ACC!=='undefined'&&mode==='cloud'){if(ACC.state==='expired')out.push({k:'acc:x:'+td,ic:'lock',tone:'bad',t:'Эрхийн хугацаа дууссан',s:'Сунгаад шинэ зүйл нэмэх боломжтой',a:'pay'});else if(ACC.state==='trial'&&ACC.left<=3)out.push({k:'acc:t:'+ACC.left,ic:'lock',tone:'or',t:'Үнэгүй туршилт '+ACC.left+' хоногийн дараа дуусна',s:'Жилд '+money(PRICE),a:'pay'})}
- (typeof MSGS!=='undefined'?MSGS:[]).forEach(m=>out.unshift({k:'msg:'+m.id,ic:m.kind==='reward'?'flag':'bell',tone:m.kind==='reward'?'gr':'li',t:(m.kind==='reward'?'🎁 ':'')+m.title,s:m.months?'+'+m.months+' сарын эрх':(m.body||'').slice(0,60),a:'msg',id:m.id}));
+ (typeof MSGS!=='undefined'?MSGS:[]).forEach(m=>out.unshift({k:'msg:'+m.id,ic:m.kind==='reward'?'flag':'bell',tone:m.kind==='reward'?'gr':m.kind==='greet'?'or':'li',t:((MSGK[m.kind]||MSGK.info)[0])+' '+m.title,s:m.months?'+'+m.months+' сарын эрх':(m.body||'').slice(0,60),a:'msg',id:m.id}));
  return out}
 const NIC={clock:'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 7v5l3 2',bell:'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0',sun:'M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',team:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14a6 6 0 0 1 3.5 6',flame:'M12 21c-3.9 0-7-2.8-7-6.5 0-3.5 3-5.5 4-9 2 1.3 3 3 3 5 1-1 1.6-2 1.8-3.3 2.4 1.8 4.2 4.6 4.2 7.3 0 3.7-3.1 6.5-7 6.5z',moon:'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',flag:'M5 21V4h11l-1.5 4L16 12H5',lock:'M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13z'};
 function ntfBadge(){let n=0;try{const seen=new Set(ntfSeen());n=ntfList().filter(x=>!seen.has(x.k)).length}catch(e){}document.querySelectorAll('.nb-n').forEach(b=>{b.hidden=!n;b.textContent=n>9?'9+':n})}

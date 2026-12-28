@@ -15,6 +15,10 @@ create table if not exists public.user_messages (
   read_at    timestamptz
 );
 create index if not exists user_messages_user on public.user_messages (user_id, created_at desc);
+-- зурвасын төрөл: info = мэдээлэл/зар, greet = мэнд хүргэх, reward = бэлэгтэй; cta = товчны бичиг (хоосон бол төрлөөс хамаарна)
+alter table public.user_messages drop constraint if exists user_messages_kind_check;
+alter table public.user_messages add constraint user_messages_kind_check check (kind in ('info','greet','reward'));
+alter table public.user_messages add column if not exists cta text check (char_length(cta) <= 40);
 alter table public.user_messages enable row level security;
 drop policy if exists um_select on public.user_messages;
 create policy um_select on public.user_messages for select to authenticated using (user_id = auth.uid());
@@ -61,15 +65,16 @@ begin
 end $$;
 
 -- Нэг хэрэглэгчид шагнал/зурвас илгээх (сар өгвөл эрх сунгана)
-create or replace function public.admin_reward(p_user uuid, p_months int, p_title text, p_body text default '')
+drop function if exists public.admin_reward(uuid,int,text,text);
+create or replace function public.admin_reward(p_user uuid, p_months int, p_title text, p_body text default '', p_kind text default null, p_cta text default null)
 returns date language plpgsql security definer set search_path = public as $$
 declare v date;
 begin
   perform admin_check();
   if p_months < 0 or p_months > 36 then raise exception 'months must be 0..36'; end if;
   if p_months > 0 then v := pay_extend(p_user, p_months); end if;
-  insert into user_messages (user_id, kind, title, body, months, paid_until)
-  values (p_user, case when p_months > 0 then 'reward' else 'info' end, left(p_title, 120), left(coalesce(p_body, ''), 2000), p_months, v);
+  insert into user_messages (user_id, kind, title, body, months, paid_until, cta)
+  values (p_user, case when p_months > 0 then 'reward' when p_kind in ('info','greet') then p_kind else 'info' end, left(p_title, 120), left(coalesce(p_body, ''), 2000), p_months, v, nullif(left(trim(coalesce(p_cta, '')), 40), ''));
   if to_regclass('public.push_queue') is not null then
     insert into push_queue (user_id, title, body, url) values (p_user, left(p_title, 120), left(coalesce(nullif(p_body, ''), 'Zulo-д танд зурвас ирлээ'), 160), '?n=home');
   end if;
@@ -77,7 +82,8 @@ begin
 end $$;
 
 -- Олон хэрэглэгчид зурвас (сегментээр: '', 'trial', 'paid', 'expired'). Сар өгвөл бүгдэд нь сунгана.
-create or replace function public.admin_broadcast(p_state text, p_months int, p_title text, p_body text default '')
+drop function if exists public.admin_broadcast(text,int,text,text);
+create or replace function public.admin_broadcast(p_state text, p_months int, p_title text, p_body text default '', p_kind text default null, p_cta text default null)
 returns int language plpgsql security definer set search_path = public, auth as $$
 declare r record; n int := 0; v date; b uuid := gen_random_uuid();
 begin
@@ -87,8 +93,8 @@ begin
            where coalesce(p_state, '') = '' or acc_state(u.created_at, s.paid_until) = p_state loop
     v := null;
     if p_months > 0 then v := pay_extend(r.id, p_months); end if;
-    insert into user_messages (user_id, kind, title, body, months, paid_until, batch)
-    values (r.id, case when p_months > 0 then 'reward' else 'info' end, left(p_title, 120), left(coalesce(p_body, ''), 2000), p_months, v, b);
+    insert into user_messages (user_id, kind, title, body, months, paid_until, batch, cta)
+    values (r.id, case when p_months > 0 then 'reward' when p_kind in ('info','greet') then p_kind else 'info' end, left(p_title, 120), left(coalesce(p_body, ''), 2000), p_months, v, b, nullif(left(trim(coalesce(p_cta, '')), 40), ''));
     if to_regclass('public.push_queue') is not null then
       insert into push_queue (user_id, title, body, url) values (r.id, left(p_title, 120), left(coalesce(nullif(p_body, ''), 'Zulo-д танд зурвас ирлээ'), 160), '?n=home');
     end if;
@@ -112,7 +118,7 @@ begin
 end $$;
 
 do $$ declare f text; begin
-  foreach f in array array['admin_leaders(int,int)','admin_reward(uuid,int,text,text)','admin_broadcast(text,int,text,text)','admin_messages(int)'] loop
+  foreach f in array array['admin_leaders(int,int)','admin_reward(uuid,int,text,text,text,text)','admin_broadcast(text,int,text,text,text,text)','admin_messages(int)'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;

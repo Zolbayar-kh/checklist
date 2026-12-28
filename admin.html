@@ -192,7 +192,8 @@ document.addEventListener('click',async e=>{
 });
 
 /* ---- rewards: leaderboard, gifts, messages ---- */
-let RW={days:30,leaders:null,msgs:null,err:'',seg:'',bm:0};
+let RW={days:30,leaders:null,msgs:null,err:'',seg:'',bm:0,bk:'greet'};
+const KD={greet:['🎉 Мэнд хүргэх','Баярлалаа 🎉','Жишээ: Шинэ жилийн мэнд хүргэе! 🎄'],info:['📢 Мэдээлэл, зар','Ойлголоо','Жишээ: Шинэ боломж нэмэгдлээ'],reward:['🎁 Бэлэг','Баярлалаа!','Жишээ: Танд бэлэг ирлээ']};
 async function rwLoad(){try{const[l,m]=await Promise.all([rpc('admin_leaders',{p_days:RW.days,p_limit:30}),rpc('admin_messages',{p_limit:100})]);RW.leaders=l||[];RW.msgs=m||[];RW.err=''}catch(e){RW.err=/admin_leaders|function|schema/i.test(e.message)?'supabase-rewards.sql-ийг SQL Editor дээр ажиллуулна уу.':e.message}}
 function dRw(){if(!RW.leaders&&!RW.err){$('tb').innerHTML='<div class="card empty">Ачаалж байна…</div>';rwLoad().then(()=>tab==='rw'&&dRw());return}
  if(RW.err){$('tb').innerHTML='<div class="card empty">'+esc(RW.err)+'</div>';return}
@@ -200,10 +201,12 @@ function dRw(){if(!RW.leaders&&!RW.err){$('tb').innerHTML='<div class="card empt
  $('tb').innerHTML='<div class="g ov2" style="margin-top:0"><div class="g">'+
   '<div class="card"><h2>Олон нийтэд зурвас</h2><div class="sub">Шинэ боломж, баярын бэлэг, мэдээлэл</div>'+
    '<div class="segs" style="margin:12px 0 8px">'+[['','Бүгд'],['trial','Туршилт'],['paid','Төлсөн'],['expired','Дууссан']].map(([k,l])=>'<button class="chip" data-seg="'+k+'" aria-pressed="'+(RW.seg===k)+'">'+l+'</button>').join(' ')+'</div>'+
-   '<input class="fi" id="bT" maxlength="120" placeholder="Гарчиг, жишээ нь: Шинэ жилийн мэнд! 🎄"><textarea class="fi" id="bB" rows="3" maxlength="2000" placeholder="Зурвас"></textarea>'+
-   '<div class="mrow"><span class="muted">Бэлэг эрх:</span>'+[0,1,3].map(m=>'<button class="chip" data-bm="'+m+'" aria-pressed="'+(RW.bm===m)+'">'+(m?'+'+m+' сар':'Үгүй')+'</button>').join(' ')+'</div>'+
+   '<div class="mrow" style="margin:0 0 2px"><span class="muted">Төрөл:</span>'+['greet','info','reward'].map(k=>'<button class="chip" data-bk="'+k+'" aria-pressed="'+(RW.bk===k)+'">'+KD[k][0]+'</button>').join(' ')+'</div>'+
+   '<input class="fi" id="bT" maxlength="120" placeholder="'+KD[RW.bk][2]+'"><textarea class="fi" id="bB" rows="3" maxlength="2000" placeholder="Зурвас"></textarea>'+
+   (RW.bk==='reward'?'<div class="mrow"><span class="muted">Бэлэг эрх:</span>'+[1,3].map(m=>'<button class="chip" data-bm="'+m+'" aria-pressed="'+(RW.bm===m)+'">+'+m+' сар</button>').join(' ')+'</div>':'')+
+   '<input class="fi" id="bC" maxlength="40" placeholder="Товчны бичиг (хоосон бол: '+KD[RW.bk][1]+')">'+
    '<button class="bt dark" id="bSend" style="width:100%;margin-top:10px">Илгээх</button></div>'+
-  '<div class="card"><h2>Илгээсэн түүх</h2>'+(RW.msgs.length?RW.msgs.map(m=>'<div class="lr" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+(m.kind==='reward'?'🎁 ':'✉️ ')+esc(m.title)+'</b><span class="muted">'+d8(m.created_at)+'</span></div><div class="muted">'+(m.email?esc(m.email):m.recipients+' хэрэглэгч')+(m.months?' · +'+m.months+' сар':'')+' · уншсан '+m.read+'/'+m.recipients+'</div></div>').join(''):'<div class="empty">Одоогоор илгээгээгүй</div>')+'</div></div>'+
+  '<div class="card"><h2>Илгээсэн түүх</h2>'+(RW.msgs.length?RW.msgs.map(m=>'<div class="lr" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+({reward:'🎁 ',greet:'🎉 ',info:'📢 '}[m.kind]||'')+esc(m.title)+'</b><span class="muted">'+d8(m.created_at)+'</span></div><div class="muted">'+(m.email?esc(m.email):m.recipients+' хэрэглэгч')+(m.months?' · +'+m.months+' сар':'')+' · уншсан '+m.read+'/'+m.recipients+'</div></div>').join(''):'<div class="empty">Одоогоор илгээгээгүй</div>')+'</div></div>'+
   '<div class="card"><div class="tools"><h2>Шилдэг хэрэглэгчид</h2>'+[7,30,90].map(d=>'<button class="chip" data-rwd="'+d+'" aria-pressed="'+(RW.days===d)+'">'+d+' хоног</button>').join('')+'</div>'+
    '<p class="muted" style="margin:-4px 0 12px">Оноо = дууссан ажил + өдрийн дүгнэлт × 2 + challenge тэмдэглэгээ</p>'+
    (L.length?'<div class="tbl"><table><thead><tr><th></th><th>Хэрэглэгч</th><th>Ажил</th><th>Дүгнэлт</th><th>Challenge</th><th>Оноо</th><th></th></tr></thead><tbody>'+
@@ -219,6 +222,7 @@ function giftText(){const rk=GIFT.rk,m=GIFT.m;$('gT').value=rk<=3?'Баяр хү
 document.addEventListener('click',async e=>{
  const d=e.target.closest('[data-rwd]');if(d){RW.days=+d.dataset.rwd;RW.leaders=null;dRw();return}
  const sg=e.target.closest('[data-seg]');if(sg){RW.seg=sg.dataset.seg;document.querySelectorAll('[data-seg]').forEach(b=>b.setAttribute('aria-pressed',b===sg));return}
+ const bk=e.target.closest('[data-bk]');if(bk){const t=$('bT').value,b=$('bB').value;RW.bk=bk.dataset.bk;RW.bm=RW.bk==='reward'?(RW.bm||1):0;dRw();$('bT').value=t;$('bB').value=b;return}
  const bm=e.target.closest('[data-bm]');if(bm){RW.bm=+bm.dataset.bm;document.querySelectorAll('[data-bm]').forEach(b=>b.setAttribute('aria-pressed',b===bm));return}
  const g=e.target.closest('[data-gift]');if(g){GIFT={id:g.dataset.gift,m:3,rk:+g.dataset.rk,sc:g.dataset.sc};$('gTo').textContent=g.dataset.em;document.querySelectorAll('[data-gm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gm==='3'));giftText();$('gM').hidden=false;return}
  const gm=e.target.closest('[data-gm]');if(gm){GIFT.m=+gm.dataset.gm;document.querySelectorAll('[data-gm]').forEach(b=>b.setAttribute('aria-pressed',b===gm));giftText();return}
@@ -226,8 +230,8 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('#gS')){const t=$('gT').value.trim();if(!t)return $('gT').focus();const b=e.target.closest('#gS');b.disabled=true;
   try{const v=await rpc('admin_reward',{p_user:GIFT.id,p_months:GIFT.m,p_title:t,p_body:$('gB').value.trim()});toast('Илгээлээ'+(v?' · эрх '+d8(v)+' хүртэл':''));RW.leaders=null;await load();draw()}catch(err){b.disabled=false;toast(err.message)}return}
  if(e.target.closest('#bSend')){const t=$('bT').value.trim();if(!t)return $('bT').focus();const seg={'':'бүх',trial:'туршилтын',paid:'төлсөн',expired:'эрх нь дууссан'}[RW.seg];
-  if(!confirm(seg+' хэрэглэгчид «'+t+'» зурвас'+(RW.bm?' болон +'+RW.bm+' сарын эрх':'')+' илгээх үү?'))return;const b=e.target.closest('#bSend');b.disabled=true;
-  try{const n=await rpc('admin_broadcast',{p_state:RW.seg,p_months:RW.bm,p_title:t,p_body:$('bB').value.trim()});toast(n+' хэрэглэгчид илгээлээ');RW.leaders=null;await load();draw()}catch(err){b.disabled=false;toast(err.message)}return}
+  if(!confirm(seg+' хэрэглэгчид «'+t+'» зурвас'+(RW.bk==='reward'&&RW.bm?' болон +'+RW.bm+' сарын эрх':'')+' илгээх үү?'))return;const b=e.target.closest('#bSend');b.disabled=true;
+  try{const n=await rpc('admin_broadcast',{p_state:RW.seg,p_months:RW.bk==='reward'?RW.bm:0,p_title:t,p_body:$('bB').value.trim(),p_kind:RW.bk==='reward'?null:RW.bk,p_cta:$('bC').value.trim()});toast(n+' хэрэглэгчид илгээлээ');RW.leaders=null;await load();draw()}catch(err){b.disabled=false;toast(err.message)}return}
 });
 boot().catch(e=>{app.innerHTML='<div class="empty">Алдаа: '+esc(e.message||e)+'</div>'});
 })();
