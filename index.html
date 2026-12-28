@@ -3495,13 +3495,13 @@ async function pushEnable(){
  try{
   const perm=await Notification.requestPermission();
   if(perm!=='granted')throw new Error(perm==='denied'?'denied':'dismissed');
-  const r=await fetch(PUSH_FN(),{headers:{apikey:CFG.SUPABASE_ANON_KEY}});const k=r.ok?await r.json():null;
-  if(!k||!k.key)throw new Error('nofn');
+  const r=await fetch(PUSH_FN(),{headers:{apikey:CFG.SUPABASE_ANON_KEY}}).catch(()=>null);const k=r?await r.json().catch(()=>null):null;
+  if(!k||!k.key)throw new Error(k&&k.error?'fn:'+k.error:'nofn');
   const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,j)=>setTimeout(()=>j(new Error('Service worker бэлэн биш байна. Аппаа хаагаад дахин нээнэ үү.')),8000))]);let sub=await reg.pushManager.getSubscription();
   if(sub&&sub.options&&sub.options.applicationServerKey&&u8b64(sub.options.applicationServerKey)!==k.key){await sub.unsubscribe();sub=null}
   sub=sub||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u8(k.key)});
   await pushSave(sub);pushState.on=true;toast('Мэдэгдэл асаалаа');
- }catch(e){const m=String(e&&e.message||e);pushState.err=m==='denied'?'Мэдэгдлийг хориглосон байна. Утасны Тохиргоо → Мэдэгдэл (Notifications) → Zulo хэсгээс зөвшөөрнө үү.':m==='dismissed'?'Зөвшөөрөл өгөөгүй байна. Дахин оролдоно уу.':m==='nofn'?'Серверийн "push" функц тохируулагдаагүй байна (README-г үзнэ үү).':/push_register|function|schema cache/i.test(m)?'supabase-push.sql ажиллуулаагүй байна.':'Асааж чадсангүй: '+m}
+ }catch(e){const m=String(e&&e.message||e);pushState.err=m==='denied'?'Мэдэгдлийг хориглосон байна. Утасны Тохиргоо → Мэдэгдэл (Notifications) → Zulo хэсгээс зөвшөөрнө үү.':m==='dismissed'?'Зөвшөөрөл өгөөгүй байна. Дахин оролдоно уу.':m==='nofn'?'Серверийн "push" функцэд холбогдож чадсангүй.':m.startsWith('fn:')?'Серверийн алдаа: '+m.slice(3):/push_register|function|schema cache/i.test(m)?'supabase-push.sql ажиллуулаагүй байна.':'Асааж чадсангүй: '+m}
  pushState.busy=false;pushDraw();ntfBadge()}
 async function pushDisable(){pushState.busy=true;pushDraw();try{const sub=await pushSub();if(sub){try{await sb.from('push_subs').delete().eq('endpoint',sub.endpoint)}catch(e){}await sub.unsubscribe()}pushState.on=false;toast('Мэдэгдэл унтраалаа')}catch(e){}pushState.busy=false;pushDraw()}
 async function pushTest(){try{const{data}=await sb.auth.getSession(),t=data&&data.session&&data.session.access_token;
