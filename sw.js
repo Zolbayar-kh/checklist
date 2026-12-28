@@ -1,6 +1,6 @@
 // Network-first service worker: always tries the latest version online,
 // falls back to the saved copy when there is no internet.
-const CACHE = 'checklist-v27';
+const CACHE = 'checklist-v28';
 const CORE = ['./', 'index.html', 'config.js', 'vendor/supabase.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 

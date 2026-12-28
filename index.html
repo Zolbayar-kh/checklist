@@ -894,6 +894,35 @@ input.sw:checked{background:var(--brand2)}input.sw:checked::after{transform:tran
 }
 @media(max-width:360px){.nav button:not(.nav-x){font-size:12.5px;padding:0 5px}.nav button[aria-current=page]{padding:0 11px}}
 @media(prefers-color-scheme:dark){.nav{border-color:rgba(255,255,255,.08)}}
+/* ---- desktop: soft aurora + frosted glass ---- */
+.peek{display:none}
+@media(min-width:1040px){
+body{background:var(--g3)}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;filter:blur(60px) saturate(1.1);
+ background:radial-gradient(38% 45% at 12% 8%,light-dark(#FFD9B8,#3a2416) 0%,transparent 70%),radial-gradient(40% 50% at 88% 6%,light-dark(#E6DCFF,#241d3a) 0%,transparent 70%),radial-gradient(45% 50% at 70% 95%,light-dark(#FFE7C9,#2e1e12) 0%,transparent 70%),radial-gradient(35% 40% at 20% 85%,light-dark(#DDE8FF,#18202e) 0%,transparent 70%),radial-gradient(30% 30% at 50% 45%,light-dark(#FFF4EA,#1b130e) 0%,transparent 70%)}
+.nav{background:light-dark(rgba(255,255,255,.55),rgba(36,26,20,.55));backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);border:1px solid light-dark(rgba(255,255,255,.85),rgba(255,255,255,.08));box-shadow:0 20px 50px -20px rgba(120,70,30,.25),inset 0 1px 0 rgba(255,255,255,.6)}
+.nav button:not(.nav-me){color:var(--ink);opacity:.78}
+.nav button:not(.nav-me):hover{background:light-dark(rgba(255,255,255,.65),rgba(255,255,255,.06));opacity:1}
+.nav button[aria-current=page]:not(.nav-me){background:light-dark(rgba(255,138,31,.14),rgba(255,138,31,.18));color:var(--brand);opacity:1;box-shadow:inset 0 0 0 1px light-dark(rgba(255,138,31,.22),rgba(255,138,31,.3))}
+.nav .nav-sep,.nav .nav-x:not(.nav-me){display:none!important}
+.nav-me{border-top:0!important;background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.04))!important}
+.nav-me[aria-current=page]{background:light-dark(rgba(255,138,31,.14),rgba(255,138,31,.18))!important;color:var(--ink)!important}
+.nav-me[aria-current=page] .meav{background:var(--brand);color:#fff}
+.app{position:relative;--card:light-dark(rgba(255,255,255,.72),rgba(40,29,22,.72))}
+.app>section{position:relative;z-index:1;background:light-dark(rgba(255,255,255,.36),rgba(30,22,17,.42));backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);border:1px solid light-dark(rgba(255,255,255,.8),rgba(255,255,255,.07));border-radius:34px;padding:26px 30px 34px;box-shadow:0 30px 80px -40px rgba(120,70,30,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+.app .card,.app .mlist,.app .tgroup,.app .pjc2,.app .plc,.app .catc,.app .hl,.app .mine3,.app .dayc{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 8px 24px -18px rgba(120,70,30,.35)}
+.app:has(#v-home:not([hidden])){padding-top:96px}
+.app:has(#v-home:not([hidden])) .peek{display:flex}
+.peek{position:absolute;top:4px;right:80px;z-index:0;gap:6px;align-items:flex-end;pointer-events:auto}
+.pk{display:block;width:96px;height:84px;cursor:pointer;transform-origin:50% 100%;animation:pkBob 3.6s ease-in-out infinite var(--d)}
+.pk svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 14px rgba(120,60,20,.22))}
+.pk1{width:84px;margin-bottom:-4px}.pk2{width:112px;height:96px}.pk4{width:80px}
+.pk:hover{animation-play-state:paused;transform:translateY(-10px) rotate(-4deg)}
+.pk.hop{animation:pkHop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pkBob{0%,100%{transform:translateY(14px)}50%{transform:translateY(4px)}}
+@keyframes pkHop{0%{transform:translateY(14px) scale(1)}30%{transform:translateY(18px) scale(1.08,.9)}60%{transform:translateY(-22px) scale(.95,1.06)}100%{transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.pk{animation:none}}
+}
 /* ---- compact plan cards ---- */
 .plc{background:var(--card);border-radius:22px;padding:14px 14px 12px 16px;cursor:pointer;position:relative;overflow:hidden;display:grid;gap:10px;animation:rise .45s ease both;transition:transform .15s,box-shadow .2s}
 .plc::before{content:"";position:absolute;left:0;top:16px;width:4px;height:36px;border-radius:0 4px 4px 0;background:var(--c)}
@@ -1268,6 +1297,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 </svg>
 
 <main class="app">
+ <div class="peek" aria-hidden="true"></div>
  <!-- HOME -->
  <section id="v-home">
   <div class="top">
@@ -1444,6 +1474,12 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
    <div class="mh-st" id="meCounts"></div>
   </div>
   <button type="button" class="dayc accme" id="meAcc" data-pay hidden></button>
+  <h4 class="mgh">Миний ахиц</h4>
+  <div class="mlist">
+   <button class="mr" type="button" data-go="stats"><span class="mr-i t-or"><svg class="i"><use href="#i-chart"/></svg></span><span class="mr-t"><b>Тойм ба шагнал</b><small id="meStatsSub">Ахиц, цуврал, медалиуд</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
+   <button class="mr" type="button" data-rev><span class="mr-i t-li"><svg class="i"><use href="#i-moon"/></svg></span><span class="mr-t"><b>Дүгнэлт ба шинжилгээ</b><small>Сар, улирал, жилийн дүгнэлт</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
+   <button class="mr" type="button" data-go="cats"><span class="mr-i t-bl"><svg class="i"><use href="#i-grid"/></svg></span><span class="mr-t"><b>Ангилал ба бүх ажил</b><small>Хайх, ангиллаар харах</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
+  </div>
   <h4 class="mgh">Бүртгэл</h4>
   <div class="mlist">
    <button class="mr" type="button" id="meSyncNow"><span class="mr-i t-or"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></span><span class="mr-t"><b>Одоо синк хийх</b><small>Бүх төхөөрөмжөө шинэчлэх</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
@@ -2859,6 +2895,9 @@ document.querySelectorAll('[data-mz]').forEach(el=>el.innerHTML=MZ);
  addEventListener('pointerdown',e=>{follow(e.clientX,e.clientY)},{passive:true});
  document.addEventListener('click',e=>{const m=e.target.closest('.mz');if(!m)return;m.classList.remove('happy');void m.offsetWidth;m.classList.add('happy');setTimeout(()=>m.classList.remove('happy'),900)});
 })();
+/* desktop: mood friends peeking over the main glass panel */
+(()=>{const pk=document.querySelector('.peek');if(!pk||typeof moodSVG!=='function')return;pk.innerHTML=[4,1,5,3,2].map((v,k)=>'<i class="pk pk'+k+'" style="--d:'+(k*.35)+'s">'+moodSVG(v)+'</i>').join('');
+ pk.addEventListener('click',e=>{const i=e.target.closest('.pk');if(!i)return;i.classList.remove('hop');void i.offsetWidth;i.classList.add('hop')})})();
 let splashT0=Date.now();
 (()=>{const f=document.querySelector('#splash .sp-fr');if(!f)return;const P=[[5,'6%','9%',84,-12,0],[2,'74%','14%',62,14,.15],[1,'8%','70%',70,10,.3],[4,'70%','74%',90,-8,.1],[3,'40%','86%',46,6,.25]];
  f.innerHTML=P.map(([v,x,y,w,r,d])=>'<i class="sp-m" style="left:'+x+';top:'+y+';width:'+w+'px;--r:'+r+'deg;--d:'+d+'s">'+moodSVG(v)+'</i>').join('')+[['18%','28%','#FFC27A',22],['82%','40%','#F2897A',16],['30%','62%','#B7BEEA',14],['62%','58%','#FF8A1F',20],['88%','64%','#FFE3A3',14],['14%','46%','#FF8A1F',12]].map(([x,y,c,w],k)=>'<s class="sp-s" style="left:'+x+';top:'+y+';width:'+w+'px;height:'+w+'px;background:'+c+';--d:'+(k*.12)+'s"></s>').join('')})();
