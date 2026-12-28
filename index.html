@@ -915,6 +915,37 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .app>section{position:relative;z-index:1;background:light-dark(rgba(255,255,255,.36),rgba(30,22,17,.42));backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);border:1px solid light-dark(rgba(255,255,255,.8),rgba(255,255,255,.07));border-radius:34px;padding:26px 30px 34px;box-shadow:0 30px 80px -40px rgba(120,70,30,.35),inset 0 1px 0 rgba(255,255,255,.55)}
 .app .card,.app .mlist,.app .tgroup,.app .pjc2,.app .plc,.app .catc,.app .hl,.app .mine3,.app .dayc{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 8px 24px -18px rgba(120,70,30,.35)}
 }
+/* ---- day review layout ---- */
+.dgrid{display:grid;gap:12px;margin-top:6px}
+.dcol{display:contents}
+.dcard{background:var(--card);border-radius:22px;padding:14px 14px 12px;min-width:0}
+.dch-h{display:flex;align-items:center;gap:8px;margin:0 2px 10px}
+.dch-h b{font-size:14.5px;font-weight:600}
+.dch-h>span{font-size:12px;font-weight:600;background:var(--g3);border-radius:999px;padding:1px 8px}
+.dcard .dlist{background:none;padding:0}
+.dcard .dli{padding:8px 2px}
+.dcard .dli .dk{width:20px;height:20px}
+.dli .dt{flex:1;min-width:0;font-size:14.5px;line-height:1.35}
+.dmv{width:32px;height:32px;padding:0!important;display:grid!important;place-items:center;border-radius:50%!important;background:var(--g3)!important;color:var(--soft)!important;opacity:.85;transition:background .2s,color .2s,transform .15s}
+.dmv .i{width:16px;height:16px}
+.dmv:hover,.dmv:active{background:var(--medBg)!important;color:var(--med)!important;opacity:1}
+.dmvall{display:inline-flex!important;align-items:center;gap:5px;margin-left:auto}.dmvall .i{width:14px;height:14px}
+.ddone{display:flex;flex-wrap:wrap;gap:6px}
+.ddone span{display:inline-flex;align-items:center;gap:5px;max-width:100%;font-size:13px;color:var(--soft);background:var(--g3);border-radius:999px;padding:5px 10px 5px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ddone span svg{width:14px;height:14px;flex:none;color:#fff;background:var(--low);border-radius:50%;padding:2px}
+.ddone .dmore{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--brand);cursor:pointer;padding:5px 6px;margin:0}
+.dcard .dfin>div{background:var(--g3)}
+.dsub{margin:8px 4px 0;font-size:13px;color:var(--soft)}
+.dcard .inp{background:var(--g3)}
+.dcard.dvd{padding:0;background:none}.dcard.dvd .vd{border-radius:22px}
+.dcard .dweek{margin-bottom:0}
+#dBody .dayc.revc{margin:0}
+@media(min-width:1040px){
+#dSheet{width:min(980px,94vw)}
+.dcol{display:grid;gap:14px;align-content:start;min-width:0}
+.dcol>*{order:0!important}
+.dgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+}
 /* ---- compact plan cards ---- */
 .plc{background:var(--card);border-radius:22px;padding:14px 14px 12px 16px;cursor:pointer;position:relative;overflow:hidden;display:grid;gap:10px;animation:rise .45s ease both;transition:transform .15s,box-shadow .2s}
 .plc::before{content:"";position:absolute;left:0;top:16px;width:4px;height:36px;border-radius:0 4px 4px 0;background:var(--c)}
@@ -2411,24 +2442,28 @@ function openDay(d){d=d||today();const v=S.days[d]||{};dd={d,mood:v.mood||0,note
 function drawDay(){const d=dd.d,st=dayStats(d),fl=finList('exp',true),fn=id=>(fl.find(c=>c[0]===id)||[0,'Бусад'])[1],isT=d===today();
  $('dTitle').textContent=isT?'Өнөөдрийн дүгнэлт':longDate(d);
  const sk=dayStreak(),wk=[...Array(7)].map((_,k)=>addD(d,k-6));
- const li=(i,dn)=>'<div class="dli'+(dn?' dn':'')+'"><span class="dk">'+(dn?okSvg:'')+'</span><span class="dt">'+esc(i.title)+'</span>'+(dn?'':'<button type="button" class="dmv" data-dmv="'+esc(i.id)+'">Маргааш →</button>')+'</div>';
- $('dBody').innerHTML=
-  '<div class="dhero"><div class="dring" style="--p:'+st.pct+'"><b>'+st.pct+'<small>%</small></b></div><div class="dhs"><b>'+st.done.length+' / '+st.its.length+' ажил дууссан</b><span>'+(st.its.length?(st.pct>=80?'Маш бүтээлтэй өдөр байлаа!':st.pct>=50?'Сайн явлаа, үргэлжлүүлээрэй.':'Маргааш илүү сайн болно.'):'Энэ өдөр төлөвлөсөн ажил алга.')+'</span>'+(sk?'<em>🔥 '+sk+' өдөр дараалан дүгнэсэн</em>':'')+'</div></div>'+
-  (st.done.length?'<h4>Дууссан <span>'+st.done.length+'</span></h4><div class="dlist">'+st.done.slice(0,8).map(i=>li(i,1)).join('')+(st.done.length>8?'<p class="dmore">+'+(st.done.length-8)+' ажил</p>':'')+'</div>':'')+
-  (st.open.length?'<h4>Дуусаагүй <span>'+st.open.length+'</span>'+(st.open.length>1?'<button type="button" class="dmvall" data-dmvall>Бүгдийг маргааш руу</button>':'')+'</h4><div class="dlist">'+st.open.map(i=>li(i,0)).join('')+'</div>':'')+
-  '<h4>Санхүү</h4><div class="dfin"><div><span>Зарлага</span><b class="neg">'+money(st.exp)+'</b></div><div><span>Орлого</span><b class="pos">'+money(st.inc)+'</b></div>'+(st.top?'<p>Хамгийн их: '+esc(fn(st.top[0]))+' · '+money(st.top[1])+'</p>':st.exp||st.inc?'':'<p>Энэ өдөр гүйлгээ бүртгээгүй.</p>')+'</div>'+
-  (st.chs.length?'<h4>Challenge</h4><div class="dchs">'+st.chs.map(c=>{const on=c.checks.includes(d);return'<button type="button" class="dch'+(on?' on':'')+'" data-dch="'+esc(c.id)+'" style="--c:'+col(c)+'"><span class="dk">'+(on?okSvg:'')+'</span>'+esc(c.title)+'</button>'}).join('')+'</div>':'')+
-  '<h4>Өдөр ямар байсан бэ?</h4><div class="dmood">'+MOODS.map(([v,e,n])=>'<button type="button" data-dmood="'+v+'" aria-pressed="'+(dd.mood===v)+'" aria-label="'+n+'"><span>'+moodSVG(v)+'</span><small>'+n+'</small></button>').join('')+'</div>'+
-  '<h4>Тэмдэглэл</h4><textarea class="inp" id="dNote" rows="3" placeholder="Юу сайн болсон бэ? Юунаас суралцсан бэ? Юунд талархаж байна?">'+esc(dd.note)+'</textarea>'+
-  vdSection()+
-  '<h4>Маргаашийн гол зорилго</h4><input class="inp" id="dTop" placeholder="Маргааш заавал хийх нэг зүйл" value="'+esc(dd.top)+'">'+
-  '<p class="dhint">Бичвэл маргаашийн ажлын жагсаалтад өндөр ач холбогдолтойгоор нэмэгдэнэ.</p>'+
-  '<button type="button" class="dayc revc" data-rev style="margin-top:16px"><span class="dc-i"><svg class="i"><use href="#i-chart"/></svg></span><span class="dc-t"><b>Сарын дүгнэлт ба шинжилгээ</b><small>Таны давтагдаж буй асуудал, сул талууд</small></span><svg class="i dc-a"><use href="#i-chev"/></svg></button>'+
-  '<h4>Сүүлийн 7 хоног</h4><div class="dweek">'+wk.map(w=>{const m=S.days[w]&&S.days[w].mood,dw=new Date(w+'T00:00').getDay();return'<button type="button" class="'+(w===d?'cur':'')+'" data-dday="'+w+'"><small>'+['Ня','Да','Мя','Лх','Пү','Ба','Бя'][dw]+'</small><span>'+(m?moodSVG(m):'·')+'</span></button>'}).join('')+'</div>';
+ const mvI='<svg class="i" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
+ const li=i=>'<div class="dli"><span class="dk"></span><span class="dt">'+esc(i.title)+'</span><button type="button" class="dmv" data-dmv="'+esc(i.id)+'" title="Маргааш руу шилжүүлэх" aria-label="Маргааш руу шилжүүлэх">'+mvI+'</button></div>';
+ const showAll=dd.showDone,dn=st.done,dShow=showAll?dn:dn.slice(0,6);
+ const H=(t,n,extra)=>'<div class="dch-h"><b>'+t+'</b>'+(n!=null?'<span>'+n+'</span>':'')+(extra||'')+'</div>';
+ const colA=
+  '<div class="dhero" style="order:0"><div class="dring" style="--p:'+st.pct+'"><b>'+st.pct+'<small>%</small></b></div><div class="dhs"><b>'+st.done.length+' / '+st.its.length+' ажил дууссан</b><span>'+(st.its.length?(st.pct>=80?'Маш бүтээлтэй өдөр байлаа!':st.pct>=50?'Сайн явлаа, үргэлжлүүлээрэй.':'Маргааш илүү сайн болно.'):'Энэ өдөр төлөвлөсөн ажил алга.')+'</span>'+(sk?'<em>🔥 '+sk+' өдөр дараалан дүгнэсэн</em>':'')+'</div></div>'+
+  (st.open.length?'<section class="dcard" style="order:2">'+H('Дуусаагүй',st.open.length,st.open.length>1?'<button type="button" class="dmvall" data-dmvall>'+mvI+'Бүгдийг маргааш</button>':'')+'<div class="dlist">'+st.open.map(li).join('')+'</div></section>':'')+
+  (dn.length?'<section class="dcard" style="order:3">'+H('Дууссан',dn.length)+'<div class="ddone">'+dShow.map(i=>'<span>'+okSvg+esc(i.title)+'</span>').join('')+(dn.length>6?'<button type="button" class="dmore" data-dall>'+(showAll?'Хураах':'+'+(dn.length-6)+' ажил')+'</button>':'')+'</div></section>':'')+
+  '<section class="dcard" style="order:7">'+H('Санхүү')+'<div class="dfin"><div><span>Зарлага</span><b class="neg">'+money(st.exp)+'</b></div><div><span>Орлого</span><b class="pos">'+money(st.inc)+'</b></div></div>'+(st.top?'<p class="dsub">Хамгийн их: '+esc(fn(st.top[0]))+' · '+money(st.top[1])+'</p>':st.exp||st.inc?'':'<p class="dsub">Энэ өдөр гүйлгээ бүртгээгүй.</p>')+'</section>'+
+  (st.chs.length?'<section class="dcard" style="order:8">'+H('Challenge')+'<div class="dchs">'+st.chs.map(c=>{const on=c.checks.includes(d);return'<button type="button" class="dch'+(on?' on':'')+'" data-dch="'+esc(c.id)+'" style="--c:'+col(c)+'"><span class="dk">'+(on?okSvg:'')+'</span>'+esc(c.title)+'</button>'}).join('')+'</div></section>':'')+
+  '<section class="dcard" style="order:9">'+H('Сүүлийн 7 хоног')+'<div class="dweek">'+wk.map(w=>{const m=S.days[w]&&S.days[w].mood,dw=new Date(w+'T00:00').getDay();return'<button type="button" class="'+(w===d?'cur':'')+'" data-dday="'+w+'"><small>'+['Ня','Да','Мя','Лх','Пү','Ба','Бя'][dw]+'</small><span>'+(m?moodSVG(m):'·')+'</span></button>'}).join('')+'</div></section>';
+ const colB=
+  '<section class="dcard" style="order:1">'+H('Өдөр ямар байсан бэ?')+'<div class="dmood">'+MOODS.map(([v,e,n])=>'<button type="button" data-dmood="'+v+'" aria-pressed="'+(dd.mood===v)+'" aria-label="'+n+'"><span>'+moodSVG(v)+'</span><small>'+n+'</small></button>').join('')+'</div></section>'+
+  '<section class="dcard" style="order:4">'+H('Тэмдэглэл')+'<textarea class="inp" id="dNote" rows="4" placeholder="Юу сайн болсон бэ? Юунаас суралцсан бэ? Юунд талархаж байна?">'+esc(dd.note)+'</textarea></section>'+
+  '<section class="dcard dvd" style="order:5">'+vdSection()+'</section>'+
+  '<section class="dcard" style="order:6">'+H('Маргаашийн гол зорилго')+'<input class="inp" id="dTop" placeholder="Маргааш заавал хийх нэг зүйл" value="'+esc(dd.top)+'"><p class="dhint">Маргаашийн жагсаалтад өндөр ач холбогдолтойгоор нэмэгдэнэ.</p></section>'+
+  '<button type="button" class="dayc revc" data-rev style="order:10"><span class="dc-i"><svg class="i"><use href="#i-chart"/></svg></span><span class="dc-t"><b>Сарын дүгнэлт ба шинжилгээ</b><small>Таны давтагдаж буй асуудал, сул талууд</small></span><svg class="i dc-a"><use href="#i-chev"/></svg></button>';
+ $('dBody').innerHTML='<div class="dgrid"><div class="dcol dcol-a">'+colA+'</div><div class="dcol dcol-b">'+colB+'</div></div>';
  vdThumbs($('dBody'));const mm=(S.days[d]&&S.days[d].media||[]).find(x=>x.thumb);if(mm&&mode==='cloud')vdUrl(mm.thumb).then(u=>{const h=document.querySelector('#dBody .dhero');if(h){h.classList.add('has-bg');h.style.setProperty('--bg','url("'+u+'")')}}).catch(()=>{});
 }
 function saveDay(){if(!dd)return;dd.note=$('dNote').value.trim();dd.top=$('dTop').value.trim();const d=dd.d,prev=S.days[d]||{};
- S.days[d]={mood:dd.mood,note:dd.note,top:dd.top,ts:Date.now()};
+ S.days[d]={...prev,mood:dd.mood,note:dd.note,top:dd.top,ts:Date.now()};
  if(dd.top&&dd.top!==prev.top){const tm=addD(d,1);if(!S.items.some(i=>i.title===dd.top&&i.due===tm))S.items.push({id:uid(),title:dd.top,desc:'Өдрийн дүгнэлтээс',cat:S.cats[0].id,due:tm,time:'',amount:0,prio:'high',status:'todo',steps:[],repeat:'',created:Date.now()})}
  commit();closeAll();toast(dd.mood>=4?'Дүгнэлт хадгалагдлаа. Сайхан амраарай!':'Дүгнэлт хадгалагдлаа');if(dd.mood>=4)burst(innerWidth/2,innerHeight*.45,30);dd=null}
 $('dSheet').addEventListener('submit',e=>{e.preventDefault();saveDay()});
@@ -2437,6 +2472,7 @@ $('dBody').addEventListener('click',e=>{
  if(e.target.closest('[data-vdrec]')){dd.note=$('dNote').value;dd.top=$('dTop').value;vdOpen();return}
  const vp=e.target.closest('[data-vdplay]');if(vp){vdPlay(vp.dataset.vdplay);return}
  const m=e.target.closest('[data-dmood]');if(m){dd.mood=+m.dataset.dmood;dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay();return}
+ if(e.target.closest('[data-dall]')){dd.showDone=!dd.showDone;dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay();return}
  const mv=e.target.closest('[data-dmv]');if(mv){const it=S.items.find(i=>i.id===mv.dataset.dmv);if(it){it.due=addD(today()>dd.d?today():dd.d,1);it.moved=(it.moved||0)+1;commit();dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay()}return}
  if(e.target.closest('[data-dmvall]')){const tm=addD(today()>dd.d?today():dd.d,1);dayStats(dd.d).open.forEach(i=>{i.due=tm;i.moved=(i.moved||0)+1});commit();dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay();toast('Дуусаагүй ажлууд маргааш руу шилжлээ');return}
  const ch=e.target.closest('[data-dch]');if(ch){const c=S.challenges.find(x=>x.id===ch.dataset.dch);if(c){const k=c.checks.indexOf(dd.d);if(k>-1)c.checks.splice(k,1);else c.checks.push(dd.d);commit();dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay()}return}
@@ -2951,7 +2987,7 @@ const vdUrls={};
 async function vdUrl(path){const c=vdUrls[path];if(c&&c.exp>Date.now())return c.url;const{data,error}=await sb.storage.from('memories').createSignedUrl(path,3600);if(error)throw error;vdUrls[path]={url:data.signedUrl,exp:Date.now()+3300e3};return data.signedUrl}
 const fmtDur=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60));
 function vdSection(){const d=dd.d,m=(S.days[d]&&S.days[d].media)||[],cloud=mode==='cloud';
- return'<h4>Видео тэмдэглэл'+(m.length?' <span>'+m.length+'</span>':'')+'</h4><div class="vd">'+
+ return'<div class="vd"><div class="dch-h"><b>Видео тэмдэглэл</b>'+(m.length?'<span>'+m.length+'</span>':'')+'</div>'+
   (m.length?'<div class="vd-g">'+m.map(x=>'<button type="button" class="vd-t" data-vdplay="'+esc(x.id)+'"><img data-vdthumb="'+esc(x.thumb||'')+'" alt=""><span class="vd-p"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg></span>'+(x.dur?'<em>'+fmtDur(x.dur)+'</em>':'')+'</button>').join('')+'</div>':'<p class="vd-e">'+esc(vdQ(dd.mood)[0])+' Камер луу хараад өөрийнхөөрөө ярьчихаарай. Хэдэн сарын дараа эргэж үзэхэд гоё дурсамж болно.</p>')+
   (cloud?'<div class="vd-b"><button type="button" class="vd-rec" data-vdrec><i></i>Бичлэг хийх</button><label class="vd-up">Файлаас<input type="file" accept="video/*" data-vdfile hidden></label></div><p class="dhint">Ихдээ '+(VD_MAX_S/60)+' минут · зөвхөн та харна.</p>':'<p class="dhint">Видео тэмдэглэл хадгалахын тулд нэвтэрнэ үү.</p>')+'</div>'}
 async function vdThumbs(root){for(const img of root.querySelectorAll('img[data-vdthumb]')){const p=img.dataset.vdthumb;if(!p||img.src)continue;try{img.src=await vdUrl(p)}catch(e){}}}
