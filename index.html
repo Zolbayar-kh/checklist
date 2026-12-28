@@ -407,6 +407,10 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
 .qprev{display:flex;flex-wrap:wrap;gap:6px;min-height:0;margin:0 4px 10px}
 .qprev:empty{display:none}
 .qprev span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--doingBg);color:var(--doing);animation:rise .25s ease both}
+.qcats{display:flex;gap:6px;flex-wrap:wrap;width:100%;margin-top:2px}
+.qcats button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:600;background:var(--card);color:var(--soft);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.qcats button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.qcats button[aria-pressed=true]{background:var(--dark);color:var(--onDark);box-shadow:none}
 .qprev span.q-t{background:var(--g3);color:var(--ink);font-weight:500}
 .tgroup{overflow:hidden}
 .trow{touch-action:pan-y;will-change:transform}
@@ -2313,6 +2317,17 @@ $('hzName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(
 
 /* quick add: understands Mongolian day words, times, amounts */
 const QWD=['ням','даваа','мягмар','лхагва','пүрэв','баасан','бямба'];
+/* category for a quick-added task: #tag, a category name in the text, keywords, else the one last picked */
+const QKW={fin:/төл[бө]|зээл|мөнгө|цалин|худалд|хадгалам|банк|татвар|данс|шилжүүл|хямд|үнэ\s|₮|төгрөг|орлого|зарлага|нэхэмж|хэмнэ/i,
+ goal:/гүй|дасгал|спорт|фитнес|йога|бясалгал|унш|сур|англи|хэл\s|хичээл|курс|номын|зорилго|дадал|жин\s|алх/i,
+ plan:/уулз|хурал|төсөл|танилцуул|захиа|төлөвлө|бэлд|илгээ|залга|имэйл|email|тайлан|гэрээ|оффис|ажил/i};
+function guessCat(t,amount){const low=' '+t.toLowerCase()+' ';
+ const byName=S.cats.find(c=>c.name&&c.name.length>2&&low.includes(c.name.toLowerCase().slice(0,Math.max(3,c.name.length-2))));if(byName)return byName.id;
+ for(const[id,re]of Object.entries(QKW))if(re.test(low)&&S.cats.some(c=>c.id===id))return id;
+ if(amount&&S.cats.some(c=>c.id==='fin'))return 'fin';
+ let last='';try{last=localStorage.getItem('mn-qcat')||''}catch(e){}
+ if(last&&S.cats.some(c=>c.id===last))return last;
+ return (S.cats.find(c=>c.id==='plan')||S.cats.find(c=>c.id!=='fin')||S.cats[0]).id}
 function parseQuick(raw){
  let t=' '+raw.replace(/\s+/g,' ')+' ';const r={due:'',time:'',amount:0,prio:'',cat:''},td=today();
  const cut=re=>{const m=t.match(re);if(m){t=t.replace(m[0],' ')}return m};
@@ -2334,18 +2349,19 @@ function parseQuick(raw){
  else if(m=cut(/\s(\d+)\s?(₮|төг\S*)(?=\s)/i))r.amount=+m[1];
  if(cut(/\s(!+|яаралтай|маш чухал|чухал)(?=\s)/i))r.prio='high';
  if(m=cut(/\s#(\S+)(?=\s)/)){const c=S.cats.find(c=>c.name.toLowerCase().startsWith(m[1].toLowerCase()));if(c)r.cat=c.id}
- if(!r.cat&&(r.amount||/төл|зээл|мөнгө|цалин|худалд|хадгалам/i.test(t))&&S.cats.some(c=>c.id==='fin'))r.cat='fin';
+ if(!r.cat)r.cat=guessCat(t,r.amount);
  r.title=t.replace(/\s+/g,' ').trim().replace(/^[,.\-–]+|[,.\-–]+$/g,'').trim();
  if(r.title)r.title=r.title[0].toUpperCase()+r.title.slice(1);
  return r;
 }
 function qPreview(){const v=$('qIn').value.trim();if(!v){$('qPrev').innerHTML='';return}const q=parseQuick(v);
- $('qPrev').innerHTML=(q.title?'<span class="q-t">'+esc(q.title)+'</span>':'')+(q.due?'<span><svg class="i" style="width:13px;height:13px"><use href="#i-cal"/></svg>'+esc(shortDate(q.due))+'</span>':'')+(q.time?'<span><svg class="i" style="width:13px;height:13px"><use href="#i-clock"/></svg>'+q.time+'</span>':'')+(q.amount?'<span>'+money(q.amount)+'</span>':'')+(q.cat?'<span>'+esc(catOf(q.cat).name)+'</span>':'')+(q.prio?'<span>Өндөр ач холбогдол</span>':'')}
+ $('qPrev').innerHTML=(q.title?'<span class="q-t">'+esc(q.title)+'</span>':'')+(q.due?'<span><svg class="i" style="width:13px;height:13px"><use href="#i-cal"/></svg>'+esc(shortDate(q.due))+'</span>':'')+(q.time?'<span><svg class="i" style="width:13px;height:13px"><use href="#i-clock"/></svg>'+q.time+'</span>':'')+(q.amount?'<span>'+money(q.amount)+'</span>':'')+(q.prio?'<span>Өндөр ач холбогдол</span>':'')+'<div class="qcats">'+S.cats.map(c=>'<button type="button" data-qcat="'+esc(c.id)+'" aria-pressed="'+((ui.qcat||q.cat)===c.id)+'" style="--c:'+col(c)+'"><i></i>'+esc(c.name)+'</button>').join('')+'</div>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qcat]');if(!b)return;e.preventDefault();ui.qcat=b.dataset.qcat;try{localStorage.setItem('mn-qcat',ui.qcat)}catch(x){}qPreview();$('qIn').focus()});
 $('qIn').addEventListener('input',qPreview);
 $('qadd').addEventListener('submit',e=>{e.preventDefault();const v=$('qIn').value.trim();if(!v){$('qIn').focus();return}if(!canCreate())return;
  const q=parseQuick(v),title=q.title||v;
- const it={id:uid(),title,desc:'',cat:q.cat||S.cats[0].id,due:q.due,time:q.time,amount:q.amount,prio:q.prio||'med',status:'todo',steps:[],repeat:'',created:Date.now()};
- S.items.push(it);ui.hst='todo';$('qIn').value='';qPreview();
+ const it={id:uid(),title,desc:'',cat:(ui.qcat&&S.cats.some(c=>c.id===ui.qcat)?ui.qcat:q.cat)||S.cats[0].id,due:q.due,time:q.time,amount:q.amount,prio:q.prio||'med',status:'todo',steps:[],repeat:'',created:Date.now()};
+ S.items.push(it);ui.hst='todo';ui.qcat='';$('qIn').value='';qPreview();
  const g=!it.due?'none':it.due<today()?'late':it.due===today()?'today':it.due===addD(today(),1)?'tom':it.due<=addD(today(),7)?'week':'later';ui.hopen=ui.hopen||{};ui.hopen[g]=1;
  commit();toast('«'+title.slice(0,30)+'» нэмэгдлээ'+(it.due?' · '+shortDate(it.due):''),()=>{S.items=S.items.filter(x=>x!==it);commit()});
  requestAnimationFrame(()=>{const r=document.querySelector('.trow[data-id="'+CSS.escape(it.id)+'"]');if(r){r.style.animation='rise .45s ease both';r.scrollIntoView({block:'nearest',behavior:'smooth'})}})});
