@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Zulo · Админ</title>
+<link rel="icon" href="icons/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFF6EE,#15100c);--card:light-dark(rgba(255,255,255,.78),rgba(40,29,22,.78));--ink:light-dark(#2A1A10,#FFF1E4);--soft:light-dark(#8A6E5C,#BFA796);--line:light-dark(#F2E4D6,#3d2e24);--brand:#F56A00;--brand2:#FF8A1F;--g3:light-dark(#FFF4E8,#1f1611);--ok:#2f9a4f;--bad:#d93b3b;--warn:#d88a00;--lav:#7b52e0}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 Onest,system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;filter:blur(60px);background:radial-gradient(38% 45% at 12% 8%,light-dark(#FFD9B8,#3a2416),transparent 70%),radial-gradient(40% 50% at 88% 6%,light-dark(#E6DCFF,#241d3a),transparent 70%),radial-gradient(45% 50% at 70% 95%,light-dark(#FFE7C9,#2e1e12),transparent 70%)}
+.zw{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.045em;color:var(--brand)}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 28px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+header .zw{font-size:30px}header .tag{font-size:12px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 10px}
+header .me{margin-left:auto;color:var(--soft);font-size:13.5px}header .me a{color:var(--brand);text-decoration:none;font-weight:600}
+.tabs{display:flex;gap:6px;background:var(--card);border-radius:999px;padding:5px;backdrop-filter:blur(20px);border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.06))}
+.tabs button{border:0;background:none;border-radius:999px;padding:9px 16px;font-weight:600;color:var(--soft);cursor:pointer;display:flex;gap:6px;align-items:center}
+.tabs button[aria-pressed=true]{background:light-dark(rgba(255,138,31,.16),rgba(255,138,31,.2));color:var(--brand)}
+.tabs em{font-style:normal;font-size:11.5px;background:var(--bad);color:#fff;border-radius:999px;padding:0 6px}
+.panel{background:var(--card);backdrop-filter:blur(24px) saturate(1.4);border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.06));border-radius:26px;padding:20px;box-shadow:0 24px 60px -36px rgba(120,70,30,.4)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border-radius:20px;padding:14px 16px;border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.06))}
+.kpi span{font-size:12.5px;color:var(--soft);font-weight:600}.kpi b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:2px}.kpi small{color:var(--soft);font-size:12px}
+.kpi.hi{background:linear-gradient(135deg,#FFB257,#F56A00);color:#fff}.kpi.hi span,.kpi.hi small{color:rgba(255,255,255,.85)}
+h2{margin:0 0 12px;font-size:16px}
+.chart{display:flex;align-items:flex-end;gap:4px;height:180px;padding-top:8px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;height:100%;position:relative}
+.chart i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#FFB257,#FF8A1F);min-height:2px}
+.chart i.p{background:#34C27A}
+.chart div:hover::after{content:attr(data-t);position:absolute;bottom:100%;white-space:nowrap;background:var(--ink);color:var(--bg);font-size:11.5px;border-radius:8px;padding:3px 7px;margin-bottom:4px;z-index:2}
+.axis{display:flex;justify-content:space-between;color:var(--soft);font-size:11.5px;margin-top:6px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--soft);margin-bottom:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#FF8A1F;margin-right:5px;vertical-align:-1px}.legend i.p{background:#34C27A}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.bar3{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--g3);margin:10px 0 12px}.bar3 i{display:block}
+.rowlab{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;border-top:1px solid var(--line)}.rowlab:first-of-type{border-top:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools input{flex:1;min-width:220px;border:1px solid var(--line);background:var(--g3);border-radius:999px;padding:10px 16px;outline:none}
+.chip{border:1px solid var(--line);background:var(--g3);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--soft);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:12px;color:var(--soft);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.03))}
+.tbl{overflow-x:auto}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pill.paid,.pill.approved{background:light-dark(#E2F5E4,#173020);color:var(--ok)}.pill.trial,.pill.pending{background:light-dark(#FFF0D6,#33260f);color:var(--warn)}
+.pill.expired,.pill.rejected,.pill.cancelled{background:light-dark(#FDE3E3,#3a1717);color:var(--bad)}.pill.qpay{background:light-dark(#E3EDFC,#172438);color:#1E5FD8}.pill.manual{background:var(--g3);color:var(--soft)}
+.pill.idea{background:light-dark(#EFE7FD,#261c3c);color:var(--lav)}.pill.bug{background:light-dark(#FDE3E3,#3a1717);color:var(--bad)}.pill.other{background:var(--g3);color:var(--soft)}
+.sm{color:var(--soft);font-size:12.5px}
+.act{display:flex;gap:5px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;background:var(--g3);color:var(--ink);white-space:nowrap}
+.btn.pri{background:var(--brand);color:#fff}.btn.ok{background:var(--ok);color:#fff}.btn.no{color:var(--bad)}
+.btn:disabled{opacity:.5}
+.fb{display:grid;gap:10px}.fbi{background:var(--g3);border-radius:18px;padding:12px 14px;display:grid;gap:6px}.fbi.done{opacity:.55}
+.fbi .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fbi .h .btn{margin-left:auto}.fbi p{margin:0;white-space:pre-wrap}
+.login{max-width:380px;margin:12vh auto;text-align:center}.login .zw{font-size:44px}.login input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:13px 16px;margin-top:10px;outline:none}
+.login .btn{width:100%;padding:14px;font-size:15px;margin-top:12px;background:var(--ink);color:var(--bg)}
+.msg{color:var(--bad);font-size:13.5px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 18px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none}.toast.on{opacity:1}
+.empty{color:var(--soft);text-align:center;padding:30px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}.wrap{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="empty">Ачаалж байна…</div></div>
+<div class="toast" id="toast"></div>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),C=window.APP_CONFIG||{},app=$('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Math.round(+n||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')+'₮';
+const d8=v=>v?String(v).slice(0,10).replace(/-/g,'.'):'—';
+const ago=v=>{if(!v)return'—';const s=(Date.now()-Date.parse(v))/1000;return s<60?'дөнгөж сая':s<3600?Math.floor(s/60)+' мин өмнө':s<86400?Math.floor(s/3600)+' цагийн өмнө':Math.floor(s/86400)+' өдрийн өмнө'};
+const ST={paid:'Төлсөн',trial:'Туршилт',expired:'Дууссан',pending:'Хүлээгдэж буй',approved:'Баталгаажсан',rejected:'Татгалзсан',cancelled:'Цуцалсан',qpay:'QPay',manual:'Данс',idea:'Санал',bug:'Алдаа',other:'Бусад'};
+const pill=k=>'<span class="pill '+esc(k)+'">'+esc(ST[k]||k)+'</span>';
+let toastT;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),2600)};
+const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+let me=null,tab='overview',D={},q='',fst='';
+const rpc=async(f,a)=>{const{data,error}=await sb.rpc(f,a||{});if(error)throw error;return data};
+
+function login(msg){app.innerHTML='<form class="login" id="lf"><div class="zw">zulo</div><p class="sm">Админ самбар</p><input id="le" type="email" placeholder="Имэйл" autocomplete="email" required><input id="lp" type="password" placeholder="Нууц үг" autocomplete="current-password" required><button class="btn" type="submit">Нэвтрэх</button><div class="msg">'+esc(msg||'')+'</div></form>';
+ $('lf').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});if(error)return login('Нэвтэрч чадсангүй: '+error.message);boot()}}
+
+async function boot(){
+ const{data}=await sb.auth.getSession();me=data.session&&data.session.user;
+ if(!me)return login();
+ let ok=false;try{ok=await rpc('is_admin')}catch(e){return login('supabase-qpay-admin.sql ажиллуулаагүй байна.')}
+ if(!ok){app.innerHTML='<div class="login"><div class="zw">zulo</div><p>'+esc(me.email)+' админ эрхгүй байна.</p><p class="sm">SQL Editor дээр: insert into public.admins (user_id) select id from auth.users where email = \''+esc(me.email)+'\';</p><button class="btn" id="lo">Гарах</button></div>';$('lo').onclick=async()=>{await sb.auth.signOut();login()};return}
+ await load();draw()}
+
+async function load(){
+ const [st,sg,us,py,fb]=await Promise.all([rpc('admin_stats'),rpc('admin_signups',{p_days:30}),rpc('admin_users',{p_q:q,p_state:fst,p_limit:300,p_offset:0}),rpc('admin_payments',{p_limit:300}),rpc('admin_feedback',{p_limit:300})]);
+ D={st,sg:sg||[],us:us||[],py:py||[],fb:fb||[]}}
+
+function draw(){const s=D.st||{};
+ app.innerHTML='<header><span class="zw">zulo</span><span class="tag">ADMIN</span><nav class="tabs">'+
+  [['overview','Тойм'],['users','Хэрэглэгчид'],['pay','Төлбөр',s.pending_manual],['fb','Санал хүсэлт',s.feedback_open]].map(([k,l,n])=>'<button type="button" data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+l+(n?'<em>'+n+'</em>':'')+'</button>').join('')+
+  '</nav><span class="me">'+esc(me.email)+' · <a href="#" id="rf">Шинэчлэх</a> · <a href="./">Апп</a> · <a href="#" id="lo">Гарах</a></span></header><div id="tb"></div>';
+ $('lo').onclick=async e=>{e.preventDefault();await sb.auth.signOut();login()};
+ $('rf').onclick=async e=>{e.preventDefault();await load();draw();toast('Шинэчлэгдлээ')};
+ ({overview:dOver,users:dUsers,pay:dPay,fb:dFb})[tab]()}
+
+function dOver(){const s=D.st,sg=D.sg,mx=Math.max(1,...sg.map(x=>+x.signups),...sg.map(x=>+x.payments)),tot=Math.max(1,s.paid+s.trial+s.expired);
+ const K=(l,v,sub,hi)=>'<div class="kpi'+(hi?' hi':'')+'"><span>'+l+'</span><b>'+v+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>';
+ $('tb').innerHTML='<div class="kpis">'+K('Нийт хэрэглэгч',s.users,'+'+s.new_today+' өнөөдөр · +'+s.new_7+' 7 хоногт',1)+K('Идэвхтэй',s.active_7,s.active_1+' өнөөдөр синк хийсэн')+K('Төлсөн',s.paid,s.trial+' туршилтад')+K('Орлого (QPay)',money(s.revenue),money(s.revenue_30)+' сүүлийн 30 хоногт')+
+  K('Удахгүй дуусах',s.expiring_7,'7 хоногийн дотор')+K('Хүлээгдэж буй',s.pending_manual,'дансаар төлсөн мэдэгдэл')+K('Санал хүсэлт',s.feedback_open,'шийдээгүй')+K('Push төхөөрөмж',s.push_devices,s.projects+' багийн төсөл')+'</div>'+
+  '<div class="grid2"><div class="panel"><h2>Сүүлийн 30 хоног</h2><div class="legend"><span><i></i>Шинэ бүртгэл</span><span><i class="p"></i>Төлбөр</span></div><div class="chart">'+
+  sg.map(x=>'<div data-t="'+d8(x.d)+' · '+x.signups+' бүртгэл · '+x.payments+' төлбөр"><i style="height:'+(x.signups/mx*100)+'%"></i>'+(+x.payments?'<i class="p" style="height:'+(x.payments/mx*100)+'%"></i>':'')+'</div>').join('')+
+  '</div><div class="axis"><span>'+d8(sg[0]&&sg[0].d)+'</span><span>'+d8(sg[sg.length-1]&&sg[sg.length-1].d)+'</span></div></div>'+
+  '<div class="panel"><h2>Эрхийн төлөв</h2><div class="bar3"><i style="width:'+s.paid/tot*100+'%;background:#34C27A"></i><i style="width:'+s.trial/tot*100+'%;background:#FFB257"></i><i style="width:'+s.expired/tot*100+'%;background:#F27272"></i></div>'+
+  [['Төлсөн',s.paid,'#34C27A'],['Туршилтад',s.trial,'#FFB257'],['Дууссан',s.expired,'#F27272']].map(([l,v,c])=>'<div class="rowlab"><span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+c+';margin-right:7px"></span>'+l+'</span><b>'+v+' · '+Math.round(v/tot*100)+'%</b></div>').join('')+
+  '<div class="rowlab"><span>Туршилтаас төлбөрт шилжилт</span><b>'+(s.paid+s.expired?Math.round(s.paid/(s.paid+s.expired)*100):0)+'%</b></div></div></div>'}
+
+function dUsers(){
+ $('tb').innerHTML='<div class="panel"><div class="tools"><input id="uq" placeholder="Имэйлээр хайх…" value="'+esc(q)+'">'+[['','Бүгд'],['trial','Туршилт'],['paid','Төлсөн'],['expired','Дууссан']].map(([k,l])=>'<button class="chip" data-fst="'+k+'" aria-pressed="'+(fst===k)+'">'+l+'</button>').join('')+'<span class="sm">'+D.us.length+' хэрэглэгч</span></div>'+
+  (D.us.length?'<div class="tbl"><table><thead><tr><th>Имэйл</th><th>Бүртгүүлсэн</th><th>Сүүлд синк</th><th>Төлөв</th><th>Дуусах</th><th>Ажил / Төлөвлөгөө / Гүйлгээ</th><th>Төсөл</th><th>Push</th><th>Төлсөн</th><th></th></tr></thead><tbody>'+
+  D.us.map(u=>'<tr><td><b>'+esc(u.email)+'</b></td><td>'+d8(u.created_at)+'</td><td><span class="sm">'+ago(u.last_sync)+'</span></td><td>'+pill(u.state)+'</td><td>'+d8(u.state==='paid'?u.paid_until:u.trial_end)+'</td><td>'+u.items+' / '+u.plans+' / '+u.tx+'</td><td>'+u.projects+'</td><td>'+u.devices+'</td><td>'+(+u.paid_total?money(u.paid_total):'—')+'</td>'+
+   '<td><div class="act"><button class="btn pri" data-grant="'+u.id+'" data-m="12">+1 жил</button><button class="btn" data-grant="'+u.id+'" data-m="1">+1 сар</button>'+(u.paid_until?'<button class="btn no" data-grant="'+u.id+'" data-m="-1">−1 сар</button>':'')+'</div></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Хэрэглэгч олдсонгүй</div>')+'</div>';
+ let t;$('uq').oninput=e=>{clearTimeout(t);t=setTimeout(async()=>{q=e.target.value.trim();D.us=await rpc('admin_users',{p_q:q,p_state:fst,p_limit:300,p_offset:0});dUsers();const i=$('uq');i.focus();i.setSelectionRange(i.value.length,i.value.length)},300)}}
+
+function dPay(){
+ $('tb').innerHTML='<div class="panel">'+(D.py.length?'<div class="tbl"><table><thead><tr><th>Огноо</th><th>Төрөл</th><th>Имэйл</th><th>Дүн</th><th>Төлөв</th><th>Лавлах</th><th>Эрх дуусах</th><th></th></tr></thead><tbody>'+
+  D.py.map(p=>'<tr><td>'+d8(p.created_at)+'<br><span class="sm">'+ago(p.created_at)+'</span></td><td>'+pill(p.kind)+'</td><td>'+esc(p.email)+'</td><td><b>'+money(p.amount)+'</b></td><td>'+pill(p.status)+'</td><td><span class="sm">'+esc(p.ref||'')+'</span></td><td>'+d8(p.paid_until)+'</td><td>'+
+   (p.kind==='manual'&&p.status==='pending'?'<div class="act"><button class="btn ok" data-grant="'+p.user_id+'" data-m="12">Батлах · +1 жил</button><button class="btn no" data-rej="'+p.id+'">Татгалзах</button></div>':'')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Төлбөр алга</div>')+'</div>'}
+
+function dFb(){
+ $('tb').innerHTML='<div class="panel"><div class="fb">'+(D.fb.length?D.fb.map(f=>{const m=f.meta||{};return'<div class="fbi'+(f.handled?' done':'')+'"><div class="h">'+pill(f.kind)+'<b>'+esc(f.email||'')+'</b><span class="sm">'+ago(f.created_at)+(m.v?' · v'+esc(m.v):'')+(m.view?' · '+esc(m.view):'')+(m.w?' · '+esc(m.w)+'px':'')+'</span><button class="btn" data-fb="'+f.id+'" data-done="'+(!f.handled)+'">'+(f.handled?'Буцааж нээх':'Шийдсэн')+'</button></div><p>'+esc(f.body)+'</p>'+(m.errs&&m.errs.length?'<span class="sm">Алдаа: '+esc(JSON.stringify(m.errs).slice(0,400))+'</span>':'')+(m.ua?'<span class="sm">'+esc(m.ua)+'</span>':'')+'</div>'}).join(''):'<div class="empty">Санал хүсэлт алга</div>')+'</div></div>'}
+
+document.addEventListener('click',async e=>{
+ const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;draw();return}
+ const f=e.target.closest('[data-fst]');if(f){fst=f.dataset.fst;D.us=await rpc('admin_users',{p_q:q,p_state:fst,p_limit:300,p_offset:0});dUsers();return}
+ const g=e.target.closest('[data-grant]');if(g){const m=+g.dataset.m;if(!confirm((m>0?'+':'')+m+' сарын эрх '+(m>0?'нэмэх':'хасах')+' үү?'))return;g.disabled=true;try{const v=await rpc('admin_grant',{p_user:g.dataset.grant,p_months:m});toast('Эрх: '+d8(v)+' хүртэл');await load();draw()}catch(err){g.disabled=false;toast(err.message)}return}
+ const r=e.target.closest('[data-rej]');if(r){if(!confirm('Энэ мэдэгдлийг татгалзах уу?'))return;try{await rpc('admin_reject',{p_request:r.dataset.rej});await load();draw()}catch(err){toast(err.message)}return}
+ const b=e.target.closest('[data-fb]');if(b){try{await rpc('admin_feedback_done',{p_id:b.dataset.fb,p_done:b.dataset.done==='true'});await load();draw()}catch(err){toast(err.message)}return}
+});
+boot().catch(e=>{app.innerHTML='<div class="empty">Алдаа: '+esc(e.message||e)+'</div>'});
+})();
+</script>
+</body>
+</html>
