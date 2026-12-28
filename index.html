@@ -721,6 +721,35 @@ body.dragging *{cursor:grabbing!important}
 .auth h1.zw{font-size:52px;line-height:1;margin:6px 0 8px}
 .authcard img.logo{border-radius:24px;box-shadow:0 14px 30px -12px rgba(245,106,0,.55)}
 .nav-brand b.zw{font-size:24px}
+.mz{display:inline-block;position:relative;flex:none;--lx:0px;--ly:0px}
+.mz-svg{width:100%;height:100%;display:block;overflow:visible}
+.mz-sm{width:40px;height:40px}.mz-auth{width:96px;height:96px;filter:drop-shadow(0 14px 22px rgba(245,106,0,.35))}.mz-lg{width:132px;height:132px;filter:drop-shadow(0 18px 30px rgba(245,106,0,.35))}
+.mz-float{animation:mzFloat 3.4s ease-in-out infinite;transform-origin:256px 280px}
+.mz-eye{animation:mzBlink 4.8s infinite}
+.mz-eye+.mz-eye{animation-delay:.04s}
+.mz-eyes{animation:mzLook 9s ease-in-out infinite}
+.mz-pup{transition:transform .25s ease}
+.mz-brows{animation:mzBrow 9s ease-in-out infinite}
+.mz.follow .mz-eyes{animation:none;transform:translate(var(--lx),var(--ly));transition:transform .15s ease-out}
+.mz.follow .mz-brows{animation:none;transform:translateY(calc(var(--ly) * .5 - 3px));transition:transform .2s}
+.mz.happy .mz-float{animation:mzHop .8s cubic-bezier(.3,1.6,.5,1)}
+.mz.happy .mz-eye{animation:mzSquint .8s ease}
+.mz.happy .mz-brows{animation:mzBrowUp .8s ease}
+@keyframes mzFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.015)}}
+@keyframes mzBlink{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
+@keyframes mzLook{0%,18%,100%{transform:translate(0,0)}22%,38%{transform:translate(-12px,2px)}42%,58%{transform:translate(12px,-2px)}62%,74%{transform:translate(0,-6px)}78%{transform:translate(0,0)}}
+@keyframes mzBrow{0%,60%,76%,100%{transform:translateY(0)}64%,72%{transform:translateY(-8px)}}
+@keyframes mzHop{0%{transform:translateY(0) scale(1)}25%{transform:translateY(4px) scale(1.08,.9)}55%{transform:translateY(-26px) scale(.96,1.06)}80%{transform:translateY(2px) scale(1.04,.96)}100%{transform:translateY(0) scale(1)}}
+@keyframes mzSquint{0%,100%{transform:scaleY(1)}20%,70%{transform:scaleY(.35)}}
+@keyframes mzBrowUp{0%,100%{transform:translateY(0)}30%,70%{transform:translateY(-12px)}}
+#splash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(160deg,#FFE6CF,#FFF4E8 45%,#FFF6EE);transition:opacity .45s ease,transform .45s ease}
+#splash .zw{font-size:44px;line-height:1;animation:rise .6s .15s both}
+#splash .mz{animation:mzIn .7s cubic-bezier(.3,1.5,.5,1) both}
+#splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+@keyframes mzIn{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-color-scheme:dark){#splash{background:linear-gradient(160deg,#2a1a12,#1f1611 45%,#15100c)}}
+.authcard .mz.logo{margin-bottom:14px;cursor:pointer}
+.nav-brand .mz{cursor:pointer}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -952,6 +981,12 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="mzBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB257"/><stop offset=".55" stop-color="#FF8A1F"/><stop offset="1" stop-color="#F56A00"/></linearGradient>
+ <radialGradient id="mzCl" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#FFFBF6"/><stop offset=".6" stop-color="#FFF1E2"/><stop offset="1" stop-color="#FDD7AE"/></radialGradient>
+ <radialGradient id="mzEy" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#4a3428"/><stop offset="1" stop-color="#1c120d"/></radialGradient>
+</defs></svg>
+<div id="splash" aria-hidden="true"><div class="mz mz-lg" data-mz></div><b class="zw">zulo</b></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></symbol>
@@ -1208,7 +1243,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 </main>
 
 <nav class="nav" aria-label="Цэс">
- <div class="nav-brand"><img src="icons/icon-192.png" alt="" width="38" height="38"><b class="zw">zulo</b></div>
+ <div class="nav-brand"><div class="mz mz-sm" data-mz></div><b class="zw">zulo</b></div>
  <button type="button" data-go="home" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Нүүр</button>
  <button type="button" data-go="cal"><svg class="i"><use href="#i-cal"/></svg>Хуваарь</button>
  <button type="button" data-go="plans" data-plans="1"><svg class="i"><use href="#i-flag"/></svg>Төлөвлөгөө</button>
@@ -1460,7 +1495,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 
 <div class="auth" id="auth">
  <div class="authcard">
-  <img class="logo" src="icons/icon-192.png" alt="" width="84" height="84">
+  <div class="mz mz-auth logo" data-mz role="img" aria-label="Zulo"></div>
   <h1 class="zw">zulo</h1>
   <p class="lead">Ажил, хуваарь, төлөвлөгөө, санхүү, багийн төсөл — нэг дор.</p>
   <div class="acfg" id="aCfg" hidden>Синк тохируулагдаагүй байна: <b>config.js</b> файлд Supabase-ийн URL болон түлхүүрээ оруулна уу. Түр зуур бүртгэлгүйгээр ашиглаж болно.</div>
@@ -2477,6 +2512,19 @@ $('fbForm').addEventListener('submit',async e=>{e.preventDefault();const body=$(
  const{error}=await sb.from('feedback').insert({user_id:uidCur,email:emailCur,kind:fbKind,body:body.slice(0,4000),meta:{v:APP_VERSION,ua:navigator.userAgent.slice(0,200),w:innerWidth,view:ui.view,errs:ERRS.slice(-5)}});
  btn.disabled=false;if(error){toast('Илгээж чадсангүй: '+pjErrMsg(error));return}closeAll();toast('Баярлалаа! Таны санал бидэнд хүрлээ.')});
 
+/* ---- animated mascot ---- */
+const MZ='<svg viewBox="0 0 512 512" class="mz-svg"><rect width="512" height="512" rx="115" fill="url(#mzBg)"/><g class="mz-float"><path class="mz-cloud" fill="url(#mzCl)" d="M128 318c-30-6-50-34-44-66 5-28 28-46 54-48 4-34 33-58 68-56 18-22 46-32 74-26 24 5 42 20 51 40 34-4 64 18 70 52 32 8 52 38 46 70-6 34-37 56-72 54-34 22-82 30-130 28-46-2-90-14-117-48z"/><g class="mz-face"><g class="mz-brows"><path d="M196 214q22-20 44 0" fill="none" stroke="#F07A1C" stroke-width="11" stroke-linecap="round"/><path d="M280 206q22-20 44 0" fill="none" stroke="#F07A1C" stroke-width="11" stroke-linecap="round"/></g><g class="mz-eyes"><g class="mz-eye" style="transform-origin:218px 270px"><circle cx="218" cy="270" r="36" fill="url(#mzEy)"/><g class="mz-pup"><circle cx="230" cy="256" r="10" fill="#fff"/><circle cx="206" cy="285" r="4.5" fill="#fff" opacity=".8"/></g></g><g class="mz-eye" style="transform-origin:302px 262px"><circle cx="302" cy="262" r="36" fill="url(#mzEy)"/><g class="mz-pup"><circle cx="314" cy="248" r="10" fill="#fff"/><circle cx="290" cy="277" r="4.5" fill="#fff" opacity=".8"/></g></g></g></g></g></svg>';
+document.querySelectorAll('[data-mz]').forEach(el=>el.innerHTML=MZ);
+(()=>{let t=0;const follow=(x,y)=>{document.querySelectorAll('.mz').forEach(m=>{const r=m.getBoundingClientRect();if(!r.width)return;const cx=r.left+r.width/2,cy=r.top+r.height/2,dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/260);
+  m.style.setProperty('--lx',(dx/d*k*14).toFixed(1)+'px');m.style.setProperty('--ly',(dy/d*k*10).toFixed(1)+'px');m.classList.add('follow')});
+  clearTimeout(t);t=setTimeout(()=>document.querySelectorAll('.mz.follow').forEach(m=>m.classList.remove('follow')),1800)};
+ addEventListener('pointermove',e=>{if(!$('auth').hidden||innerWidth>=1040)follow(e.clientX,e.clientY)},{passive:true});
+ addEventListener('pointerdown',e=>{follow(e.clientX,e.clientY)},{passive:true});
+ document.addEventListener('click',e=>{const m=e.target.closest('.mz');if(!m)return;m.classList.remove('happy');void m.offsetWidth;m.classList.add('happy');setTimeout(()=>m.classList.remove('happy'),900)});
+})();
+let splashT0=Date.now();
+function hideSplash(){const sp=$('splash');if(!sp||sp.classList.contains('out'))return;const w=Math.max(0,900-(Date.now()-splashT0));setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),500)},w)}
+
 /* global clicks */
 document.addEventListener('click',e=>{
  if(Date.now()-swBlock<400&&e.target.closest('.trow'))return;
@@ -2846,7 +2894,7 @@ async function pull(){
   setStatus('Синк хийгдсэн · '+timeNow());
  }catch(e){syncErr(e)}
 }
-function enter(){hideAuth();sweep();checkBadges();go('home')}
+function enter(){hideAuth();hideSplash();sweep();checkBadges();go('home')}
 function startSession(user){
  if(mode==='cloud'&&uidCur===user.id){hideAuth();return}
  mode='cloud';uidCur=user.id;emailCur=user.email||'';LS=lsKey(uidCur);ref=true;
@@ -2872,6 +2920,7 @@ function showAuth(view){
  ['aLoading','aForm','aReset'].forEach(k=>$(k).hidden=true);
  $('aCfg').hidden=!!sb;
  if(view==='loading'){$('aLoading').hidden=false;return}
+ hideSplash();
  if(view==='reset'){$('aReset').hidden=false;$('aMsg2').textContent='';return}
  $('aForm').hidden=false;$('aCreds').hidden=!sb;drawTab();
 }
