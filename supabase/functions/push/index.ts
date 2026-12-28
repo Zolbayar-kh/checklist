@@ -119,19 +119,22 @@ export function events(st: any, tz: string, team: { late: number; today: number 
 /* ---------- server ---------- */
 // deno-lint-ignore no-explicit-any
 async function keys(db: any) {
-  const { data } = await db.from("push_keys").select("*").eq("id", 1).single();
-  if (data?.vapid_private && data?.vapid_public) return data;
+  const { data, error } = await db.from("push_keys").select("*").eq("id", 1).maybeSingle();
+  if (error) throw new Error("push_keys: " + error.message);
+  if (!data) throw new Error("push_keys is empty: run supabase-push.sql");
+  if (data.vapid_private && data.vapid_public) return data;
   const v = await newVapid();
-  await db.from("push_keys").update({ vapid_private: v.jwk, vapid_public: v.pub }).eq("id", 1).is("vapid_public", null);
-  const { data: again } = await db.from("push_keys").select("*").eq("id", 1).single();
+  const { error: e2 } = await db.from("push_keys").update({ vapid_private: v.jwk, vapid_public: v.pub }).eq("id", 1).is("vapid_public", null);
+  if (e2) throw new Error("push_keys update: " + e2.message);
+  const { data: again, error: e3 } = await db.from("push_keys").select("*").eq("id", 1).single();
+  if (e3) throw new Error("push_keys: " + e3.message);
   return again;
 }
 
 // service-role key (legacy) or the new secret key, whichever the project provides
 function serverKey() {
-  const legacy = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (legacy) return legacy;
-  try { const k = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}"); return k.default || Object.values(k)[0] as string; } catch { return ""; }
+  try { const k = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}"); const v = k.default || Object.values(k)[0]; if (v) return v as string; } catch { /* not set */ }
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
 }
 
 Deno.serve(async (req) => {
@@ -139,7 +142,7 @@ Deno.serve(async (req) => {
   const db = createClient(Deno.env.get("SUPABASE_URL")!, serverKey(), { auth: { persistSession: false } });
   try {
     const K = await keys(db);
-    if (!K?.vapid_public) return json({ error: "Run supabase-push.sql first" }, 500);
+    if (!K?.vapid_public) return json({ error: "VAPID key missing" }, 500);
     const url = new URL(req.url);
     if (req.method === "GET") return json({ key: K.vapid_public });
     const body = await req.json().catch(() => ({}));
