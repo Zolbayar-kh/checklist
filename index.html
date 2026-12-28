@@ -814,6 +814,48 @@ body.dragging *{cursor:grabbing!important}
 @keyframes spIn{from{opacity:0;transform:scale(.3) rotate(calc(var(--r) - 30deg))}to{opacity:1;transform:rotate(var(--r))}}
 @keyframes spFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes spTw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+.vd{background:var(--card);border-radius:20px;padding:12px}
+.vd-e{margin:0 2px 10px;font-size:14px;color:var(--soft);line-height:1.5}
+.vd-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.vd-t{position:relative;aspect-ratio:3/4;border:0;padding:0;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,var(--brand2),var(--brand));cursor:pointer}
+.vd-t img{width:100%;height:100%;object-fit:cover;display:block}
+.vd-t img:not([src]){opacity:0}
+.vd-p{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center}
+.vd-p svg{width:18px;height:18px;margin-left:2px}
+.vd-t em{position:absolute;left:6px;bottom:6px;font-style:normal;font-size:11.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.4);border-radius:999px;padding:2px 7px}
+.vd-b{display:flex;gap:8px}
+.vd-rec{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--dark);color:var(--onDark);font:inherit;font-weight:600;min-height:46px;cursor:pointer}
+.vd-rec i{width:12px;height:12px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 4px rgba(255,77,77,.25)}
+.vd-up{display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--g3);font-weight:600;padding:0 16px;min-height:46px;cursor:pointer}
+.dhero.has-bg{background:linear-gradient(180deg,rgba(20,12,8,.25),rgba(20,12,8,.85)),var(--bg) center/cover;min-height:170px;align-items:flex-end}
+.vdrec,.vdview{position:fixed;inset:0;z-index:9990;background:#0d0907;color:#fff;display:flex;flex-direction:column}
+.vd-live,.vd-back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.vd-live{transform:scaleX(-1)}
+.vdrec[data-st=review] .vd-live{display:none}.vdrec:not([data-st=review]) .vd-back{display:none}
+.vd-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) 16px 10px}
+.vd-x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:26px;line-height:1;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.vd-time{font-weight:600;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:999px;font-size:14px}
+.vdrec[data-st=rec] .vd-time{background:#e5383b}
+.vd-qbox{position:relative;z-index:2;margin:6px 16px 0;padding:14px 16px;border-radius:20px;background:rgba(20,12,8,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12)}
+.vdrec[data-st=review] .vd-qbox{display:none}
+.vd-qbox small{font-size:12px;color:#ffd2a8;font-weight:600}.vd-qbox p{margin:4px 0 8px;font-size:19px;font-weight:600;line-height:1.35}
+.vd-nq{border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:6px 12px;cursor:pointer}
+.vd-ctl{position:relative;z-index:2;margin-top:auto;display:flex;justify-content:center;padding:16px 16px max(26px,env(safe-area-inset-bottom))}
+.vd-big{width:78px;height:78px;border-radius:50%;border:4px solid #fff;background:transparent;display:grid;place-items:center;cursor:pointer}
+.vd-big.go i{width:58px;height:58px;border-radius:50%;background:#ff4d4d}
+.vd-big.stop i{width:30px;height:30px;border-radius:7px;background:#ff4d4d}
+.vdrec:not([data-st=pre]) .vd-big.go,.vdrec:not([data-st=rec]) .vd-big.stop,.vdrec:not([data-st=review]) .vd-rev{display:none}
+.vdrec[data-st=rec] .vd-big.stop{animation:vdPulse 1.4s ease-in-out infinite}
+@keyframes vdPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,77,77,.5)}50%{box-shadow:0 0 0 14px rgba(255,77,77,0)}}
+.vd-rev{display:flex;gap:10px;width:100%;max-width:420px}
+.vd-pill{flex:1;border:0;border-radius:999px;min-height:52px;font:inherit;font-weight:700;background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;cursor:pointer}
+.vd-pill.ghost{background:rgba(255,255,255,.16)}.vd-pill.red{flex:none;margin:12px auto max(22px,env(safe-area-inset-bottom));padding:0 22px;background:rgba(229,56,59,.9)}
+.vdview video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}
+.vdbusy{position:fixed;inset:0;z-index:9995;background:rgba(20,12,8,.55);display:grid;place-items:center}
+.vdbusy>div{background:var(--card);color:var(--ink);border-radius:24px;padding:22px 26px;display:grid;justify-items:center;gap:8px;text-align:center}
+.vdbusy small{color:var(--soft);font-size:12.5px}
+.vd-spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--g3);border-top-color:var(--brand);animation:ringSpin .8s linear infinite}
+.rv-vd{grid-template-columns:repeat(4,minmax(0,1fr))}
 /* ---- motion ---- */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
@@ -1390,6 +1432,23 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   <button class="big" type="submit" id="fbSend">Илгээх</button>
  </form>
 </div>
+<div id="vdRecUI" class="vdrec" hidden data-st="pre" role="dialog" aria-modal="true" aria-label="Видео тэмдэглэл бичих">
+ <video id="vdLive" class="vd-live" playsinline muted autoplay></video>
+ <video id="vdBack" class="vd-back" playsinline controls></video>
+ <div class="vd-top"><button type="button" class="vd-x" data-vda="close" aria-label="Хаах">×</button><span id="vdTime" class="vd-time">0:00 / 3:00</span></div>
+ <div class="vd-qbox"><small>Асуулт <span id="vdQn"></span></small><p id="vdQ"></p><button type="button" class="vd-nq" data-vda="next">Дараагийн асуулт →</button></div>
+ <div class="vd-ctl">
+  <button type="button" class="vd-big go" data-vda="go" aria-label="Бичлэг эхлүүлэх"><i></i></button>
+  <button type="button" class="vd-big stop" data-vda="stop" aria-label="Зогсоох"><i></i></button>
+  <div class="vd-rev"><button type="button" class="vd-pill ghost" data-vda="retake">Дахин бичих</button><button type="button" class="vd-pill" data-vda="save">Хадгалах</button></div>
+ </div>
+</div>
+<div id="vdView" class="vdview" hidden role="dialog" aria-modal="true" aria-label="Видео тэмдэглэл">
+ <div class="vd-top"><button type="button" class="vd-x" data-vdv="close" aria-label="Хаах">×</button><span id="vdViewD" class="vd-time"></span></div>
+ <video id="vdPlayer" playsinline controls></video>
+ <button type="button" class="vd-pill red" data-vdv="del">Устгах</button>
+</div>
+<div id="vdBusy" class="vdbusy" hidden><div><span class="vd-spin"></span><b id="vdBusyT">Хадгалж байна…</b><small>Түр хүлээнэ үү, апп-аа бүү хаагаарай</small></div></div>
 <div class="veil" id="veilD">
  <form class="sheet" id="dSheet" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="shead">
@@ -1646,7 +1705,7 @@ function norm(s){
  const budgets=seedFin?{food:600000,home:900000,trans:150000,bills:1250000,fun:200000}:(s.budgets&&typeof s.budgets==='object'?Object.fromEntries(Object.entries(s.budgets).filter(([k,v])=>+v>0).map(([k,v])=>[k,+v])):{});
  const jars=seedFin?sampleJars():(Array.isArray(s.jars)?s.jars:[]).map(j=>({id:j.id||uid(),name:String(j.name||''),target:Math.max(0,+j.target||0),saved:Math.max(0,+j.saved||0),due:j.due||'',color:PAL[j.color]?j.color:'teal',sample:!!j.sample}));
  const fc=s.fcats&&typeof s.fcats==='object'?s.fcats:{},fcl=a=>(Array.isArray(a)?a:[]).filter(c=>c&&c.id&&c.name).map(c=>({id:String(c.id),name:String(c.name).slice(0,30),color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#8d8794'}));
- return{cats,items,horizons,plans,challenges,tx,budgets,jars,fcats:{exp:fcl(fc.exp),inc:fcl(fc.inc)},fnames:objOf(s.fnames,v=>typeof v==='string'&&v.trim()?v.slice(0,30):null),fcolors:objOf(s.fcolors,v=>/^#[0-9a-f]{6}$/i.test(v)?v:null),fhidden:Array.isArray(s.fhidden)?s.fhidden.filter(x=>typeof x==='string'):[],earned:Array.isArray(s.earned)?s.earned:null,sb:seedFin?true:!!s.sb,fv:1,wgoals:Array.isArray(s.wgoals)?s.wgoals.filter(g=>g&&g.id&&g.t&&/^\d{4}-\d\d-\d\d$/.test(g.wk)).map(g=>({id:String(g.id),wk:g.wk,t:String(g.t).slice(0,140),pid:String(g.pid||''),done:!!g.done,carried:!!g.carried,ts:+g.ts||0})):[],days:objOf(s.days,v=>v&&typeof v==='object'&&/./.test(JSON.stringify(v))?{mood:Math.max(0,Math.min(5,+v.mood||0)),note:String(v.note||'').slice(0,4000),top:String(v.top||'').slice(0,200),ts:+v.ts||0}:null),updated:s.updated||0};
+ return{cats,items,horizons,plans,challenges,tx,budgets,jars,fcats:{exp:fcl(fc.exp),inc:fcl(fc.inc)},fnames:objOf(s.fnames,v=>typeof v==='string'&&v.trim()?v.slice(0,30):null),fcolors:objOf(s.fcolors,v=>/^#[0-9a-f]{6}$/i.test(v)?v:null),fhidden:Array.isArray(s.fhidden)?s.fhidden.filter(x=>typeof x==='string'):[],earned:Array.isArray(s.earned)?s.earned:null,sb:seedFin?true:!!s.sb,fv:1,wgoals:Array.isArray(s.wgoals)?s.wgoals.filter(g=>g&&g.id&&g.t&&/^\d{4}-\d\d-\d\d$/.test(g.wk)).map(g=>({id:String(g.id),wk:g.wk,t:String(g.t).slice(0,140),pid:String(g.pid||''),done:!!g.done,carried:!!g.carried,ts:+g.ts||0})):[],days:objOf(s.days,v=>v&&typeof v==='object'&&/./.test(JSON.stringify(v))?{mood:Math.max(0,Math.min(5,+v.mood||0)),note:String(v.note||'').slice(0,4000),top:String(v.top||'').slice(0,200),ts:+v.ts||0,media:Array.isArray(v.media)?v.media.filter(m=>m&&m.id&&m.path).slice(0,50).map(m=>({id:String(m.id),path:String(m.path),thumb:String(m.thumb||''),type:m.type==='image'?'image':'video',dur:+m.dur||0,ts:+m.ts||0})):[]}:null),updated:s.updated||0};
 }
 const REP={daily:'Өдөр бүр',weekly:'7 хоног бүр',monthly:'Сар бүр'};
 const EXP=[['food','Хоол хүнс','#f0844f'],['home','Орон байр','#9b6cf0'],['trans','Тээвэр','#4e9be8'],['bills','Төлбөр, зээл','#e866a0'],['health','Эрүүл мэнд','#2fb3a0'],['fun','Зугаа цэнгэл','#8fb83a'],['shop','Хувцас, бараа','#d9a21b'],['edu','Боловсрол','#5b6ee8'],['other','Бусад','#8d8794']];
@@ -2148,17 +2207,22 @@ function drawDay(){const d=dd.d,st=dayStats(d),fl=finList('exp',true),fn=id=>(fl
   (st.chs.length?'<h4>Challenge</h4><div class="dchs">'+st.chs.map(c=>{const on=c.checks.includes(d);return'<button type="button" class="dch'+(on?' on':'')+'" data-dch="'+esc(c.id)+'" style="--c:'+col(c)+'"><span class="dk">'+(on?okSvg:'')+'</span>'+esc(c.title)+'</button>'}).join('')+'</div>':'')+
   '<h4>Өдөр ямар байсан бэ?</h4><div class="dmood">'+MOODS.map(([v,e,n])=>'<button type="button" data-dmood="'+v+'" aria-pressed="'+(dd.mood===v)+'" aria-label="'+n+'"><span>'+moodSVG(v)+'</span><small>'+n+'</small></button>').join('')+'</div>'+
   '<h4>Тэмдэглэл</h4><textarea class="inp" id="dNote" rows="3" placeholder="Юу сайн болсон бэ? Юунаас суралцсан бэ? Юунд талархаж байна?">'+esc(dd.note)+'</textarea>'+
+  vdSection()+
   '<h4>Маргаашийн гол зорилго</h4><input class="inp" id="dTop" placeholder="Маргааш заавал хийх нэг зүйл" value="'+esc(dd.top)+'">'+
   '<p class="dhint">Бичвэл маргаашийн ажлын жагсаалтад өндөр ач холбогдолтойгоор нэмэгдэнэ.</p>'+
   '<button type="button" class="dayc revc" data-rev style="margin-top:16px"><span class="dc-i"><svg class="i"><use href="#i-chart"/></svg></span><span class="dc-t"><b>Сарын дүгнэлт ба шинжилгээ</b><small>Таны давтагдаж буй асуудал, сул талууд</small></span><svg class="i dc-a"><use href="#i-chev"/></svg></button>'+
   '<h4>Сүүлийн 7 хоног</h4><div class="dweek">'+wk.map(w=>{const m=S.days[w]&&S.days[w].mood,dw=new Date(w+'T00:00').getDay();return'<button type="button" class="'+(w===d?'cur':'')+'" data-dday="'+w+'"><small>'+['Ня','Да','Мя','Лх','Пү','Ба','Бя'][dw]+'</small><span>'+(m?moodSVG(m):'·')+'</span></button>'}).join('')+'</div>';
+ vdThumbs($('dBody'));const mm=(S.days[d]&&S.days[d].media||[]).find(x=>x.thumb);if(mm&&mode==='cloud')vdUrl(mm.thumb).then(u=>{const h=document.querySelector('#dBody .dhero');if(h){h.classList.add('has-bg');h.style.setProperty('--bg','url("'+u+'")')}}).catch(()=>{});
 }
 function saveDay(){if(!dd)return;dd.note=$('dNote').value.trim();dd.top=$('dTop').value.trim();const d=dd.d,prev=S.days[d]||{};
  S.days[d]={mood:dd.mood,note:dd.note,top:dd.top,ts:Date.now()};
  if(dd.top&&dd.top!==prev.top){const tm=addD(d,1);if(!S.items.some(i=>i.title===dd.top&&i.due===tm))S.items.push({id:uid(),title:dd.top,desc:'Өдрийн дүгнэлтээс',cat:S.cats[0].id,due:tm,time:'',amount:0,prio:'high',status:'todo',steps:[],repeat:'',created:Date.now()})}
  commit();closeAll();toast(dd.mood>=4?'Дүгнэлт хадгалагдлаа. Сайхан амраарай!':'Дүгнэлт хадгалагдлаа');if(dd.mood>=4)burst(innerWidth/2,innerHeight*.45,30);dd=null}
 $('dSheet').addEventListener('submit',e=>{e.preventDefault();saveDay()});
+$('dBody').addEventListener('change',e=>{const f=e.target.closest('[data-vdfile]');if(f&&f.files&&f.files[0]){const file=f.files[0];f.value='';vdSave(file)}});
 $('dBody').addEventListener('click',e=>{
+ if(e.target.closest('[data-vdrec]')){dd.note=$('dNote').value;dd.top=$('dTop').value;vdOpen();return}
+ const vp=e.target.closest('[data-vdplay]');if(vp){vdPlay(vp.dataset.vdplay);return}
  const m=e.target.closest('[data-dmood]');if(m){dd.mood=+m.dataset.dmood;dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay();return}
  const mv=e.target.closest('[data-dmv]');if(mv){const it=S.items.find(i=>i.id===mv.dataset.dmv);if(it){it.due=addD(today()>dd.d?today():dd.d,1);it.moved=(it.moved||0)+1;commit();dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay()}return}
  if(e.target.closest('[data-dmvall]')){const tm=addD(today()>dd.d?today():dd.d,1);dayStats(dd.d).open.forEach(i=>{i.due=tm;i.moved=(i.moved||0)+1});commit();dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay();toast('Дуусаагүй ажлууд маргааш руу шилжлээ');return}
@@ -2256,8 +2320,11 @@ function drawRev(){const A=analyze(rv.per,rv.ref),R=A.R;
   '<h4>Анхаарах зүйлс <span>'+A.W.length+'</span></h4>'+(A.W.length?ins(A.W,'warn','!'):'<div class="rvcard rvnone">Онцгой анхаарах асуудал илрээгүй. Сайн байна!</div>')+
   (A.G.length?'<h4>Сайн талууд</h4>'+ins(A.G,'good','✓'):'')+(A.T.length?'<h4>Зөвлөмж</h4>'+ins(A.T,'tip','i'):'')+
   (A.topC.length?'<h4>Зарлага ангиллаар</h4><div class="rvcard">'+A.topC.slice(0,5).map(([k,v])=>{const c=A.fn(k);return'<div class="rvbar"><span>'+esc(c[1])+'</span><i><b style="width:'+Math.round(v/A.topC[0][1]*100)+'%;background:'+c[2]+'"></b></i><em>'+money(v)+'</em></div>'}).join('')+'</div>':'')+
+  (()=>{const vm=A.days.filter(([,v])=>v.media&&v.media.length).flatMap(([d,v])=>v.media.map(m=>[d,m]));return vm.length?'<h4>Видео тэмдэглэлүүд <span style="background:var(--g3);color:var(--ink)">'+vm.length+'</span></h4><div class="vd-g rv-vd">'+vm.slice(-12).reverse().map(([d,m])=>'<button type="button" class="vd-t" data-review="'+d+'"><img data-vdthumb="'+esc(m.thumb||'')+'" alt=""><span class="vd-p"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg></span><em>'+esc(shortDate(d))+'</em></button>').join('')+'</div>':''})()+
   (A.best.length||A.hard.length?'<h4>Онцлох өдрүүд</h4><div class="rvdays">'+A.best.concat(A.hard).map(([d,v])=>'<button type="button" class="rvd" data-review="'+d+'"><span>'+moodSVG(v.mood)+'</span><div><b>'+esc(longDate(d))+'</b><p>'+esc((v.note||'Тэмдэглэлгүй').slice(0,90))+'</p></div></button>').join('')+'</div>':'')+
   '<p class="rvai">Энэ шинжилгээг таны ажил, дүгнэлт, тэмдэглэл, гүйлгээн дээр үндэслэн апп өөрөө гаргасан. AI туслах холбогдсоны дараа илүү гүнзгий, хувь хүнд тохирсон зөвлөгөө гарна.</p>')}
+function openRevThumbs(){if(mode==='cloud')vdThumbs($('rvBody'))}
+{const _dr=drawRev;drawRev=function(){_dr();openRevThumbs()}}
 function openRev(per){['veilD','veil','veilP','veilC','veilX','veilJ'].forEach(v=>$(v).classList.remove('on'));rv={per:per||rv.per||'month',ref:today()};drawRev();openVeil('veilR')}
 $('rvBody').addEventListener('click',e=>{const d=e.target.closest('[data-review]');if(d){e.stopPropagation();closeAll();openDay(d.dataset.review)}});
 $('veilR').addEventListener('click',e=>{const p=e.target.closest('[data-rvper]');if(p){rv.per=p.dataset.rvper;rv.ref=today();drawRev()}});
@@ -2605,6 +2672,64 @@ let splashT0=Date.now();
  f.innerHTML=P.map(([v,x,y,w,r,d])=>'<i class="sp-m" style="left:'+x+';top:'+y+';width:'+w+'px;--r:'+r+'deg;--d:'+d+'s">'+moodSVG(v)+'</i>').join('')+[['18%','28%','#FFC27A',22],['82%','40%','#F2897A',16],['30%','62%','#B7BEEA',14],['62%','58%','#FF8A1F',20],['88%','64%','#FFE3A3',14],['14%','46%','#FF8A1F',12]].map(([x,y,c,w],k)=>'<s class="sp-s" style="left:'+x+';top:'+y+';width:'+w+'px;height:'+w+'px;background:'+c+';--d:'+(k*.12)+'s"></s>').join('')})();
 function hideSplash(){const sp=$('splash');if(!sp||sp.classList.contains('out'))return;const w=Math.max(0,1300-(Date.now()-splashT0));setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),500)},w)}
 
+/* ---- video diary (Supabase Storage bucket "memories") ---- */
+const VD_MAX_S=180,VD_MAX_B=50*1024*1024;
+const VD_Q={low:['Өнөөдөр юунаас болж хэцүү байсан бэ?','Яагаад тэр зүйл тань дээр ийм их нөлөөлсөн гэж бодож байна?','Тэр үед юу мэдэрсэн бэ?','Юуг өөрөөр хийж болох байсан бэ?','Маргааш өөртөө юу хэлэх вэ?'],
+ mid:['Өнөөдөр хамгийн их юу санаанд үлдсэн бэ?','Юу сайн болсон, юу хэцүү байсан бэ?','Юунаас суралцсан бэ?','Маргааш юунд анхаарах вэ?'],
+ high:['Өнөөдөр юу таныг баярлуулсан бэ?','Юунд талархаж байна?','Энэ амжилтад юу нөлөөлсөн бэ?','Энэ мэдрэмжийг маргааш хэрхэн давтах вэ?']};
+const vdQ=m=>VD_Q[!m?'mid':m<=2?'low':m>=4?'high':'mid'];
+const vdUrls={};
+async function vdUrl(path){const c=vdUrls[path];if(c&&c.exp>Date.now())return c.url;const{data,error}=await sb.storage.from('memories').createSignedUrl(path,3600);if(error)throw error;vdUrls[path]={url:data.signedUrl,exp:Date.now()+3300e3};return data.signedUrl}
+const fmtDur=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60));
+function vdSection(){const d=dd.d,m=(S.days[d]&&S.days[d].media)||[],cloud=mode==='cloud';
+ return'<h4>Видео тэмдэглэл'+(m.length?' <span>'+m.length+'</span>':'')+'</h4><div class="vd">'+
+  (m.length?'<div class="vd-g">'+m.map(x=>'<button type="button" class="vd-t" data-vdplay="'+esc(x.id)+'"><img data-vdthumb="'+esc(x.thumb||'')+'" alt=""><span class="vd-p"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg></span>'+(x.dur?'<em>'+fmtDur(x.dur)+'</em>':'')+'</button>').join('')+'</div>':'<p class="vd-e">'+esc(vdQ(dd.mood)[0])+' Камер луу хараад өөрийнхөөрөө ярьчихаарай. Хэдэн сарын дараа эргэж үзэхэд гоё дурсамж болно.</p>')+
+  (cloud?'<div class="vd-b"><button type="button" class="vd-rec" data-vdrec><i></i>Бичлэг хийх</button><label class="vd-up">Файлаас<input type="file" accept="video/*" data-vdfile hidden></label></div><p class="dhint">Ихдээ '+(VD_MAX_S/60)+' минут · зөвхөн та харна.</p>':'<p class="dhint">Видео тэмдэглэл хадгалахын тулд нэвтэрнэ үү.</p>')+'</div>'}
+async function vdThumbs(root){for(const img of root.querySelectorAll('img[data-vdthumb]')){const p=img.dataset.vdthumb;if(!p||img.src)continue;try{img.src=await vdUrl(p)}catch(e){}}}
+/* capture a poster frame + duration from a video blob */
+function vdPoster(blob){return new Promise(res=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='metadata';const u=URL.createObjectURL(blob);v.src=u;let done=false;
+ const fin=(b,dur)=>{if(done)return;done=true;URL.revokeObjectURL(u);res({thumb:b,dur:dur||0})};
+ v.onloadedmetadata=()=>{const d=isFinite(v.duration)?v.duration:0;try{v.currentTime=Math.min(.8,d/3||.1)}catch(e){fin(null,d)}};
+ v.onseeked=()=>{try{const w=480,h=Math.round(w*(v.videoHeight||16)/(v.videoWidth||9))||640,c=document.createElement('canvas');c.width=w;c.height=Math.min(h,900);c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(b=>fin(b,isFinite(v.duration)?v.duration:0),'image/jpeg',.8)}catch(e){fin(null,v.duration)}};
+ v.onerror=()=>fin(null,0);setTimeout(()=>fin(null,0),8000)})}
+async function vdSave(blob,durHint){if(!canCreate())return;if(blob.size>VD_MAX_B){toast('Видео хэт том байна ('+Math.round(blob.size/1048576)+'MB). '+(VD_MAX_B/1048576)+'MB хүртэл байх ёстой. Богино хэсгийг нь сонгоно уу.');return}
+ const d=dd.d,id=uid(),ext=(blob.type.includes('mp4')||blob.type.includes('quicktime')||blob.type.includes('m4v'))?'mp4':blob.type.includes('webm')?'webm':'mp4',base=uidCur+'/'+d+'/'+id;
+ $('vdBusy').hidden=false;$('vdBusyT').textContent='Хадгалж байна…';
+ try{const p=await vdPoster(blob);
+  const up=await sb.storage.from('memories').upload(base+'.'+ext,blob,{contentType:blob.type||'video/mp4',upsert:false});if(up.error)throw up.error;
+  let thumb='';if(p.thumb){const t=await sb.storage.from('memories').upload(base+'.jpg',p.thumb,{contentType:'image/jpeg',upsert:true});if(!t.error)thumb=base+'.jpg'}
+  const day=S.days[d]||(S.days[d]={mood:0,note:'',top:'',ts:0});day.media=day.media||[];day.media.push({id,path:base+'.'+ext,thumb,type:'video',dur:Math.round(durHint||p.dur||0),ts:Date.now()});day.ts=Date.now();
+  commit();dd.note=$('dNote')?$('dNote').value:dd.note;dd.top=$('dTop')?$('dTop').value:dd.top;drawDay();toast('Видео тэмдэглэл хадгалагдлаа');
+ }catch(err){toast('Хадгалж чадсангүй: '+(/bucket|not found|row-level/i.test(String(err&&err.message))?'Supabase дээр supabase-memories.sql-ийг ажиллуулах шаардлагатай.':pjErrMsg(err)))}
+ finally{$('vdBusy').hidden=true}}
+/* recorder */
+let vdStream=null,vdRec=null,vdChunks=[],vdT0=0,vdTimer=0,vdBlob=null,vdQi=0;
+async function vdOpen(){if(!canCreate())return;if(!navigator.mediaDevices||!window.MediaRecorder){toast('Энэ төхөөрөмж апп дотроос бичлэг хийхийг дэмжихгүй байна. "Файлаас" товчоор утасныхаа камераар бичсэн видеог сонгоно уу.');return}
+ vdBlob=null;vdQi=0;$('vdRecUI').hidden=false;document.body.style.overflow='hidden';vdState('pre');vdQshow();
+ try{vdStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:720},height:{ideal:1280}},audio:true});const v=$('vdLive');v.srcObject=vdStream;v.muted=true;await v.play().catch(()=>{})}
+ catch(e){vdClose();toast('Камер, микрофон ашиглах зөвшөөрөл хэрэгтэй. Тохиргооноос зөвшөөрнө үү.')}}
+function vdQshow(){const q=vdQ(dd&&dd.mood);$('vdQ').textContent=q[vdQi%q.length];$('vdQn').textContent=(vdQi%q.length+1)+'/'+q.length}
+function vdState(st){$('vdRecUI').dataset.st=st}
+function vdStart(){if(!vdStream)return;vdChunks=[];const types=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm'];const mt=types.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+ try{vdRec=new MediaRecorder(vdStream,{mimeType:mt||undefined,videoBitsPerSecond:1500000,audioBitsPerSecond:96000})}catch(e){vdRec=new MediaRecorder(vdStream)}
+ vdRec.ondataavailable=e=>{if(e.data&&e.data.size)vdChunks.push(e.data)};
+ vdRec.onstop=()=>{vdBlob=new Blob(vdChunks,{type:(vdRec.mimeType||'video/mp4').split(';')[0]});const v=$('vdBack');v.src=URL.createObjectURL(vdBlob);vdState('review')};
+ vdRec.start(1000);vdT0=Date.now();vdState('rec');clearInterval(vdTimer);vdTimer=setInterval(()=>{const s=(Date.now()-vdT0)/1000;$('vdTime').textContent=fmtDur(s)+' / '+fmtDur(VD_MAX_S);if(s>=VD_MAX_S)vdStop()},250)}
+function vdStop(){clearInterval(vdTimer);if(vdRec&&vdRec.state!=='inactive')vdRec.stop()}
+function vdClose(){clearInterval(vdTimer);try{if(vdRec&&vdRec.state!=='inactive')vdRec.stop()}catch(e){}if(vdStream)vdStream.getTracks().forEach(t=>t.stop());vdStream=null;vdRec=null;$('vdRecUI').hidden=true;document.body.style.overflow=$('veilD').classList.contains('on')?'hidden':'';const b=$('vdBack');if(b.src){URL.revokeObjectURL(b.src);b.removeAttribute('src')}}
+$('vdRecUI').addEventListener('click',async e=>{const a=e.target.closest('[data-vda]');if(!a)return;const k=a.dataset.vda;
+ if(k==='close')vdClose();else if(k==='go')vdStart();else if(k==='stop')vdStop();else if(k==='next'){vdQi++;vdQshow()}
+ else if(k==='retake'){vdBlob=null;vdState('pre')}else if(k==='save'&&vdBlob){const b=vdBlob,dur=(vdChunks.length||0);vdClose();await vdSave(b,dur)}});
+/* viewer */
+let vdCur=null;
+async function vdPlay(id){const m=(S.days[dd.d]&&S.days[dd.d].media||[]).find(x=>x.id===id);if(!m)return;vdCur=m;$('vdView').hidden=false;$('vdViewD').textContent=longDate(dd.d)+(m.dur?' · '+fmtDur(m.dur):'');
+ const v=$('vdPlayer');v.removeAttribute('src');try{v.src=await vdUrl(m.path);v.play().catch(()=>{})}catch(err){toast('Видео ачаалж чадсангүй: '+pjErrMsg(err))}}
+function vdViewClose(){const v=$('vdPlayer');v.pause();v.removeAttribute('src');$('vdView').hidden=true;vdCur=null}
+$('vdView').addEventListener('click',async e=>{const a=e.target.closest('[data-vdv]');if(!a)return;if(a.dataset.vdv==='close'){vdViewClose();return}
+ if(a.dataset.vdv==='del'){if(!a.dataset.arm){a.dataset.arm=1;a.textContent='Дахин дарж устгана';setTimeout(()=>{delete a.dataset.arm;a.textContent='Устгах'},3500);return}
+  const m=vdCur,day=S.days[dd.d];vdViewClose();if(!m||!day)return;day.media=(day.media||[]).filter(x=>x.id!==m.id);day.ts=Date.now();commit();drawDay();
+  try{await sb.storage.from('memories').remove([m.path].concat(m.thumb?[m.thumb]:[]))}catch(err){}toast('Видео устгагдлаа')}});
+
 /* global clicks */
 document.addEventListener('click',e=>{
  if(Date.now()-swBlock<400&&e.target.closest('.trow'))return;
@@ -2943,7 +3068,7 @@ function mergeStates(a,b){ // a,b normalized; union by id so nothing is lost
  ['budgets','fnames','fcolors'].forEach(k=>r[k]={...(older[k]||{}),...(newer[k]||{})});
  r.fhidden=[...new Set([...(older.fhidden||[]),...(newer.fhidden||[])])];
  r.earned=[...new Set([...(older.earned||[]),...(newer.earned||[])])];
- r.days={...(older.days||{})};Object.entries(newer.days||{}).forEach(([k,v])=>{if(!r.days[k]||(v.ts||0)>=(r.days[k].ts||0))r.days[k]=v});
+ r.days={...(older.days||{})};Object.entries(newer.days||{}).forEach(([k,v])=>{const o=r.days[k];if(!o||(v.ts||0)>=(o.ts||0))r.days[k]=v;const mm={};((o&&o.media)||[]).concat(v.media||[]).forEach(m=>mm[m.id]=m);if(Object.keys(mm).length)r.days[k]={...r.days[k],media:Object.values(mm).sort((x,y)=>x.ts-y.ts)}});
  r.sb=!!(older.sb&&newer.sb);r.updated=Date.now();
  return norm(r);
 }
