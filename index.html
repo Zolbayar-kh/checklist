@@ -1509,6 +1509,21 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 .ob-done .rf-mini>span{flex:1}.ob-done .rf-mini>span.e{flex:none;width:42px;height:42px;border-radius:14px;background:#FFF4E8;display:grid;place-items:center}.ob-done .rf-mini svg{width:18px;height:18px;color:var(--soft);flex:none;transform:rotate(-90deg)}.ob-done .rf-mini b{display:block;font-size:14px}.ob-done .rf-mini small{color:var(--soft);font-size:12.5px}
 .ob-act{display:grid;gap:4px;margin-top:16px}.ob-back{border:0;background:none;color:var(--soft);font:inherit;font-size:14px;padding:10px;cursor:pointer}
 .ob-back[hidden]{display:block;visibility:hidden}
+
+/* weekly report */
+.wkban{display:flex;align-items:center;gap:12px;width:100%;border-radius:22px;padding:12px 10px 12px 14px;margin:12px 0 0;cursor:pointer;color:#fff;background:radial-gradient(120% 95% at 100% 0%,#FFC27A 0%,#FF8A1F 45%,#F56A00 100%);box-shadow:0 10px 26px rgba(245,106,0,.22);box-sizing:border-box}
+.wkban[hidden]{display:none}.wkban .wk-i{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:21px;flex:none}
+.wkban .wk-t{flex:1;min-width:0}.wkban b{display:block;font-size:15px}.wkban small{color:rgba(255,255,255,.88);font-size:12.5px}
+.wkban .wk-x{border:0;background:rgba(255,255,255,.18);color:#fff;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}.wkban .wk-x .i{width:16px;height:16px}
+.wk-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--pill,rgba(0,0,0,.05));border-radius:999px;padding:4px}
+.wk-seg button{border:0;background:none;border-radius:999px;padding:9px 10px;font:inherit;font-size:13.5px;font-weight:600;color:var(--soft);cursor:pointer}
+.wk-seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.wk-seg.sm{flex:1}.wk-seg.sm button{padding:7px 8px;font-size:12.5px}
+.wk-prev{margin:12px auto;display:flex;justify-content:center;transition:opacity .2s}.wk-prev.ld{opacity:.5}
+.wk-prev img{max-height:min(52vh,560px);max-width:100%;aspect-ratio:9/16;border-radius:20px;box-shadow:0 18px 40px rgba(60,30,10,.22);background:#f3e6da}
+.wk-opt{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.wk-th{display:flex;gap:8px}.wk-th button{width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line);padding:0}
+.wk-th button[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4.5px #FF8A1F}
 </style>
 </head>
 <body>
@@ -1571,6 +1586,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   </div>
   <div id="accBan"></div>
   <button type="button" class="dayc" id="dayCard" data-review></button>
+  <div class="wkban" id="wkBan" data-wk role="button" tabindex="0" hidden><span class="wk-i" aria-hidden="true">📊</span><span class="wk-t"><b>7 хоногийн тайлан бэлэн боллоо</b><small id="wkBanS"></small></span><button type="button" class="wk-x" data-wkx aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="hlinks">
    <button type="button" class="hl" data-go="stats"><span class="hl-i"><svg class="i"><use href="#i-chart"/></svg></span><span><b id="hlStats">Тойм</b><small id="hlStatsSub">Энэ 7 хоног</small></span></button>
    <button type="button" class="hl" data-go="stats" data-badges="1"><span class="hl-i"><svg class="i"><use href="#i-medal"/></svg></span><span><b id="hlBadges">Шагнал</b><small id="hlBadgesSub"></small></span></button>
@@ -1732,6 +1748,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   <h4 class="mgh">Миний ахиц</h4>
   <div class="mlist">
    <button class="mr" type="button" data-go="stats"><span class="mr-i t-or"><svg class="i"><use href="#i-chart"/></svg></span><span class="mr-t"><b>Тойм ба шагнал</b><small id="meStatsSub">Ахиц, цуврал, медалиуд</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
+   <button class="mr" type="button" data-wk><span class="mr-i t-or"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="mr-t"><b>7 хоногийн тайлан карт</b><small>Instagram, Facebook story-д хуваалцах</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
    <button class="mr" type="button" data-rev><span class="mr-i t-li"><svg class="i"><use href="#i-moon"/></svg></span><span class="mr-t"><b>Дүгнэлт ба шинжилгээ</b><small>Сар, улирал, жилийн дүгнэлт</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
    <button class="mr" type="button" data-go="cats"><span class="mr-i t-bl"><svg class="i"><use href="#i-grid"/></svg></span><span class="mr-t"><b>Ангилал ба бүх ажил</b><small>Хайх, ангиллаар харах</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
   </div>
@@ -1898,6 +1915,18 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
  <div class="ob-mz"><div class="mz" data-mz></div></div>
  <div class="ob-body" id="obBody"></div>
  <div class="ob-act"><button type="button" class="big" id="obNext">Үргэлжлүүлэх</button><button type="button" class="ob-back" id="obBack">Буцах</button></div>
+</div>
+<div class="veil" id="veilWk">
+ <div class="sheet gsheet wksheet" role="dialog" aria-modal="true" aria-labelledby="wkT">
+  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="wkT">7 хоногийн тайлан</b><span style="width:44px"></span></div>
+  <div class="wk-seg"><button type="button" data-wkoff="0">Энэ 7 хоног</button><button type="button" data-wkoff="1">Өмнөх 7 хоног</button></div>
+  <div class="wk-prev" id="wkPrev"><img id="wkImg" alt="7 хоногийн тайлан карт"></div>
+  <div class="wk-opt"><div class="wk-th"><button type="button" data-wkth="sun" aria-label="Улбар шар" style="--a:#FF8A1F;--b:#FFC27A"></button><button type="button" data-wkth="cream" aria-label="Цайвар" style="--a:#FFF6EE;--b:#FFD9B0"></button><button type="button" data-wkth="night" aria-label="Шөнө" style="--a:#17110d;--b:#FF8A1F"></button></div>
+   <div class="wk-seg sm"><button type="button" data-wkfmt="story">Story 9:16</button><button type="button" data-wkfmt="post">Пост 4:5</button></div></div>
+  <button type="button" class="big" id="wkShare">Хуваалцах</button>
+  <button type="button" class="ob-back" id="wkDl" style="width:100%">Зураг татах</button>
+  <p class="gi-note" style="text-align:center">«Хуваалцах» → Instagram эсвэл Facebook → Story сонгоход шууд орно.</p>
+ </div>
 </div>
 <div class="veil" id="veilMsg">
  <div class="sheet msgs" role="dialog" aria-modal="true" aria-labelledby="msgT">
@@ -2655,7 +2684,7 @@ function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<to
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
+function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
@@ -3695,6 +3724,7 @@ function checkBadges(){
  setTimeout(()=>toast('Шинэ шагнал: «'+nw[0].n+'»'+(nw.length>1?' +'+(nw.length-1):''),()=>{go('stats');setTimeout(()=>$('badgeHead').scrollIntoView({behavior:'smooth'}),50)},'Харах'),$('toast').classList.contains('on')?3200:0);
 }
 function renderHomeLinks(){
+ if(typeof wkBanDraw==='function')try{wkBanDraw()}catch(e){}
  const{dm,cm}=actMaps();let w=0;for(let k=0;k<7;k++){const d=addD(today(),-k);w+=(dm[d]||0)+(cm[d]||0)}
  $('hlStatsSub').textContent='7 хоногт '+w+' тэмдэглэл';
  const b=badgeState();$('hlBadgesSub').textContent=b.filter(x=>x.ok).length+' / '+b.length+' авсан';
@@ -3994,6 +4024,102 @@ $('obNext').onclick=async()=>{
  OB.step++;obDraw()};
 $('obBack').onclick=()=>{if(OB.step>0){OB.step--;obDraw()}};
 $('obSkip').onclick=()=>{if(OB.step===1)obApply();obClose()};
+/* ---- weekly report card: a shareable story/post image drawn on canvas ---- */
+var WK={off:0,theme:'sun',fmt:'story',blob:null,url:''};
+function wkStart(d){return addD(d,-((parse(d).getDay()+6)%7))}
+function wkDefaultOff(){return parse(today()).getDay()===1?1:0}
+function wkData(off){
+ const t=today(),st=addD(wkStart(t),-7*off),days=[...Array(7)].map((_,k)=>addD(st,k)),pdays=days.map(d=>addD(d,-7)),{dm,cm}=actMaps(),gm={};
+ try{Object.values(GCH.chk||{}).forEach(a=>a.forEach(x=>{if(x.user_id===uidCur&&x.kind==='done')gm[x.d]=(gm[x.d]||0)+1}))}catch(e){}
+ const act=d=>(dm[d]||0)+(cm[d]||0)+(gm[d]||0),sum=(a,f)=>a.reduce((s,d)=>s+f(d),0);
+ const done=sum(days,d=>dm[d]||0),prev=sum(pdays,d=>dm[d]||0),chk=sum(days,d=>(cm[d]||0)+(gm[d]||0)),active=days.filter(d=>act(d)>0).length;
+ const reviews=days.filter(d=>S.days[d]).length,moods=days.map(d=>S.days[d]&&S.days[d].mood).filter(Boolean),mood=moods.length?Math.round(moods.reduce((a,b)=>a+b,0)/moods.length):0;
+ let run=0,best=0;days.forEach(d=>{run=act(d)>0?run+1:0;best=Math.max(best,run)});
+ let streak=0;try{streak=Math.max(0,...S.challenges.filter(c=>!c.archived).map(cStreak),...(typeof gLive==='function'?gLive().map(g=>gStat(g,uidCur).streak):[]))}catch(e){}
+ const cc={};S.items.forEach(i=>{if(i.status==='done'&&i.doneAt){const d=dayOf(i.doneAt);if(d>=st&&d<=days[6])cc[i.cat]=(cc[i.cat]||0)+1}});
+ const topId=Object.keys(cc).sort((a,b)=>cc[b]-cc[a])[0],top=topId?(S.cats.find(c=>c.id===topId)||{}).name||'':'';
+ const delta=prev?Math.round((done-prev)/prev*100):null;
+ const head=!done&&!chk?'Шинэ долоо хоног, шинэ эхлэл ✨':active>=6?'Гайхалтай долоо хоног! 🔥':delta!=null&&delta>=20&&done>=3?'Өмнөхөөсөө илүү ахисан 🚀':active>=4?'Тогтвортой урагшиллаа 💪':'Алхам алхмаар урагшилж байна 🌱';
+ return{st,days,bars:days.map(act),done,prev,delta,chk,active,reviews,mood,best,streak:Math.max(streak,best),top,head,t}
+}
+const WKT={sun:{bg:['#FFC27A','#FF8A1F','#F56A00'],ink:'#fff',sub:'rgba(255,255,255,.86)',card:'rgba(255,255,255,.17)',bar:'#fff',bar0:'rgba(255,255,255,.28)',chip:'rgba(255,255,255,.24)'},
+ cream:{bg:['#FFF6EE','#FFF6EE','#FFE9D6'],ink:'#2b1a10',sub:'#8a6a55',card:'#ffffff',bar:'#FF8A1F',bar0:'#F6E6D6',chip:'#FFF4E8',acc:'#F56A00'},
+ night:{bg:['#2a1a10','#17110d','#120d0a'],ink:'#fff',sub:'rgba(255,255,255,.66)',card:'rgba(255,255,255,.07)',bar:'#FF8A1F',bar0:'rgba(255,255,255,.1)',chip:'rgba(255,138,31,.18)',acc:'#FF8A1F'}};
+var wkMz=null;
+function wkMascot(){if(wkMz)return wkMz;wkMz=new Promise(res=>{try{const defs=['mzBg','mzCl','mzEy'].map(id=>{const e=document.getElementById(id);return e?new XMLSerializer().serializeToString(e):''}).join('');
+ const svg=MZ.replace(/^<svg[^>]*>/,'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs>'+defs+'</defs>').replace(/<g class="mz-brows">[\s\S]*?<\/g>/,'');
+ const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}catch(e){res(null)}});return wkMz}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function wrapT(c,txt,w){const ws=txt.split(' '),out=[];let l='';ws.forEach(x=>{const tt=l?l+' '+x:x;if(c.measureText(tt).width>w&&l){out.push(l);l=x}else l=tt});if(l)out.push(l);return out}
+async function wkDraw(){
+ const D=wkData(WK.off),T=WKT[WK.theme],post=WK.fmt==='post',W=1080,H=post?1350:1920,F='"Onest",system-ui,sans-serif';
+ try{await Promise.all(['700 80px Onest','500 40px Onest','800 60px Manrope'].map(f=>document.fonts.load(f)))}catch(e){}
+ const mz=await wkMascot(),cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ // background
+ if(WK.theme==='sun'){const g=c.createRadialGradient(W,0,0,W,0,H*1.15);g.addColorStop(0,T.bg[0]);g.addColorStop(.45,T.bg[1]);g.addColorStop(1,T.bg[2]);c.fillStyle=g}else{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,T.bg[0]);g.addColorStop(.5,T.bg[1]);g.addColorStop(1,T.bg[2]);c.fillStyle=g}
+ c.fillRect(0,0,W,H);
+ const blob=(x,y,r,col)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)};
+ if(WK.theme==='sun'){blob(140,H*.82,520,'rgba(255,240,220,.35)');blob(980,H*.35,360,'rgba(255,255,255,.18)')}
+ else if(WK.theme==='cream'){blob(980,120,560,'rgba(255,194,122,.45)');blob(80,H*.78,520,'rgba(255,214,170,.4)')}
+ else{blob(1000,80,620,'rgba(255,138,31,.32)');blob(60,H*.85,520,'rgba(245,106,0,.18)')}
+ const P=80,CW=W-2*P;c.textBaseline='alphabetic';
+ // header
+ const hy=post?70:100;if(mz)c.drawImage(mz,P,hy,104,104);
+ c.fillStyle=T.ink;c.font='800 66px Manrope,'+F;c.fillText('zulo',P+124,hy+74);
+ c.textAlign='right';c.fillStyle=T.sub;c.font='700 26px '+F;c.fillText('7 ХОНОГИЙН ТАЙЛАН',W-P,hy+40);
+ c.fillStyle=T.ink;c.font='600 34px '+F;const md=d=>(+d.slice(5,7))+'.'+(+d.slice(8,10));c.fillText(md(D.st)+' – '+md(D.days[6]),W-P,hy+86);c.textAlign='left';
+ // headline
+ let y=post?260:340;c.fillStyle=T.ink;c.font='700 '+(post?72:84)+'px '+F;const lh=post?84:98;wrapT(c,D.head,CW).slice(0,2).forEach((l,k)=>c.fillText(l,P,y+k*lh));
+ y+=(wrapT(c,D.head,CW).length>1?lh:0)+(post?60:80);
+ // hero card
+ const hh=post?330:420;rr(c,P,y,CW,hh,48);c.fillStyle=T.card;c.fill();
+ c.fillStyle=T.acc&&WK.theme!=='sun'?T.acc:T.ink;c.font='700 '+(post?200:240)+'px '+F;c.fillText(String(D.done),P+56,y+(post?220:270));
+ c.fillStyle=T.ink;c.font='600 '+(post?40:46)+'px '+F;c.fillText('ажил дуусгасан',P+60,y+(post?272:336));
+ const dl=D.delta==null?(D.done?'Шинэ эхлэл ✨':''):D.delta>0?'▲ '+D.delta+'% өмнөх 7 хоногоос':D.delta<0?'▼ '+Math.abs(D.delta)+'% өмнөх 7 хоногоос':'Өмнөхтэй адил';
+ if(dl){c.font='600 28px '+F;const tw=c.measureText(dl).width+44,cy=y+(post?292:362);rr(c,P+56,cy,tw,48,24);c.fillStyle=T.chip;c.fill();c.fillStyle=T.ink;c.fillText(dl,P+78,cy+34)}
+ // ring: active days
+ const rx=W-P-170,ry=y+hh/2-14,rad=post?100:118;c.lineCap='round';c.lineWidth=post?24:28;c.strokeStyle=T.bar0;c.beginPath();c.arc(rx,ry,rad,0,Math.PI*2);c.stroke();
+ if(D.active){c.strokeStyle=T.bar;c.beginPath();c.arc(rx,ry,rad,-Math.PI/2,-Math.PI/2+Math.PI*2*D.active/7);c.stroke()}
+ c.textAlign='center';c.fillStyle=T.ink;c.font='700 '+(post?62:72)+'px '+F;c.fillText(D.active+'/7',rx,ry+(post?20:24));c.fillStyle=T.sub;c.font='600 26px '+F;c.fillText('идэвхтэй өдөр',rx,ry+rad+(post?62:68));c.textAlign='left';
+ y+=hh+(post?28:36);
+ // bars
+ const bh=post?300:400;rr(c,P,y,CW,bh,48);c.fillStyle=T.card;c.fill();
+ c.fillStyle=T.ink;c.font='700 34px '+F;c.fillText('Өдөр бүрийн идэвх',P+48,y+70);
+ const top=y+(post?104:130),bot=y+bh-(post?70:84),mx=Math.max(1,...D.bars),bw=84,gap=(CW-96-7*bw)/6;
+ D.bars.forEach((v,k)=>{const x=P+48+k*(bw+gap),hgt=Math.max(14,(bot-top-40)*v/mx),fut=D.days[k]>D.t;
+  rr(c,x,bot-(bot-top-40),bw,bot-top-40,22);c.fillStyle=T.bar0;c.fill();
+  if(v){rr(c,x,bot-hgt,bw,hgt,22);c.fillStyle=T.bar;c.fill();c.textAlign='center';c.fillStyle=T.ink;c.font='700 30px '+F;c.fillText(String(v),x+bw/2,bot-hgt-14);c.textAlign='left'}
+  c.textAlign='center';c.fillStyle=D.days[k]===D.t?T.ink:T.sub;c.font=(D.days[k]===D.t?'700':'600')+' 28px '+F;c.fillText(WD[parse(D.days[k]).getDay()],x+bw/2,bot+(post?46:52));c.textAlign='left';if(fut){}});
+ y+=bh+(post?28:36);
+ // tiles
+ const mo=D.mood?MOODS.find(m=>m[0]===D.mood):null;
+ const tiles=[['🔥',D.streak+' өдөр','Урт цуваа'],['🎯',String(D.chk),'Challenge'],['🌙',D.reviews+'/7','Дүгнэлт'],mo?[mo[1],mo[2],'Сэтгэл санаа']:['🏷️',D.top||'—','Гол анхаарал']];
+ if(post){const tw=(CW-3*16)/4,th=150;tiles.forEach((tl,k)=>{const x=P+k*(tw+16);rr(c,x,y,tw,th,34);c.fillStyle=T.card;c.fill();c.fillStyle='#000';c.font='40px '+F;c.fillText(tl[0],x+24,y+56);c.fillStyle=T.ink;c.font='700 32px '+F;c.fillText(wrapT(c,tl[1],tw-40)[0],x+24,y+100);c.fillStyle=T.sub;c.font='600 21px '+F;c.fillText(tl[2],x+24,y+132)})}
+ else{const tw=(CW-24)/2,th=170;tiles.forEach((tl,k)=>{const x=P+(k%2)*(tw+24),ty=y+Math.floor(k/2)*(th+24);rr(c,x,ty,tw,th,40);c.fillStyle=T.card;c.fill();
+  c.fillStyle='#000';c.font='58px '+F;c.fillText(tl[0],x+34,ty+105);c.fillStyle=T.ink;c.font='700 46px '+F;c.fillText(wrapT(c,tl[1],tw-160)[0],x+126,ty+86);c.fillStyle=T.sub;c.font='600 27px '+F;c.fillText(tl[2],x+126,ty+128)});
+  c.textAlign='center';c.fillStyle=T.sub;c.font='600 28px '+F;c.fillText('Өдрөө төлөвлө, амжилтаа бүтээ · zulo',W/2,H-62);c.textAlign='left'}
+ return new Promise(res=>cv.toBlob(b=>res(b),'image/png'))
+}
+async function wkRender(){
+ $('wkPrev').classList.add('ld');const b=await wkDraw();WK.blob=b;if(WK.url)URL.revokeObjectURL(WK.url);WK.url=URL.createObjectURL(b);
+ $('wkImg').src=WK.url;$('wkImg').style.aspectRatio=WK.fmt==='post'?'4/5':'9/16';$('wkPrev').classList.remove('ld');
+ document.querySelectorAll('[data-wkoff]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.wkoff===WK.off));
+ document.querySelectorAll('[data-wkth]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.wkth===WK.theme));
+ document.querySelectorAll('[data-wkfmt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.wkfmt===WK.fmt));
+}
+function openWk(off){WK.off=off==null?wkDefaultOff():off;closeAll();openVeil('veilWk');wkRender()}
+async function wkShare(){if(!WK.blob)return;const f=new File([WK.blob],'zulo-7-honog.png',{type:'image/png'}),text='Миний энэ долоо хоног Zulo-д 🧡'+(typeof REF!=='undefined'&&REF.code?' '+refLink():'');
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Zulo · 7 хоногийн тайлан',text});return}catch(e){if(e&&e.name==='AbortError')return}}
+ wkSave();toast('Зураг татагдлаа. Instagram/Facebook story-доо оруулаарай')}
+function wkSave(){if(!WK.url)return;const a=document.createElement('a');a.href=WK.url;a.download='zulo-7-honog-'+wkStart(today())+'.png';document.body.appendChild(a);a.click();a.remove()}
+document.addEventListener('click',e=>{
+ const o=e.target.closest('[data-wk]');if(o){if(e.target.closest('[data-wkx]')){e.stopPropagation();try{localStorage.setItem('zw-wkx:'+wkStart(today()),'1')}catch(_){}$('wkBan').hidden=true;return}openWk();return}
+ const a=e.target.closest('[data-wkoff],[data-wkth],[data-wkfmt]');if(a&&a.closest('#veilWk')){if(a.dataset.wkoff!=null)WK.off=+a.dataset.wkoff;if(a.dataset.wkth)WK.theme=a.dataset.wkth;if(a.dataset.wkfmt)WK.fmt=a.dataset.wkfmt;wkRender()}});
+$('wkShare').onclick=wkShare;$('wkDl').onclick=wkSave;
+function wkBanDraw(){const el=$('wkBan');if(!el)return;const t=today(),dw=parse(t).getDay();let hide=!(dw===0||dw===1);
+ try{if(localStorage.getItem('zw-wkx:'+wkStart(t)))hide=true}catch(e){}
+ if(!hide){const D=wkData(wkDefaultOff());if(!D.done&&!D.chk)hide=true;else{$('wkBanS').textContent=D.done+' ажил · '+D.active+'/7 идэвхтэй өдөр · Story-д хуваалцах'}}
+ el.hidden=hide}
 function startSession(user){
  if(mode==='cloud'&&uidCur===user.id){hideAuth();return}
  mode='cloud';uidCur=user.id;emailCur=user.email||'';LS=lsKey(uidCur);ref=true;
