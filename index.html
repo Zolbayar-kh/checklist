@@ -1049,6 +1049,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .mm-dest>button>span:first-child{font-size:28px}.mm-dest>button>span:nth-child(2){flex:1;display:grid}.mm-dest b{font-size:15.5px}.mm-dest small{font-size:12.5px;color:var(--soft)}
 .mm-dest>button i{width:22px;height:22px;border-radius:50%;border:2px solid color-mix(in srgb,var(--soft) 45%,transparent);flex:none}.mm-dest>button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #FF8A1F;background:#FFF8F0}.mm-dest>button[aria-pressed=true] i{border:6px solid #F56A00}
 .mm-favr{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:#E03131;padding:4px 6px;cursor:pointer}.mm-favr input{width:18px;height:18px;accent-color:#E03131}
+.dt-t{position:relative;overflow:hidden}.dt-t input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.fi-me{font-size:34px}#fiF #fiSave{position:sticky;bottom:8px;z-index:3}#fiF .mm-paper textarea{min-height:120px}
 .mm-mc{background:var(--card);border-radius:22px;padding:12px 14px;margin:2px 0 10px}.mm-mct{display:flex;align-items:center;gap:12px}.mm-mcs .mood-svg{width:46px;height:46px;display:block}.mm-mct>span:last-child{display:grid}.mm-mct b{font-size:16.5px}.mm-mct small{font-size:13.5px;color:var(--soft);line-height:1.4}
 .mm-mc .mm-mood{margin:8px 0 0;justify-content:flex-end;gap:2px}.mm-mc .mm-mood .mood-svg{width:26px!important;height:26px!important}
 .mm-imood{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0 6px}.mm-imood button{border:0;background:none;display:grid;justify-items:center;gap:4px;cursor:pointer;font:inherit;padding:4px 0;transition:transform .2s}
@@ -2439,7 +2440,7 @@ h1.pgt strong{display:inline;font-weight:700}
   <div class="mm-top" data-v="e"><label class="mm-date"><svg class="i"><use href="#i-cal"/></svg><span id="mmDl"></span><input type="date" id="mmD"></label><button type="button" class="mm-fav" id="mmFav" aria-pressed="false" aria-label="Дуртай">♡</button></div>
   <input class="mm-title" id="mmTi" maxlength="120" placeholder="Гарчиг (заавал биш)" data-v="e">
   <div class="mm-paper" data-v="2e"><p class="mm-q" id="mmQ" hidden></p><textarea id="mmX" rows="4" placeholder="Өнөөдөр юу болов?"></textarea></div>
-  <div class="mm-big" id="mmTools" data-v="2e"><label for="mmFile"><span>📷</span><b>Зураг</b><small>Мөчөө хадгалах</small></label><label for="mmVid"><span>🎬</span><b>Бичлэг</b><small>Хөдөлгөөнтэй дурсамж</small></label><button type="button" id="mmRec"><span>🎙</span><b>Дуу хоолой</b><small>Ярьж үлдээх</small></button><button type="button" id="mmDateT"><span>🗓</span><b id="mmDateTl">Өнөөдөр</b><small>Огноо солих</small></button></div>
+  <div class="mm-big" id="mmTools" data-v="2e"><label for="mmFile"><span>📷</span><b>Зураг</b><small>Мөчөө хадгалах</small></label><label for="mmVid"><span>🎬</span><b>Бичлэг</b><small>Хөдөлгөөнтэй дурсамж</small></label><button type="button" id="mmRec"><span>🎙</span><b>Дуу хоолой</b><small>Ярьж үлдээх</small></button><label class="dt-t"><span>🗓</span><b id="mmDateTl">Өнөөдөр</b><small>Огноо солих</small><input type="date" id="mmD2"></label></div>
   <div class="mm-rec" id="mmRecP" hidden><i></i><b id="mmRecT">0:00</b><span>Бичиж байна…</span><button type="button" id="mmRecX">Болих</button><button type="button" class="pill-btn dark" id="mmRecS">Зогсоох</button></div>
   <div class="mm-au" id="mmAu" data-v="2e"></div>
   <div class="mm-ph" id="mmPh" data-v="2e"></div>
@@ -2495,10 +2496,10 @@ h1.pgt strong{display:inline;font-weight:700}
 <div class="veil" id="veilFi">
  <form class="sheet" id="fiF" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="fiT">
   <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="fiT">Цомогт нэмэх</b><span style="width:44px"></span></div>
-  <label class="mm-date"><svg class="i"><use href="#i-cal"/></svg><span id="fiDl"></span><input type="date" id="fiD"></label>
-  <input class="mm-title" id="fiTi" maxlength="120" placeholder="Гарчиг (заавал биш)">
-  <div class="mm-paper"><textarea id="fiX" rows="5" placeholder="Энэ мөчийн тухай…"></textarea></div>
-  <div class="mm-tools" id="fiTools"><label for="fiFile"><span>📷</span>Зураг</label><label for="fiVid"><span>🎬</span>Бичлэг</label><button type="button" data-recfor="fi"><span>🎙</span>Дуу хоолой</button></div>
+  <div class="mm-mc fi-mc"><div class="mm-mct"><span class="fi-me" id="fiEm">👨‍👩‍👧</span><span><b>Гэр бүлдээ ямар мөч хуваалцах вэ?</b><small id="fiSub">Бүх гишүүд харна</small></span></div></div>
+  <span id="fiDl" hidden></span><input id="fiTi" hidden>
+  <div class="mm-paper"><textarea id="fiX" rows="4" placeholder="Энэ мөчийн тухай…"></textarea></div>
+  <div class="mm-big" id="fiTools"><label for="fiFile"><span>📷</span><b>Зураг</b><small>Мөчөө хадгалах</small></label><label for="fiVid"><span>🎬</span><b>Бичлэг</b><small>Хөдөлгөөнтэй дурсамж</small></label><button type="button" data-recfor="fi"><span>🎙</span><b>Дуу хоолой</b><small>Ярьж үлдээх</small></button><label class="dt-t"><span>🗓</span><b id="fiDateTl">Өнөөдөр</b><small>Огноо солих</small><input type="date" id="fiD"></label></div>
   <div class="mm-rec" id="fiRec" hidden><i></i><b class="rec-t">0:00</b><span>Бичиж байна…</span><button type="button" data-recx>Болих</button><button type="button" class="pill-btn dark" data-recs>Зогсоох</button></div>
   <div class="mm-au" id="fiAu"></div><div class="mm-ph" id="fiPh"></div>
   <input type="file" id="fiFile" accept="image/*" multiple hidden><input type="file" id="fiVid" accept="video/*" hidden>
@@ -2856,7 +2857,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='97';
+var APPV='98';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3596,7 +3597,7 @@ function mmMoodDraw(){const v=MM.mood,sy=MMSAY[v];
   '<div class="mm-mood">'+MOODS.map(([k,e,n])=>'<button type="button" data-mmmood="'+k+'" aria-pressed="'+(v===k)+'" aria-label="'+n+'">'+moodSVG(k)+'</button>').join('')+'</div>';
  if(v)$('mmX').placeholder=sy[1];
  $('mmIMood').innerHTML=MOODS.map(([k,e,n])=>'<button type="button" data-mmim="'+k+'"><span>'+moodSVG(k)+'</span><small>'+n+'</small></button>').join('')}
-function mmDl(){const v=$('mmD').value||today();$('mmDl').textContent=longDate(v);$('mmDateTl').textContent=v===today()?'Өнөөдөр':shortDate(v);$('mmQ').textContent=mmQ(v);$('mmX').placeholder=mmQ(v)}
+function mmDl(){const v=$('mmD').value||today();$('mmD2').value=v;$('mmDl').textContent=longDate(v);$('mmDateTl').textContent=v===today()?'Өнөөдөр':shortDate(v);$('mmQ').textContent=mmQ(v);$('mmX').placeholder=mmQ(v)}
 /* ---- цагийн капсул ---- */
 const mmLocked=m=>!!(m&&m.lock&&m.lock>today());
 const mmLeft=m=>dDiff(today(),m.lock);
@@ -3777,8 +3778,8 @@ async function famMedia(aid,ph,vd,au){const media=[];for(const f of ph){const b=
  for(const a of au){const ty=a.b.type||'audio/webm';media.push({k:'au',p:await famUpload(aid,a.b,/mp4|m4a|aac/.test(ty)?'m4a':'webm',ty),dur:a.dur||0})}return media}
 /* composer */
 function fiDraw(){$('fiAu').innerHTML=FI.au.map((a,i)=>'<div class="mm-ai new"><audio src="'+a.u+'" controls preload="metadata"></audio><button type="button" class="x" data-fiax="'+i+'">×</button></div>').join('');
- $('fiPh').innerHTML=FI.vd.map((v,i)=>'<div class="mm-pi vid">'+(v.tu?'<img src="'+v.tu+'" alt="">':'')+'<span class="mm-vb">▶ '+fmtDur(v.dur||0)+'</span><button type="button" data-fivx="'+i+'">×</button></div>').join('')+FI.ph.map((f,i)=>'<div class="mm-pi"><img src="'+f.u+'" alt=""><button type="button" data-fipx="'+i+'">×</button></div>').join('');$('fiDl').textContent=longDate($('fiD').value||today())}
-function openFi(){FI={ph:[],vd:[],au:[]};$('fiD').value=today();$('fiTi').value='';$('fiX').value='';fiDraw();closeAll();openVeil('veilFi')}
+ $('fiPh').innerHTML=FI.vd.map((v,i)=>'<div class="mm-pi vid">'+(v.tu?'<img src="'+v.tu+'" alt="">':'')+'<span class="mm-vb">▶ '+fmtDur(v.dur||0)+'</span><button type="button" data-fivx="'+i+'">×</button></div>').join('')+FI.ph.map((f,i)=>'<div class="mm-pi"><img src="'+f.u+'" alt=""><button type="button" data-fipx="'+i+'">×</button></div>').join('');{const v=$('fiD').value||today();$('fiDl').textContent=longDate(v);$('fiDateTl').textContent=v===today()?'Өнөөдөр':shortDate(v)}}
+function openFi(){FI={ph:[],vd:[],au:[]};{const a=FAM.list.find(x=>x.id===FAM.cur);if(a){$('fiEm').textContent=a.emoji||'👨‍👩‍👧';$('fiSub').textContent='«'+a.name+'» цомгийн '+(FAM.mem[a.id]||[]).length+' гишүүн харна'}}$('fiD').value=today();$('fiTi').value='';$('fiX').value='';fiDraw();closeAll();openVeil('veilFi')}
 $('fiD').onchange=fiDraw;
 $('fiFile').onchange=()=>{[...($('fiFile').files||[])].slice(0,12-FI.ph.length).forEach(f=>FI.ph.push({f,u:URL.createObjectURL(f)}));$('fiFile').value='';fiDraw()};
 $('fiVid').onchange=async()=>{const f=$('fiVid').files&&$('fiVid').files[0];$('fiVid').value='';if(!f)return;if(f.size>VD_MAX_B){toast('Бичлэг хэт том ('+Math.round(f.size/1048576)+'MB)');return}const it={f,dur:0};FI.vd.push(it);fiDraw();const p=await vdPoster(f);it.th=p.thumb;it.dur=p.dur;if(p.thumb)it.tu=URL.createObjectURL(p.thumb);fiDraw()};
@@ -3856,7 +3857,7 @@ $('mmDest').addEventListener('click',e=>{const b=e.target.closest('[data-dest]')
 $('mmFavC').onchange=()=>{MM.fav=$('mmFavC').checked;$('mmFav').textContent=MM.fav?'♥':'♡'};
 $('mmNext').onclick=()=>{if(MMR){toast('Эхлээд дуу бичлэгээ зогсооно уу');return}mmStep(3)};
 $('mmF').addEventListener('click',e=>{if(e.target.closest('[data-mmback]')){const n=$('mmF').dataset.step;if(n==3)mmStep(2);else if(n==2)mmStep(1)}});
-$('mmDateT').onclick=()=>{const i=$('mmD');try{i.showPicker()}catch(e){i.focus();i.click()}};
+$('mmD2').onchange=()=>{if($('mmD2').value){$('mmD').value=$('mmD2').value;mmDl()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mmi]');if(!b)return;const k=b.dataset.mmi;mmIntro(false);
  if(k==='text')setTimeout(()=>$('mmX').focus(),60);else if(k==='voice')$('mmRec').click()});
 function openMm(id,d,o){if(id&&!memOpen()){memGate(()=>openMm(id,d,o));return}if(MMR)mmRecStop(true);const m=id&&(S.mems||[]).find(x=>x.id===id);d=m?m.d:(d||today());
