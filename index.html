@@ -969,6 +969,8 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .mm-ich>*:active{transform:scale(.97)}.mm-ich span{font-size:30px;margin-bottom:4px}.mm-ich b{font-size:16px}.mm-ich small{font-size:12.5px;color:var(--soft)}
 .mm-ich>:first-child{background:linear-gradient(135deg,#FFC27A,#FF8A1F);color:#fff}.mm-ich>:first-child small{color:rgba(255,255,255,.85)}
 .mm-inote{margin:16px 0 0;font-size:12.5px;color:var(--soft)}
+.ic-btn{width:36px;height:36px;border-radius:50%;border:0;background:var(--g3);color:var(--soft);display:grid;place-items:center;cursor:pointer;flex:none}.ic-btn .i{width:17px;height:17px}.ic-btn.ic-del:hover,.ic-btn.ic-del:active{color:#E03131;background:#FFF0F0}
+.fm-acts{display:flex;gap:6px}.fm-avs .ic-btn{margin-left:8px}.st-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
 .fm-sec{margin-bottom:10px}.fm-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:2px 4px 6px}.fm-row::-webkit-scrollbar{display:none}
 .fm-al{flex:0 0 140px;display:grid;justify-items:start;gap:2px;border:0;border-radius:22px;padding:14px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);background:linear-gradient(135deg,#E8F4FF,#FFF1E6);box-shadow:0 10px 24px -18px rgba(120,70,30,.45)}
 .fm-al.add{background:var(--card);border:1.5px dashed color-mix(in srgb,var(--soft) 40%,transparent);box-shadow:none}.fm-e{font-size:30px;line-height:1.1;margin-bottom:4px}.fm-al b{font-size:14.5px}.fm-al small{font-size:12px;color:var(--soft)}
@@ -2026,6 +2028,7 @@ h1.pgt strong{display:inline;font-weight:700}
  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10.5" rx="2.5"/><path d="M15 11l5.5-3v8.5L15 13.5"/></symbol>
  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17.5c0-2-3-3.2-3-7a6 6 0 0 1 12 0c0 3.8-3 5-3 7zM9.5 20.5h5"/></symbol>
  <symbol id="i-mix" viewBox="0 0 24 24"><path d="M6 4v5M6 13v7M12 4v9M12 17v3M18 4v3M18 11v9M3.5 11h5M9.5 15h5M15.5 9h5"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.8c0-.4.4-.8.8-.8h4.4c.4 0 .8.4.8.8V7M6.5 7l.9 12.2c.1.9.8 1.6 1.7 1.6h5.8c.9 0 1.6-.7 1.7-1.6L17.5 7M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
@@ -2501,13 +2504,14 @@ h1.pgt strong{display:inline;font-weight:700}
   <div class="fn-em" id="fnEm"></div>
   <label class="fl" for="fnName">Цомгийн нэр</label><input class="inp" id="fnName" maxlength="60" placeholder="Жишээ нь: Манай гэр бүл">
   <p class="dhint">Үүсгээд урилгын холбоосоор гэр бүлийнхнээ урина. Зөвхөн гишүүд харна.</p>
-  <button class="big" type="submit">Үүсгэх</button>
+  <button class="big" type="submit" id="fnSave">Үүсгэх</button>
+  <button class="del" type="button" id="fnDel" hidden>Цомгийг устгах</button>
  </form>
 </div>
 <div class="veil" id="veilFi">
  <form class="sheet" id="fiF" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="fiT">
   <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="fiT">Цомогт нэмэх</b><span style="width:44px"></span></div>
-  <div class="mm-mc fi-mc"><div class="mm-mct"><span class="fi-me" id="fiEm">👨‍👩‍👧</span><span><b>Гэр бүлдээ ямар мөч хуваалцах вэ?</b><small id="fiSub">Бүх гишүүд харна</small></span></div></div>
+  <div class="mm-mc fi-mc"><div class="mm-mct"><span class="fi-me" id="fiEm">👨‍👩‍👧</span><span><b id="fiMcT">Гэр бүлдээ ямар мөч хуваалцах вэ?</b><small id="fiSub">Бүх гишүүд харна</small></span></div></div>
   <span id="fiDl" hidden></span><input id="fiTi" hidden>
   <div class="mm-paper"><textarea id="fiX" rows="4" placeholder="Энэ мөчийн тухай…"></textarea></div>
   <div class="mm-big" id="fiTools"><label for="fiFile"><span>📷</span><b>Зураг</b><small>Мөчөө хадгалах</small></label><label for="fiVid"><span>🎬</span><b>Бичлэг</b><small>Хөдөлгөөнтэй дурсамж</small></label><button type="button" data-recfor="fi"><span>🎙</span><b>Дуу хоолой</b><small>Ярьж үлдээх</small></button><label class="dt-t"><span>🗓</span><b id="fiDateTl">Өнөөдөр</b><small>Огноо солих</small><input type="date" id="fiD"></label></div>
@@ -2874,7 +2878,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='101';
+var APPV='102';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3762,7 +3766,7 @@ function famMediaHTML(it){const M=it.media||[],ph=M.filter(x=>x.k==='ph'),vd=M.f
   (au.length?'<div class="mv-au">'+au.map(x=>'<button type="button" class="mv-a" data-fmau="'+esc(x.p)+'"><span>▶</span><b>Дуу хоолой</b><small>'+fmtDur(x.dur||0)+'</small></button>').join('')+'</div>':'')}
 function renderFam(){const a=FAM.list.find(x=>x.id===FAM.cur);if(!a){go('mem');return}const mm=FAM.mem[a.id]||[],own=a.owner===uidCur,L=FAM.items[a.id];famItems(a.id);
  $('famT').textContent=(a.emoji||'')+' '+a.name;$('famSub').textContent=mm.length+' гишүүн';
- let h='<div class="fm-avs">'+mm.slice(0,8).map(m=>famAv(m.name||'?',34)).join('')+'<button type="button" class="fm-inv" data-fminv>+ Урих</button></div>'+
+ let h='<div class="fm-avs">'+mm.slice(0,8).map(m=>famAv(m.name||'?',34)).join('')+'<button type="button" class="fm-inv" data-fminv>+ Урих</button>'+(own?'<button type="button" class="ic-btn" data-fmedit aria-label="Цомог засах"><svg class="i"><use href="#i-edit"/></svg></button>':'')+'</div>'+
   '<div class="fm-act"><button type="button" data-fmadd><span>📸</span><b>Дурсамж нэмэх</b><small>Зураг, бичлэг, дуу, бичиг</small></button><button type="button" data-stnew><span>🎙</span><b>Түүх ярилцлага</b><small>Өвөө, эмээгээс асууж бичих</small></button></div>'+
   '<div class="mm-fl">'+[['mem','Дурсамж'],['story','🎙 Түүхүүд'],['members','Гишүүд']].map(([k,v])=>'<button type="button" data-fmtab="'+k+'" aria-pressed="'+(FAM.tab===k)+'">'+v+'</button>').join('')+'</div>';
  if(FAM.tab==='members'){h+='<div class="fm-mem">'+mm.map(m=>'<div class="fm-m">'+famAv(m.name||'?',40)+'<span><b>'+esc(m.name||'Гишүүн')+(m.user_id===uidCur?' (та)':'')+'</b><small>'+(m.role==='owner'?'Эзэн':'Гишүүн')+'</small></span>'+(own&&m.user_id!==uidCur?'<button type="button" class="pf-rm" data-fmkick="'+m.user_id+'">Хасах</button>':'')+'</div>').join('')+'</div>'+
@@ -3771,9 +3775,9 @@ function renderFam(){const a=FAM.list.find(x=>x.id===FAM.cur);if(!a){go('mem');r
  else if(!L)h+='<div class="empty">Ачаалж байна…</div>';
  else if(FAM.tab==='story'){const S0=L.filter(x=>x.kind==='story'),G={};S0.forEach(x=>(G[x.subject||'Түүх']=G[x.subject||'Түүх']||[]).push(x));const tot=STQ.reduce((a,c)=>a+c[1].length,0);
   h+=S0.length?Object.entries(G).map(([sj,l])=>'<div class="st-g"><div class="st-gh"><span class="st-ge">'+(/эмээ/i.test(sj)?'👵':/өвөө/i.test(sj)?'👴':/ээж/i.test(sj)?'👩':/аав/i.test(sj)?'👨':'🧓')+'</span><span><b>'+esc(sj)+'</b><small>'+l.length+' / '+tot+' асуулт</small></span><button type="button" class="pill-btn dark" data-stnew="'+esc(sj)+'">+ Асуух</button></div><i class="cap-pr"><s style="width:'+Math.min(100,l.length/tot*100)+'%"></s></i>'+
-   l.slice().reverse().map(x=>'<div class="st-it"><p class="st-q">«'+esc(x.q)+'»</p>'+famMediaHTML(x)+(x.x?'<p class="st-n">'+esc(x.x)+'</p>':'')+'<small class="st-by">'+esc(x.author_name)+' · '+shortDate(x.d)+((x.author===uidCur||own)?' · <button type="button" class="lnk" data-fmidel="'+x.id+'">Устгах</button>':'')+'</small></div>').join('')+'</div>').join('')
+   l.slice().reverse().map(x=>'<div class="st-it"><p class="st-q">«'+esc(x.q)+'»</p>'+famMediaHTML(x)+(x.x?'<p class="st-n">'+esc(x.x)+'</p>':'')+'<div class="st-ft"><small class="st-by">'+esc(x.author_name)+' · '+shortDate(x.d)+'</small>'+((x.author===uidCur||own)?'<span class="fm-acts">'+(x.author===uidCur?'<button type="button" class="ic-btn" data-fiedit="'+x.id+'" aria-label="Засах"><svg class="i"><use href="#i-edit"/></svg></button>':'')+'<button type="button" class="ic-btn ic-del" data-fmidel="'+x.id+'" aria-label="Устгах"><svg class="i"><use href="#i-trash"/></svg></button></span>':'')+'</div></div>').join('')+'</div>').join('')
    :'<div class="mm-empty"><div>🎙</div><b>Ахмадуудынхаа дуу хоолойг хадгалаарай</b><p>Бэлэн асуултаар өвөө, эмээ, аав ээжээсээ асууж, хариултыг нь бичиж аваарай. 20 жилийн дараа ч үнэлж баршгүй өв болно.</p><button type="button" class="big" data-stnew>🎙 Эхлэх</button></div>'}
- else{const M0=L.filter(x=>x.kind==='mem');h+=M0.length?'<div class="mm-tl">'+M0.map(x=>'<div class="fm-it"><div class="fm-ih">'+famAv(x.author_name,34)+'<span><b>'+esc(x.author_name||'Гишүүн')+'</b><small>'+longDate(x.d)+'</small></span>'+((x.author===uidCur||own)?'<button type="button" class="lnk" data-fmidel="'+x.id+'">Устгах</button>':'')+'</div>'+(x.t?'<h3>'+esc(x.t)+'</h3>':'')+famMediaHTML(x)+(x.x?'<p>'+esc(x.x).replace(/\n/g,'<br>')+'</p>':'')+'</div>').join('')+'</div>'
+ else{const M0=L.filter(x=>x.kind==='mem');h+=M0.length?'<div class="mm-tl">'+M0.map(x=>'<div class="fm-it"><div class="fm-ih">'+famAv(x.author_name,34)+'<span><b>'+esc(x.author_name||'Гишүүн')+'</b><small>'+longDate(x.d)+'</small></span>'+((x.author===uidCur||own)?'<span class="fm-acts">'+(x.author===uidCur?'<button type="button" class="ic-btn" data-fiedit="'+x.id+'" aria-label="Засах"><svg class="i"><use href="#i-edit"/></svg></button>':'')+'<button type="button" class="ic-btn ic-del" data-fmidel="'+x.id+'" aria-label="Устгах"><svg class="i"><use href="#i-trash"/></svg></button></span>':'')+'</div>'+(x.t?'<h3>'+esc(x.t)+'</h3>':'')+famMediaHTML(x)+(x.x?'<p>'+esc(x.x).replace(/\n/g,'<br>')+'</p>':'')+'</div>').join('')+'</div>'
   :'<div class="mm-empty"><div>📸</div><b>Анхны дурсамжаа нэмээрэй</b><p>Гэр бүлийн гишүүн бүр энд зураг, бичлэг, дуу хоолой нэмж, нэг дор хадгална.</p></div>'}
  $('famBody').innerHTML=h;famThumbs($('famBody'))}
 function openFam(id){FAM.cur=id;FAM.tab='mem';go('fam')}
@@ -3795,18 +3799,24 @@ async function famMedia(aid,ph,vd,au){const media=[];for(const f of ph){const b=
  for(const v of vd){const ext=/quicktime|mov/i.test(v.f.type)?'mov':/webm/.test(v.f.type)?'webm':'mp4',o={k:'vd',p:await famUpload(aid,v.f,ext,v.f.type||'video/mp4'),dur:v.dur||0};if(v.th)o.th=await famUpload(aid,v.th,'jpg','image/jpeg');media.push(o)}
  for(const a of au){const ty=a.b.type||'audio/webm';media.push({k:'au',p:await famUpload(aid,a.b,/mp4|m4a|aac/.test(ty)?'m4a':'webm',ty),dur:a.dur||0})}return media}
 /* composer */
-function fiDraw(){$('fiAu').innerHTML=FI.au.map((a,i)=>'<div class="mm-ai new"><audio src="'+a.u+'" controls preload="metadata"></audio><button type="button" class="x" data-fiax="'+i+'">×</button></div>').join('');
- $('fiPh').innerHTML=FI.vd.map((v,i)=>'<div class="mm-pi vid">'+(v.tu?'<img src="'+v.tu+'" alt="">':'')+'<span class="mm-vb">▶ '+fmtDur(v.dur||0)+'</span><button type="button" data-fivx="'+i+'">×</button></div>').join('')+FI.ph.map((f,i)=>'<div class="mm-pi"><img src="'+f.u+'" alt=""><button type="button" data-fipx="'+i+'">×</button></div>').join('');{const v=$('fiD').value||today();$('fiDl').textContent=longDate(v);$('fiDateTl').textContent=v===today()?'Өнөөдөр':shortDate(v)}}
-function openFi(){FI={ph:[],vd:[],au:[]};{const a=FAM.list.find(x=>x.id===FAM.cur);if(a){$('fiEm').textContent=a.emoji||'👨‍👩‍👧';$('fiSub').textContent='«'+a.name+'» цомгийн '+(FAM.mem[a.id]||[]).length+' гишүүн харна'}}$('fiD').value=today();$('fiTi').value='';$('fiX').value='';fiDraw();closeAll();openVeil('veilFi')}
+function fiDraw(){const K=FI.keep||[];$('fiAu').innerHTML=K.map((m,i)=>m.k!=='au'?'':'<div class="mm-ai"><span>🎙 Дуу хоолой · '+fmtDur(m.dur||0)+'</span><button type="button" class="x" data-fikx="'+i+'">×</button></div>').join('')+FI.au.map((a,i)=>'<div class="mm-ai new"><audio src="'+a.u+'" controls preload="metadata"></audio><button type="button" class="x" data-fiax="'+i+'">×</button></div>').join('');
+ $('fiPh').innerHTML=K.map((m,i)=>m.k==='ph'?'<div class="mm-pi"><img data-fmimg="'+esc(m.p)+'" alt=""><button type="button" data-fikx="'+i+'">×</button></div>':m.k==='vd'?'<div class="mm-pi vid">'+(m.th?'<img data-fmimg="'+esc(m.th)+'" alt="">':'')+'<span class="mm-vb">▶ '+fmtDur(m.dur||0)+'</span><button type="button" data-fikx="'+i+'">×</button></div>':'').join('')+FI.vd.map((v,i)=>'<div class="mm-pi vid">'+(v.tu?'<img src="'+v.tu+'" alt="">':'')+'<span class="mm-vb">▶ '+fmtDur(v.dur||0)+'</span><button type="button" data-fivx="'+i+'">×</button></div>').join('')+FI.ph.map((f,i)=>'<div class="mm-pi"><img src="'+f.u+'" alt=""><button type="button" data-fipx="'+i+'">×</button></div>').join('');{const v=$('fiD').value||today();$('fiDl').textContent=longDate(v);$('fiDateTl').textContent=v===today()?'Өнөөдөр':shortDate(v)}famThumbs($('fiPh'))}
+function openFi(eid){const it=eid&&(FAM.items[FAM.cur]||[]).find(x=>x.id===eid);FI={ph:[],vd:[],au:[],edit:it||null,keep:it?(it.media||[]).slice():[],rm:[]};
+ {const a=FAM.list.find(x=>x.id===FAM.cur);if(it&&it.kind==='story'){$('fiEm').textContent='🎙';$('fiMcT').textContent='«'+it.q+'»';$('fiSub').textContent=(it.subject||'')+' · түүх засах'}else if(a){$('fiEm').textContent=a.emoji||'👨‍👩‍👧';$('fiMcT').textContent=it?'Дурсамж засах':'Гэр бүлдээ ямар мөч хуваалцах вэ?';$('fiSub').textContent='«'+a.name+'» цомгийн '+(FAM.mem[a.id]||[]).length+' гишүүн харна'}}
+ $('fiT').textContent=it?'Засах':'Цомогт нэмэх';$('fiSave').textContent=it?'Хадгалах':'Цомогт нэмэх';$('fiD').value=it?it.d:today();$('fiTi').value=it?it.t||'':'';$('fiX').value=it?it.x||'':'';fiDraw();closeAll();openVeil('veilFi')}
 $('fiD').onchange=fiDraw;
 $('fiFile').onchange=()=>{[...($('fiFile').files||[])].slice(0,12-FI.ph.length).forEach(f=>FI.ph.push({f,u:URL.createObjectURL(f)}));$('fiFile').value='';fiDraw()};
 $('fiVid').onchange=async()=>{const f=$('fiVid').files&&$('fiVid').files[0];$('fiVid').value='';if(!f)return;if(f.size>VD_MAX_B){toast('Бичлэг хэт том ('+Math.round(f.size/1048576)+'MB)');return}const it={f,dur:0};FI.vd.push(it);fiDraw();const p=await vdPoster(f);it.th=p.thumb;it.dur=p.dur;if(p.thumb)it.tu=URL.createObjectURL(p.thumb);fiDraw()};
 $('fiRec').onstart=()=>{$('fiTools').hidden=true};$('fiRec').onend=()=>{$('fiTools').hidden=false};
 $('fiF').addEventListener('click',e=>{if(e.target.closest('[data-recfor=fi]')){recStart($('fiRec'),a=>{FI.au.push(a);fiDraw()});return}if(e.target.closest('#fiRec [data-recs]')){recStop();return}if(e.target.closest('#fiRec [data-recx]')){recStop(true);return}
+ const kx=e.target.closest('[data-fikx]');if(kx){const m=FI.keep.splice(+kx.dataset.fikx,1)[0];if(m){FI.rm.push(m.p);if(m.th)FI.rm.push(m.th)}fiDraw();return}
  const a=e.target.closest('[data-fiax]');if(a){FI.au.splice(+a.dataset.fiax,1);fiDraw();return}const v=e.target.closest('[data-fivx]');if(v){FI.vd.splice(+v.dataset.fivx,1);fiDraw();return}const p=e.target.closest('[data-fipx]');if(p){FI.ph.splice(+p.dataset.fipx,1);fiDraw()}});
 $('fiF').addEventListener('submit',async e=>{e.preventDefault();if(REC){toast('Эхлээд бичлэгээ зогсооно уу');return}const t=$('fiTi').value.trim(),x=$('fiX').value.trim();
- if(!t&&!x&&!FI.ph.length&&!FI.vd.length&&!FI.au.length){toast('Юу ч болов нэмээрэй');return}const upB=FI.ph.reduce((a,x)=>a+Math.min(x.f.size,600000),0)+FI.vd.reduce((a,x)=>a+x.f.size+60000,0)+FI.au.reduce((a,x)=>a+x.b.size,0);if(upB&&!stoNeed(upB))return;
+ if(!t&&!x&&!FI.ph.length&&!FI.vd.length&&!FI.au.length&&!(FI.keep||[]).length){toast('Юу ч болов нэмээрэй');return}const upB=FI.ph.reduce((a,x)=>a+Math.min(x.f.size,600000),0)+FI.vd.reduce((a,x)=>a+x.f.size+60000,0)+FI.au.reduce((a,x)=>a+x.b.size,0);if(upB&&!stoNeed(upB))return;
  const b=$('fiSave');b.disabled=true;b.textContent='Хуулж байна…';const aid=FAM.cur;
+ if(FI.edit){const it=FI.edit;try{const add=await famMedia(aid,FI.ph.map(p=>p.f),FI.vd,FI.au),patch={d:$('fiD').value||it.d,t:t.slice(0,120),x:x.slice(0,20000),media:[...FI.keep,...add]};
+   const{error}=await sb.from('fam_items').update(patch).eq('id',it.id);if(error)throw error;Object.assign(it,patch);if(upB)stoAdd(upB);if(FI.rm.length)sb.storage.from('family').remove(FI.rm).then(()=>{},()=>{});closeAll();renderFam();toast('Хадгалагдлаа')}
+  catch(err){toast(err.message||String(err))}finally{b.disabled=false;b.textContent='Хадгалах'}return}
  try{const media=await famMedia(aid,FI.ph.map(p=>p.f),FI.vd,FI.au),row={id:uuid(),album_id:aid,author:uidCur,author_name:famMy(),kind:'mem',d:$('fiD').value||today(),t:t.slice(0,120),x:x.slice(0,20000),media,created_at:new Date().toISOString()};
   const{error}=await sb.from('fam_items').insert(row);if(error)throw error;if(upB)stoAdd(upB);(FAM.items[aid]=FAM.items[aid]||[]).unshift(row);FAM.tab='mem';closeAll();renderFam();toast('Цомогт нэмэгдлээ ✨')}catch(err){toast(err.message||String(err))}finally{b.disabled=false;b.textContent='Цомогт нэмэх'}});
 /* story interview */
@@ -3841,9 +3851,11 @@ $('stBody').addEventListener('click',async e=>{const sj=e.target.closest('[data-
    SQ={...ST,q:null,a:null,ph:null,note:''};stDraw();FAM.tab='story';if(ui.view==='fam')renderFam()}catch(err){toast(err.message||String(err));sv.disabled=false;sv.textContent='Хадгалах'}}});
 /* new album */
 const FEM=['👨‍👩‍👧','👨‍👩‍👦‍👦','🏡','❤️','🌳','🐎','⭐','🎉'];let fnEm=FEM[0];
-function openFn(){if(mode!=='cloud'){toast('Нэвтэрсэн байх шаардлагатай');return}fnEm=FEM[0];$('fnName').value='';$('fnEm').innerHTML=FEM.map(x=>'<button type="button" data-fnem="'+x+'" aria-pressed="'+(x===fnEm)+'">'+x+'</button>').join('');closeAll();openVeil('veilFn');setTimeout(()=>$('fnName').focus(),200)}
+var FNE=null;function openFn(eid){if(mode!=='cloud'){toast('Нэвтэрсэн байх шаардлагатай');return}const a=eid&&FAM.list.find(x=>x.id===eid);FNE=a||null;fnEm=a?(a.emoji||FEM[0]):FEM[0];$('fnName').value=a?a.name:'';$('fnT').textContent=a?'Цомог засах':'Гэр бүлийн цомог үүсгэх';$('fnSave').textContent=a?'Хадгалах':'Үүсгэх';$('fnDel').hidden=!a;$('fnEm').innerHTML=FEM.map(x=>'<button type="button" data-fnem="'+x+'" aria-pressed="'+(x===fnEm)+'">'+x+'</button>').join('');closeAll();openVeil('veilFn');setTimeout(()=>$('fnName').focus(),200)}
 $('fnEm').onclick=e=>{const b=e.target.closest('[data-fnem]');if(!b)return;fnEm=b.dataset.fnem;$('fnEm').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.fnem===fnEm))};
+$('fnDel').onclick=async()=>{if(!FNE)return;if(await askConfirm({danger:true,title:'«'+FNE.name+'» цомгийг устгах уу?',text:'Бүх гишүүдийн нэмсэн дурсамж, түүх устна. Буцаах боломжгүй.',ok:'Устгах'})!=='ok')return;const r=await sb.from('fam_albums').delete().eq('id',FNE.id);if(r.error){toast(r.error.message);return}FAM.list=FAM.list.filter(x=>x.id!==FNE.id);closeAll();go('mem');toast('Цомог устгагдлаа')};
 $('fnF').addEventListener('submit',async e=>{e.preventDefault();const n=$('fnName').value.trim();if(!n){$('fnName').focus();return}
+ if(FNE){const r=await sb.from('fam_albums').update({name:n.slice(0,60),emoji:fnEm}).eq('id',FNE.id);if(r.error){toast(r.error.message);return}FNE.name=n.slice(0,60);FNE.emoji=fnEm;closeAll();renderFam();toast('Хадгалагдлаа');return}
  const r=await sb.rpc('fam_create',{p_name:n,p_emoji:fnEm,p_owner_name:famMy()});if(r.error){toast(gMissingErr(r.error)?'Supabase дээр supabase-family.sql ажиллуулна уу':r.error.message);return}closeAll();await famLoad(true);openFam(r.data);toast('Цомог үүслээ! Одоо гэр бүлээ уриарай')});
 async function famInvite(){const a=FAM.list.find(x=>x.id===FAM.cur);if(!a)return;const u=appUrl+'?fam='+a.invite_code,t=(a.emoji||'')+' «'+a.name+'» гэр бүлийн цомогт нэгдээрэй. Хамтдаа дурсамжаа хадгалъя: '+u;
  try{if(navigator.share){await navigator.share({text:t});return}}catch(e){return}try{await navigator.clipboard.writeText(t);toast('Урилгын холбоос хуулагдлаа')}catch(e){toast(u)}}
@@ -3854,7 +3866,9 @@ document.addEventListener('click',async e=>{const t=e.target;
  const vd=t.closest('[data-fmvd]');if(vd){try{const u=await famUrl(vd.dataset.fmvd);vd.outerHTML='<video src="'+u+'" controls autoplay playsinline class="mv-video"></video>'}catch(err){toast('Тоглуулж чадсангүй')}return}
  const au=t.closest('[data-fmau]');if(au){try{const u=await famUrl(au.dataset.fmau);au.outerHTML='<audio src="'+u+'" controls autoplay class="mv-audio"></audio>'}catch(err){toast('Тоглуулж чадсангүй')}return}
  const im=t.closest('.fm-ph img');if(im&&im.src){window.open(im.src,'_blank');return}
- const di=t.closest('[data-fmidel]');if(di){if(di.dataset.arm!=='1'){di.dataset.arm='1';di.textContent='Дахин дарна уу';return}const L=FAM.items[FAM.cur]||[],it=L.find(x=>x.id===di.dataset.fmidel);if(!it)return;const{error}=await sb.from('fam_items').delete().eq('id',it.id);if(error){toast(error.message);return}
+ const fe=t.closest('[data-fiedit]');if(fe){openFi(fe.dataset.fiedit);return}
+ if(t.closest('[data-fmedit]')){openFn(FAM.cur);return}
+ const di=t.closest('[data-fmidel]');if(di){const L=FAM.items[FAM.cur]||[],it=L.find(x=>x.id===di.dataset.fmidel);if(!it)return;if(await askConfirm({danger:true,title:'Устгах уу?',text:'Энэ '+(it.kind==='story'?'түүх':'дурсамж')+' ба түүний зураг, бичлэг, дуу бүгд устна.',ok:'Устгах'})!=='ok')return;const{error}=await sb.from('fam_items').delete().eq('id',it.id);if(error){toast(error.message);return}
   FAM.items[FAM.cur]=L.filter(x=>x!==it);sb.storage.from('family').remove((it.media||[]).flatMap(y=>[y.p,y.th].filter(Boolean))).then(()=>{},()=>{});renderFam();toast('Устгагдлаа');return}
  const kk=t.closest('[data-fmkick]');if(kk){const{error}=await sb.from('fam_members').delete().eq('album_id',FAM.cur).eq('user_id',kk.dataset.fmkick);if(error){toast(error.message);return}FAM.mem[FAM.cur]=(FAM.mem[FAM.cur]||[]).filter(m=>m.user_id!==kk.dataset.fmkick);renderFam();return}
  const lv=t.closest('[data-fmleave],[data-fmdel]');if(lv){const del='fmdel'in lv.dataset,a=await askConfirm({title:del?'Цомгийг устгах уу?':'Цомгоос гарах уу?',text:del?'Бүх гишүүдийн нэмсэн дурсамж, түүх устна. Буцаах боломжгүй.':'Дахин нэгдэхийн тулд урилга хэрэгтэй.',ok:del?'Устгах':'Гарах'});if(a!=='ok')return;
