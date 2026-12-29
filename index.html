@@ -2401,7 +2401,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='69';
+var APPV='70';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -2579,7 +2579,7 @@ function taskHTML(i,showCat=true){
  const when=i.due?shortDate(i.due)+(i.time?' · '+i.time:''):(i.time||'');
  return'<article class="task'+(i.status==='done'?' done':'')+'" data-id="'+esc(i.id)+'" style="--c:'+col(c)+'" tabindex="0">'+
   '<div class="row1"><span class="badge"><span class="dot" style="--c:var(--'+i.prio+')"></span>'+PR[i.prio]+'</span>'+(showCat?'<span class="badge cat"><span class="dot"></span>'+esc(c.name)+'</span>':'')+(i.repeat?'<span class="badge rep"><svg class="i" style="width:13px;height:13px"><use href="#i-rep"/></svg>'+REP[i.repeat]+'</span>':'')+'</div>'+
-  '<button class="chk" type="button" data-act="tog" role="checkbox" aria-checked="'+(i.status==='done')+'" aria-label="Дууссан гэж тэмдэглэх"><span>'+okSvg+'</span></button>'+
+  '<button class="chk" type="button" data-act="tog" role="checkbox" aria-checked="'+(i.status==='done')+'" aria-label="Төлөв солих: хийх → хийгдэж буй → дууссан"><span>'+okSvg+'</span></button>'+
   '<div class="tt">'+esc(i.title)+'</div>'+(i.desc?'<div class="ds">'+esc(i.desc)+'</div>':'')+stepperHTML(i.steps)+
   '<div class="row3"><span class="when'+(late?' late':'')+'">'+(when?'<svg class="i" style="width:16px;height:16px"><use href="#i-clock"/></svg>'+esc(when)+(late?' · хоцорсон':''):'Огноогүй')+'</span>'+
   (i.amount?'<span class="amt">'+money(i.amount)+'</span>':'')+
@@ -2596,7 +2596,7 @@ function rowHTML(i){
  const st=i.steps.length?i.steps.filter(x=>x.done).length+'/'+i.steps.length:'';
  const meta=[i.time?'<b>'+esc(i.time)+'</b>':'',(i._pj?'<span class="tw-rc tw-pj"><svg class="i"><use href="#i-team"/></svg>'+esc(c.name)+'</span>':'<span class="tw-rc"><span class="dot"></span>'+esc(c.name)+'</span>'),i.repeat?'<svg class="i"><use href="#i-rep"/></svg>':'',st?'<span>'+st+' алхам</span>':'',i.amount?'<span>'+money(i.amount)+'</span>':''].filter(Boolean).join('')+(i.status==='doing'?'<span class="tw-rdo">Хийгдэж буй</span>':'');
  return'<article class="task trow'+(dn?' done':'')+(i.status==='doing'?' doing':'')+(late?' late':'')+'" data-id="'+esc(i.id)+'" style="--c:'+(i._pj?esc(i._pj.color):col(c))+'" tabindex="0"'+(i.status==='doing'?' title="Хийгдэж буй"':'')+'>'+
-  '<button class="chk" type="button" data-act="tog" role="checkbox" aria-checked="'+dn+'" aria-label="Дууссан гэж тэмдэглэх"><span>'+okSvg+'</span></button>'+
+  '<button class="chk" type="button" data-act="tog" role="checkbox" aria-checked="'+dn+'" aria-label="Төлөв солих: хийх → хийгдэж буй → дууссан"><span>'+okSvg+'</span></button>'+
   '<div class="tw-rb"><div class="tw-rt">'+esc(i.title)+'</div><div class="tw-rm">'+meta+'</div></div><span class="tw-rp" style="--c:var(--'+i.prio+')" title="'+PR[i.prio]+'"></span></article>';
 }
 function homeGroups(l){
@@ -3711,10 +3711,10 @@ document.addEventListener('click',e=>{
  if(add){openSheet(null,{due:add.dataset.date||(ui.view==='cal'?ui.sel:''),cat:ui.view==='cats'&&ui.acat!=='all'?ui.acat:(ui.view==='cal'&&ui.ccat!=='all'?ui.ccat:undefined)});return}
  const task=e.target.closest('.task');
  if(task){let it=S.items.find(i=>i.id===task.dataset.id);const act=e.target.closest('[data-act]');
-  if(!it&&String(task.dataset.id).startsWith('p:')){const pt=pjItemTask(task.dataset.id);if(!pt)return;if(act&&(act.dataset.act==='tog'||act.dataset.act==='cyc')){const nx=act.dataset.act==='tog'?(pt.status==='done'?'todo':'done'):{todo:'doing',doing:'done',done:'todo'}[pt.status];const rc=act.getBoundingClientRect();ptSet(pt,nx);if(nx==='done')burst(rc.left+rc.width/2,rc.top+rc.height/2)}else pjItemOpen(task.dataset.id);return}
+  if(!it&&String(task.dataset.id).startsWith('p:')){const pt=pjItemTask(task.dataset.id);if(!pt)return;if(act&&(act.dataset.act==='tog'||act.dataset.act==='cyc')){const nx={todo:'doing',doing:'done',done:'todo'}[pt.status]||'doing';const rc=act.getBoundingClientRect();ptSet(pt,nx);if(nx==='done')burst(rc.left+rc.width/2,rc.top+rc.height/2)}else pjItemOpen(task.dataset.id);return}
   if(!it&&String(task.dataset.id).startsWith('v:')){if(!act){const src=S.items.find(i=>i.id===task.dataset.id.split(':')[1]);if(src)openSheet(src);return}it=materialize(task.dataset.id)}
   if(!it)return;
-  if(act&&act.dataset.act==='tog'){const st=it.status==='done'?'todo':'done';if(st==='done')it.steps.forEach(s=>s.done=true);setSt(it,st);const rc=act.getBoundingClientRect();commit();if(st==='done')popDone(it.id,rc.left+rc.width/2,rc.top+rc.height/2)}
+  if(act&&act.dataset.act==='tog'){const st={todo:'doing',doing:'done',done:'todo'}[it.status]||'doing';if(st==='doing'){const rc0=act.getBoundingClientRect();setSt(it,st);commit();toast('Хийгдэж буй боллоо · дахин дарвал дуусна');return}if(st==='done')it.steps.forEach(s=>s.done=true);setSt(it,st);const rc=act.getBoundingClientRect();commit();if(st==='done')popDone(it.id,rc.left+rc.width/2,rc.top+rc.height/2)}
   else if(act&&act.dataset.act==='cyc'){const nx={todo:'doing',doing:'done',done:'todo'}[it.status];setSt(it,nx);const rc=act.getBoundingClientRect();commit();if(nx==='done')popDone(it.id,rc.left+rc.width/2,rc.top+rc.height/2)}
   else openSheet(it);
   return}
@@ -4880,7 +4880,7 @@ function renderProj(){
   '<div class="m3-f">'+[['late','Хоцорсон'],['today','Өнөөдөр'],['week','7 хоногт'],['all','Бүгд']].map(([k,v])=>{const c=cnt(k);return(c||k==='all')?'<button type="button" data-minef="'+k+'" class="'+(k==='late'?'bad':'')+'" aria-pressed="'+(ui.mineF===k)+'">'+v+' <em>'+c+'</em></button>':''}).join('')+'</div>'+
   list.slice(0,lim).map(({t,p})=>{const[dc,dt]=due(t.due_date);
    return'<div class="m3-r'+(t.status==='doing'?' doing':'')+'" data-pjt="'+esc(p.id)+'" data-tid="'+esc(t.id)+'" role="button" tabindex="0" style="--c:'+esc(p.color)+'">'+
-    '<button class="m3-k" type="button" data-mdone="1" aria-label="Дууссан гэж тэмдэглэх"><span>'+okSvg+'</span></button>'+
+    '<button class="m3-k" type="button" data-mdone="1" aria-label="Төлөв солих: хийх → хийгдэж буй → дууссан"><span>'+okSvg+'</span></button>'+
     '<div class="m3-b"><b>'+esc(t.title)+'</b><small><i></i>'+esc(p.name)+(t.status==='doing'?' · <span class="m3-do">Хийгдэж буй</span>':'')+'</small></div>'+
     '<em class="m3-d '+dc+'">'+esc(dt)+'</em></div>'}).join('')+
   (list.length>4?'<button type="button" class="m3-more" data-mineall>'+(ui.mineAll?'Хураах':'Дахиад '+(list.length-4)+' ажил')+'</button>':'')+'</div>':'';
@@ -4896,7 +4896,7 @@ function ptCard(t,pid){
  const m=memOf(pid,t.assignee),late=t.status!=='done'&&t.due_date&&t.due_date<today(),diff=num(t.actual)-num(t.planned);
  return'<article class="task pt'+(t.status==='done'?' done':'')+'" data-ptid="'+esc(t.id)+'" tabindex="0">'+
   '<div class="row1"><span class="badge"><span class="dot" style="--c:var(--'+esc(t.priority)+')"></span>'+PR[t.priority]+'</span>'+(m?'<span class="badge ptas">'+avHTML(m,20)+esc(memName(m))+'</span>':'<span class="badge" style="color:var(--soft)">Хуваарилаагүй</span>')+'</div>'+
-  '<button class="chk" type="button" data-pact2="tog" role="checkbox" aria-checked="'+(t.status==='done')+'" aria-label="Дууссан гэж тэмдэглэх"><span>'+okSvg+'</span></button>'+
+  '<button class="chk" type="button" data-pact2="tog" role="checkbox" aria-checked="'+(t.status==='done')+'" aria-label="Төлөв солих: хийх → хийгдэж буй → дууссан"><span>'+okSvg+'</span></button>'+
   '<div class="tt">'+esc(t.title)+'</div>'+(t.description?'<div class="ds">'+esc(t.description)+'</div>':'')+
   ((num(t.planned)||num(t.actual))?'<div class="ptm"><span>Төлөвлөсөн <b>'+money(num(t.planned))+'</b></span><span>Гарсан <b>'+money(num(t.actual))+'</b></span>'+(num(t.planned)&&num(t.actual)?'<span class="'+(diff>0?'warn':'okk')+'">'+(diff>0?'+'+money(diff)+' хэтэрсэн':money(-diff)+' хэмнэсэн')+'</span>':'')+'</div>':'')+
   '<div class="row3"><span class="when'+(late?' late':'')+'"><svg class="i" style="width:16px;height:16px"><use href="#i-clock"/></svg>'+(t.due_date?esc((t.start_date&&t.start_date!==t.due_date?shortDate(t.start_date)+' → ':'')+shortDate(t.due_date))+(late?' · хоцорсон':''):'Хугацаагүй')+'</span>'+
@@ -4907,7 +4907,7 @@ function ptRow(t,pid){
  const when=t.due_date?(t.start_date&&t.start_date!==t.due_date?shortDate(t.start_date)+' → ':'')+shortDate(t.due_date):'';
  const meta=[m?'<span class="tw-as">'+avHTML(m,18)+esc(memName(m))+'</span>':'<span class="tw-na">Хуваарилаагүй</span>',when?'<b>'+esc(when)+(late?' · хоцорсон':'')+'</b>':'',(pl||ac)?'<span class="'+(pl&&ac>pl?'tw-ov':'')+'">'+money(ac)+(pl?' / '+money(pl):'')+'</span>':'',Array.isArray(t.steps)&&t.steps.length?'<span>'+t.steps.filter(x=>x.done).length+'/'+t.steps.length+' алхам</span>':'',PJ.cc&&PJ.cc[t.id]?'<span class="tw-cc"><svg class="i"><use href="#i-chat"/></svg>'+PJ.cc[t.id]+'</span>':''].filter(Boolean).join('');
  return'<article class="task trow pt'+(dn?' done':'')+(t.status==='doing'?' doing':'')+(late?' late':'')+'" data-ptid="'+esc(t.id)+'" style="--c:var(--'+esc(t.priority)+')" tabindex="0">'+
-  '<button class="chk" type="button" data-pact2="tog" role="checkbox" aria-checked="'+dn+'" aria-label="Дууссан гэж тэмдэглэх"><span>'+okSvg+'</span></button>'+
+  '<button class="chk" type="button" data-pact2="tog" role="checkbox" aria-checked="'+dn+'" aria-label="Төлөв солих: хийх → хийгдэж буй → дууссан"><span>'+okSvg+'</span></button>'+
   '<div class="tw-rb"><div class="tw-rt">'+esc(t.title)+'</div><div class="tw-rm">'+meta+'</div></div>'+
   '<button type="button" class="tw-st s-'+esc(t.status)+'" data-pact2="cyc" title="Төлөв солих">'+PST[t.status]+'</button></article>';
 }
@@ -5091,7 +5091,7 @@ document.addEventListener('click',async e=>{
  const pgo=e.target.closest('[data-pgo]');if(pgo){const k=pgo.dataset.pgo;ui.pgo[k]=!ui.pgo[k];renderPd();return}
  const card=e.target.closest('[data-ptid]');
  if(card){const t=pjTasks(ui.pid).find(x=>x.id===card.dataset.ptid);if(!t)return;const a=e.target.closest('[data-pact2]');
-  if(a&&(a.dataset.pact2==='tog'||a.dataset.pact2==='cyc')){const nx=a.dataset.pact2==='tog'?(t.status==='done'?'todo':'done'):{todo:'doing',doing:'done',done:'todo'}[t.status];const rc=a.getBoundingClientRect();ptSet(t,nx);if(nx==='done'){burst(rc.left+rc.width/2,rc.top+rc.height/2);requestAnimationFrame(()=>document.querySelectorAll('.task[data-ptid="'+CSS.escape(t.id)+'"]').forEach(c=>{c.classList.add('justdone');setTimeout(()=>c.classList.remove('justdone'),600)}))}}else openPT(t);return}
+  if(a&&(a.dataset.pact2==='tog'||a.dataset.pact2==='cyc')){const nx={todo:'doing',doing:'done',done:'todo'}[t.status]||'doing';const rc=a.getBoundingClientRect();ptSet(t,nx);if(nx==='done'){burst(rc.left+rc.width/2,rc.top+rc.height/2);requestAnimationFrame(()=>document.querySelectorAll('.task[data-ptid="'+CSS.escape(t.id)+'"]').forEach(c=>{c.classList.add('justdone');setTimeout(()=>c.classList.remove('justdone'),600)}))}}else openPT(t);return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('pjc')){ui.pid=e.target.dataset.pj;go('pd')}});
 
