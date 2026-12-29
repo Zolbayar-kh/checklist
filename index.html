@@ -1664,6 +1664,27 @@ h1.pgt strong{display:inline;font-weight:700}
 #sheet .tk-rp button{padding:0 6px;font-size:14px}
 @media(max-width:360px){#sheet .tk-rp{grid-template-columns:repeat(2,1fr)}}
 #sheet #fSave{position:static!important;box-shadow:none!important;margin-top:18px!important}
+
+/* status as a progress flow */
+#sheet .tk-flow{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-radius:22px;padding:14px 6px 10px;box-shadow:0 2px 10px rgba(80,40,20,.04)}
+#sheet .tf-line{position:absolute;left:calc(100%/6);right:calc(100%/6);top:33px;height:4px;border-radius:9px;background:var(--line);overflow:hidden}
+#sheet .tf-line b{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#FFC27A,#FF8A1F);transition:width .35s cubic-bezier(.2,.8,.2,1),background .3s}
+#sheet .tk-flow[data-v=doing] .tf-line b{width:50%}
+#sheet .tk-flow[data-v=done] .tf-line b{width:100%;background:linear-gradient(90deg,#FFC27A,#FF8A1F 45%,#3fb26b)}
+#sheet .tk-flow button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;cursor:pointer;color:var(--soft)}
+#sheet .tf-d{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);transition:all .25s}
+#sheet .tf-d svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#sheet .tk-flow button[data-v=todo] .tf-d svg circle{fill:currentColor;stroke:none}
+#sheet .tk-flow em{font-style:normal;font-size:13px;font-weight:600}
+/* reached steps */
+#sheet .tk-flow[data-v=todo] [data-v=todo] .tf-d,#sheet .tk-flow[data-v=doing] [data-v=todo] .tf-d,#sheet .tk-flow[data-v=done] [data-v=todo] .tf-d{background:#FFF1E2;color:#F56A00;box-shadow:inset 0 0 0 2px #FFC27A}
+#sheet .tk-flow[data-v=doing] [data-v=doing] .tf-d{background:linear-gradient(135deg,#FFC27A,#F56A00);color:#fff;box-shadow:0 6px 16px rgba(245,106,0,.35);animation:tfPulse 1.8s ease-in-out infinite}
+#sheet .tk-flow[data-v=done] [data-v=doing] .tf-d{background:#FFF1E2;color:#F56A00;box-shadow:inset 0 0 0 2px #FFC27A}
+#sheet .tk-flow[data-v=done] [data-v=done] .tf-d{background:linear-gradient(135deg,#6fd08f,#2f9e5b);color:#fff;box-shadow:0 6px 16px rgba(47,158,91,.35)}
+#sheet .tk-flow button[aria-pressed=true]{color:var(--ink)}
+#sheet .tk-flow[data-v=todo] [data-v=todo] .tf-d{transform:scale(1.06)}
+@keyframes tfPulse{50%{box-shadow:0 6px 16px rgba(245,106,0,.35),0 0 0 7px rgba(255,138,31,.15)}}
+@media(prefers-reduced-motion:reduce){#sheet .tf-d{animation:none!important}}
 </style>
 </head>
 <body>
@@ -2243,7 +2264,8 @@ h1.pgt strong{display:inline;font-weight:700}
   <input class="inp tk-t" id="fT" maxlength="160" enterkeyhint="next" placeholder="Юу хийх вэ?">
   <label class="tk-lbl" for="fD">Тайлбар</label>
   <textarea class="inp tk-d" id="fD" rows="2" placeholder="Нэмэлт тэмдэглэл (заавал биш)"></textarea>
-  <div class="pick seg3" id="fStatus" aria-label="Төлөв"><button type="button" class="s" data-v="todo">Хийх</button><button type="button" class="s" data-v="doing">Хийгдэж буй</button><button type="button" class="s" data-v="done">Дууссан</button></div>
+  <div class="tk-lbl">Төлөв</div>
+  <div class="tk-flow" id="fStatus" role="radiogroup" aria-label="Төлөв"><i class="tf-line"><b></b></i><button type="button" data-v="todo" role="radio"><span class="tf-d"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></svg></span><em>Хийх</em></button><button type="button" data-v="doing" role="radio"><span class="tf-d"><svg viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="8" fill="none"/></svg></span><em>Хийгдэж буй</em></button><button type="button" data-v="done" role="radio"><span class="tf-d"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span><em>Дууссан</em></button></div>
   <div class="tk-lbl">Ангилал</div>
   <div class="pick cats tk-car" id="fCats"></div>
   <div class="tk-lbl">Чухалчлал</div>
@@ -2378,7 +2400,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='67';
+var APPV='68';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -2761,7 +2783,7 @@ function openSheet(item,preset={}){
 function drawSheet(){
  $('fCats').innerHTML=S.cats.map(c=>'<button type="button" data-v="'+esc(c.id)+'" style="--c:'+col(c)+'" aria-pressed="'+(draft.cat===c.id)+'"><span class="dot" style="display:inline-block;margin-right:6px"></span>'+esc(c.name)+'</button>').join('');
  document.querySelectorAll('#fPrio button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===draft.prio));
- document.querySelectorAll('#fStatus button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===draft.status));
+ document.querySelectorAll('#fStatus button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===draft.status);b.setAttribute('aria-checked',b.dataset.v===draft.status)});$('fStatus').dataset.v=draft.status;
  document.querySelectorAll('#fRep button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(draft.repeat||'')));
  drawSteps();
 }
