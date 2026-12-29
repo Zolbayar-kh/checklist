@@ -2458,7 +2458,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='75';
+var APPV='76';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3082,7 +3082,8 @@ let swBlock=0;
 
 /* ---- day review ---- */
 
-/* ---- mood mascots: the Zulo cloud with five feelings ---- */
+/* ---- mood mascots: the Zulo star with five feelings ---- */
+const MZ_STAR='M256 116 L317 204 L420 235 L355 320 L357 427 L256 392 L155 427 L157 320 L92 235 L195 204Z';
 const MZ_CLOUD='M128 318c-30-6-50-34-44-66 5-28 28-46 54-48 4-34 33-58 68-56 18-22 46-32 74-26 24 5 42 20 51 40 34-4 64 18 70 52 32 8 52 38 46 70-6 34-37 56-72 54-34 22-82 30-130 28-46-2-90-14-117-48z';
 const MZC={1:['#B7BEEA','#7F8AD0'],2:['#FFC6B8','#F2897A'],3:['#FFE3A3','#FFC27A'],4:['#FFC27A','#FF8A1F'],5:['#FFA24A','#F56A00']};
 function moodSVG(v,extra){v=+v||3;const[a,b]=MZC[v],id='mg'+v,D='#2a1a10',eye=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="24" fill="'+D+'"/><circle cx="'+(x+8)+'" cy="'+(y-9)+'" r="7" fill="#fff"/>';
@@ -3092,7 +3093,7 @@ function moodSVG(v,extra){v=+v||3;const[a,b]=MZC[v],id='mg'+v,D='#2a1a10',eye=(x
   3:'<circle cx="214" cy="268" r="17" fill="'+D+'"/><circle cx="302" cy="260" r="17" fill="'+D+'"/><circle cx="219" cy="262" r="5" fill="#fff"/><circle cx="307" cy="254" r="5" fill="#fff"/><path d="M236 306h48" stroke="'+D+'" stroke-width="12" stroke-linecap="round"/>',
   2:eye(212,272)+eye(304,264)+'<path d="M188 248l40-14M328 240l-40-14" stroke="'+D+'" stroke-width="10" stroke-linecap="round"/><path d="M228 316q10-10 20 0t20 0t20 0" fill="none" stroke="'+D+'" stroke-width="10" stroke-linecap="round"/>',
   1:'<path d="M190 262q22 18 44 0M280 254q22 18 44 0" fill="none" stroke="'+D+'" stroke-width="12" stroke-linecap="round"/><path d="M236 318q24-22 48 0" fill="none" stroke="'+D+'" stroke-width="11" stroke-linecap="round"/><path d="M196 282q-8 18 0 24q8-6 0-24z" fill="#6fb6ff"/>'}[v];
- return'<svg class="mood-svg m'+v+(extra?' '+extra:'')+'" viewBox="70 150 372 210" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><path d="'+MZ_CLOUD+'" fill="url(#'+id+')"/><path d="M150 214q20-36 66-30" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".45"/>'+face+'</svg>'}
+ return'<svg class="mood-svg m'+v+(extra?' '+extra:'')+'" viewBox="62 86 388 368" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><path d="'+MZ_STAR+'" fill="url(#'+id+')" stroke="url(#'+id+')" stroke-width="44" stroke-linejoin="round"/><ellipse cx="214" cy="190" rx="30" ry="14" fill="#fff" opacity=".45" transform="rotate(-28 214 190)"/>'+face+'</svg>'}
 const moodIco=(v,cls)=>'<span class="mood-i '+(cls||'')+'">'+moodSVG(v)+'</span>';
 
 const MOODS=[[1,'😞','Хүнд'],[2,'😕','Тааруу'],[3,'😐','Дунд'],[4,'🙂','Сайн'],[5,'🤩','Гайхалтай']];
