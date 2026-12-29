@@ -687,6 +687,7 @@ body.dragging *{cursor:grabbing!important}
 .tw-pj .i{width:13px;height:13px;color:var(--c)}
 .tw-cc{display:inline-flex;align-items:center;gap:3px}.tw-cc .i{width:13px;height:13px}
 #ptSteps .steprow{display:flex;align-items:center;gap:8px;margin-top:6px}
+#ptSteps .ptsx{flex:1;border:0;background:none;font:inherit;font-size:16px;line-height:1.35;color:var(--ink);min-height:40px;padding:9px 0;outline:0;resize:none;overflow:hidden;display:block}
 .pc-list{max-height:280px;overflow:auto;display:grid;gap:10px;padding:4px 2px 8px}
 .pc{display:flex;gap:10px;align-items:flex-start}
 .pc-b{flex:1;min-width:0;background:var(--card);border-radius:4px 16px 16px 16px;padding:8px 12px}
@@ -1786,6 +1787,7 @@ h1.pgt strong{display:inline;font-weight:700}
 .mkr-row .ptg-r{border:0;padding:0}
 .mkr-d{background:var(--card);border-radius:20px;padding:10px 14px;margin-bottom:10px}.mkr-d.cur{box-shadow:inset 0 0 0 2px #FFC27A}
 .mkr-dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mkr-dh b{font-size:14px}
+.pt-ph{margin:2px 0 10px}.pt-ph small{font-weight:500;opacity:.7}
 .mkr-hint{margin:8px 0 0;font-size:12.5px;color:var(--soft)}.mkr-ts{display:grid;gap:6px;margin-top:10px}.mkr-ts label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}.mkr-ts .inp{width:170px;margin:0;min-height:40px}
 .mkr-r em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mkr-cp{border:0;background:none;color:#F56A00;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:4px}
@@ -2459,6 +2461,7 @@ h1.pgt strong{display:inline;font-weight:700}
   <span class="fl">Чухалчлал</span>
   <div class="pick" id="ptPr"><button type="button" class="p-low" data-v="low">Бага</button><button type="button" class="p-med" data-v="med">Дунд</button><button type="button" class="p-high" data-v="high">Өндөр</button></div>
   <span class="fl" id="ptStHd">Дэд алхмууд</span>
+  <div class="mk-ph pt-ph" id="ptPhT" hidden></div>
   <div id="ptSteps"></div>
   <button type="button" class="addstep" id="ptAddStep" style="width:100%;margin-top:6px">+ Алхам нэмэх</button>
   <div id="ptCmBox" hidden>
@@ -2529,7 +2532,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='80';
+var APPV='81';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3445,13 +3448,17 @@ $('ptCmSend').onclick=pcSend;
 $('ptCmIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();pcSend()}});
 $('ptCm').addEventListener('click',async e=>{const x=e.target.closest('[data-pcx]');if(!x)return;const id=x.dataset.pcx;pcList=pcList.filter(c=>c.id!==id);drawPC();const{error}=await sb.from('project_comments').delete().eq('id',id);if(error)pjFail(error)});
 /* steps in project task */
-function drawPTSteps(){['ptStHd','ptSteps','ptAddStep'].forEach(k=>$(k).hidden=!!PJ.noSteps);const st=ptd.steps||(ptd.steps=[]),d=st.filter(x=>x.done).length;
- $('ptStHd').textContent=st.length?'Дэд алхмууд · '+d+'/'+st.length:'Дэд алхмууд';
- $('ptSteps').innerHTML=st.map((s,k)=>'<div class="steprow'+(s.done?' ok':'')+'" data-k="'+k+'"><button type="button" class="sc" data-ptsk aria-label="Алхам дууссан"><span>'+okSvg+'</span></button><input value="'+esc(s.t)+'" placeholder="Алхам '+(k+1)+'" maxlength="140" aria-label="Алхам '+(k+1)+'"><button type="button" class="x" data-ptsx aria-label="Алхам устгах">×</button></div>').join('')}
-$('ptAddStep').onclick=()=>{(ptd.steps=ptd.steps||[]).push({id:uid(),t:'',done:false});drawPTSteps();const ins=$('ptSteps').querySelectorAll('input');ins[ins.length-1].focus()};
-$('ptSteps').addEventListener('input',e=>{const r=e.target.closest('.steprow');if(r&&e.target.tagName==='INPUT')ptd.steps[+r.dataset.k].t=e.target.value});
+var ptPh=0;const ptPhOn=()=>!!(ptd&&typeof mkRole==='function'&&mkRole(ptd));
+function drawPTSteps(){['ptStHd','ptSteps','ptAddStep'].forEach(k=>$(k).hidden=!!PJ.noSteps);const st=ptd.steps||(ptd.steps=[]),d=st.filter(x=>x.done).length,ph=ptPhOn()&&!PJ.noSteps;
+ $('ptPhT').hidden=!ph;if(ph)$('ptPhT').innerHTML=MKPH.map((h,i)=>{const l=st.filter(x=>mkPh(x)===i);return'<button type="button" data-ptph="'+i+'" aria-pressed="'+(i===ptPh)+'">'+h+' <small>'+l.length+'</small></button>'}).join('');
+ $('ptStHd').textContent=ph?'Чагтууд · '+d+'/'+st.length:st.length?'Дэд алхмууд · '+d+'/'+st.length:'Дэд алхмууд';$('ptAddStep').textContent=ph?'+ «'+MKPH[ptPh]+'» хэсэгт чагт нэмэх':'+ Алхам нэмэх';
+ $('ptSteps').innerHTML=st.map((s,k)=>ph&&mkPh(s)!==ptPh?'':'<div class="steprow'+(s.done?' ok':'')+'" data-k="'+k+'"><button type="button" class="sc" data-ptsk aria-label="Алхам дууссан"><span>'+okSvg+'</span></button><textarea rows="1" class="ptsx" placeholder="Алхам '+(k+1)+'" maxlength="140" aria-label="Алхам '+(k+1)+'">'+esc(s.t)+'</textarea><button type="button" class="x" data-ptsx aria-label="Алхам устгах">×</button></div>').join('');$('ptSteps').querySelectorAll('.ptsx').forEach(ptFit)}
+const ptFit=el=>{if(!el.offsetParent)return;el.style.height='auto';el.style.height=el.scrollHeight+'px'};
+$('ptPhT').onclick=e=>{const b=e.target.closest('[data-ptph]');if(b){ptPh=+b.dataset.ptph;drawPTSteps()}};
+$('ptAddStep').onclick=()=>{(ptd.steps=ptd.steps||[]).push({id:uid(),t:'',done:false,...(ptPhOn()?{p:ptPh}:{})});drawPTSteps();const ins=$('ptSteps').querySelectorAll('.ptsx');ins[ins.length-1].focus()};
+$('ptSteps').addEventListener('input',e=>{const r=e.target.closest('.steprow');if(r&&e.target.classList.contains('ptsx')){e.target.value=e.target.value.replace(/\n/g,' ');ptd.steps[+r.dataset.k].t=e.target.value;ptFit(e.target)}});
 $('ptSteps').addEventListener('click',e=>{const r=e.target.closest('.steprow');if(!r)return;const k=+r.dataset.k;if(e.target.closest('[data-ptsk]')){ptd.steps[k].done=!ptd.steps[k].done;drawPTSteps()}else if(e.target.closest('[data-ptsx]')){ptd.steps.splice(k,1);drawPTSteps()}});
-$('ptSteps').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();$('ptAddStep').click()}});
+$('ptSteps').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('ptsx')){e.preventDefault();$('ptAddStep').click()}});
 /* templates */
 const PJTPL={
  event:['Арга хэмжээ',[['Зорилго, хамрах хүрээ, төсөв батлах',0,.05],['Байр, огноо тохирох',.05,.2],['Хөтөлбөр, илтгэгч тохирох',.1,.35],['Урилга, бүртгэлийн маягт',.2,.45],['Сурталчилгаа, пост',.3,.7],['Хоол, тоног төхөөрөмж захиалах',.4,.75],['Сайн дурынхны хуваарь',.6,.85],['Бэлтгэл шалгах, давтлага',.85,.95],['Арга хэмжээ',1,1],['Дүгнэлт, талархал илгээх',1,1]]],
@@ -3564,7 +3571,7 @@ const nextSun=()=>addD(today(),(7-parse(today()).getDay())%7);
 let mkP={},mkQ={},mkArm=false;
 ui.mr=(()=>{try{return localStorage.getItem('mn-mkrole')}catch(e){return null}})();ui.mp=0;ui.mh={};
 const mkSt=t=>(t.steps||[]).map(x=>mkP[t.id+x.id]?{...x,...mkP[t.id+x.id]}:x);
-const mkPh=x=>MKID[x.id]?MKID[x.id].p:0;
+const mkPh=x=>MKID[x.id]?MKID[x.id].p:(+x.p||0);
 function mkRender(p){
  const R=ckRoles(p.id),g=isCkG(p.id),ed=true;mkrLoad(p.id);const dd=mkDay(p.id);
  const duty='<div class="mk-duty"><div class="mk-dh"><span><b>🔁 '+esc(ckSched(p.id))+'</b><small>Энэ удаа: '+esc(longDate(dd))+'</small></span><button type="button" class="pill-btn dark" data-mkroster>Хуваарь</button></div>'+
@@ -3604,7 +3611,7 @@ async function mkNew(pid){
  const snap=mkSnap(pid);let sid=null;
  if(snap.some(r=>r.steps.some(x=>x.done))){try{const nid=uuid(),r=await sb.from('mk_sessions').insert({id:nid,project_id:pid,service_day:oe||today(),data:snap,created_by:uidCur});if(r.error)throw r.error;sid=nid;MKH.c[pid]=null}catch(e){toast(gMissingErr(e)?'Түүх хадгалахад supabase-media-history.sql ажиллуулах шаардлагатай':'Түүх хадгалж чадсангүй: '+e.message)}}
  const RR=ckRoles(pid),roleOf=id=>(RR.find(r=>r.t.id===id)||{}).k;
- ui.mp=0;await put(old.map(o=>{const r=mkRos(pid,nx,roleOf(o.id));return{id:o.id,steps:(o.steps||[]).map(x=>({id:x.id,t:x.t,done:false})),status:'todo',done_at:null,due_date:nx,...(r!==undefined?{assignee:r||null}:{})}}),today(),nx);
+ ui.mp=0;await put(old.map(o=>{const r=mkRos(pid,nx,roleOf(o.id));return{id:o.id,steps:(o.steps||[]).map(x=>({id:x.id,t:x.t,done:false,...(x.p!=null?{p:x.p}:{}),...(x.h?{h:x.h}:{})})),status:'todo',done_at:null,due_date:nx,...(r!==undefined?{assignee:r||null}:{})}}),today(),nx);
  toast('Чагтууд шинэчлэгдлээ'+(sid?', түүхэнд хадгаллаа':'')+'. Дараагийн цуглаан: '+shortDate(nx),async()=>{await put(old,os,oe);if(sid){await sb.from('mk_sessions').delete().eq('id',sid);MKH.c[pid]=null}})}
 
 /* ---- media roster: weekly day/time and who serves in which role ---- */
@@ -5275,7 +5282,7 @@ function openPT(t,preset={}){
  ptDelArm=false;$('ptDel').textContent='Устгах';
  {const mr=ckRoleOf(pid,t)||(!t&&isCkG(pid)?'new':null);['ptAsL','ptAs','ptDtL','ptDtR','ptMoR'].forEach(k=>$(k).hidden=!!mr);$('ptMkInfo').hidden=!mr;if(!t&&mr){$('ptTitle').textContent='Шинэ үүрэг';$('ptSave').textContent='Үүрэг нэмэх'}if(mr){const a=t?mkWho(pid,mr,t):null;$('ptMkInfo').innerHTML='<b>🔁 '+esc(ckSched(pid))+'</b><span>'+(t?'Энэ удаа ('+shortDate(mkDay(pid))+'): '+(a?esc(memName(memOf(pid,a))):'томилоогүй'):'Нэр өгөөд доорх «Дэд алхмууд»-д чагтуудаа жагсаана. Хүнээ «Хуваарь»-аас томилно.')+'</span><button type="button" class="pill-btn" data-mkroster>Хуваарь гаргах</button>'}}
  if(!t){try{const d=JSON.parse(localStorage.getItem('mn-ptdraft')||'null');if(d&&d.op==='insert'&&d.pid===pid&&Date.now()-d.ts<7*864e5){Object.assign(ptd,d.row,{id:null});$('ptN').value=d.row.title||'';$('ptD').value=d.row.description||'';$('ptS').value=d.row.start_date||'';$('ptE').value=d.row.due_date||'';$('ptPl').value=num(d.row.planned)||'';$('ptAc').value=num(d.row.actual)||'';setTimeout(()=>toast('Өмнө хадгалагдаагүй үлдсэн ажлыг сэргээлээ'),300)}}catch(e){}}
- drawPT();drawPTSteps();$('ptCmBox').hidden=!t;$('ptCmIn').value='';if(t)pcLoad(t.id);else pcTask=null;openVeil('veilPT');if(!t)setTimeout(()=>$('ptN').focus(),60);
+ ptPh=ui.mp||0;drawPT();drawPTSteps();$('ptCmBox').hidden=!t;$('ptCmIn').value='';if(t)pcLoad(t.id);else pcTask=null;openVeil('veilPT');requestAnimationFrame(()=>$('ptSteps').querySelectorAll('.ptsx').forEach(ptFit));if(!t)setTimeout(()=>$('ptN').focus(),60);
 }
 function drawPT(){
  document.querySelectorAll('#ptSt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ptd.status));
@@ -5288,7 +5295,7 @@ $('ptAs').onclick=e=>{const b=e.target.closest('button');if(b){ptd.assignee=b.da
 $('ptSheet').addEventListener('submit',async e=>{
  e.preventDefault();const title=$('ptN').value.trim();if(!title){$('ptN').focus();return}
  let sd=$('ptS').value||null,ed=$('ptE').value||null;if(sd&&ed&&ed<sd)ed=sd;
- const row={title,description:$('ptD').value.trim(),status:ptd.status,priority:ptd.priority,assignee:ptd.assignee||null,start_date:sd,due_date:ed,planned:num($('ptPl').value),actual:num($('ptAc').value),steps:(ptd.steps||[]).filter(x=>x.t.trim()).map(x=>({id:x.id,t:x.t.trim().slice(0,140),done:!!x.done,...(x.done&&x.by?{by:x.by,at:x.at||''}:{})}))};
+ const row={title,description:$('ptD').value.trim(),status:ptd.status,priority:ptd.priority,assignee:ptd.assignee||null,start_date:sd,due_date:ed,planned:num($('ptPl').value),actual:num($('ptAc').value),steps:(ptd.steps||[]).filter(x=>x.t.trim()).map(x=>({id:x.id,t:x.t.trim().slice(0,140),done:!!x.done,...(x.p!=null?{p:x.p}:{}),...(x.h?{h:x.h}:{}),...(x.done&&x.by?{by:x.by,at:x.at||''}:{})}))};
  const prev=ptd.id?(pjTasks(ptd.project_id).find(x=>x.id===ptd.id)||{}).status:null;
  if(row.status==='done'&&prev!=='done')row.done_at=new Date().toISOString();else if(row.status!=='done')row.done_at=null;
  const pid=ptd.project_id,id=ptd.id;if(!id&&isCkG(pid)){row.due_date=mkDay(pid);row.start_date=null}closeAll();
