@@ -922,6 +922,49 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 }
 /* ---- day review layout ---- */
 .dgrid{display:grid;gap:12px;margin-top:6px}
+.dtabs{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}.dtabs [data-dtab]{border:0;border-radius:999px;background:var(--g3);color:var(--soft);font:inherit;font-size:14px;font-weight:600;padding:8px 14px;cursor:pointer}
+.dtabs [data-dtab] em{font-style:normal;opacity:.7;margin-left:3px}.dtabs [data-dtab][aria-pressed=true]{background:var(--dark);color:var(--onDark)}.dtabs .dmvall{margin-left:auto}
+.dtop{display:grid;gap:6px;margin-top:12px}.dtop span{font-size:13.5px;font-weight:600;color:var(--soft)}
+.dmem{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:22px;padding:14px 16px;text-align:left;font:inherit;cursor:pointer;color:#5a2a00;background:linear-gradient(135deg,#FFF1DE,#FFD7A8);box-shadow:0 10px 24px -16px rgba(245,106,0,.6)}
+.dmem>span:first-child{font-size:28px}.dmem>span:nth-child(2){flex:1;display:grid}.dmem b{font-size:15.5px}.dmem small{font-size:12.5px;opacity:.75}.dmem .i{width:18px;height:18px;opacity:.6;transform:rotate(-90deg)}
+.dstat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.dstat>div{background:var(--g3);border-radius:14px;padding:8px 12px;display:grid}.dstat small{font-size:12px;color:var(--soft)}.dstat b{font-size:15px}
+.dmini .dchs{margin-bottom:10px}
+.dlink{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;background:none;color:var(--soft);font:inherit;font-size:14px;font-weight:500;padding:8px;cursor:pointer}.dlink .i{width:16px;height:16px}.dlink .i:last-child{transform:rotate(-90deg)}
+/* memories */
+.mr-i.t-mem{background:#FFF1DE;font-size:20px}
+.mm-hero{position:relative;display:grid;gap:4px;width:100%;border:0;text-align:left;font:inherit;cursor:pointer;border-radius:26px;padding:20px 70px 20px 20px;color:#fff;background:radial-gradient(120% 120% at 100% 0%,#FFB257 0%,#FF8A1F 45%,#E85D00 100%);box-shadow:0 18px 36px -18px rgba(245,106,0,.7);margin-bottom:14px}
+.mm-hq{font-family:Georgia,serif;font-style:italic;font-size:16px;opacity:.9;line-height:1.35}.mm-hero b{font-size:18px;margin-top:6px}.mm-hero small{opacity:.85;font-size:13px}
+.mm-hp{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:#F56A00;display:grid;place-items:center}.mm-hp .i{width:22px;height:22px}
+.mm-sh{font-size:13px;font-weight:700;color:var(--soft);margin:16px 4px 8px;letter-spacing:.02em}
+.mm-otd{background:var(--card);border-radius:22px;padding:4px 12px 10px;margin-bottom:6px}.mm-otd .mm-sh{margin:10px 2px 6px;color:#F56A00}
+.mm-ot{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;text-align:left;font:inherit;padding:6px 0;cursor:pointer}.mm-ot img,.mm-ote{width:48px;height:48px;border-radius:14px;object-fit:cover;flex:none;background:#FFF4E8;display:grid;place-items:center;font-size:22px}.mm-ote .mood-svg{width:32px;height:32px}
+.mm-ot span{display:grid;min-width:0}.mm-ot small{font-size:12px;color:var(--soft)}.mm-ot b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm-fl{display:flex;gap:6px;margin:12px 0 0}.mm-fl button{border:0;border-radius:999px;background:var(--card);color:var(--soft);font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;cursor:pointer}.mm-fl button[aria-pressed=true]{background:var(--dark);color:var(--onDark)}
+.mm-tl{display:grid;gap:10px}
+.mmc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;width:100%;border:0;background:var(--card);border-radius:22px;padding:12px;text-align:left;font:inherit;cursor:pointer;color:var(--ink)}
+.mmc-d{display:grid;justify-items:center;align-content:start;padding-top:2px;line-height:1.1}.mmc-d b{font-size:24px;font-family:Georgia,serif}.mmc-d small{font-size:12px;color:var(--soft);font-weight:600}
+.mmc-b{min-width:0;display:grid;gap:6px}.mmc-img{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#FFF4E8}.mmc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.mmc-img i{position:absolute;right:8px;bottom:8px;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);border-radius:999px;padding:3px 9px}.mmc-img i.v{right:auto;left:8px}
+.mmc-t{display:flex;align-items:center;gap:6px;min-width:0}.mmc-t b{font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mmc-t em{font-style:normal;color:#F03E3E;margin-left:auto}.mmc-m .mood-svg{width:22px;height:22px;display:block}
+.mmc p{margin:0;font-size:14px;line-height:1.45;color:var(--soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mm-empty{background:var(--card);border-radius:24px;padding:26px 20px;text-align:center;margin-top:6px}.mm-empty div{font-size:44px}.mm-empty b{display:block;font-size:17px;margin:6px 0}.mm-empty p{margin:0;color:var(--soft);font-size:14px;line-height:1.5}
+.mmsheet .mm-top{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+.mm-date{position:relative;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:9px 14px;font-weight:600;font-size:14.5px;cursor:pointer}.mm-date .i{width:17px;height:17px;color:#F56A00}.mm-date input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.mm-fav{margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);font-size:22px;color:#F03E3E;cursor:pointer}
+.mm-title{width:100%;border:0;background:none;font:inherit;font-size:22px;font-weight:700;color:var(--ink);padding:6px 2px;outline:0;font-family:Georgia,serif}
+.mm-mood{display:flex;gap:8px;margin:6px 0 10px}.mm-mood button{border:0;background:none;padding:2px;opacity:.45;cursor:pointer;transition:.15s}.mm-mood button[aria-pressed=true]{opacity:1;transform:scale(1.12)}.mm-mood .mood-svg{width:36px;height:36px;display:block}
+.mm-paper{background:#FFFDF8;border-radius:20px;padding:14px 16px;box-shadow:inset 0 0 0 1px #F3E3CF;background-image:repeating-linear-gradient(transparent 0 29px,#F5E6D3 29px 30px);background-position:0 46px}
+.mm-q{margin:0 0 6px;font-family:Georgia,serif;font-style:italic;color:#C2611B;font-size:15px}
+.mm-paper textarea{width:100%;border:0;background:none;resize:vertical;font:inherit;font-size:16.5px;line-height:30px;color:#3b2a1d;outline:0;min-height:240px}
+.mm-ph{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.mm-pi{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#FFF4E8}.mm-pi img{width:100%;height:100%;object-fit:cover}
+.mm-pi button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.mm-add{aspect-ratio:1;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--soft) 45%,transparent);display:grid;place-items:center;align-content:center;gap:2px;color:var(--soft);cursor:pointer}.mm-add .i{width:22px;height:22px}.mm-add small{font-size:12px}
+.mm-ph .dhint{grid-column:1/-1}
+.mv-ph{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -4px 12px;padding:0 4px;scrollbar-width:none}.mv-ph img{flex:0 0 88%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;scroll-snap-align:center;background:#FFF4E8;cursor:zoom-in}.mv-ph img:only-child{flex-basis:100%}
+.mv-vd{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.mv-v{position:relative;width:120px;aspect-ratio:9/12;border:0;border-radius:16px;overflow:hidden;background:#2b1d14;cursor:pointer;padding:0}.mv-v img{width:100%;height:100%;object-fit:cover}.mv-v span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:26px}
+.mv-video{width:100%;border-radius:16px;max-height:60vh;background:#000}
+.mv-tx{background:#FFFDF8;border-radius:22px;padding:18px;box-shadow:inset 0 0 0 1px #F3E3CF}.mv-m .mood-svg{width:40px;height:40px;display:block;margin-bottom:6px}
+.mv-tx h2{margin:0 0 8px;font-family:Georgia,serif;font-size:22px}.mv-tx h2 em{font-style:normal;color:#F03E3E}.mv-tx p{margin:0;font-size:16.5px;line-height:1.65;color:#3b2a1d;white-space:normal}
 .dcol{display:contents}
 .dcard{background:var(--card);border-radius:22px;padding:14px 14px 12px;min-width:0}
 .dch-h{display:flex;align-items:center;gap:8px;margin:0 2px 10px}
@@ -2063,6 +2106,7 @@ h1.pgt strong{display:inline;font-weight:700}
   <a class="madm" id="meAdmin" href="admin.html" hidden><span class="mr-i"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="mr-t"><b>Админ самбар</b><small>Хэрэглэгч, төлбөр, санал хүсэлт</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></a>
   <h4 class="mgh">Миний ахиц</h4>
   <div class="mlist">
+   <button class="mr" type="button" data-go="mem"><span class="mr-i t-mem">📔</span><span class="mr-t"><b>Миний дурсамж</b><small id="meMemSub">Өдрийн тэмдэглэл, зураг, мөчүүд</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
    <button class="mr" type="button" data-go="stats"><span class="mr-i t-or"><svg class="i"><use href="#i-chart"/></svg></span><span class="mr-t"><b>Тойм ба шагнал</b><small id="meStatsSub">Ахиц, цуврал, медалиуд</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
    <button class="mr" type="button" data-wk><span class="mr-i t-or"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="mr-t"><b>7 хоногийн тайлан карт</b><small>Instagram, Facebook story-д хуваалцах</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
    <button class="mr" type="button" data-rev><span class="mr-i t-li"><svg class="i"><use href="#i-moon"/></svg></span><span class="mr-t"><b>Дүгнэлт ба шинжилгээ</b><small>Сар, улирал, жилийн дүгнэлт</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
@@ -2106,6 +2150,15 @@ h1.pgt strong{display:inline;font-weight:700}
   <p class="mver"><b class="zw">zulo</b> · <span id="meVer"></span></p>
  </section>
 
+ <!-- MEMORIES -->
+ <section id="v-mem" hidden>
+  <div class="top">
+   <button class="circle" type="button" data-go="me" aria-label="Буцах"><svg class="i"><use href="#i-l"/></svg></button>
+   <div class="hi"><b>Миний дурсамж</b><span id="memSub"></span></div>
+   <button class="circle dark" type="button" data-mmnew aria-label="Дурсамж бичих"><svg class="i"><use href="#i-plus"/></svg></button>
+  </div>
+  <div id="memBody"></div>
+ </section>
  <!-- CATEGORIES -->
  <section id="v-cats" hidden>
   <div class="top">
@@ -2257,6 +2310,25 @@ h1.pgt strong{display:inline;font-weight:700}
   <input class="inp" id="pfMail" readonly>
   <button class="big" type="submit" id="pfSave">Хадгалах</button>
  </form>
+</div>
+<div class="veil" id="veilMm">
+ <form class="sheet mmsheet" id="mmF" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="mmT">
+  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="mmT">Дурсамж</b><button class="circle" type="submit" aria-label="Хадгалах"><svg class="i"><use href="#i-ok"/></svg></button></div>
+  <div class="mm-top"><label class="mm-date"><svg class="i"><use href="#i-cal"/></svg><span id="mmDl"></span><input type="date" id="mmD"></label><button type="button" class="mm-fav" id="mmFav" aria-pressed="false" aria-label="Дуртай">♡</button></div>
+  <input class="mm-title" id="mmTi" maxlength="120" placeholder="Гарчиг (заавал биш)">
+  <div class="mm-mood" id="mmMood"></div>
+  <div class="mm-paper"><p class="mm-q" id="mmQ"></p><textarea id="mmX" rows="9" placeholder="Өнөөдөр юу болов? Юу мэдэрсэн бэ?"></textarea></div>
+  <div class="mm-ph" id="mmPh"></div>
+  <input type="file" id="mmFile" accept="image/*" multiple hidden>
+  <button class="big" type="submit" id="mmSave">Хадгалах</button>
+  <button class="del" type="button" id="mmDel" hidden>Устгах</button>
+ </form>
+</div>
+<div class="veil" id="veilMv">
+ <div class="sheet mvsheet" role="dialog" aria-modal="true" aria-labelledby="mvT">
+  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="mvT">Дурсамж</b><button class="circle" type="button" id="mvEd" aria-label="Засах"><svg class="i"><use href="#i-edit"/></svg></button></div>
+  <div id="mvBody"></div>
+ </div>
 </div>
 <div class="veil" id="veilNm">
  <form class="sheet gsheet nmsheet" id="nmF" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="nmT">
@@ -2588,7 +2660,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='86';
+var APPV='87';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -2653,7 +2725,7 @@ function norm(s){
  const budgets=seedFin?{food:600000,home:900000,trans:150000,bills:1250000,fun:200000}:(s.budgets&&typeof s.budgets==='object'?Object.fromEntries(Object.entries(s.budgets).filter(([k,v])=>+v>0).map(([k,v])=>[k,+v])):{});
  const jars=seedFin?sampleJars():(Array.isArray(s.jars)?s.jars:[]).map(j=>({id:j.id||uid(),name:String(j.name||''),target:Math.max(0,+j.target||0),saved:Math.max(0,+j.saved||0),due:j.due||'',color:PAL[j.color]?j.color:'teal',sample:!!j.sample,mt:+j.mt||0}));
  const fc=s.fcats&&typeof s.fcats==='object'?s.fcats:{},fcl=a=>(Array.isArray(a)?a:[]).filter(c=>c&&c.id&&c.name).map(c=>({id:String(c.id),name:String(c.name).slice(0,30),color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#8d8794'}));
- return{cats,items,horizons,plans,challenges,tx,budgets,jars,fcats:{exp:fcl(fc.exp),inc:fcl(fc.inc)},fnames:objOf(s.fnames,v=>typeof v==='string'&&v.trim()?v.slice(0,30):null),fcolors:objOf(s.fcolors,v=>/^#[0-9a-f]{6}$/i.test(v)?v:null),fhidden:Array.isArray(s.fhidden)?s.fhidden.filter(x=>typeof x==='string'):[],earned:Array.isArray(s.earned)?s.earned:null,sb:seedFin?true:!!s.sb,fv:1,wgoals:Array.isArray(s.wgoals)?s.wgoals.filter(g=>g&&g.id&&g.t&&/^\d{4}-\d\d-\d\d$/.test(g.wk)).map(g=>({id:String(g.id),wk:g.wk,t:String(g.t).slice(0,140),pid:String(g.pid||''),done:!!g.done,carried:!!g.carried,ts:+g.ts||0,mt:+g.mt||0})):[],days:objOf(s.days,v=>v&&typeof v==='object'&&/./.test(JSON.stringify(v))?{mood:Math.max(0,Math.min(5,+v.mood||0)),note:String(v.note||'').slice(0,4000),top:String(v.top||'').slice(0,200),ts:+v.ts||0,media:Array.isArray(v.media)?v.media.filter(m=>m&&m.id&&m.path).slice(0,50).map(m=>({id:String(m.id),path:String(m.path),thumb:String(m.thumb||''),type:m.type==='image'?'image':'video',dur:+m.dur||0,ts:+m.ts||0})):[]}:null),del,push:objOf(s.push,v=>typeof v==='boolean'?v:null),updated:s.updated||0};
+ return{cats,items,horizons,plans,challenges,tx,budgets,jars,fcats:{exp:fcl(fc.exp),inc:fcl(fc.inc)},fnames:objOf(s.fnames,v=>typeof v==='string'&&v.trim()?v.slice(0,30):null),fcolors:objOf(s.fcolors,v=>/^#[0-9a-f]{6}$/i.test(v)?v:null),fhidden:Array.isArray(s.fhidden)?s.fhidden.filter(x=>typeof x==='string'):[],earned:Array.isArray(s.earned)?s.earned:null,sb:seedFin?true:!!s.sb,fv:1,wgoals:Array.isArray(s.wgoals)?s.wgoals.filter(g=>g&&g.id&&g.t&&/^\d{4}-\d\d-\d\d$/.test(g.wk)).map(g=>({id:String(g.id),wk:g.wk,t:String(g.t).slice(0,140),pid:String(g.pid||''),done:!!g.done,carried:!!g.carried,ts:+g.ts||0,mt:+g.mt||0})):[],mems:Array.isArray(s.mems)?s.mems.filter(m=>m&&m.id).map(m=>({id:String(m.id),d:/^\d{4}-\d\d-\d\d$/.test(m.d)?m.d:today(),t:String(m.t||'').slice(0,120),x:String(m.x||'').slice(0,20000),mood:Math.max(0,Math.min(5,+m.mood||0)),ph:Array.isArray(m.ph)?m.ph.filter(p=>typeof p==='string').slice(0,8):[],fav:!!m.fav,ts:+m.ts||0,mt:+m.mt||0})):[],days:objOf(s.days,v=>v&&typeof v==='object'&&/./.test(JSON.stringify(v))?{mood:Math.max(0,Math.min(5,+v.mood||0)),note:String(v.note||'').slice(0,4000),top:String(v.top||'').slice(0,200),ts:+v.ts||0,media:Array.isArray(v.media)?v.media.filter(m=>m&&m.id&&m.path).slice(0,50).map(m=>({id:String(m.id),path:String(m.path),thumb:String(m.thumb||''),type:m.type==='image'?'image':'video',dur:+m.dur||0,ts:+m.ts||0})):[]}:null),del,push:objOf(s.push,v=>typeof v==='boolean'?v:null),updated:s.updated||0};
 }
 const REP={daily:'Өдөр бүр',weekly:'7 хоног бүр',monthly:'Сар бүр'};
 const EXP=[['food','Хоол хүнс','#f0844f'],['home','Орон байр','#9b6cf0'],['trans','Тээвэр','#4e9be8'],['bills','Төлбөр, зээл','#e866a0'],['health','Эрүүл мэнд','#2fb3a0'],['fun','Зугаа цэнгэл','#8fb83a'],['shop','Хувцас, бараа','#d9a21b'],['edu','Боловсрол','#5b6ee8'],['other','Бусад','#8d8794']];
@@ -2708,7 +2780,7 @@ const catOf=id=>S.cats.find(c=>c.id===id)||{id,name:'Бусад',color:'sky'};
 const col=c=>PAL[c.color]||PAL.sky;
 function setStatus(t){$('status').textContent=t}
 /* deletions and edits are recorded per record, so a device with an old copy can never bring deleted things back */
-const TRK=['items','plans','challenges','tx','jars','wgoals','cats'];
+const TRK=['items','plans','challenges','tx','jars','wgoals','cats','mems'];
 let known=null;
 const trkSig=x=>{const{mt,...r}=x;return JSON.stringify(r)};
 function trkMap(){const m=new Map();TRK.forEach(k=>(S[k]||[]).forEach(x=>{if(x&&x.id)m.set(k+':'+x.id,trkSig(x))}));return m}
@@ -2944,11 +3016,11 @@ function renderCh(){
  $('chList').innerHTML=(l.length||gh)?gh+l.map(chHTML).join('')+(ui.cz==='active'&&cl&&!gl.length&&!GCH.missing&&GCH.ok?gcta:''):(ui.cz==='arch'?'<div class="empty">Архив хоосон. Хугацаа нь дууссан challenge энд автоматаар орно.</div>':'<div class="empty">Идэвхтэй challenge алга.<br><button class="chip plain" type="button" data-cadd><svg class="i"><use href="#i-plus"/></svg>Challenge эхлүүлэх</button></div>');
 }
 function render(){
- ['home','cal','plans','ch','fin','stats','me','cats','proj','pd'].forEach(v=>$('v-'+v).hidden=ui.view!==v);
+ ['home','cal','plans','ch','fin','stats','me','cats','proj','pd','mem'].forEach(v=>$('v-'+v).hidden=ui.view!==v);
  document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.go===ui.view||(['proj','pd'].includes(ui.view)&&b.dataset.go==='plans'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  {const cl=typeof mode!=='undefined'&&mode==='cloud';$('navAv').textContent=cl?avInit():'·';$('navName').textContent=cl?emailCur:'Бүртгэлгүй горим';$('navSync').textContent=$('status').textContent;document.querySelectorAll('.js-av').forEach(b=>b.textContent=cl?avInit():'·')}
  if(typeof ntfBadge==='function')ntfBadge();
- ({home:()=>{renderHome();renderHomeLinks()},cal:renderCal,plans:renderPlans,ch:renderCh,fin:renderFin,stats:renderStats,me:renderMe,cats:renderCats,proj:renderProj,pd:renderPd})[ui.view]();
+ ({home:()=>{renderHome();renderHomeLinks()},cal:renderCal,plans:renderPlans,ch:renderCh,fin:renderFin,stats:renderStats,me:renderMe,cats:renderCats,proj:renderProj,pd:renderPd,mem:renderMem})[ui.view]();
 }
 var HOLD=new Set();
 function go(v){if(v!==ui.view&&HOLD)HOLD.clear();ui.view=v;if(v==='ch'&&mode==='cloud'&&typeof GCH!=='undefined'&&Date.now()-GCH.last>20000)gLoad();render();window.scrollTo({top:0});enterFx($('v-'+v))}
@@ -3134,7 +3206,7 @@ function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<to
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv','veilMkh','veilMkr','veilPf'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
+function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv','veilMkh','veilMkr','veilPf','veilMm','veilMv'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
@@ -3216,7 +3288,7 @@ let swBlock=0;
 const MZ_STAR='M256 116 L317 204 L420 235 L355 320 L357 427 L256 392 L155 427 L157 320 L92 235 L195 204Z';
 const MZ_CLOUD='M128 318c-30-6-50-34-44-66 5-28 28-46 54-48 4-34 33-58 68-56 18-22 46-32 74-26 24 5 42 20 51 40 34-4 64 18 70 52 32 8 52 38 46 70-6 34-37 56-72 54-34 22-82 30-130 28-46-2-90-14-117-48z';
 const MZC={1:['#B7BEEA','#7F8AD0'],2:['#FFC6B8','#F2897A'],3:['#FFE3A3','#FFC27A'],4:['#FFC27A','#FF8A1F'],5:['#FFA24A','#F56A00']};
-function moodSVG(v,extra){v=+v||3;const[a,b]=MZC[v],id='mg'+v,D='#2a1a10',eye=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="24" fill="'+D+'"/><circle cx="'+(x+8)+'" cy="'+(y-9)+'" r="7" fill="#fff"/>';
+function moodSVG(v,extra){v=+v||3;const[a,b]=MZC[v],id='mg'+v+'_'+(moodSVG.n=(moodSVG.n||0)+1),D='#2a1a10',eye=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="24" fill="'+D+'"/><circle cx="'+(x+8)+'" cy="'+(y-9)+'" r="7" fill="#fff"/>';
  const face={
   5:'<path d="M188 268q24-28 48 0M276 260q24-28 48 0" fill="none" stroke="'+D+'" stroke-width="13" stroke-linecap="round"/><path d="M222 296q38 52 76 0z" fill="'+D+'"/><path d="M240 318q20 12 40 0" fill="#ff7a6b"/><ellipse cx="176" cy="300" rx="20" ry="12" fill="#ff6b5a" opacity=".35"/><ellipse cx="344" cy="290" rx="20" ry="12" fill="#ff6b5a" opacity=".35"/>',
   4:eye(212,266)+eye(304,258)+'<path d="M232 302q28 26 56 0" fill="none" stroke="'+D+'" stroke-width="12" stroke-linecap="round"/><ellipse cx="174" cy="300" rx="18" ry="10" fill="#ff6b5a" opacity=".28"/><ellipse cx="342" cy="292" rx="18" ry="10" fill="#ff6b5a" opacity=".28"/>',
@@ -3244,31 +3316,34 @@ function drawDay(){const d=dd.d,st=dayStats(d),fl=finList('exp',true),fn=id=>(fl
  const li=i=>'<div class="dli"><span class="dk"></span><span class="dt">'+esc(i.title)+'</span><button type="button" class="dmv" data-dmv="'+esc(i.id)+'" title="Маргааш руу шилжүүлэх" aria-label="Маргааш руу шилжүүлэх">'+mvI+'</button></div>';
  const showAll=dd.showDone,dn=st.done,dShow=showAll?dn:dn.slice(0,6);
  const H=(t,n,extra)=>'<div class="dch-h"><b>'+t+'</b>'+(n!=null?'<span>'+n+'</span>':'')+(extra||'')+'</div>';
+ const tab=dd.tab||(st.open.length?'open':'done'),hasM=(S.mems||[]).filter(m=>m.d===d),vids=(S.days[d]&&S.days[d].media||[]).length;
+ const tasks=st.its.length?'<section class="dcard"><div class="dtabs"><button type="button" data-dtab="open" aria-pressed="'+(tab==='open')+'">Дуусаагүй <em>'+st.open.length+'</em></button><button type="button" data-dtab="done" aria-pressed="'+(tab==='done')+'">Дууссан <em>'+dn.length+'</em></button>'+(tab==='open'&&st.open.length>1?'<button type="button" class="dmvall" data-dmvall>'+mvI+'Бүгдийг маргааш</button>':'')+'</div>'+
+  (tab==='open'?(st.open.length?'<div class="dlist">'+st.open.map(li).join('')+'</div>':'<p class="dsub">Бүх ажил дууссан 🎉</p>'):(dn.length?'<div class="ddone">'+dShow.map(i=>'<span>'+okSvg+esc(i.title)+'</span>').join('')+(dn.length>6?'<button type="button" class="dmore" data-dall>'+(showAll?'Хураах':'+'+(dn.length-6)+' ажил')+'</button>':'')+'</div>':'<p class="dsub">Дууссан ажил алга.</p>'))+'</section>':'';
  const colA=
-  '<div class="dhero" style="order:0"><div class="dring" style="--p:'+st.pct+'"><b>'+st.pct+'<small>%</small></b></div><div class="dhs"><b>'+st.done.length+' / '+st.its.length+' ажил дууссан</b><span>'+(st.its.length?(st.pct>=80?'Маш бүтээлтэй өдөр байлаа!':st.pct>=50?'Сайн явлаа, үргэлжлүүлээрэй.':'Маргааш илүү сайн болно.'):'Энэ өдөр төлөвлөсөн ажил алга.')+'</span>'+(sk?'<em>🔥 '+sk+' өдөр дараалан дүгнэсэн</em>':'')+'</div></div>'+
-  (st.open.length?'<section class="dcard" style="order:2">'+H('Дуусаагүй',st.open.length,st.open.length>1?'<button type="button" class="dmvall" data-dmvall>'+mvI+'Бүгдийг маргааш</button>':'')+'<div class="dlist">'+st.open.map(li).join('')+'</div></section>':'')+
-  (dn.length?'<section class="dcard" style="order:3">'+H('Дууссан',dn.length)+'<div class="ddone">'+dShow.map(i=>'<span>'+okSvg+esc(i.title)+'</span>').join('')+(dn.length>6?'<button type="button" class="dmore" data-dall>'+(showAll?'Хураах':'+'+(dn.length-6)+' ажил')+'</button>':'')+'</div></section>':'')+
-  '<section class="dcard" style="order:7">'+H('Санхүү')+'<div class="dfin"><div><span>Зарлага</span><b class="neg">'+money(st.exp)+'</b></div><div><span>Орлого</span><b class="pos">'+money(st.inc)+'</b></div></div>'+(st.top?'<p class="dsub">Хамгийн их: '+esc(fn(st.top[0]))+' · '+money(st.top[1])+'</p>':st.exp||st.inc?'':'<p class="dsub">Энэ өдөр гүйлгээ бүртгээгүй.</p>')+'</section>'+
-  (st.chs.length?'<section class="dcard" style="order:8">'+H('Challenge')+'<div class="dchs">'+st.chs.map(c=>{const on=c.checks.includes(d);return'<button type="button" class="dch'+(on?' on':'')+'" data-dch="'+esc(c.id)+'" style="--c:'+col(c)+'"><span class="dk">'+(on?okSvg:'')+'</span>'+esc(c.title)+'</button>'}).join('')+'</div></section>':'')+
-  '<section class="dcard" style="order:9">'+H('Сүүлийн 7 хоног')+'<div class="dweek">'+wk.map(w=>{const m=S.days[w]&&S.days[w].mood,dw=new Date(w+'T00:00').getDay();return'<button type="button" class="'+(w===d?'cur':'')+'" data-dday="'+w+'"><small>'+['Ня','Да','Мя','Лх','Пү','Ба','Бя'][dw]+'</small><span>'+(m?moodSVG(m):'·')+'</span></button>'}).join('')+'</div></section>';
+  '<div class="dhero"><div class="dring" style="--p:'+st.pct+'"><b>'+st.pct+'<small>%</small></b></div><div class="dhs"><b>'+st.done.length+' / '+st.its.length+' ажил дууссан</b><span>'+(st.its.length?(st.pct>=80?'Маш бүтээлтэй өдөр байлаа!':st.pct>=50?'Сайн явлаа, үргэлжлүүлээрэй.':'Маргааш илүү сайн болно.'):'Энэ өдөр ажил төлөвлөөгүй байна.')+'</span>'+(sk?'<em>🔥 '+sk+' өдөр дараалан дүгнэсэн</em>':'')+'</div></div>'+
+  '<section class="dcard">'+H('Өдөр ямар байсан бэ?')+'<div class="dmood">'+MOODS.map(([v,e,n])=>'<button type="button" data-dmood="'+v+'" aria-pressed="'+(dd.mood===v)+'" aria-label="'+n+'"><span>'+moodSVG(v)+'</span><small>'+n+'</small></button>').join('')+'</div></section>'+
+  tasks;
  const colB=
-  '<section class="dcard" style="order:1">'+H('Өдөр ямар байсан бэ?')+'<div class="dmood">'+MOODS.map(([v,e,n])=>'<button type="button" data-dmood="'+v+'" aria-pressed="'+(dd.mood===v)+'" aria-label="'+n+'"><span>'+moodSVG(v)+'</span><small>'+n+'</small></button>').join('')+'</div></section>'+
-  '<section class="dcard" style="order:4">'+H('Тэмдэглэл')+'<textarea class="inp" id="dNote" rows="4" placeholder="Юу сайн болсон бэ? Юунаас суралцсан бэ? Юунд талархаж байна?">'+esc(dd.note)+'</textarea></section>'+
-  '<section class="dcard dvd" style="order:5">'+vdSection()+'</section>'+
-  '<section class="dcard" style="order:6">'+H('Маргаашийн гол зорилго')+'<input class="inp" id="dTop" placeholder="Маргааш заавал хийх нэг зүйл" value="'+esc(dd.top)+'"><p class="dhint">Маргаашийн жагсаалтад өндөр ач холбогдолтойгоор нэмэгдэнэ.</p></section>'+
-  '<button type="button" class="dayc revc" data-rev style="order:10"><span class="dc-i"><svg class="i"><use href="#i-chart"/></svg></span><span class="dc-t"><b>Сарын дүгнэлт ба шинжилгээ</b><small>Таны давтагдаж буй асуудал, сул талууд</small></span><svg class="i dc-a"><use href="#i-chev"/></svg></button>';
+  '<section class="dcard">'+H('Тэмдэглэл')+'<textarea class="inp" id="dNote" rows="3" placeholder="Юу сайн болсон бэ? Юунаас суралцсан бэ?">'+esc(dd.note)+'</textarea>'+
+   '<label class="dtop"><span>🎯 Маргааш заавал хийх нэг зүйл</span><input class="inp" id="dTop" placeholder="Жишээ нь: Тайлангаа илгээх" value="'+esc(dd.top)+'"></label></section>'+
+  '<button type="button" class="dmem" data-dmem><span>📔</span><span><b>'+(hasM.length?'Өнөөдрийн дурсамж ('+hasM.length+')':'Өнөөдрийн дурсамж бичих')+'</b><small>'+(hasM.length?'Нээж харах, нэмэх':'Зураг, мэдрэмж, онцгой мөчөө хадгал')+(vids?' · '+vids+' видео':'')+'</small></span><svg class="i"><use href="#i-chev"/></svg></button>'+
+  '<section class="dcard dmini">'+H('Өдрийн тойм')+'<div class="dstat"><div><small>Зарлага</small><b class="neg">'+money(st.exp)+'</b></div><div><small>Орлого</small><b class="pos">'+money(st.inc)+'</b></div></div>'+
+   (st.chs.length?'<div class="dchs">'+st.chs.map(c=>{const on=c.checks.includes(d);return'<button type="button" class="dch'+(on?' on':'')+'" data-dch="'+esc(c.id)+'" style="--c:'+col(c)+'"><span class="dk">'+(on?okSvg:'')+'</span>'+esc(c.title)+'</button>'}).join('')+'</div>':'')+
+   '<div class="dweek">'+wk.map(w=>{const m=S.days[w]&&S.days[w].mood,dw=new Date(w+'T00:00').getDay();return'<button type="button" class="'+(w===d?'cur':'')+'" data-dday="'+w+'"><small>'+['Ня','Да','Мя','Лх','Пү','Ба','Бя'][dw]+'</small><span>'+(m?moodSVG(m):'·')+'</span></button>'}).join('')+'</div></section>'+
+  '<button type="button" class="dlink" data-rev><svg class="i"><use href="#i-chart"/></svg>Сар, улирал, жилийн дүгнэлт<svg class="i"><use href="#i-chev"/></svg></button>';
  $('dBody').innerHTML='<div class="dgrid"><div class="dcol dcol-a">'+colA+'</div><div class="dcol dcol-b">'+colB+'</div></div>';
- vdThumbs($('dBody'));const mm=(S.days[d]&&S.days[d].media||[]).find(x=>x.thumb);if(mm&&mode==='cloud')vdUrl(mm.thumb).then(u=>{const h=document.querySelector('#dBody .dhero');if(h){h.classList.add('has-bg');h.style.setProperty('--bg','url("'+u+'")')}}).catch(()=>{});
 }
-function saveDay(){if(!dd)return;dd.note=$('dNote').value.trim();dd.top=$('dTop').value.trim();const d=dd.d,prev=S.days[d]||{};
+function saveDay(quiet){if(!dd)return;dd.note=$('dNote').value.trim();dd.top=$('dTop').value.trim();const d=dd.d,prev=S.days[d]||{};
  S.days[d]={...prev,mood:dd.mood,note:dd.note,top:dd.top,ts:Date.now()};
  if(dd.top&&dd.top!==prev.top){const tm=addD(d,1);if(!S.items.some(i=>i.title===dd.top&&i.due===tm))S.items.push({id:uid(),title:dd.top,desc:'Өдрийн дүгнэлтээс',cat:S.cats[0].id,due:tm,time:'',amount:0,prio:'high',status:'todo',steps:[],repeat:'',created:Date.now()})}
- commit();closeAll();toast(dd.mood>=4?'Дүгнэлт хадгалагдлаа. Сайхан амраарай!':'Дүгнэлт хадгалагдлаа');if(dd.mood>=4)burst(innerWidth/2,innerHeight*.45,30);dd=null}
+ commit();closeAll();if(!quiet){toast(dd.mood>=4?'Дүгнэлт хадгалагдлаа. Сайхан амраарай!':'Дүгнэлт хадгалагдлаа');if(dd.mood>=4)burst(innerWidth/2,innerHeight*.45,30)}dd=null}
 $('dSheet').addEventListener('submit',e=>{e.preventDefault();saveDay()});
 $('dBody').addEventListener('change',e=>{const f=e.target.closest('[data-vdfile]');if(f&&f.files&&f.files[0]){const file=f.files[0];f.value='';vdSave(file)}});
 $('dBody').addEventListener('click',e=>{
  if(e.target.closest('[data-vdrec]')){dd.note=$('dNote').value;dd.top=$('dTop').value;vdOpen();return}
  const vp=e.target.closest('[data-vdplay]');if(vp){vdPlay(vp.dataset.vdplay);return}
+ const tb=e.target.closest('[data-dtab]');if(tb){dd.tab=tb.dataset.dtab;dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay();return}
+ if(e.target.closest('[data-dmem]')){const d0=dd.d;saveDay(true);setTimeout(()=>{ui.memd=d0;const l=(S.mems||[]).filter(m=>m.d===d0);if(l.length){go('mem');openMv(l[0].id)}else openMm(null,d0)},250);return}
  const m=e.target.closest('[data-dmood]');if(m){dd.mood=+m.dataset.dmood;dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay();return}
  if(e.target.closest('[data-dall]')){dd.showDone=!dd.showDone;dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay();return}
  const mv=e.target.closest('[data-dmv]');if(mv){const it=S.items.find(i=>i.id===mv.dataset.dmv);if(it){it.due=addD(today()>dd.d?today():dd.d,1);it.moved=(it.moved||0)+1;commit();dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay()}return}
@@ -3280,6 +3355,75 @@ function renderDayCard(){const d=today(),v=S.days[d],st=dayStats(d),h=new Date()
  $('dayCard').className='dayc'+(v?' done':h>=17?' due':'');
  $('dayCard').innerHTML='<span class="dc-i'+(v&&v.mood?' has-m':'')+'">'+(v&&v.mood?moodSVG(v.mood):'<svg class="i"><use href="#i-moon"/></svg>')+'</span><span class="dc-t"><b>'+(v?'Өнөөдрийг дүгнэсэн':h>=17?'Өнөөдрөө дүгнэх үү?':'Өдрийн дүгнэлт')+'</b><small>'+st.done.length+'/'+st.its.length+' ажил · '+money(st.exp)+' зарцуулсан'+(dayStreak()?' · 🔥 '+dayStreak():'')+'</small></span><svg class="i dc-a"><use href="#i-chev"/></svg>'}
 
+/* ---- Миний дурсамж: өдрийн тэмдэглэл, зураг ---- */
+const MMQ=['Өнөөдөр юунд инээмсэглэсэн бэ?','Хэнд, юунд талархаж байна вэ?','Өнөөдрийн хамгийн сайхан мөч юу байв?','Юунаас суралцсан бэ?','Хэнтэй цаг өнгөрөөсөн бэ?','Энэ өдрийг 5 жилийн дараа санахад юу санагдах вэ?','Өнөөдөр юугаараа бахархаж байна вэ?','Ямар нэг жижиг баяр баясгалан тохиов уу?'];
+const mmQ=d=>MMQ[(+d.replace(/-/g,''))%MMQ.length];
+var MM={e:null,ph:[],add:[],rm:[],f:'all'};
+function memList(){const L=(S.mems||[]).map(m=>({...m}));const has=new Set(L.map(m=>m.d));
+ Object.entries(S.days||{}).forEach(([d,v])=>{if(v&&v.media&&v.media.length&&!has.has(d))L.push({id:'v:'+d,d,t:'Видео дурсамж',x:v.note||'',mood:v.mood||0,ph:[],pseudo:true})});
+ return L.sort((a,b)=>b.d.localeCompare(a.d)||(b.ts||0)-(a.ts||0))}
+const mmVids=d=>(S.days[d]&&S.days[d].media||[]);
+function mmImg(p,cls){return'<img class="'+(cls||'')+'" data-vdthumb="'+esc(p)+'" alt="" loading="lazy">'}
+function mmCard(m){const dt=parse(m.d),cov=m.ph[0]||(mmVids(m.d).find(v=>v.thumb)||{}).thumb||'',v=mmVids(m.d).length;
+ return'<button type="button" class="mmc'+(cov?' hasimg':'')+'" data-mmv="'+esc(m.id)+'"><div class="mmc-d"><b>'+dt.getDate()+'</b><small>'+WD[dt.getDay()]+'</small></div><div class="mmc-b">'+
+  (cov?'<div class="mmc-img">'+mmImg(cov)+(m.ph.length>1?'<i>+'+(m.ph.length-1)+'</i>':'')+(v?'<i class="v">▶ '+v+'</i>':'')+'</div>':'')+
+  '<div class="mmc-t">'+(m.mood?'<span class="mmc-m">'+moodSVG(m.mood)+'</span>':'')+'<b>'+esc(m.t||(m.x.split('\n')[0]||'').slice(0,60)||'Дурсамж')+'</b>'+(m.fav?'<em>♥</em>':'')+'</div>'+
+  (m.x?'<p>'+esc(m.t?m.x:m.x.split('\n').slice(1).join(' ')||'').slice(0,220)+'</p>':'')+'</div></button>'}
+function renderMem(){const all=memList(),td=today(),MN=['1','2','3','4','5','6','7','8','9','10','11','12'];
+ const L=all.filter(m=>MM.f==='fav'?m.fav:MM.f==='ph'?(m.ph.length||mmVids(m.d).length):true);
+ const nph=all.reduce((a,m)=>a+m.ph.length,0);$('memSub').textContent=all.length?all.length+' дурсамж'+(nph?' · '+nph+' зураг':''):'Таны хувийн өдрийн тэмдэглэл';
+ const tm=all.filter(m=>m.d===td),md=td.slice(5);
+ const otd=all.filter(m=>m.d!==td&&(m.d.slice(5)===md||m.d===addM(td,-1)||m.d===addD(td,-7)));
+ let h='<button type="button" class="mm-hero" data-mmnew="'+td+'"><span class="mm-hq">“'+esc(mmQ(td))+'”</span><b>'+(tm.length?'Өнөөдрийн дурсамжаа нэмэх':'Өнөөдрийн дурсамжаа бичих')+'</b><small>'+esc(longDate(td))+(mode==='cloud'?' · зураг хавсаргаж болно':'')+'</small><span class="mm-hp"><svg class="i"><use href="#i-plus"/></svg></span></button>';
+ if(otd.length)h+='<div class="mm-otd"><div class="mm-sh">✨ Энэ өдөр өмнө нь</div>'+otd.slice(0,3).map(m=>{const k=m.d.slice(5)===md?(+td.slice(0,4)-(+m.d.slice(0,4)))+' жилийн өмнө':m.d===addM(td,-1)?'1 сарын өмнө':'7 хоногийн өмнө';return'<button type="button" class="mm-ot" data-mmv="'+esc(m.id)+'">'+(m.ph[0]?mmImg(m.ph[0]):'<span class="mm-ote">'+(m.mood?moodSVG(m.mood):'📔')+'</span>')+'<span><small>'+k+'</small><b>'+esc(m.t||m.x.slice(0,50)||'Дурсамж')+'</b></span></button>'}).join('')+'</div>';
+ if(all.length)h+='<div class="mm-fl">'+[['all','Бүгд'],['fav','♥ Дуртай'],['ph','Зурагтай']].map(([k,v])=>'<button type="button" data-mmf="'+k+'" aria-pressed="'+(MM.f===k)+'">'+v+'</button>').join('')+'</div>';
+ if(!all.length)h+='<div class="mm-empty"><div>📔</div><b>Энд таны дурсамжууд хадгалагдана</b><p>Өдөр бүрийн онцгой мөч, зураг, мэдрэмжээ бичээрэй. Жилийн дараа эргэж харахад хамгийн үнэ цэнэтэй зүйл болно. Зөвхөн та харна.</p></div>';
+ else if(!L.length)h+='<div class="empty">Энэ шүүлтүүрт дурсамж алга.</div>';
+ else{let cur='';L.forEach(m=>{const k=m.d.slice(0,7);if(k!==cur){if(cur)h+='</div>';cur=k;h+='<div class="mm-sh">'+k.slice(0,4)+' оны '+MN[+k.slice(5)-1]+'-р сар</div><div class="mm-tl">'}h+=mmCard(m)});h+='</div>'}
+ $('memBody').innerHTML=h;if(mode==='cloud')vdThumbs($('memBody'))}
+function mmPhDraw(){const l=MM.ph.map((p,i)=>'<div class="mm-pi">'+mmImg(p)+'<button type="button" data-mmrm="'+i+'" aria-label="Зураг хасах">×</button></div>').join('')+MM.add.map((f,i)=>'<div class="mm-pi"><img src="'+f.u+'" alt=""><button type="button" data-mmrma="'+i+'" aria-label="Зураг хасах">×</button></div>').join('');
+ const n=MM.ph.length+MM.add.length;$('mmPh').innerHTML=l+(n<8?(mode==='cloud'?'<label class="mm-add" for="mmFile"><svg class="i"><use href="#i-plus"/></svg><small>Зураг</small></label>':'<p class="dhint">Зураг хавсаргахын тулд бүртгэлээрээ нэвтэрнэ үү.</p>'):'');if(mode==='cloud')vdThumbs($('mmPh'))}
+function mmMoodDraw(){$('mmMood').innerHTML=MOODS.map(([v,e,n])=>'<button type="button" data-mmmood="'+v+'" aria-pressed="'+(MM.mood===v)+'" aria-label="'+n+'">'+moodSVG(v)+'</button>').join('')}
+function mmDl(){const v=$('mmD').value||today();$('mmDl').textContent=longDate(v);$('mmQ').textContent=mmQ(v)}
+function openMm(id,d){const m=id&&(S.mems||[]).find(x=>x.id===id);d=m?m.d:(d||today());
+ MM.e=m||null;MM.ph=m?m.ph.slice():[];MM.add=[];MM.rm=[];MM.mood=m?m.mood:((S.days[d]||{}).mood||0);MM.fav=m?m.fav:false;
+ $('mmT').textContent=m?'Дурсамж засах':'Шинэ дурсамж';$('mmD').value=d;$('mmTi').value=m?m.t:'';$('mmX').value=m?m.x:'';$('mmDel').hidden=!m;$('mmFav').setAttribute('aria-pressed',MM.fav);$('mmFav').textContent=MM.fav?'♥':'♡';
+ mmDl();mmMoodDraw();mmPhDraw();closeAll();openVeil('veilMm');if(!m)setTimeout(()=>$('mmX').focus(),300)}
+$('mmD').addEventListener('change',mmDl);
+$('mmFav').onclick=()=>{MM.fav=!MM.fav;$('mmFav').setAttribute('aria-pressed',MM.fav);$('mmFav').textContent=MM.fav?'♥':'♡'};
+$('mmMood').onclick=e=>{const b=e.target.closest('[data-mmmood]');if(b){MM.mood=MM.mood===+b.dataset.mmmood?0:+b.dataset.mmmood;mmMoodDraw()}};
+$('mmFile').onchange=()=>{const fs=[...($('mmFile').files||[])].slice(0,8-MM.ph.length-MM.add.length);fs.forEach(f=>MM.add.push({f,u:URL.createObjectURL(f)}));$('mmFile').value='';mmPhDraw()};
+$('mmPh').onclick=e=>{const a=e.target.closest('[data-mmrm]');if(a){MM.rm.push(MM.ph.splice(+a.dataset.mmrm,1)[0]);mmPhDraw();return}const b=e.target.closest('[data-mmrma]');if(b){MM.add.splice(+b.dataset.mmrma,1);mmPhDraw()}};
+$('mmF').addEventListener('submit',async e=>{e.preventDefault();const t=$('mmTi').value.trim(),x=$('mmX').value.trim(),d=$('mmD').value||today();
+ if(!t&&!x&&!MM.ph.length&&!MM.add.length){$('mmX').focus();toast('Хэдэн үг ч болов бичээрэй');return}
+ const btn=$('mmSave');btn.disabled=true;btn.textContent=MM.add.length?'Зураг хуулж байна…':'Хадгалж байна…';
+ const id=MM.e?MM.e.id:uid(),ph=MM.ph.slice();
+ try{for(const a of MM.add){const blob=await gShrink(a.f,1600),p=uidCur+'/mem/'+id+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+   const up=await sb.storage.from('memories').upload(p,blob,{contentType:'image/jpeg',upsert:false});if(up.error)throw new Error(/bucket|not found/i.test(up.error.message)?'Зураг хадгалахын тулд Supabase дээр supabase-memories.sql ажиллуулна уу':up.error.message);ph.push(p)}
+ }catch(err){btn.disabled=false;btn.textContent='Хадгалах';toast(err.message||String(err));return}
+ const row={id,d,t:t.slice(0,120),x:x.slice(0,20000),mood:MM.mood||0,ph,fav:!!MM.fav,ts:MM.e?MM.e.ts:Date.now()};
+ S.mems=S.mems||[];const i=S.mems.findIndex(m=>m.id===id);if(i>-1)S.mems[i]=row;else S.mems.push(row);
+ if(row.mood&&!(S.days[d]&&S.days[d].mood))S.days[d]={...(S.days[d]||{}),mood:row.mood,ts:Date.now()};
+ commit();if(MM.rm.length&&mode==='cloud')sb.storage.from('memories').remove(MM.rm).then(()=>{},()=>{});
+ btn.disabled=false;btn.textContent='Хадгалах';closeAll();if(ui.view!=='mem')go('mem');else renderMem();toast(MM.e?'Дурсамж шинэчлэгдлээ':'Дурсамж хадгалагдлаа ✨')});
+let mmDelArm=false;
+$('mmDel').onclick=()=>{if(!MM.e)return;if(!mmDelArm){mmDelArm=true;$('mmDel').textContent='Дахин дарж баталгаажуулна уу';setTimeout(()=>{mmDelArm=false;$('mmDel').textContent='Устгах'},3500);return}
+ mmDelArm=false;$('mmDel').textContent='Устгах';const m=MM.e;S.mems=S.mems.filter(x=>x.id!==m.id);commit();closeAll();renderMem();
+ toast('Дурсамж устгагдлаа',()=>{S.mems.push(m);commit();renderMem()});setTimeout(()=>{if(!S.mems.some(x=>x.id===m.id)&&m.ph.length&&mode==='cloud')sb.storage.from('memories').remove(m.ph).then(()=>{},()=>{})},9000)};
+var MVID=null;
+function openMv(id){const m=memList().find(x=>x.id===id);if(!m)return;MVID=m;const v=mmVids(m.d);
+ $('mvT').textContent=longDate(m.d);$('mvEd').hidden=!!m.pseudo;
+ $('mvBody').innerHTML=(m.ph.length?'<div class="mv-ph">'+m.ph.map(p=>mmImg(p)).join('')+'</div>':'')+
+  (v.length?'<div class="mv-vd">'+v.map(x=>'<button type="button" class="mv-v" data-mvv="'+esc(x.path)+'">'+(x.thumb?mmImg(x.thumb):'')+'<span>▶</span></button>').join('')+'</div>':'')+
+  '<div class="mv-tx">'+(m.mood?'<span class="mv-m">'+moodSVG(m.mood)+'</span>':'')+(m.t?'<h2>'+esc(m.t)+(m.fav?' <em>♥</em>':'')+'</h2>':'')+(m.x?'<p>'+esc(m.x).replace(/\n/g,'<br>')+'</p>':'')+'</div>'+
+  (m.pseudo?'<button type="button" class="pill-btn dark" data-mmnew="'+m.d+'" style="margin-top:14px">Энэ өдрийн дурсамж бичих</button>':'');
+ closeAll();openVeil('veilMv');if(mode==='cloud')vdThumbs($('mvBody'))}
+$('mvEd').onclick=()=>{if(MVID&&!MVID.pseudo)openMm(MVID.id)};
+$('mvBody').addEventListener('click',async e=>{const v=e.target.closest('[data-mvv]');if(v){try{const u=await vdUrl(v.dataset.mvv);v.outerHTML='<video src="'+u+'" controls autoplay playsinline class="mv-video"></video>'}catch(err){toast('Видео нээж чадсангүй')}return}
+ const im=e.target.closest('.mv-ph img');if(im&&im.src)window.open(im.src,'_blank')});
+document.addEventListener('click',e=>{const n=e.target.closest('[data-mmnew]');if(n){e.preventDefault();openMm(null,n.dataset.mmnew||today());return}
+ const c=e.target.closest('[data-mmv]');if(c){e.preventDefault();openMv(c.dataset.mmv);return}
+ const f=e.target.closest('[data-mmf]');if(f){MM.f=f.dataset.mmf;renderMem()}});
 /* ---- period review & analysis ---- */
 const NEG_W=[['ядар','ядаргаа'],['стресс','стресс'],['санаа зов','санаа зовнил'],['уур','уур бухимдал'],['бухимд','уур бухимдал'],['гуни','гуниг'],['өвд','эрүүл мэнд'],['нойр','нойр'],['унт','нойр'],['залхуу','залхуурал'],['хоцор','хоцрол'],['цаг хүрэхгүй','цаг хомс'],['завгүй','ачаалал'],['ачаал','ачаалал'],['мөнгө','мөнгө санхүү'],['өр','өр зээл'],['зээл','өр зээл'],['ганцаар','ганцаардал'],['маргаан','харилцаа'],['хэрүүл','харилцаа'],['мэдэхгүй','тодорхойгүй байдал'],['тодорхойгүй','тодорхойгүй байдал'],['айд','айдас'],['сэтгэл хөдөл','сэтгэл санаа']];
 const POS_W=[['талар','талархал'],['баяр','баяр баясгалан'],['амжилт','амжилт'],['сайхан','сайхан мөч'],['гэр бүл','гэр бүл'],['найз','найз нөхөд'],['залбир','сүнслэг амьдрал'],['библи','сүнслэг амьдрал'],['спорт','хөдөлгөөн'],['дасгал','хөдөлгөөн'],['гүй','хөдөлгөөн'],['сур','суралцах'],['ном','суралцах']];
@@ -4364,7 +4508,7 @@ function mergeStates(a,b){ // a,b normalized; union by id so nothing is lost
   const arr=[...m.values()],real=arr.some(i=>!i.sample),sx=new Set((x||[]).filter(i=>i.sample).map(i=>i.id)),sy=new Set((y||[]).filter(i=>i.sample).map(i=>i.id));
   return real?arr.filter(i=>!i.sample||(sx.has(i.id)&&sy.has(i.id))):arr};
  const r={...newer};
- ['items','plans','challenges','tx','jars','cats','horizons','wgoals'].forEach(k=>r[k]=uni(older[k]||[],newer[k]||[]).filter(live(k)));
+ ['items','plans','challenges','tx','jars','cats','horizons','wgoals','mems'].forEach(k=>r[k]=uni(older[k]||[],newer[k]||[]).filter(live(k)));
  if(!r.cats.length)r.cats=newer.cats;r.del=del;
  r.fcats={exp:uni(older.fcats&&older.fcats.exp,newer.fcats&&newer.fcats.exp),inc:uni(older.fcats&&older.fcats.inc,newer.fcats&&newer.fcats.inc)};
  ['budgets','fnames','fcolors'].forEach(k=>r[k]={...(older[k]||{}),...(newer[k]||{})});
@@ -5033,7 +5177,7 @@ $('aReset').addEventListener('submit',async e=>{e.preventDefault();const p=$('aN
 function renderMe(){
  const cloud=mode==='cloud';
  if(typeof REF!=='undefined'){$('meRef').hidden=!cloud||REF.missing;$('meRefS').textContent=REF.invited?REF.invited+' найз урьсан · '+REF.paid+' нь эрх авсан · +'+Math.min(12,REF.paid)+' сар бэлэг':'Найз тань эрх авахад хоёулаа +1 сар'}
- $('meAv').textContent=cloud?avInit():'·';avPaint($('meAv'));$('meEdit').hidden=!cloud;
+ {const n=(S.mems||[]).length;if($('meMemSub'))$('meMemSub').textContent=n?n+' дурсамж · сүүлийнх '+shortDate((S.mems||[]).map(m=>m.d).sort().pop()):'Өдрийн тэмдэглэл, зураг, мөчүүд'}$('meAv').textContent=cloud?avInit():'·';avPaint($('meAv'));$('meEdit').hidden=!cloud;
  $('meName').textContent=cloud?emailCur:'Бүртгэлгүй горим';
  $('meSub').textContent=cloud?'Бүх төхөөрөмж дээр синк хийгдэнэ':'Өгөгдөл зөвхөн энэ төхөөрөмжид хадгалагдаж байна';
  if(cloud&&MYNAME){$('meName').textContent=MYNAME;$('meSub').textContent=emailCur}
