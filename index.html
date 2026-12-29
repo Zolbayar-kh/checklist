@@ -2286,7 +2286,8 @@ h1.pgt strong{display:inline;font-weight:700}
  <section id="v-fam" hidden>
   <div class="top">
    <button class="circle" type="button" data-go="mem" aria-label="Буцах"><svg class="i"><use href="#i-l"/></svg></button>
-   <div class="hi"><b class="fam-tb"><span id="famT">Гэр бүлийн цомог</span><button type="button" class="ic-btn sm" id="famEd" data-fmedit aria-label="Цомог засах" hidden><svg class="i"><use href="#i-edit"/></svg></button></b><span id="famSub"></span></div>
+   <div class="hi"><b class="fam-tb"><span id="famT">Гэр бүлийн цомог</span></b><span id="famSub"></span></div>
+   <button class="circle" type="button" id="famEd" data-fmedit aria-label="Цомог засах" hidden><svg class="i"><use href="#i-edit"/></svg></button>
    <button class="circle dark" type="button" data-fminv aria-label="Урих"><svg class="i"><use href="#i-team"/></svg></button>
   </div>
   <div id="famBody"></div>
@@ -2878,7 +2879,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='103';
+var APPV='104';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
