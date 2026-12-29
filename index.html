@@ -1581,6 +1581,22 @@ h1.pgt strong{display:inline;font-weight:700}
 .flash{animation:flashHi 2.1s ease both!important;position:relative;z-index:1}
 @keyframes flashHi{0%{box-shadow:0 0 0 0 rgba(255,138,31,0)}12%,55%{box-shadow:0 0 0 3px #FF8A1F,0 0 0 9px rgba(255,138,31,.22);background-color:#FFF3E6}100%{box-shadow:0 0 0 0 rgba(255,138,31,0)}}
 @media(prefers-reduced-motion:reduce){.flash{animation-duration:2.4s}}
+
+/* notifications: read / unread, Zulo news */
+.ntf-sec{display:flex;align-items:center;justify-content:space-between;margin:14px 4px 8px}.ntf-sec b{font-size:12.5px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.ntf-all{margin-left:auto;border:0;background:none;color:#F56A00;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:8px 4px}.ntf-all[hidden]{display:none}
+.ntl .mr.new{background:#FFF6EC}.ntl .mr.new .mr-t b{font-weight:700}
+.ntl .mr.read .mr-t b{font-weight:500;color:color-mix(in srgb,var(--ink) 72%,transparent)}.ntl .mr.read .mr-i{opacity:.6;filter:saturate(.6)}
+.ntm{display:grid;gap:8px}
+.ntm-i{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:0;border-radius:20px;padding:13px 14px;background:var(--card,#fff);font:inherit;color:inherit;cursor:pointer;position:relative;box-shadow:0 2px 10px rgba(80,40,20,.05)}
+.ntm-i.new{background:linear-gradient(135deg,#fff,#FFF1E2);box-shadow:inset 0 0 0 1.5px #FFC27A,0 6px 18px rgba(245,106,0,.1)}
+.ntm-i.new::after{content:"";position:absolute;top:16px;right:14px;width:8px;height:8px;border-radius:50%;background:#E5383B}
+.ntm-i.read{opacity:.72}.ntm-i.read .ntm-t b{font-weight:500}
+.ntm-e{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px;flex:none;background:#EEF2FF}
+.k-reward .ntm-e{background:#E7F7EE}.k-greet .ntm-e{background:#FFF1E2}
+.ntm-t{flex:1;min-width:0;padding-right:12px}.ntm-t b{display:block;font-size:14.5px;font-weight:700;line-height:1.3}
+.ntm-t small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--soft);font-size:13px;margin-top:2px;line-height:1.35}
+.ntm-t em{display:flex;align-items:center;gap:6px;font-style:normal;color:var(--soft);font-size:11.5px;margin-top:5px}.ntm-t em i{font-style:normal;font-weight:700;color:#1f8a52;background:#E7F7EE;border-radius:999px;padding:1px 7px}
 </style>
 </head>
 <body>
@@ -2029,7 +2045,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <div class="cfm" id="cfm" hidden role="alertdialog" aria-modal="true" aria-labelledby="cfmT"><div class="cfm-c"><div class="cfm-i" id="cfmI"></div><h3 id="cfmT"></h3><p id="cfmX"></p><div class="cfm-b"><button type="button" class="cfm-ok" id="cfmOk"></button><button type="button" class="cfm-alt" id="cfmAlt" hidden></button><button type="button" class="cfm-no" id="cfmNo">Болих</button></div></div></div>
 <div class="veil" id="veilN">
  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ntfT">
-  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="ntfT">Мэдэгдэл</b><span style="width:48px"></span></div>
+  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="ntfT">Мэдэгдэл</b><button type="button" class="ntf-all" id="ntfAll" hidden>Бүгдийг уншсан</button></div>
   <div id="ntfBody"></div>
  </div>
 </div>
@@ -2295,7 +2311,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='61';
+var APPV='62';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3360,9 +3376,13 @@ $('payBody').addEventListener('click',async e=>{const q=e.target.closest('[data-
 var ISADM=false;
 /* ---- messages & rewards from Zulo (admin panel) ---- */
 var MSGS=[];
-async function msgLoad(){if(mode!=='cloud'||!sb)return;try{const{data,error}=await sb.from('user_messages').select('*').is('read_at',null).order('created_at');if(error)return;MSGS=data||[];ntfBadge();if(MSGS.length)setTimeout(msgShow,900)}catch(e){}}
+var MSGALL=[],MSGQ=false,MSGCUR=null;
+async function msgLoad(){if(mode!=='cloud'||!sb)return;try{const since=new Date(Date.now()-60*864e5).toISOString();
+ const{data,error}=await sb.from('user_messages').select('*').gte('created_at',since).order('created_at',{ascending:false}).limit(40);if(error)return;
+ MSGALL=data||[];MSGS=MSGALL.filter(m=>!m.read_at).reverse();ntfBadge();
+ if(MSGS.some(m=>m.kind!=='info'))setTimeout(()=>{MSGQ=true;msgShow()},900)}catch(e){}}
 const MSGK={reward:['🎁','Баярлалаа!',1],greet:['🎉','Баярлалаа 🎉',1],info:['📢','Ойлголоо',0]};
-function msgShow(){const m=MSGS[0];if(!m||$('veilMsg').classList.contains('on'))return;const K=MSGK[m.kind]||MSGK.info,rw=!!K[2];
+function msgShow(mm){const m=mm||(MSGQ?MSGS.find(x=>x.kind!=='info'):MSGS[0]);if(!m||$('veilMsg').classList.contains('on'))return;MSGCUR=m;const K=MSGK[m.kind]||MSGK.info,rw=!!K[2];
  $('msgIc').textContent=K[0];$('veilMsg').dataset.k=m.kind;$('msgT').textContent=m.title;$('msgB').textContent=m.body||'';$('msgB').hidden=!m.body;
  $('msgBd').hidden=!m.months;if(m.months)$('msgBd').innerHTML='<b>+'+m.months+' сарын эрх</b>'+(m.paid_until?'<span>'+esc(shortDate(m.paid_until))+' хүртэл</span>':'');
  $('msgOk').textContent=m.cta||K[1];openVeil('veilMsg');if(rw)setTimeout(()=>burst(innerWidth/2,innerHeight*.35,40),250)}
@@ -3371,8 +3391,8 @@ function cheer(el){if(reduceMo())return;const r=el.getBoundingClientRect(),cx=r.
   s.style.cssText='left:'+cx+'px;top:'+cy+'px;--dx:'+(Math.cos(a)*d).toFixed(0)+'px;--dy:'+(Math.sin(a)*d).toFixed(0)+'px;--r:'+((Math.random()-.5)*160).toFixed(0)+'deg;--s:'+(0.8+Math.random()*.9).toFixed(2)+';animation-delay:'+(i*12)+'ms';
   document.body.appendChild(s);setTimeout(()=>s.remove(),1400)}
  burst(cx,cy,36);const ring=document.createElement('i');ring.className='cheer-ring';ring.style.cssText='left:'+cx+'px;top:'+cy+'px';document.body.appendChild(ring);setTimeout(()=>ring.remove(),800)}
-$('msgOk').onclick=async()=>{const m=MSGS[0],btn=$('msgOk'),warm=m&&m.kind!=='info';if(warm){cheer(btn);const art=document.querySelector('.msg-art .mz');if(art){art.classList.remove('happy');void art.offsetWidth;art.classList.add('happy')}btn.disabled=true;await new Promise(r=>setTimeout(r,650));btn.disabled=false}
- MSGS.shift();closeAll();if(m){try{await sb.rpc('msg_read',{p_id:m.id})}catch(e){}if(m.months){await accLoad();render()}}ntfBadge();if(MSGS.length)setTimeout(msgShow,500)};
+$('msgOk').onclick=async()=>{const m=MSGCUR||MSGS[0],btn=$('msgOk'),warm=m&&m.kind!=='info';if(warm){cheer(btn);const art=document.querySelector('.msg-art .mz');if(art){art.classList.remove('happy');void art.offsetWidth;art.classList.add('happy')}btn.disabled=true;await new Promise(r=>setTimeout(r,650));btn.disabled=false}
+ MSGS=MSGS.filter(x=>x!==m);closeAll();if(m&&!m.read_at){m.read_at=new Date().toISOString();try{await sb.rpc('msg_read',{p_id:m.id})}catch(e){}if(m.months){await accLoad();render()}}ntfBadge();MSGCUR=null;if(MSGQ&&MSGS.some(x=>x.kind!=='info'))setTimeout(msgShow,500);else MSGQ=false};
 /* ---- QPay (Supabase function "qpay") ---- */
 let QP={inv:null,timer:0,until:0};
 const QP_FN=()=>(window.APP_CONFIG||{}).SUPABASE_URL.replace(/\/$/,'')+'/functions/v1/qpay';
@@ -3464,20 +3484,27 @@ function ntfList(){
  if(hr>=19&&!(S.days[td]&&S.days[td].mood))out.push({k:'day:'+td,ic:'moon',tone:'li',t:'Өнөөдрөө дүгнэх цаг боллоо',s:'Сэтгэгдэл, тэмдэглэл, видео дурсамж',a:'day'});
  const wk=wkOf(td);if(!S.wgoals.some(g=>g.wk===wk)&&new Date().getDay()>=1&&new Date().getDay()<=2)out.push({k:'wg:'+wk,ic:'flag',tone:'gr',t:'Энэ 7 хоногийн зорилгоо тавиагүй байна',s:'3 хүртэл гол зорилго сонгоорой',a:'cal',fl:'#wkGoals'});
  if(typeof ACC!=='undefined'&&mode==='cloud'){if(ACC.state==='expired')out.push({k:'acc:x:'+td,ic:'lock',tone:'bad',t:'Эрхийн хугацаа дууссан',s:'Сунгаад шинэ зүйл нэмэх боломжтой',a:'pay'});else if(ACC.state==='trial'&&ACC.left<=3)out.push({k:'acc:t:'+ACC.left,ic:'lock',tone:'or',t:'Үнэгүй туршилт '+ACC.left+' хоногийн дараа дуусна',s:'Жилд '+money(PRICE),a:'pay'})}
- (typeof MSGS!=='undefined'?MSGS:[]).forEach(m=>out.unshift({k:'msg:'+m.id,ic:m.kind==='reward'?'flag':'bell',tone:m.kind==='reward'?'gr':m.kind==='greet'?'or':'li',t:((MSGK[m.kind]||MSGK.info)[0])+' '+m.title,s:m.months?'+'+m.months+' сарын эрх':(m.body||'').slice(0,60),a:'msg',id:m.id}));
+
  return out}
 const NIC={clock:'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 7v5l3 2',bell:'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0',sun:'M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',team:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14a6 6 0 0 1 3.5 6',flame:'M12 21c-3.9 0-7-2.8-7-6.5 0-3.5 3-5.5 4-9 2 1.3 3 3 3 5 1-1 1.6-2 1.8-3.3 2.4 1.8 4.2 4.6 4.2 7.3 0 3.7-3.1 6.5-7 6.5z',moon:'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',flag:'M5 21V4h11l-1.5 4L16 12H5',lock:'M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13z'};
-function ntfBadge(){let n=0;try{const seen=new Set(ntfSeen());n=ntfList().filter(x=>!seen.has(x.k)).length}catch(e){}document.querySelectorAll('.nb-n').forEach(b=>{b.hidden=!n;b.textContent=n>9?'9+':n})}
-function openNtf(){const L=ntfList(),seen=new Set(ntfSeen());
- $('ntfBody').innerHTML=L.length?'<div class="mlist ntl">'+L.map((x,k)=>'<button type="button" class="mr'+(seen.has(x.k)?'':' new')+'" data-ntfa="'+k+'"><span class="mr-i t-'+x.tone+'"><svg class="i" viewBox="0 0 24 24"><path d="'+NIC[x.ic]+'"/></svg></span><span class="mr-t"><b>'+esc(x.t)+'</b>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</span><svg class="i mr-c"><use href="#i-chev"/></svg></button>').join('')+'</div><p class="ntf-f">Апп нээлттэй үед шинэчлэгдэнэ.</p>'
+function ntfBadge(){let n=0;try{const seen=new Set(ntfSeen());n=ntfList().filter(x=>!seen.has(x.k)).length+(typeof MSGALL!=='undefined'?MSGALL.filter(m=>!m.read_at).length:0)}catch(e){}document.querySelectorAll('.nb-n').forEach(b=>{b.hidden=!n;b.textContent=n>9?'9+':n})}
+function ntfAgo(t){const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?'Дөнгөж сая':m<60?m+' мин өмнө':m<1440?Math.round(m/60)+' цагийн өмнө':m<2880?'Өчигдөр':shortDate(dayOf(new Date(t).getTime()))}
+function openNtf(){const L=ntfList(),seen=new Set(ntfSeen()),M=MSGALL||[],unread=L.filter(x=>!seen.has(x.k)).length+M.filter(m=>!m.read_at).length;
+ const rem=L.length?'<div class="ntf-sec"><b>Сануулга</b></div><div class="mlist ntl">'+L.map((x,k)=>'<button type="button" class="mr'+(seen.has(x.k)?' read':' new')+'" data-ntfa="'+k+'"><span class="mr-i t-'+x.tone+'"><svg class="i" viewBox="0 0 24 24"><path d="'+NIC[x.ic]+'"/></svg></span><span class="mr-t"><b>'+esc(x.t)+'</b>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</span><svg class="i mr-c"><use href="#i-chev"/></svg></button>').join('')+'</div>':'';
+ const msg=M.length?'<div class="ntf-sec"><b>Zulo-гийн мэдээ</b></div><div class="ntm">'+M.map(m=>{const K=MSGK[m.kind]||MSGK.info;return'<button type="button" class="ntm-i k-'+esc(m.kind)+(m.read_at?' read':' new')+'" data-ntm="'+esc(m.id)+'"><span class="ntm-e">'+K[0]+'</span><span class="ntm-t"><b>'+esc(m.title)+'</b>'+(m.body?'<small>'+esc(m.body.slice(0,90))+'</small>':'')+'<em>'+(m.months?'<i>+'+m.months+' сар</i>':'')+ntfAgo(m.created_at)+'</em></span></button>'}).join('')+'</div>':'';
+ $('ntfAll').hidden=!unread;
+ $('ntfBody').innerHTML=rem||msg?rem+msg+'<p class="ntf-f">Апп нээлттэй үед шинэчлэгдэнэ.</p>'
   :'<div class="ntf-e"><div class="mz mz-ntf">'+MZ+'</div><b>Шинэ мэдэгдэл алга</b><span>Бүх юм хяналтад байна. Сайн байна!</span></div>';
  if(mode==='cloud'&&!pushState.on&&(pushOk()||pushNeedsInstall()))$('ntfBody').insertAdjacentHTML('afterbegin','<button type="button" class="ntf-push" data-push="'+(pushNeedsInstall()?'ios':'on')+'"><b>Утсан дээрээ мэдэгдэл авах</b><span>'+(pushNeedsInstall()?'Эхлээд Home Screen-д суулгана':'Апп хаалттай байсан ч сануулна')+'</span><i>'+(pushNeedsInstall()?'Заавар':'Асаах')+'</i></button>');
- openVeil('veilN');ntfCur=L;
- try{localStorage.setItem(NTF_K,JSON.stringify([...new Set([...ntfSeen(),...L.map(x=>x.k)])].slice(-200)))}catch(e){}ntfBadge()}
+ if(!$('veilN').classList.contains('on'))openVeil('veilN');ntfCur=L}
+function ntfMarkSeen(keys){try{localStorage.setItem(NTF_K,JSON.stringify([...new Set([...ntfSeen(),...keys])].slice(-300)))}catch(e){}ntfBadge()}
+$('ntfAll').onclick=async()=>{ntfMarkSeen(ntfList().map(x=>x.k));const un=(MSGALL||[]).filter(m=>!m.read_at);un.forEach(m=>m.read_at=new Date().toISOString());MSGS=[];ntfBadge();openNtf();
+ for(const m of un){try{await sb.rpc('msg_read',{p_id:m.id})}catch(e){}}if(un.some(m=>m.months)){await accLoad();render()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ntm]');if(!b)return;const m=(MSGALL||[]).find(x=>x.id===b.dataset.ntm);if(!m)return;closeAll();MSGQ=false;setTimeout(()=>msgShow(m),50)});
 let ntfCur=[];
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-ntf]')){openNtf();return}
- const b=e.target.closest('[data-ntfa]');if(!b)return;const x0=ntfCur[+b.dataset.ntfa];if(!x0)return;closeAll();
+ const b=e.target.closest('[data-ntfa]');if(!b)return;const x0=ntfCur[+b.dataset.ntfa];if(!x0)return;ntfMarkSeen([x0.k]);closeAll();
  const kk=k=>k.split(':')[0],x=x0.a==='msg'||x0.a==='pay'||x0.a==='day'?x0:ntfList().find(y=>kk(y.k)===kk(x0.k)&&(y.id||'')===(x0.id||''));
  if(!x){toast('✓ Энэ мэдэгдэл аль хэдийн шийдэгдсэн байна');ntfBadge();return}
  if(x.hst)ui.hst=x.hst;
