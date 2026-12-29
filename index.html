@@ -1466,6 +1466,49 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 .gi-link{display:flex;gap:8px;align-items:center}.gi-link .inp{flex:1;min-width:0;font-size:13.5px}
 .gi-note{font-size:12px;color:var(--soft);margin:10px 2px 0}
 #giShare{margin-top:10px}
+
+/* referral */
+.mref{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin:0 0 4px;border:0;border-radius:22px;cursor:pointer;text-align:left;font:inherit;color:#fff;background:radial-gradient(120% 95% at 100% 0%,#FFC27A 0%,#FF8A1F 45%,#F56A00 100%);box-shadow:0 10px 26px rgba(245,106,0,.25)}
+.mref .mref-g{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:22px;flex:none}
+.mref .mr-t{flex:1;min-width:0}.mref .mr-t b{display:block;font-size:15px}.mref .mr-t small{color:rgba(255,255,255,.88);font-size:12.5px}.mref .mr-c{color:rgba(255,255,255,.8)}
+.rf-hero{text-align:center;padding:4px 6px 10px}.rf-hero b{display:block;font-size:20px;margin-top:8px}.rf-hero p{margin:6px 0 0;color:var(--soft);font-size:13.5px;line-height:1.45}.rf-hero p b{display:inline;font-size:inherit;margin:0;color:var(--ink)}
+.rf-gift{position:relative;width:86px;height:86px;margin:0 auto;border-radius:28px;display:grid;place-items:center;font-size:44px;background:radial-gradient(120% 95% at 100% 0%,#FFC27A 0%,#FF8A1F 45%,#F56A00 100%);box-shadow:0 14px 30px rgba(245,106,0,.3);animation:rfBob 2.6s ease-in-out infinite}
+.rf-gift i{position:absolute;right:-8px;top:-8px;font-style:normal;font-weight:800;font-size:13px;background:#fff;color:#F56A00;border-radius:999px;padding:4px 8px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+@keyframes rfBob{50%{transform:translateY(-5px) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.rf-gift{animation:none}}
+.rf-steps{list-style:none;padding:0;margin:6px 0 14px;display:grid;gap:8px}.rf-steps li{display:flex;align-items:center;gap:10px;font-size:13.5px}
+.rf-steps i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#FFF4E8;color:#F56A00;font-weight:800;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1.5px #FFC27A}
+.rf-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.rf-st div{background:rgba(255,255,255,.7);border-radius:16px;padding:10px;text-align:center}.rf-st b{display:block;font-size:20px}.rf-st span{font-size:11.5px;color:var(--soft)}
+#rfShare{margin-top:10px}
+/* onboarding */
+#onb{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) 22px max(22px,env(safe-area-inset-bottom));overflow-y:auto;
+ background:radial-gradient(60% 40% at 15% 10%,light-dark(#DDEBFF,#1b2333) 0%,transparent 70%),radial-gradient(55% 40% at 90% 20%,light-dark(#FFE1C7,#33210f) 0%,transparent 70%),light-dark(#FFF9F4,#15100c)}
+#onb[hidden]{display:none}
+#onb>*{width:min(460px,100%);margin-left:auto;margin-right:auto}
+.ob-top{display:flex;align-items:center;justify-content:space-between;min-height:40px}
+.ob-dots{display:flex;gap:6px}.ob-dots i{width:8px;height:8px;border-radius:9px;background:var(--line);transition:all .3s}.ob-dots i.on{width:24px;background:#FF8A1F}.ob-dots i.ok{background:#FFC27A}
+.ob-skip{border:0;background:none;color:var(--soft);font:inherit;font-size:14px;cursor:pointer;padding:8px}
+.ob-mz{display:flex;justify-content:center;margin:4px auto 6px}.ob-mz .mz{width:84px;height:84px}
+.ob-body{flex:1;animation:rise .45s both}
+.ob-body h2{margin:0;text-align:center;font-size:25px;line-height:1.2;letter-spacing:-.02em}.ob-body>p{text-align:center;color:var(--soft);margin:8px 0 18px;font-size:14px;line-height:1.45}
+.ob-goals{display:grid;gap:9px}
+.ob-g{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:20px;border:0;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1.5px var(--line);font:inherit;text-align:left;cursor:pointer;color:inherit;transition:box-shadow .15s,transform .15s}
+.ob-g:active{transform:scale(.98)}.ob-g .e{width:40px;height:40px;border-radius:13px;background:#FFF4E8;display:grid;place-items:center;font-size:21px;flex:none}
+.ob-g span{flex:1}.ob-g b{display:block;font-size:15px}.ob-g small{color:var(--soft);font-size:12.5px}
+.ob-g .ck{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center;color:#fff;font-size:13px;flex:none}
+.ob-g[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #FF8A1F;background:#fff}.ob-g[aria-pressed="true"] .ck{background:#FF8A1F;box-shadow:none}
+.ob-tasks{display:grid;gap:8px}.ob-tasks .inp{background:rgba(255,255,255,.85)}
+.ob-sug{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.ob-sug button{border:0;border-radius:999px;background:#FFF4E8;color:#a34800;font:inherit;font-size:13px;padding:7px 12px;cursor:pointer;box-shadow:inset 0 0 0 1px #FFC27A}
+.ob-sug button:disabled{opacity:.4}
+.ob-lbl{display:block;font-size:12.5px;font-weight:700;color:var(--soft);margin:16px 2px 6px;text-transform:uppercase;letter-spacing:.04em}
+.ob-ch{display:flex;gap:7px;flex-wrap:wrap}.ob-ch button{border:0;border-radius:16px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1.5px var(--line);font:inherit;font-size:13px;padding:9px 12px;cursor:pointer;color:inherit}
+.ob-ch button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #FF8A1F;background:#fff;font-weight:600}
+.ob-bell{display:grid;gap:9px;margin-top:4px}.ob-bell div{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.75)}
+.ob-bell .e{font-size:20px;width:36px;height:36px;border-radius:12px;background:#FFF4E8;display:grid;place-items:center;flex:none}.ob-bell b{display:block;font-size:14px}.ob-bell small{color:var(--soft);font-size:12.5px}
+.ob-done{text-align:center}.ob-done .rf-mini{margin-top:18px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px #FFC27A;text-align:left;width:100%;border:0;font:inherit;cursor:pointer;color:inherit}
+.ob-done .rf-mini>span{flex:1}.ob-done .rf-mini>span.e{flex:none;width:42px;height:42px;border-radius:14px;background:#FFF4E8;display:grid;place-items:center}.ob-done .rf-mini svg{width:18px;height:18px;color:var(--soft);flex:none;transform:rotate(-90deg)}.ob-done .rf-mini b{display:block;font-size:14px}.ob-done .rf-mini small{color:var(--soft);font-size:12.5px}
+.ob-act{display:grid;gap:4px;margin-top:16px}.ob-back{border:0;background:none;color:var(--soft);font:inherit;font-size:14px;padding:10px;cursor:pointer}
+.ob-back[hidden]{display:block;visibility:hidden}
 </style>
 </head>
 <body>
@@ -1684,6 +1727,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
    <div class="mh-st" id="meCounts"></div>
   </div>
   <button type="button" class="dayc accme" id="meAcc" data-pay hidden></button>
+  <button type="button" class="mref" id="meRef" data-ref hidden><span class="mref-g" aria-hidden="true">🎁</span><span class="mr-t"><b>Найзаа урьж +1 сар аваарай</b><small id="meRefS">Найз тань төлбөр хийхэд хоёулаа +1 сар</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
   <a class="madm" id="meAdmin" href="admin.html" hidden><span class="mr-i"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="mr-t"><b>Админ самбар</b><small>Хэрэглэгч, төлбөр, санал хүсэлт</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></a>
   <h4 class="mgh">Миний ахиц</h4>
   <div class="mlist">
@@ -1837,6 +1881,23 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   <form class="gi-link" id="giF" autocomplete="off"><input class="inp" id="giEm" type="email" placeholder="naiz@gmail.com" aria-label="Найзын имэйл"><button type="submit" class="pill-btn">Урих</button></form>
   <p class="gi-note">Имэйлээр урьсан найз Zulo-д нэвтэрмэгц урилгаа Challenge хэсэгт харна.</p>
  </div>
+</div>
+<div class="veil" id="veilRf">
+ <div class="sheet gsheet" role="dialog" aria-modal="true" aria-labelledby="rfT">
+  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="rfT">Найзаа урих</b><span style="width:44px"></span></div>
+  <div class="rf-hero"><div class="rf-gift" aria-hidden="true"><span>🎁</span><i>+1</i></div><b>Найз бүрт +1 сар үнэгүй</b><p>Урилгын холбоосоор бүртгүүлсэн найз тань эрхээ авахад <b>та хоёулаа</b> 1 сарын бэлэг авна.</p></div>
+  <ol class="rf-steps"><li><i>1</i><span>Холбоосоо найздаа илгээнэ</span></li><li><i>2</i><span>Найз тань бүртгүүлээд 14 хоног үнэгүй хэрэглэнэ</span></li><li><i>3</i><span>Эрхээ авмагц та хоёулаа <b>+1 сар</b></span></li></ol>
+  <div class="gi-link"><input class="inp" id="rfL" readonly aria-label="Урилгын холбоос"><button type="button" class="pill-btn dark" id="rfCopy">Хуулах</button></div>
+  <button type="button" class="big" id="rfShare">Найздаа илгээх</button>
+  <div class="rf-st" id="rfSt"></div>
+  <p class="gi-note">Жилд 12 хүртэл сарын бэлэг авах боломжтой.</p>
+ </div>
+</div>
+<div id="onb" hidden role="dialog" aria-modal="true" aria-labelledby="obH">
+ <div class="ob-top"><div class="ob-dots" id="obDots"><i></i><i></i><i></i></div><button type="button" class="ob-skip" id="obSkip">Алгасах</button></div>
+ <div class="ob-mz"><div class="mz" data-mz></div></div>
+ <div class="ob-body" id="obBody"></div>
+ <div class="ob-act"><button type="button" class="big" id="obNext">Үргэлжлүүлэх</button><button type="button" class="ob-back" id="obBack">Буцах</button></div>
 </div>
 <div class="veil" id="veilMsg">
  <div class="sheet msgs" role="dialog" aria-modal="true" aria-labelledby="msgT">
@@ -2451,7 +2512,7 @@ function render(){
  if(typeof ntfBadge==='function')ntfBadge();
  ({home:()=>{renderHome();renderHomeLinks()},cal:renderCal,plans:renderPlans,ch:renderCh,fin:renderFin,stats:renderStats,me:renderMe,cats:renderCats,proj:renderProj,pd:renderPd})[ui.view]();
 }
-function go(v){ui.view=v;if(v==='ch'&&mode==='cloud'&&Date.now()-GCH.last>20000)gLoad();render();window.scrollTo({top:0});enterFx($('v-'+v))}
+function go(v){ui.view=v;if(v==='ch'&&mode==='cloud'&&typeof GCH!=='undefined'&&Date.now()-GCH.last>20000)gLoad();render();window.scrollTo({top:0});enterFx($('v-'+v))}
 const reduceMo=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function enterFx(sec){if(!sec||reduceMo())return;sec.classList.remove('enter');void sec.offsetWidth;sec.classList.add('enter');clearTimeout(sec._et);sec._et=setTimeout(()=>sec.classList.remove('enter'),1100);
  if(sec.id==='v-home'){const a=$('ringArc'),t=a.style.strokeDashoffset,el=$('pct'),to=+el.textContent||0;a.style.transition='none';a.style.strokeDashoffset=301.6;void a.getBoundingClientRect();a.style.transition='';requestAnimationFrame(()=>a.style.strokeDashoffset=t);
@@ -2594,7 +2655,7 @@ function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<to
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
+function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
@@ -3138,7 +3199,7 @@ function accBanner(){const a=ACC;if(a.state==='trial'&&a.left<=3)return'<button 
 function accLine(){const a=ACC;return a.state==='paid'?'Жилийн эрх · '+shortDate(a.until)+' хүртэл':a.state==='trial'?'Үнэгүй туршилт · '+a.left+' хоног үлдсэн':a.state==='expired'?'Хугацаа дууссан':''}
 function openPay(){const P=(window.APP_CONFIG||{}).PAY||{},CFGc=window.APP_CONFIG||{},a=ACC,ready=!!(P.account&&P.bank);
  $('payBody').innerHTML='<div class="pay-hero"><b>Zulo · жилийн эрх</b><div class="pay-p">'+money(PRICE)+'<small> / жил</small></div><p>'+(a.state==='trial'?'Үнэгүй хугацаа '+a.left+' хоног үлдсэн. Төлсөн өдрөөс эхлэн 1 жилийн эрх нээгдэнэ.':a.state==='paid'?shortDate(a.until)+' хүртэл идэвхтэй. Сунгавал тэр өдрөөс 1 жил нэмэгдэнэ.':'Хугацаа дууссан ч таны бүх мэдээлэл хадгалагдсан.')+'</p></div>'+
-  '<ul class="pay-f"><li>Ажил, хуваарь, төлөвлөгөө, challenge хязгааргүй</li><li>Санхүү, төсөв, хуримтлал</li><li>Багийн төсөл, гишүүд, сэтгэгдэл</li><li>Өдөр, сар, жилийн дүгнэлт ба шинжилгээ</li><li>Бүх төхөөрөмж дээр синк</li></ul>'+
+  (REF.pending?'<div class="pay-wait" style="background:#FFF4E8;color:#a34800">🎁 Найзын урилгаар нэгдсэн тул эрх авахад +1 сар нэмэгдэнэ</div>':'')+'<ul class="pay-f"><li>Ажил, хуваарь, төлөвлөгөө, challenge хязгааргүй</li><li>Санхүү, төсөв, хуримтлал</li><li>Багийн төсөл, гишүүд, сэтгэгдэл</li><li>Өдөр, сар, жилийн дүгнэлт ба шинжилгээ</li><li>Бүх төхөөрөмж дээр синк</li></ul>'+
   (a.pending?'<div class="pay-wait">Таны төлбөрийн мэдэгдэл хүлээгдэж байна. Ихэвчлэн 24 цагийн дотор идэвхжинэ.</div>':'')+
   (P.qpay!==false?'<div id="qpBox"><button class="qp-btn" type="button" data-qp="create"><span class="qp-logo">Q</span>QPay-ээр төлөх<small>Банкны апп, QR кодоор шууд</small></button></div>':'')+
   (ready?(P.qpay!==false?'<details class="pay-alt"><summary>Дансаар шилжүүлэх</summary>':'<h4>Дансаар шилжүүлэх</h4>')+'<div class="pay-acc">'+[['Банк',P.bank],['Данс',P.account],['Хүлээн авагч',P.name||''],['Дүн',money(PRICE)],['Гүйлгээний утга',emailCur]].filter(r=>r[1]).map(([k,v])=>'<div><span>'+k+'</span><b>'+esc(v)+'</b><button type="button" class="pay-cp" data-cp="'+esc(String(v).replace(/[₮,]/g,''))+'">Хуулах</button></div>').join('')+'</div>'+
@@ -3799,7 +3860,7 @@ async function gCreate(c){
  if(r.error){toast(gMissingErr(r.error)?'Найзтай challenge-д supabase-group-challenges.sql ажиллуулах шаардлагатай':'Үүсгэж чадсангүй: '+r.error.message);return}
  const g=Array.isArray(r.data)?r.data[0]:r.data;ui.cz='active';await gLoad();go('ch');if(g)gInvite(g.id);
 }
-function gLink(g){return location.origin+location.pathname+'?join='+g.invite_code}
+function gLink(g){return location.origin+location.pathname+'?join='+g.invite_code+(REF.code?'&ref='+REF.code:'')}
 function gInvite(id){const g=GCH.list.find(x=>x.id===id);if(!g)return;GCH.inv0=id;$('giE').textContent=g.emoji||'🔥';$('giN').textContent=g.title;$('giM').textContent=g.days+' өдөр · '+(GCH.mem[id]||[]).length+' хүн нэгдсэн';$('giL').value=gLink(g);$('giEm').value='';
  $('veilG').classList.remove('on');openVeil('veilGi')}
 $('giCopy').onclick=async()=>{const v=$('giL').value;try{await navigator.clipboard.writeText(v)}catch(e){$('giL').select();try{document.execCommand('copy')}catch(_){}}$('giCopy').textContent='Хуулсан ✓';setTimeout(()=>$('giCopy').textContent='Хуулах',1600)};
@@ -3858,6 +3919,81 @@ async function gAct(e){
  else if(e.target.closest('[data-gboard]'))gBoard(g.id);
  return true}
 document.addEventListener('click',e=>{if(e.target.closest('.ginv,[data-gcta],[data-gch],#veilG [data-ginv],.chal[data-gid]'))gAct(e)},true);
+/* ---- referrals: invite a friend, both get +1 month when they pay ---- */
+var REF={code:'',invited:0,paid:0,referred:false,pending:false,ok:false,missing:false};
+var REFIN=(function(){try{const m=/[?&]ref=([a-z0-9]+)/i.exec(location.search);if(m)localStorage.setItem('zw-ref',m[1].toLowerCase());return localStorage.getItem('zw-ref')||''}catch(e){return''}})();
+async function refLoad(){
+ if(mode!=='cloud'||!sb)return;
+ try{
+  if(REFIN){const c=await sb.rpc('ref_claim',{p_code:REFIN});if(!c.error||gMissingErr(c.error)){REFIN='';try{localStorage.removeItem('zw-ref')}catch(e){}}
+   if(!c.error&&c.data==='ok')setTimeout(()=>toast('🎁 Найзын урилгаар нэгдлээ! Эрхээ авахад +1 сар бэлэгтэй'),2200)}
+  const r=await sb.rpc('ref_my');if(r.error){REF.missing=gMissingErr(r.error);return}
+  const d=r.data||{};Object.assign(REF,{code:d.code||'',invited:+d.invited||0,paid:+d.paid||0,referred:!!d.referred,pending:!!d.referred_pending,ok:!!d.code,missing:false});
+ }catch(e){}finally{if(ui.view==='me')renderMe()}
+}
+function refLink(){return location.origin+location.pathname+'?ref='+REF.code}
+function refDraw(){$('rfL').value=refLink();$('rfSt').innerHTML='<div><b>'+REF.invited+'</b><span>Урьсан</span></div><div><b>'+REF.paid+'</b><span>Эрх авсан</span></div><div><b>+'+Math.min(12,REF.paid)+'</b><span>Сар бэлэг</span></div>'}
+function openRef(){if(!REF.ok){toast(REF.missing?'Урилгыг идэвхжүүлэхэд supabase-referrals.sql ажиллуулах шаардлагатай':'Түр хүлээгээд дахин оролдоно уу');refLoad();return}
+ if(!$('onb').hidden)obClose();refDraw();closeAll();openVeil('veilRf')}
+document.addEventListener('click',e=>{if(e.target.closest('[data-ref]')){e.preventDefault();openRef()}});
+$('rfCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('rfL').value)}catch(e){$('rfL').select();try{document.execCommand('copy')}catch(_){}}$('rfCopy').textContent='Хуулсан ✓';setTimeout(()=>$('rfCopy').textContent='Хуулах',1600)};
+$('rfShare').onclick=async()=>{const text='Би Zulo-гоор өдрөө төлөвлөж байна 🧡 Энэ холбоосоор бүртгүүлбэл 14 хоног үнэгүй, эрх авахад нэмж +1 сар бэлэгтэй:';
+ if(navigator.share){try{await navigator.share({title:'Zulo',text,url:refLink()});return}catch(e){if(e&&e.name==='AbortError')return}}$('rfCopy').click();toast('Холбоосыг хуулсан. Найздаа илгээгээрэй')};
+
+/* ---- first-run onboarding: goals → first tasks (+challenge) → reminders ---- */
+var OB={step:0,goals:new Set(),tasks:['','',''],ch:-1,added:0};
+const OBG=[['work','📋','Өдөр тутмын ажил','Ажил, хуваарь, сануулга'],['habit','🔥','Зуршил ба challenge','Өдөр бүр нэг алхам'],['money','💰','Санхүү ба хуримтлал','Төсөв, зарлага, хадгаламжийн сав'],['team','👥','Багийн төсөл','Хамт олонтойгоо ажил хуваах'],['review','🌙','Өдрийн дүгнэлт','Сэтгэгдэл, видео тэмдэглэл']];
+const OBS={work:['Имэйлээ шалгах','Долоо хоногийн төлөвлөгөө гаргах','Уулзалтдаа бэлдэх'],habit:['30 минут алхах','20 хуудас ном унших','2 литр ус уух'],money:['Сарын төсөв гаргах','Өнөөдрийн зарлагаа бичих'],team:['Төсөл үүсгээд багаа урих'],review:['Орой өдрөө дүгнэх']};
+function obKey(){return'zw-onb:'+uidCur}
+function obCheck(){if(mode!=='cloud'||!uidCur||!$('onb'))return;try{if(localStorage.getItem(obKey())||localStorage.getItem('zw-onb-skip'))return}catch(e){return}
+ if(hasReal(S)){try{localStorage.setItem(obKey(),'1')}catch(e){}return}obShow()}
+function obShow(){OB={step:0,goals:new Set(),tasks:['','',''],ch:-1,added:0};$('onb').hidden=false;document.body.style.overflow='hidden';obDraw()}
+function obClose(){try{localStorage.setItem(obKey(),'1')}catch(e){}$('onb').hidden=true;document.body.style.overflow='';go('home')}
+function obDraw(){
+ const st=OB.step;$('obDots').innerHTML=[0,1,2].map(k=>'<i class="'+(k===st?'on':k<st?'ok':'')+'"></i>').join('');
+ $('obDots').style.visibility=st>2?'hidden':'';$('obSkip').hidden=st>2;$('obBack').hidden=st===0||st>2;
+ let h='';
+ if(st===0){h='<h2 id="obH">Сайн байна уу! 👋</h2><p>Zulo-г юунд ашиглах вэ? Тохирохыг нь сонгоорой, дараа нь хүссэнээрээ өөрчилж болно.</p><div class="ob-goals">'+
+  OBG.map(([k,e,t,d])=>'<button type="button" class="ob-g" data-obg="'+k+'" aria-pressed="'+OB.goals.has(k)+'"><span class="e">'+e+'</span><span><b>'+t+'</b><small>'+d+'</small></span><i class="ck">'+(OB.goals.has(k)?'✓':'')+'</i></button>').join('')+'</div>';
+  $('obNext').textContent='Үргэлжлүүлэх'}
+ else if(st===1){const gs=OB.goals.size?[...OB.goals]:['work','habit'],sug=[...new Set(gs.flatMap(g=>OBS[g]||[]))].slice(0,7);
+  h='<h2 id="obH">Өнөөдөр хийх 3 зүйл</h2><p>Эхний алхмаа бичээд эхэлье. Нүүр хуудсандаа өнөөдрийн ажил болж харагдана.</p><div class="ob-tasks">'+
+   OB.tasks.map((v,k)=>'<input class="inp" data-obt="'+k+'" maxlength="120" value="'+esc(v)+'" placeholder="'+(k+1)+'. '+(['Жишээ нь: 30 минут алхах','Жишээ нь: Тайлангаа дуусгах','Жишээ нь: Ээждээ залгах'][k])+'">').join('')+'</div>'+
+   '<div class="ob-sug">'+sug.map(x=>'<button type="button" data-obs="'+esc(x)+'"'+(OB.tasks.includes(x)?' disabled':'')+'>+ '+esc(x)+'</button>').join('')+'</div>'+
+   (OB.goals.has('habit')?'<span class="ob-lbl">Challenge эхлүүлэх үү?</span><div class="ob-ch">'+TPL.slice(0,4).map((x,k)=>'<button type="button" data-obc="'+k+'" aria-pressed="'+(OB.ch===k)+'">'+esc(x[0])+'</button>').join('')+'</div>':'');
+  $('obNext').textContent='Үргэлжлүүлэх'}
+ else if(st===2){h='<h2 id="obH">Сануулга асаах уу?</h2><p>Zulo танд яг хэрэгтэй үед нь сануулна. Тохиргооноос хэдийд ч унтрааж болно.</p><div class="ob-bell">'+
+  [['⏰','Ажлын өмнө','Цагтай ажлын 10 минутын өмнө'],['☀️','08:30 өглөөний тойм','Өнөөдөр юу хийх вэ'],['🔥','20:00 challenge','Цуваагаа бүү тасал'],['🌙','21:00 дүгнэлт','Өдрөө 1 минутад дүгнэ']].map(([e,t,d])=>'<div><span class="e">'+e+'</span><span><b>'+t+'</b><small>'+d+'</small></span></div>').join('')+
+  '</div><button type="button" class="ob-back" data-obnot style="width:100%;margin-top:8px">Одоо биш</button>';$('obNext').textContent='Мэдэгдэл асаах'}
+ else{h='<div class="ob-done"><h2 id="obH">Бэлэн боллоо! 🎉</h2><p>'+(OB.added?OB.added+' ажил'+(OB.ch>-1?', 1 challenge':'')+' нэмэгдлээ. ':'')+'Өдөр бүр жижиг алхам хийгээд амжилтаа бүтээгээрэй.</p>'+
+  '<button type="button" class="rf-mini" data-ref><span class="e" style="font-size:24px">🎁</span><span><b>Найзаа урьж +1 сар аваарай</b><small>Найз тань эрх авахад хоёулаа бэлэг авна</small></span><svg class="i"><use href="#i-chev"/></svg></button></div>';
+  $('obNext').textContent='Эхлэх'}
+ const b=$('obBody');b.innerHTML=h;b.style.animation='none';void b.offsetWidth;b.style.animation='';
+ if(st===3)setTimeout(()=>cheer($('obH')),150);
+}
+function obApply(){
+ const t=OB.tasks.map(x=>x.trim()).filter(Boolean);
+ const real=t.length||OB.ch>-1;
+ if(real){S.items=S.items.filter(i=>!i.sample);S.plans=S.plans.filter(p=>!p.sample);S.challenges=S.challenges.filter(c=>!c.sample);S.tx=S.tx.filter(x=>!x.sample);S.jars=S.jars.filter(j=>!j.sample);if(S.sb){S.budgets={};S.sb=false}S.earned=null}
+ t.forEach(title=>S.items.push({id:uid(),title,desc:'',cat:guessCat(title,0),due:today(),time:'',amount:0,prio:'med',status:'todo',steps:[],repeat:'',created:Date.now()}));
+ if(OB.ch>-1){const x=TPL[OB.ch];S.challenges.push({id:uid(),title:x[0],days:x[1],start:today(),checks:[],color:x[2],archived:false,result:'',archivedAt:'',created:Date.now()})}
+ OB.added=t.length;try{S.goals=[...OB.goals]}catch(e){}
+ if(real){ui.hst='todo';commit()}
+}
+$('onb').addEventListener('click',e=>{
+ const g=e.target.closest('[data-obg]');if(g){const k=g.dataset.obg;OB.goals.has(k)?OB.goals.delete(k):OB.goals.add(k);obDraw();return}
+ const s=e.target.closest('[data-obs]');if(s){const k=OB.tasks.findIndex(x=>!x.trim());if(k>-1){OB.tasks[k]=s.dataset.obs}else OB.tasks[2]=s.dataset.obs;obDraw();return}
+ const c=e.target.closest('[data-obc]');if(c){const k=+c.dataset.obc;OB.ch=OB.ch===k?-1:k;obDraw();return}
+ if(e.target.closest('[data-obnot]')){OB.step=3;obDraw();return}
+});
+$('onb').addEventListener('input',e=>{const t=e.target.closest('[data-obt]');if(t){OB.tasks[+t.dataset.obt]=t.value;$('obBody').querySelectorAll('[data-obs]').forEach(b=>b.disabled=OB.tasks.includes(b.dataset.obs))}});
+$('obNext').onclick=async()=>{
+ if(OB.step===1)obApply();
+ if(OB.step===2){$('obNext').disabled=true;try{await pushEnable()}catch(e){}$('obNext').disabled=false}
+ if(OB.step>=3){obClose();return}
+ OB.step++;obDraw()};
+$('obBack').onclick=()=>{if(OB.step>0){OB.step--;obDraw()}};
+$('obSkip').onclick=()=>{if(OB.step===1)obApply();obClose()};
 function startSession(user){
  if(mode==='cloud'&&uidCur===user.id){hideAuth();return}
  mode='cloud';uidCur=user.id;emailCur=user.email||'';LS=lsKey(uidCur);ref=true;
@@ -3869,7 +4005,7 @@ function startSession(user){
  S=v||freshState();trkReset();
  if(moved){try{localStorage.setItem(LS,JSON.stringify(S));localStorage.removeItem(lsKey('local'));Object.keys(localStorage).filter(k=>k.startsWith('mn-snap:local:')).forEach(k=>localStorage.removeItem(k))}catch(e){}}
  try{localStorage.setItem('mn-mode','cloud')}catch(e){}
- enter();setStatus('Синк хийж байна…');pull();pjCache();pjLoad();accLoad();msgLoad();gReset();gLoad();ISADM=false;sb.rpc('is_admin').then(r=>{ISADM=r&&r.data===true;if(ui.view==='me')renderMe()},()=>{});setTimeout(pushRefresh,1500);
+ enter();setStatus('Синк хийж байна…');Promise.resolve(pull()).then(()=>setTimeout(obCheck,300),()=>{});refLoad();pjCache();pjLoad();accLoad();msgLoad();gReset();gLoad();ISADM=false;sb.rpc('is_admin').then(r=>{ISADM=r&&r.data===true;if(ui.view==='me')renderMe()},()=>{});setTimeout(pushRefresh,1500);
 }
 function startLocal(){
  mode='local';uidCur=null;emailCur='';ref=null;LS=lsKey('local');S=loadLocal(LS)||freshState();trkReset();
@@ -3999,6 +4135,7 @@ $('aReset').addEventListener('submit',async e=>{e.preventDefault();const p=$('aN
 /* profile */
 function renderMe(){
  const cloud=mode==='cloud';
+ if(typeof REF!=='undefined'){$('meRef').hidden=!cloud||REF.missing;$('meRefS').textContent=REF.invited?REF.invited+' найз урьсан · '+REF.paid+' нь эрх авсан · +'+Math.min(12,REF.paid)+' сар бэлэг':'Найз тань эрх авахад хоёулаа +1 сар'}
  $('meAv').textContent=cloud?(emailCur[0]||'?').toUpperCase():'·';
  $('meName').textContent=cloud?emailCur:'Бүртгэлгүй горим';
  $('meSub').textContent=cloud?'Бүх төхөөрөмж дээр синк хийгдэнэ':'Өгөгдөл зөвхөн энэ төхөөрөмжид хадгалагдаж байна';
