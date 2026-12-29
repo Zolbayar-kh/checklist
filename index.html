@@ -1734,6 +1734,34 @@ h1.pgt strong{display:inline;font-weight:700}
 /* star mascot: brows only show for expressions on the sign-in mascot */
 .mz-brows{opacity:0}.mz-auth[data-st] .mz-brows{opacity:1}
 .mz-auth[data-st] .mz-sm{opacity:0;transition:opacity .2s}
+
+/* media checklist rows like task rows */
+.mk-l2{background:var(--card);border-radius:24px;padding:4px 14px;box-shadow:0 2px 10px rgba(80,40,20,.04)}
+.mk2{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.mk2:first-child{border-top:0}
+.mk2-c{flex:none;width:30px;height:30px;margin-top:1px;border:0;background:none;padding:0;cursor:pointer}
+.mk2-c span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--ink) 38%,transparent);transition:all .2s}
+.mk2-c svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.mk2.ok .mk2-c span{background:var(--low,#3fb26b);border-color:var(--low,#3fb26b)}.mk2.ok .mk2-c svg{opacity:1}
+.mk2-b{flex:1;min-width:0;cursor:default}.mk2-b[data-mkh]{cursor:pointer}
+.mk2-b b{display:block;font-size:15.5px;font-weight:600;line-height:1.35}.mk2.ok .mk2-b b{color:var(--soft);text-decoration:line-through}
+.mk2-b small{display:block;font-size:12.5px;color:var(--low,#2f9e5b);margin-top:3px;font-weight:600}
+.mk2-h{margin:8px 0 2px;font-size:13.5px;line-height:1.5;color:color-mix(in srgb,var(--ink) 75%,transparent);background:#FFF6EC;border-radius:12px;padding:9px 11px}
+.mk2-x{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 5%,transparent);display:grid;place-items:center;cursor:pointer;color:var(--soft);padding:0}
+.mk2-x .i{width:16px;height:16px;transition:transform .2s}.mk2.open .mk2-x .i{transform:rotate(180deg)}
+.mk-hist{background:linear-gradient(135deg,#FFC27A,#F56A00)!important;color:#fff!important;border:0!important}
+/* history sheet */
+.mkh-t{margin-bottom:12px;grid-template-columns:repeat(3,1fr)!important}
+.mkh-s{background:var(--card);border-radius:20px;padding:12px 14px;margin-bottom:10px}
+.mkh-sh{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:0;font:inherit;text-align:left;cursor:pointer;color:inherit}
+.mkh-sh span{flex:1;min-width:0}.mkh-sh b{display:block;font-size:15px}.mkh-sh small{display:block;font-size:12px;color:var(--soft);margin-top:2px;line-height:1.4}
+.mkh-sh em,.mkh-p>em,.mkh-m em{font-style:normal;font-weight:700;font-size:15px}.mkh-sh .i{width:16px;height:16px;color:var(--soft);transition:transform .2s}.mkh-s.open .mkh-sh .i{transform:rotate(180deg)}
+.mkh-b{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.mkh-b s{display:block;height:100%;border-radius:9px}
+.mkh-d{margin-top:10px;display:grid;gap:8px}.mkh-r{background:color-mix(in srgb,var(--ink) 3%,transparent);border-radius:14px;padding:10px 12px}
+.mkh-rh{display:flex;gap:8px;align-items:center}.mkh-rh b{font-size:14px}.mkh-rh span{flex:1;font-size:12.5px;color:var(--soft)}.mkh-rh em{font-style:normal;font-weight:700;font-size:13px}
+.mkh-r ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:#C0392B;line-height:1.45}.mkh-ok{color:#2f9e5b;font-weight:600;font-size:12.5px}.mkh-o{display:block;font-size:12px;color:#a34800;margin-top:4px}
+.mkh-p{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:8px}.mkh-p .rk{width:26px;text-align:center;font-weight:800;color:var(--soft)}
+.mkh-p>div{flex:1;min-width:0}.mkh-p b{font-size:15px}.mkh-p small{display:block;font-size:12px;color:var(--soft);margin-top:2px}
+.mkh-m{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:11px 14px;margin-bottom:8px}.mkh-m>div{flex:1;min-width:0}.mkh-m b{display:block;font-size:14px;line-height:1.35}.mkh-m small{font-size:12px;color:var(--soft)}.mkh-m em{color:#C0392B}
 </style>
 </head>
 <body>
@@ -2181,6 +2209,12 @@ h1.pgt strong{display:inline;font-weight:700}
   <div id="tvBody"></div>
  </div>
 </div>
+<div class="veil" id="veilMkh">
+ <div class="sheet gsheet" role="dialog" aria-modal="true" aria-labelledby="mkhT">
+  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="mkhT">Чагтын түүх ба дүгнэлт</b><span style="width:44px"></span></div>
+  <div id="mkhBody"></div>
+ </div>
+</div>
 <div class="veil" id="veilMsg">
  <div class="sheet msgs" role="dialog" aria-modal="true" aria-labelledby="msgT">
   <div class="msg-art"><div class="mz" data-mz></div><span class="msg-gift" id="msgIc">🎁</span></div>
@@ -2458,7 +2492,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='76';
+var APPV='77';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3004,7 +3038,7 @@ function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<to
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
+function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv','veilMkh'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
@@ -3494,9 +3528,11 @@ function mkRender(p){
  const l=st.filter(x=>mkPh(x)===ui.mp);
  return'<div class="mk-roles">'+ks.map(k=>{const q=mkSt(T[k]),c=q.filter(x=>x.done).length,f=c===q.length;return'<button type="button" data-mkr="'+k+'" aria-label="'+esc(MK[k].n)+'" aria-pressed="'+(k===ui.mr)+'"'+(f?' class="full"':'')+'><svg class="i"><use href="#'+MK[k].i+'"/></svg>'+MK[k].s+'<small>'+(f?'Бэлэн':c+' / '+q.length)+'</small></button>'}).join('')+'</div>'+
   '<div class="mk-ph">'+MKPH.map((h,i)=>'<button type="button" data-mkp="'+i+'" aria-pressed="'+(i===ui.mp)+'">'+h+'</button>').join('')+'</div>'+
-  '<div class="mk-l">'+(l.length?l.map(x=>{const h=MKID[x.id]&&MKID[x.id].h,o=!!ui.mh[x.id],by=x.done?[x.by,x.at].filter(Boolean).join(' · '):'';
-   return'<div class="mk"><button type="button" class="mk-t" role="checkbox" aria-checked="'+!!x.done+'" data-mkt="'+esc(x.id)+'"><span><b>'+esc(x.t)+'</b>'+(by?'<small>'+esc(by)+'</small>':'')+'</span><i>'+okSvg+'</i></button>'+(h?'<button type="button" class="mk-q" data-mkh="'+esc(x.id)+'" aria-expanded="'+o+'">'+(o?'Хаах':'Яаж хийх вэ?')+'</button>'+(o?'<p class="mk-h">'+esc(h)+'</p>':''):'')+'</div>'}).join(''):'<div class="empty">Энэ хэсэгт ажил алга.</div>')+'</div>'+
-  '<div class="mk-f"><button type="button" data-ptid="'+esc(t.id)+'">Сэтгэгдэл бичих, ажил нэмэх'+(PJ.cc&&PJ.cc[t.id]?' ('+PJ.cc[t.id]+')':'')+'</button><button type="button" data-mknew>'+(mkArm?'Дахин дарж баталгаажуулна уу: бүх чагт арилна':'Шинэ цуглаан эхлүүлэх')+'</button></div>'}
+  '<div class="mk-l2">'+(l.length?l.map(x=>{const h=MKID[x.id]&&MKID[x.id].h,o=!!ui.mh[x.id],by=x.done?[x.by,x.at].filter(Boolean).join(' · '):'';
+   return'<div class="mk2'+(x.done?' ok':'')+(o?' open':'')+'"><button type="button" class="mk2-c" role="checkbox" aria-checked="'+!!x.done+'" aria-label="Чагтлах" data-mkt="'+esc(x.id)+'"><span>'+okSvg+'</span></button>'+
+    '<div class="mk2-b"'+(h?' data-mkh="'+esc(x.id)+'" role="button" tabindex="0" aria-expanded="'+o+'"':'')+'><b>'+esc(x.t)+'</b>'+(by?'<small>✓ '+esc(by)+'</small>':'')+(h&&o?'<p class="mk2-h">'+esc(h)+'</p>':'')+'</div>'+
+    (h?'<button type="button" class="mk2-x" data-mkh="'+esc(x.id)+'" aria-label="Яаж хийх вэ?" aria-expanded="'+o+'"><svg class="i"><use href="#i-chev"/></svg></button>':'')+'</div>'}).join(''):'<div class="empty">Энэ үед чагт алга.</div>')+'</div>'+
+  '<div class="mk-f"><button type="button" class="mk-hist" data-mkhist>📊 Түүх ба дүгнэлт</button><button type="button" data-ptid="'+esc(t.id)+'">Сэтгэгдэл бичих, ажил нэмэх'+(PJ.cc&&PJ.cc[t.id]?' ('+PJ.cc[t.id]+')':'')+'</button><button type="button" data-mknew>'+(mkArm?'Дахин дарж баталгаажуулна уу: бүх чагт арилна':'Шинэ цуглаан эхлүүлэх')+'</button></div>'}
 const mkRow=steps=>{const d=steps.filter(x=>x.done).length,all=steps.length&&d===steps.length;return{steps,status:all?'done':d?'doing':'todo',done_at:all?new Date().toISOString():null}};
 function mkTick(pid,id){
  const t=mkTasks(pid)[ui.mr],x=t&&mkSt(t).find(y=>y.id===id);if(!x)return;const tid=t.id,key=tid+id,n=new Date(),
@@ -3514,9 +3550,41 @@ async function mkNew(pid){
  const nx=oe&&oe>=nextSun()?addD(nextSun(),7):nextSun();
  const put=async(rows,sd,ed)=>{try{for(const{id,...row}of rows){const t=pjTasks(pid).find(x=>x.id===id);if(t)Object.assign(t,row);const{error}=await sb.from('project_tasks').update(row).eq('id',id);if(error)throw error}
    const q={start_date:sd,end_date:ed};Object.assign(p,q);const{error}=await sb.from('projects').update(q).eq('id',pid);if(error)throw error}catch(e){pjFail(e)}if(ui.view==='pd')renderPd()};
+ const snap=mkSnap(pid);let sid=null;
+ if(snap.some(r=>r.steps.some(x=>x.done))){try{const nid=uuid(),r=await sb.from('mk_sessions').insert({id:nid,project_id:pid,service_day:oe||today(),data:snap,created_by:uidCur});if(r.error)throw r.error;sid=nid;MKH.c[pid]=null}catch(e){toast(gMissingErr(e)?'Түүх хадгалахад supabase-media-history.sql ажиллуулах шаардлагатай':'Түүх хадгалж чадсангүй: '+e.message)}}
  ui.mp=0;await put(old.map(o=>({id:o.id,steps:(o.steps||[]).map(x=>({id:x.id,t:x.t,done:false})),status:'todo',done_at:null,due_date:nx})),today(),nx);
- toast('Чагтууд шинэчлэгдлээ. Дараагийн цуглаан: '+shortDate(nx),()=>put(old,os,oe))}
+ toast('Чагтууд шинэчлэгдлээ'+(sid?', түүхэнд хадгаллаа':'')+'. Дараагийн цуглаан: '+shortDate(nx),async()=>{await put(old,os,oe);if(sid){await sb.from('mk_sessions').delete().eq('id',sid);MKH.c[pid]=null}})}
+/* ---- media checklist history: who checked what, week by week ---- */
+var MKH={c:{},pid:null,tab:'s',open:null};
+function mkSnap(pid){const T=mkTasks(pid);return Object.keys(MK).filter(k=>T[k]).map(k=>{const t=T[k],m=t.assignee?memOf(pid,t.assignee):null;
+ const st=mkSt(t).map(x=>({id:x.id,t:x.t,done:!!x.done,by:x.by||'',at:x.at||''})),cnt={};st.forEach(x=>{if(x.by)cnt[x.by]=(cnt[x.by]||0)+1});const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||'';
+ return{k,n:MK[k].n,aid:t.assignee||null,an:t.assignee?memName(m):top,steps:st}})}
+const mkPct=r=>{const n=r.steps.length;return n?Math.round(r.steps.filter(x=>x.done).length/n*100):0};
+async function mkHist(pid){MKH.pid=pid;MKH.open=null;$('mkhBody').innerHTML='<div class="empty">Ачаалж байна…</div>';openVeil('veilMkh');
+ if(!MKH.c[pid]){const r=await sb.from('mk_sessions').select('*').eq('project_id',pid).order('created_at',{ascending:false}).limit(60);
+  if(r.error){MKH.c[pid]={err:gMissingErr(r.error)?'Түүх хадгалахын тулд Supabase дээр supabase-media-history.sql-ийг нэг удаа ажиллуулна уу. Түүнээс хойш «Шинэ цуглаан эхлүүлэх» дарах бүрт хадгалагдана.':r.error.message,list:[]}}
+  else MKH.c[pid]={list:r.data||[]}}
+ mkhDraw()}
+function mkhDraw(){const pid=MKH.pid,C=MKH.c[pid]||{list:[]},cur={id:'cur',service_day:(pjOf(pid)||{}).end_date||today(),data:mkSnap(pid),cur:true},L=[cur,...C.list];
+ const tabs='<div class="wk-seg mkh-t">'+[['s','Цуглаанууд'],['p','Хүмүүсээр'],['m','Алгасдаг']].map(([k,l])=>'<button type="button" data-mkht="'+k+'" aria-pressed="'+(MKH.tab===k)+'">'+l+'</button>').join('')+'</div>';
+ let h='';const tot=r=>{const a=r.reduce((s,x)=>s+x.steps.length,0),d=r.reduce((s,x)=>s+x.steps.filter(y=>y.done).length,0);return a?Math.round(d/a*100):0};
+ const bar=v=>'<i class="mkh-b"><s style="width:'+v+'%;background:'+(v>=90?'#3fb26b':v>=60?'#FF8A1F':'#E5484D')+'"></s></i>';
+ if(MKH.tab==='s'){h=L.map(S0=>{const r=S0.data||[],o=MKH.open===S0.id,v=tot(r);
+  return'<div class="mkh-s'+(o?' open':'')+'"><button type="button" class="mkh-sh" data-mkho="'+S0.id+'"><span><b>'+(S0.cur?'Одоо явагдаж буй':longDate(S0.service_day||dayOf(new Date(S0.created_at).getTime())))+'</b><small>'+r.map(x=>esc(MK[x.k]?MK[x.k].s:x.n)+(x.an?' · '+esc(x.an):'')+' '+mkPct(x)+'%').join('  ·  ')+'</small></span><em>'+v+'%</em><svg class="i"><use href="#i-chev"/></svg></button>'+bar(v)+
+   (o?'<div class="mkh-d">'+r.map(x=>{const miss=x.steps.filter(y=>!y.done),others=[...new Set(x.steps.filter(y=>y.done&&y.by&&x.an&&y.by!==x.an).map(y=>y.by))];
+    return'<div class="mkh-r"><div class="mkh-rh"><b>'+esc(x.n)+'</b><span>'+(x.an?esc(x.an):'Хариуцагчгүй')+'</span><em>'+x.steps.filter(y=>y.done).length+'/'+x.steps.length+'</em></div>'+
+     (others.length?'<small class="mkh-o">Бусад чагталсан: '+others.map(esc).join(', ')+'</small>':'')+
+     (miss.length?'<ul>'+miss.map(y=>'<li>'+esc(y.t)+'</li>').join('')+'</ul>':'<small class="mkh-ok">✓ Бүгдийг хийсэн</small>')+'</div>'}).join('')+'</div>':'')+'</div>'}).join('')+(C.err?'<p class="gi-note">'+esc(C.err)+'</p>':C.list.length?'':'<p class="gi-note">Өмнөх цуглааны түүх одоогоор алга. «Шинэ цуглаан эхлүүлэх» дарах бүрт энд хадгалагдана.</p>')}
+ else if(MKH.tab==='p'){const P={};L.filter(x=>!x.cur).forEach(S0=>(S0.data||[]).forEach(r=>{const k=r.an||'Хариуцагчгүй',o=P[k]=P[k]||{n:k,ses:0,sum:0,roles:{},best:0,low:101,last:null};o.ses++;const v=mkPct(r);o.sum+=v;o.roles[MK[r.k]?MK[r.k].s:r.n]=1;o.best=Math.max(o.best,v);o.low=Math.min(o.low,v);if(!o.last)o.last=S0.service_day}));
+  const ar=Object.values(P).sort((a,b)=>b.sum/b.ses-a.sum/a.ses);
+  h=ar.length?ar.map((o,i)=>{const v=Math.round(o.sum/o.ses);return'<div class="mkh-p"><span class="rk">'+(i<3?['🥇','🥈','🥉'][i]:i+1)+'</span><div><b>'+esc(o.n)+'</b><small>'+o.ses+' удаа · '+Object.keys(o.roles).join(', ')+' · хамгийн бага '+o.low+'%</small>'+bar(v)+'</div><em>'+v+'%</em></div>'}).join(''):'<p class="gi-note">Харьцуулахын тулд дор хаяж нэг цуглааны түүх хэрэгтэй.</p>'}
+ else{const M={},n=L.filter(x=>!x.cur).length;L.filter(x=>!x.cur).forEach(S0=>(S0.data||[]).forEach(r=>r.steps.forEach(y=>{const o=M[y.id]=M[y.id]||{t:y.t,role:MK[r.k]?MK[r.k].s:r.n,miss:0,tot:0,who:{}};o.tot++;if(!y.done){o.miss++;if(r.an)o.who[r.an]=(o.who[r.an]||0)+1}})));
+  const ar=Object.values(M).filter(o=>o.miss).sort((a,b)=>b.miss/b.tot-a.miss/a.tot).slice(0,15);
+  h=ar.length?'<p class="gi-note" style="margin-top:0">Хамгийн олон удаа хийгдээгүй үлдсэн чагтууд ('+n+' цуглаанаас)</p>'+ar.map(o=>'<div class="mkh-m"><div><b>'+esc(o.t)+'</b><small>'+esc(o.role)+(Object.keys(o.who).length?' · '+Object.entries(o.who).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+' '+v+'×').join(', '):'')+'</small></div><em>'+o.miss+'/'+o.tot+'</em></div>').join(''):'<p class="gi-note">'+(n?'Бүх чагтыг хийж ирсэн байна 🎉':'Харьцуулахын тулд дор хаяж нэг цуглааны түүх хэрэгтэй.')+'</p>'}
+ $('mkhBody').innerHTML=tabs+'<div class="mkh-c">'+h+'</div>'}
+$('veilMkh').addEventListener('click',e=>{const t=e.target.closest('[data-mkht]');if(t){MKH.tab=t.dataset.mkht;mkhDraw();return}const o=e.target.closest('[data-mkho]');if(o){MKH.open=MKH.open===o.dataset.mkho?null:o.dataset.mkho;mkhDraw()}});
 $('pdBody').addEventListener('click',e=>{
+ if(e.target.closest('[data-mkhist]')){e.stopPropagation();mkHist(ui.pid);return}
  const a=e.target.closest('[data-mkr],[data-mkp],[data-mkt],[data-mkh],[data-mknew]');if(!a)return;e.stopPropagation();const d=a.dataset;
  if('mknew'in d){if(!mkArm){mkArm=true;renderPd();setTimeout(()=>{if(mkArm){mkArm=false;if(ui.view==='pd')renderPd()}},4000)}else{mkArm=false;mkNew(ui.pid)}return}
  if(d.mkr){ui.mr=d.mkr;ui.mp=0;try{localStorage.setItem('mn-mkrole',d.mkr)}catch(err){}}
