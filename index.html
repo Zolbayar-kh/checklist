@@ -1611,6 +1611,44 @@ h1.pgt strong{display:inline;font-weight:700}
 .toast #toastMsg{padding-right:10px}
 .toast button{border-radius:999px!important;background:var(--ink)!important;color:#fff!important}
 @media(prefers-color-scheme:dark){.toast{background:color-mix(in srgb,#2a211b 92%,transparent)!important;color:#fff!important;border-color:rgba(255,255,255,.08)!important}}
+
+/* task sheet: compact, grouped */
+#sheet{padding-bottom:0}
+#sheet .tk-main{background:var(--card);border-radius:22px;padding:12px 16px 10px;margin-top:6px;box-shadow:0 2px 10px rgba(80,40,20,.04)}
+#sheet .tk-t{width:100%;border:0;background:none;outline:none;font:inherit;font-size:19px;font-weight:600;color:var(--ink);padding:4px 0;letter-spacing:-.01em}
+#sheet .tk-d{width:100%;border:0;background:none;outline:none;font:inherit;font-size:14.5px;color:var(--soft);resize:none;padding:2px 0 2px;line-height:1.45;min-height:24px;overflow:auto}
+#sheet .tk-main:focus-within{box-shadow:0 0 0 2px #FFC27A}
+#sheet .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:999px;padding:4px;margin-top:12px;flex-wrap:nowrap}
+#sheet .seg3 button{border:0;background:none;min-height:36px;font-size:13.5px;font-weight:600;color:var(--soft);padding:0 6px}
+#sheet .seg3 button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#sheet .tk-lbl{font-size:12.5px;font-weight:700;color:var(--soft);margin:14px 4px 6px;text-transform:uppercase;letter-spacing:.04em}
+#sheet .tk-car{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+#sheet .tk-car::-webkit-scrollbar{display:none}
+#sheet .pick.cats button{min-height:38px;font-size:14px;padding:0 13px;scroll-snap-align:start}
+#sheet .tk-props{background:var(--card);border-radius:22px;margin-top:12px;padding:2px 14px;box-shadow:0 2px 10px rgba(80,40,20,.04)}
+#sheet .tk-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;border-top:1px solid var(--line)}
+#sheet .tk-row:first-child{border-top:0}
+#sheet .tk-row.col{flex-direction:column;align-items:stretch;justify-content:center;gap:6px;padding:10px 0}
+#sheet .tk-row.col #fRep{margin:0 -14px;padding:0 14px 2px;display:flex}
+#sheet .tk-k{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+#sheet .tk-k .i{width:18px;height:18px;color:var(--soft)}
+#sheet .tk-cur{width:18px;text-align:center;color:var(--soft);font-size:15px}
+#sheet .tk-v{display:flex;align-items:center;gap:6px;min-width:0}
+#sheet .two-mini .inp{min-height:36px;padding:6px 10px;border-radius:12px;font-size:14px;width:auto;background:color-mix(in srgb,var(--ink) 5%,transparent);border:0}
+#sheet .two-mini #fDate{max-width:150px}#sheet .two-mini #fTime{max-width:96px}
+#sheet .pick.mini{gap:5px}
+#sheet .pick.mini button{flex:0 0 auto;min-height:32px;font-size:13px;padding:0 11px;border-width:1.5px}
+#sheet .tk-amt{width:130px;min-height:36px;padding:6px 10px;border-radius:12px;text-align:right;font-size:15px;font-weight:600;background:color-mix(in srgb,var(--ink) 5%,transparent);border:0}
+#sheet .tk-steps{background:var(--card);border-radius:22px;margin-top:12px;padding:0 14px;box-shadow:0 2px 10px rgba(80,40,20,.04)}
+#sheet .tk-steps summary{display:flex;align-items:center;gap:8px;min-height:54px;cursor:pointer;list-style:none;font-size:14px;font-weight:600}
+#sheet .tk-steps summary::-webkit-details-marker{display:none}
+#sheet .tk-steps summary span{display:flex;align-items:center;gap:9px;flex:1}#sheet .tk-steps summary .i{width:18px;height:18px;color:var(--soft)}
+#sheet .tk-steps summary em{font-style:normal;font-size:12.5px;color:var(--soft);font-weight:600}
+#sheet .tk-steps .chev{transition:transform .2s}#sheet .tk-steps[open] .chev{transform:rotate(180deg)}
+#sheet .tk-steps[open]{padding-bottom:12px}#sheet .tk-steps .addstep{width:100%;margin-top:6px;min-height:40px}
+#sheet #fSave{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));margin:16px 0 0;width:100%;border-radius:999px;box-shadow:0 12px 26px -8px rgba(30,15,5,.45);z-index:2}
+#sheet #fDel{margin:12px auto calc(16px + env(safe-area-inset-bottom));display:block}
+@media(min-width:760px){#sheet #fSave{position:static;margin:16px 0 0;width:100%;border-radius:999px;padding-bottom:0;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -2186,26 +2224,24 @@ h1.pgt strong{display:inline;font-weight:700}
    <b id="sTitle">Шинэ ажил</b>
    <button class="circle" type="submit" aria-label="Хадгалах"><svg class="i"><use href="#i-ok"/></svg></button>
   </div>
-  <label class="fl" for="fT">Гарчиг</label>
-  <input class="inp" id="fT" maxlength="160" placeholder="Жишээ нь: Сарын төсөв гаргах">
-  <label class="fl" for="fD">Тайлбар</label>
-  <textarea class="inp" id="fD" rows="2" placeholder="Нэмэлт тэмдэглэл…"></textarea>
-  <span class="fl">Ангилал</span>
-  <div class="pick cats" id="fCats"></div>
-  <span class="fl">Огноо ба цаг</span>
-  <div class="two"><input class="inp" id="fDate" type="date" aria-label="Огноо"><input class="inp" id="fTime" type="time" aria-label="Цаг"></div>
-  <span class="fl">Чухалчлал</span>
-  <div class="pick" id="fPrio"><button type="button" class="p-low" data-v="low">Бага</button><button type="button" class="p-med" data-v="med">Дунд</button><button type="button" class="p-high" data-v="high">Өндөр</button></div>
-  <span class="fl">Давтамж</span>
-  <div class="pick" id="fRep"><button type="button" class="s" data-v="">Үгүй</button><button type="button" class="s" data-v="daily">Өдөр бүр</button><button type="button" class="s" data-v="weekly">7 хоног бүр</button><button type="button" class="s" data-v="monthly">Сар бүр</button></div>
-  <span class="fl">Төлөв</span>
-  <div class="pick" id="fStatus"><button type="button" class="s" data-v="todo">Хийх</button><button type="button" class="s" data-v="doing">Хийгдэж буй</button><button type="button" class="s" data-v="done">Дууссан</button></div>
-  <label class="fl" for="fA">Дүн (₮)</label>
-  <input class="inp" id="fA" type="number" inputmode="numeric" min="0" step="any" placeholder="0">
-  <span class="fl">Алхамууд</span>
-  <div class="stepper" id="fStepper" hidden></div>
-  <div class="steps" id="fSteps" style="margin-top:10px"></div>
-  <button class="addstep" type="button" id="fAddStep" style="width:100%;margin-top:6px">+ Алхам нэмэх</button>
+  <div class="tk-main">
+   <input class="tk-t" id="fT" maxlength="160" placeholder="Юу хийх вэ?" aria-label="Гарчиг">
+   <textarea class="tk-d" id="fD" rows="1" placeholder="Тайлбар нэмэх…" aria-label="Тайлбар"></textarea>
+  </div>
+  <div class="pick seg3" id="fStatus" aria-label="Төлөв"><button type="button" class="s" data-v="todo">Хийх</button><button type="button" class="s" data-v="doing">Хийгдэж буй</button><button type="button" class="s" data-v="done">Дууссан</button></div>
+  <div class="tk-lbl">Ангилал</div>
+  <div class="pick cats tk-car" id="fCats"></div>
+  <div class="tk-props">
+   <div class="tk-row"><span class="tk-k"><svg class="i" viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Огноо</span><span class="tk-v two-mini"><input class="inp" id="fDate" type="date" aria-label="Огноо"><input class="inp" id="fTime" type="time" aria-label="Цаг"></span></div>
+   <div class="tk-row"><span class="tk-k"><svg class="i" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Чухалчлал</span><span class="tk-v"><span class="pick mini" id="fPrio"><button type="button" class="p-low" data-v="low">Бага</button><button type="button" class="p-med" data-v="med">Дунд</button><button type="button" class="p-high" data-v="high">Өндөр</button></span></span></div>
+   <div class="tk-row col"><span class="tk-k"><svg class="i"><use href="#i-rep"/></svg>Давтамж</span><div class="pick mini tk-car" id="fRep"><button type="button" class="s" data-v="">Үгүй</button><button type="button" class="s" data-v="daily">Өдөр бүр</button><button type="button" class="s" data-v="weekly">7 хоног бүр</button><button type="button" class="s" data-v="monthly">Сар бүр</button></div></div>
+   <div class="tk-row"><span class="tk-k"><b class="tk-cur">₮</b>Дүн</span><span class="tk-v"><input class="inp tk-amt" id="fA" type="number" inputmode="numeric" min="0" step="any" placeholder="0"></span></div>
+  </div>
+  <details class="tk-steps" id="fStepBox"><summary><span><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Алхамууд</span><em id="fStepN"></em><svg class="i chev"><use href="#i-chev"/></svg></summary>
+   <div class="stepper" id="fStepper" hidden></div>
+   <div class="steps" id="fSteps"></div>
+   <button class="addstep" type="button" id="fAddStep">+ Алхам нэмэх</button>
+  </details>
   <button class="big" type="submit" id="fSave">Ажил үүсгэх</button>
   <button class="del" type="button" id="fDel" hidden>Устгах</button>
  </form>
@@ -2325,7 +2361,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='64';
+var APPV='65';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -2703,7 +2739,7 @@ function openSheet(item,preset={}){
  draft=item?JSON.parse(JSON.stringify(item)):{id:null,title:'',desc:'',cat:preset.cat||S.cats[0].id,due:preset.due||'',time:'',amount:0,prio:'med',status:'todo',steps:[],repeat:''};
  $('sTitle').textContent=item?'Ажил засах':'Шинэ ажил';$('fSave').textContent=item?'Хадгалах':'Ажил үүсгэх';$('fDel').hidden=!item;
  $('fT').value=draft.title;$('fD').value=draft.desc;$('fDate').value=draft.due;$('fTime').value=draft.time;$('fA').value=draft.amount||'';
- drawSheet();$('veil').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>{if(!item)$('fT').focus()},60);
+ $('fStepBox').open=!!draft.steps.length;tkGrow();drawSheet();$('veil').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>{if(!item)$('fT').focus()},60);
 }
 function drawSheet(){
  $('fCats').innerHTML=S.cats.map(c=>'<button type="button" data-v="'+esc(c.id)+'" style="--c:'+col(c)+'" aria-pressed="'+(draft.cat===c.id)+'"><span class="dot" style="display:inline-block;margin-right:6px"></span>'+esc(c.name)+'</button>').join('');
@@ -2713,9 +2749,11 @@ function drawSheet(){
  drawSteps();
 }
 function drawSteps(){
- $('fStepper').hidden=!draft.steps.length;$('fStepper').innerHTML=stepperHTML(draft.steps).replace(/^<div class="stepper">|<\/div>$/g,'');
+ $('fStepper').hidden=!draft.steps.length;if($('fStepN'))$('fStepN').textContent=draft.steps.length?draft.steps.filter(x=>x.done).length+'/'+draft.steps.length:'';$('fStepper').innerHTML=stepperHTML(draft.steps).replace(/^<div class="stepper">|<\/div>$/g,'');
  $('fSteps').innerHTML=draft.steps.map((s,k)=>'<div class="steprow'+(s.done?' ok':'')+'" data-k="'+k+'"><button type="button" class="sc" aria-label="Алхам дууссан"><span>'+okSvg+'</span></button><input value="'+esc(s.t)+'" placeholder="Алхам '+(k+1)+'" maxlength="100" aria-label="Алхам '+(k+1)+'"><button type="button" class="x" aria-label="Алхам устгах"><svg class="i" style="width:16px;height:16px"><use href="#i-x"/></svg></button></div>').join('');
 }
+function tkGrow(){const t=$('fD');t.style.height='auto';t.style.height=Math.min(160,t.scrollHeight)+'px'}
+$('fD').addEventListener('input',tkGrow);
 function closeSheet(){$('veil').classList.remove('on');document.body.style.overflow='';draft=null}
 $('sClose').onclick=closeSheet;
 $('veil').addEventListener('click',e=>{if(e.target===$('veil'))closeSheet()});
