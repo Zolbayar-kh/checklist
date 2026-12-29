@@ -1597,6 +1597,8 @@ h1.pgt strong{display:inline;font-weight:700}
 .ntm-t{flex:1;min-width:0;padding-right:12px}.ntm-t b{display:block;font-size:14.5px;font-weight:700;line-height:1.3}
 .ntm-t small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--soft);font-size:13px;margin-top:2px;line-height:1.35}
 .ntm-t em{display:flex;align-items:center;gap:6px;font-style:normal;color:var(--soft);font-size:11.5px;margin-top:5px}.ntm-t em i{font-style:normal;font-weight:700;color:#1f8a52;background:#E7F7EE;border-radius:999px;padding:1px 7px}
+
+.ntf-push{position:relative}.ntf-push u{position:absolute;top:6px;right:8px;text-decoration:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff;background:rgba(255,255,255,.22);cursor:pointer}
 </style>
 </head>
 <body>
@@ -2311,7 +2313,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='62';
+var APPV='63';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3495,7 +3497,8 @@ function openNtf(){const L=ntfList(),seen=new Set(ntfSeen()),M=MSGALL||[],unread
  $('ntfAll').hidden=!unread;
  $('ntfBody').innerHTML=rem||msg?rem+msg+'<p class="ntf-f">Апп нээлттэй үед шинэчлэгдэнэ.</p>'
   :'<div class="ntf-e"><div class="mz mz-ntf">'+MZ+'</div><b>Шинэ мэдэгдэл алга</b><span>Бүх юм хяналтад байна. Сайн байна!</span></div>';
- if(mode==='cloud'&&!pushState.on&&(pushOk()||pushNeedsInstall()))$('ntfBody').insertAdjacentHTML('afterbegin','<button type="button" class="ntf-push" data-push="'+(pushNeedsInstall()?'ios':'on')+'"><b>Утсан дээрээ мэдэгдэл авах</b><span>'+(pushNeedsInstall()?'Эхлээд Home Screen-д суулгана':'Апп хаалттай байсан ч сануулна')+'</span><i>'+(pushNeedsInstall()?'Заавар':'Асаах')+'</i></button>');
+ let pxd=0;try{pxd=+localStorage.getItem('zw-pushx')||0}catch(_){}
+ if(mode==='cloud'&&!pushState.on&&Date.now()-pxd>14*864e5&&(pushOk()||pushNeedsInstall()))$('ntfBody').insertAdjacentHTML('afterbegin','<button type="button" class="ntf-push" data-push="'+(pushNeedsInstall()?'ios':'on')+'"><b>Утсан дээрээ мэдэгдэл авах</b><span>'+(pushNeedsInstall()?'Эхлээд Home Screen-д суулгана':'Апп хаалттай байсан ч сануулна')+'</span><i>'+(pushNeedsInstall()?'Заавар':'Асаах')+'</i><u data-pushx role="button" aria-label="Дараа" title="Дараа">✕</u></button>');
  if(!$('veilN').classList.contains('on'))openVeil('veilN');ntfCur=L}
 function ntfMarkSeen(keys){try{localStorage.setItem(NTF_K,JSON.stringify([...new Set([...ntfSeen(),...keys])].slice(-300)))}catch(e){}ntfBadge()}
 $('ntfAll').onclick=async()=>{ntfMarkSeen(ntfList().map(x=>x.k));const un=(MSGALL||[]).filter(m=>!m.read_at);un.forEach(m=>m.read_at=new Date().toISOString());MSGS=[];ntfBadge();openNtf();
@@ -4664,7 +4667,9 @@ function pushDraw(){const b=$('pushBody');if(!b)return;const pr=S.push||{};
   :'')+
   (pushState.err?'<p class="amsg bad" style="text-align:left">'+esc(pushState.err)+'</p>':'')}
 document.addEventListener('click',e=>{if(e.target.closest('[data-hidem]')){HIDEM=!HIDEM;try{localStorage.setItem('mn-hidem',HIDEM?'1':'0')}catch(x){}render();toast(HIDEM?'Дүнгүүд нуугдлаа':'Дүнгүүд харагдана');return}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-push]');if(!b)return;const a=b.dataset.push;if(a==='ios'){closeAll();go('me');setTimeout(()=>{$('instBox').open=true;$('instBox').scrollIntoView({behavior:'smooth',block:'center'})},300);return}if(a==='on')pushEnable();else if(a==='off')pushDisable();else if(a==='test')pushTest()});
+
+document.addEventListener('click',e=>{if(!e.target.closest('.ntf-push [data-pushx]'))return;e.stopPropagation();try{localStorage.setItem('zw-pushx',Date.now())}catch(_){}const b=e.target.closest('.ntf-push');if(b)b.remove();toast('Профайл → Мэдэгдэл хэсгээс хүссэн үедээ асааж болно')},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-push]');if(!b)return;const a=b.dataset.push;if(a==='ios'){closeAll();go('me');setTimeout(()=>{$('instBox').open=true;$('instBox').scrollIntoView({behavior:'smooth',block:'center'})},300);return}if(a==='on'){if(e.target.closest('[data-pushx]'))return;const r=pushEnable();Promise.resolve(r).then(()=>{if($('veilN').classList.contains('on'))openNtf()},()=>{})}else if(a==='off')pushDisable();else if(a==='test')pushTest()});
 document.addEventListener('change',e=>{if(e.target.closest('[data-pushm]')){e.target.checked?pushEnable():pushDisable();return}const c=e.target.closest('[data-pushk]');if(!c)return;S.push={...(S.push||{}),[c.dataset.pushk]:c.checked};persist()});
 /* open what a notification points to: ?n=task:<id> | pj:<id> | day | ch | cal | home */
 function navTo(q){const m=/[?&]n=([^&]+)/.exec(q||'');if(!m)return false;const v=decodeURIComponent(m[1]),[k,id]=v.split(/:(.*)/);
