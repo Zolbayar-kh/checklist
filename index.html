@@ -1570,6 +1570,11 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 .sheet.drag{transition:none!important;animation:none!important}
 .sheet.snap{transition:transform .22s cubic-bezier(.2,.8,.2,1)!important}
 @media(max-width:759px){.veil .sheet{position:relative;padding-top:22px}.veil .sheet::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:9px;background:color-mix(in srgb,var(--ink) 16%,transparent);pointer-events:none}}
+
+/* page titles: one compact line */
+h1.pgt{font-size:23px!important;line-height:1.25;font-weight:500;margin:0 0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap;letter-spacing:-.015em}
+h1.pgt strong{display:inline;font-weight:700}
+@media(min-width:1040px){h1.pgt{font-size:24px!important}}
 </style>
 </head>
 <body>
@@ -1620,7 +1625,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   </div>
   <div class="cols"><div class="col-a">
   <p class="hiline"><span class="hg"><b id="greet">Сайн байна уу</b> · </span><span id="todayTxt"></span></p>
-  <h1>Өнөөдрийг<strong>бүтээлтэй өнгөрүүлье</strong></h1>
+  <h1 class="pgt">Өнөөдрийг <strong>бүтээлтэй өнгөрүүлье</strong></h1>
   <div class="prog">
    <h3>Нийт ахиц</h3>
    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-width="14"/><circle id="ringArc" cx="60" cy="60" r="48" fill="none" stroke="var(--lime)" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg><b><span><span id="pct">0</span><small>%</small></span></b></div>
@@ -1660,7 +1665,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   </div>
   <div class="cols"><div class="col-a">
   <div class="titlerow">
-   <h1>Ажлын<strong>хуваарь</strong></h1>
+   <h1 class="pgt">Ажлын <strong>хуваарь</strong></h1>
    <button class="chip plain" type="button" id="monthBtn" aria-pressed="false"><svg class="i"><use href="#i-cal"/></svg>Сараар</button>
   </div>
   <div class="month" id="month" hidden></div>
@@ -1683,7 +1688,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
    <button class="circle dark" type="button" data-padd aria-label="Шинэ төлөвлөгөө"><svg class="i"><use href="#i-plus"/></svg></button>
   </div>
   <div class="seg2 planseg"><button type="button" data-go="plans" aria-pressed="true"><svg class="i"><use href="#i-flag"/></svg>Хувийн</button><button type="button" data-go="proj" aria-pressed="false"><svg class="i"><use href="#i-team"/></svg>Багийн төсөл</button></div>
-  <h1>Хугацаат<strong>төлөвлөгөө</strong></h1>
+  <h1 class="pgt">Хугацаат <strong>төлөвлөгөө</strong></h1>
   <div class="hscroll" id="hzCards"></div>
   <div class="hzrow" id="hzNew" hidden>
    <input class="inp" id="hzName" placeholder="Нэр, жишээ нь 5 жил" maxlength="20" aria-label="Хугацааны нэр" style="flex:1">
@@ -1702,7 +1707,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
    <div class="tact"><button class="circle nbell" type="button" data-ntf aria-label="Мэдэгдэл"><svg class="i"><use href="#i-bell"/></svg><i class="nb-n" hidden></i></button><button class="meav mring js-av" type="button" data-go="me" aria-label="Профайл">·</button></div>
    <button class="circle dark" type="button" data-cadd aria-label="Шинэ challenge"><svg class="i"><use href="#i-plus"/></svg></button>
   </div>
-  <h1>Өдөр бүр<strong>нэг алхам</strong></h1>
+  <h1 class="pgt">Өдөр бүр <strong>нэг алхам</strong></h1>
   <div class="chead" id="chHead"></div>
   <div class="chips" id="czChips" style="margin-top:16px"></div>
   <div id="chInv"></div>
@@ -1757,7 +1762,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
    <button class="circle dark" type="button" data-pjadd id="pjAdd" aria-label="Шинэ төсөл"><svg class="i"><use href="#i-plus"/></svg></button>
   </div>
   <div class="seg2 planseg"><button type="button" data-go="plans" aria-pressed="false"><svg class="i"><use href="#i-flag"/></svg>Хувийн</button><button type="button" data-go="proj" aria-pressed="true"><svg class="i"><use href="#i-team"/></svg>Багийн төсөл</button></div>
-  <h1>Багийн<strong>төслүүд</strong></h1>
+  <h1 class="pgt">Багийн <strong>төслүүд</strong></h1>
   <div id="pjNotice"></div>
   <div id="pjMine"></div>
   <div class="chips" id="pjChips" style="margin-top:14px"></div>
@@ -2284,7 +2289,7 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='58';
+var APPV='59';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
