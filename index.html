@@ -1686,6 +1686,9 @@ h1.pgt strong{display:inline;font-weight:700}
 #sheet .tk-flow[data-v=todo] [data-v=todo] .tf-d{transform:scale(1.06)}
 @keyframes tfPulse{50%{box-shadow:0 6px 16px rgba(245,106,0,.35),0 0 0 7px rgba(255,138,31,.15)}}
 @media(prefers-reduced-motion:reduce){#sheet .tf-d{animation:none!important}}
+
+@media(max-width:1039px){.toast{top:calc(max(12px,env(safe-area-inset-top)) + 16px)!important}}
+.toast.sticky{box-shadow:0 0 0 2px #FFC27A,0 12px 32px -10px rgba(80,40,10,.35)!important}
 </style>
 </head>
 <body>
@@ -2401,7 +2404,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='71';
+var APPV='72';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -2826,11 +2829,12 @@ $('sheet').addEventListener('submit',e=>{
 function removeWithUndo(arr,obj,label){const k=arr.indexOf(obj);if(k<0)return;arr.splice(k,1);toast('«'+obj.title.slice(0,30)+'» '+label,()=>arr.splice(Math.min(k,arr.length),0,obj))}
 $('fDel').onclick=()=>{const it=S.items.find(i=>i.id===draft.id);closeSheet();if(it)removeWithUndo(S.items,it,'устгагдлаа');commit()};
 $('fRep').onclick=e=>{const b=e.target.closest('button');if(b){draft.repeat=b.dataset.v;drawSheet()}};
-function toast(m,fn,label){m=String(m||'');const em=/^(\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic})*|✓)\s*/u.exec(m),bad=/чадсангүй|Алдаа|алдаа|шаардлагатай|хүчингүй|буруу|олдсонгүй/.test(m);
+function toast(m,fn,label,sticky){m=String(m||'');const em=/^(\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic})*|✓)\s*/u.exec(m),bad=/чадсангүй|Алдаа|алдаа|шаардлагатай|хүчингүй|буруу|олдсонгүй/.test(m);
  const t=$('toast'),ic=$('toastIc');ic.className='t-ic '+(em?'emo':bad?'bad':'ok');ic.textContent=em?(em[1]==='✓'?'':em[1]):bad?'!':'';if(em)m=m.slice(em[0].length);
  $('toastMsg').textContent=m;undoFn=fn||null;$('undo').hidden=!fn;$('undo').textContent=label||'Буцаах';
- t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),fn?6000:3600)}
-document.addEventListener('click',e=>{if(e.target.closest('#toast')&&!e.target.closest('#undo')){clearTimeout(toastT);$('toast').classList.remove('on')}});
+ t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(toastT);t.classList.toggle('sticky',!!sticky);if(sticky)TSTK=[arguments[0],fn,label];else toastT=setTimeout(()=>{t.classList.remove('on');if(TSTK)setTimeout(()=>{if(!t.classList.contains('on'))toast(TSTK[0],TSTK[1],TSTK[2],true)},400)},fn?8000:5500)}
+var TSTK=null;
+document.addEventListener('click',e=>{if(e.target.closest('#toast')&&!e.target.closest('#undo')&&!$('toast').classList.contains('sticky')){clearTimeout(toastT);$('toast').classList.remove('on')}});
 $('undo').onclick=()=>{if(undoFn){const f=undoFn;undoFn=null;f();persist();render()}$('toast').classList.remove('on')};
 
 /* plan sheet */
@@ -4720,7 +4724,7 @@ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});setInterval(chk,30*60*1000);
  }).catch(()=>{});
  // a newer version took over: offer a one-tap refresh (never reload by surprise)
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl)return;toast('Zulo-гийн шинэ хувилбар бэлэн',()=>location.reload(),'Шинэчлэх')});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl)return;toast('✨ Шинэ хувилбар бэлэн боллоо',()=>location.reload(),'Шинэчлэх',true)});
 }
 
 /* ===== push notifications (Web Push via Supabase function "push") ===== */
@@ -4804,7 +4808,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
 var T0=Date.now(),TOUCHED=false;['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{TOUCHED=true},{once:true,capture:true}));
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(!e.data||e.data.type!=='update')return;
  if(!TOUCHED&&Date.now()-T0<5000&&!document.querySelector('.veil.on')){location.reload();return}
- toast('Zulo-гийн шинэ хувилбар бэлэн',()=>location.reload(),'Шинэчлэх')});
+ toast('✨ Шинэ хувилбар бэлэн боллоо',()=>location.reload(),'Шинэчлэх',true)});
 
 /* ===== team projects ===== */
 let PJ={list:[],members:{},tasks:{},invites:{},loaded:false,err:'',accepted:false};
