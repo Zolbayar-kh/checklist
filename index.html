@@ -1416,6 +1416,10 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 .mk-roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .mk-roles button{border:0;border-radius:20px;background:var(--card);color:var(--soft);min-height:78px;padding:8px 2px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:13.5px;font-weight:600}
 .mk-roles small{font-size:12px;font-weight:500}
+.mk-roles.g{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.mk-rn{max-width:100%;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk-roles .mk-add{background:none;border:1.5px dashed color-mix(in srgb,var(--soft) 45%,transparent);color:var(--soft)}
+.ck-empty{background:var(--card);border-radius:24px;padding:22px 18px;text-align:center;border:1.5px dashed color-mix(in srgb,var(--soft) 40%,transparent)}.ck-empty b{font-size:17px}.ck-empty p{color:var(--soft);font-size:14px;margin:8px 0 14px;line-height:1.45}
+.pp-ck{margin-top:14px;border-top:0;background:var(--card);border-radius:16px;padding:12px 14px}
 .mk-roles button[aria-pressed=true]{background:var(--dark);color:var(--onDark)}
 .mk-roles button.full small{color:var(--low);font-weight:600}.mk-roles button.full[aria-pressed=true] small{color:var(--lime)}
 .mk-ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;border-radius:999px;background:var(--card);margin-bottom:12px}
@@ -1782,6 +1786,8 @@ h1.pgt strong{display:inline;font-weight:700}
 .mkr-row .ptg-r{border:0;padding:0}
 .mkr-d{background:var(--card);border-radius:20px;padding:10px 14px;margin-bottom:10px}.mkr-d.cur{box-shadow:inset 0 0 0 2px #FFC27A}
 .mkr-dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mkr-dh b{font-size:14px}
+.mkr-hint{margin:8px 0 0;font-size:12.5px;color:var(--soft)}.mkr-ts{display:grid;gap:6px;margin-top:10px}.mkr-ts label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}.mkr-ts .inp{width:170px;margin:0;min-height:40px}
+.mkr-r em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mkr-cp{border:0;background:none;color:#F56A00;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:4px}
 .mkr-r{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px;padding:4px 0}.mkr-r span{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600}.mkr-r .i{width:17px;height:17px;color:var(--soft)}
 .mkr-r select{min-height:40px;padding:6px 10px;font-size:14px}
@@ -2423,6 +2429,7 @@ h1.pgt strong{display:inline;font-weight:700}
   <input class="inp" id="ppB" type="number" inputmode="numeric" min="0" step="any" placeholder="Хоосон бол ажлуудын төлөвлөсөн дүнгээр тооцно">
   <span class="fl">Өнгө</span>
   <div class="sw" id="ppCol"></div>
+  <label class="ptg-r pp-ck" id="ppCkR"><span><b>🔁 Давтагддаг чеклист</b><small>Долоо хоног бүр давтагддаг үйлчлэл, цуглаанд. Үүрэг бүр өөрийн чагттай, хүн томилох хуваарьтай.</small></span><input type="checkbox" class="sw" id="ppCk"></label>
   <div id="ppTplBox"><span class="fl">Загвараас эхлэх</span><div class="pick cats" id="ppTpl"></div><p class="dhint">Сонгосон загварын ажлууд төслийн хугацаанд тархаж автоматаар үүснэ.</p></div>
   <button class="big" type="submit" id="ppSave">Төсөл үүсгэх</button>
   <button class="del" type="button" id="ppArch" hidden style="color:var(--ink)">Архивлах</button>
@@ -2522,7 +2529,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='79';
+var APPV='80';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3545,28 +3552,40 @@ const mkSteps=k=>MK[k].l.map(x=>({id:x[0],t:x[2],done:false}));
 const mkRole=t=>{const x=(Array.isArray(t.steps)?t.steps:[]).find(y=>MKID[y.id]);return x?MKID[x.id].k:null};
 const mkTasks=pid=>{const o={};pjTasks(pid).forEach(t=>{const k=mkRole(t);if(k&&!o[k])o[k]=t});return o};
 const isMk=pid=>pjTasks(pid).some(mkRole);
+/* generic recurring checklist: any project flagged `checklist`; each task is a role, its steps are the checks */
+const isCkG=pid=>{const p=PJ.list.find(x=>x.id===pid);return!!(p&&p.checklist)&&!isMk(pid)};
+const isCk=pid=>isMk(pid)||isCkG(pid);
+function ckRoles(pid){if(isMk(pid)){const T=mkTasks(pid);return Object.keys(MK).filter(k=>T[k]).map(k=>({k,t:T[k],n:MK[k].n,s:MK[k].s,i:MK[k].i}))}
+ return pjTasks(pid).slice().sort((a,b)=>String(a.created_at||'').localeCompare(String(b.created_at||''))).map(t=>({k:t.id,t,n:t.title,s:t.title,i:'i-ok'}))}
+const ckRole=(pid,k)=>ckRoles(pid).find(r=>r.k===k);
+const ckRoleOf=(pid,t)=>t?(mkRole(t)||(isCkG(pid)?t.id:null)):null;
+const ckHint=x=>MKID[x.id]?MKID[x.id].h:(x.h||'');
 const nextSun=()=>addD(today(),(7-parse(today()).getDay())%7);
 let mkP={},mkQ={},mkArm=false;
 ui.mr=(()=>{try{return localStorage.getItem('mn-mkrole')}catch(e){return null}})();ui.mp=0;ui.mh={};
 const mkSt=t=>(t.steps||[]).map(x=>mkP[t.id+x.id]?{...x,...mkP[t.id+x.id]}:x);
 const mkPh=x=>MKID[x.id]?MKID[x.id].p:0;
 function mkRender(p){
- const T=mkTasks(p.id),ks=Object.keys(MK).filter(k=>T[k]);if(!T[ui.mr])ui.mr=ks[0];
- const t=T[ui.mr],st=mkSt(t),d=st.filter(x=>x.done).length,n=st.length,pct=n?Math.round(d/n*100):0;
- $('pdHead').innerHTML='<div class="mk-hd"><div class="pdring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12"/>'+(d?'<circle cx="60" cy="60" r="48" fill="none" stroke="var(--lime)" stroke-width="12" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="'+301.6*(1-d/n)+'" transform="rotate(-90 60 60)"/>':'')+'</svg><b><span>'+pct+'<small>%</small></span></b></div><div><p>'+(d===n?'Бүгд бэлэн!':d?(n-d)+' ажил үлдлээ':n+' ажил хүлээж байна')+'</p>'+
-  MKPH.map((h,i)=>{const l=st.filter(x=>mkPh(x)===i),c=l.filter(x=>x.done).length;return'<div class="mk-b"><span>'+h+'</span><i><s style="width:'+(l.length?c/l.length*100:0)+'%"></s></i><em>'+c+' / '+l.length+'</em></div>'}).join('')+'</div></div>';
- const l=st.filter(x=>mkPh(x)===ui.mp);
- mkrLoad(p.id);const cf=mkCfg(p.id),dd=mkDay(p.id);
- return'<div class="mk-duty"><div class="mk-dh"><span><b>🔁 '+WDL[cf.weekday]+' бүр · '+esc(cf.at)+'</b><small>Энэ удаа: '+esc(shortDate(dd))+'</small></span><button type="button" class="pill-btn dark" data-mkroster>Хуваарь</button></div><div class="mk-dr">'+ks.map(k=>{const a=mkWho(p.id,k,T[k]),m=a?memOf(p.id,a):null;return'<span class="'+(a===uidCur?'me':'')+'">'+(m?avHTML(m,22):'<i class="pav none" style="--as:22px">?</i>')+'<em>'+MK[k].s+'</em><b>'+(m?esc(memName(m)):'Томилоогүй')+'</b></span>'}).join('')+'</div></div>'+'<div class="mk-roles">'+ks.map(k=>{const q=mkSt(T[k]),c=q.filter(x=>x.done).length,f=c===q.length;return'<button type="button" data-mkr="'+k+'" aria-label="'+esc(MK[k].n)+'" aria-pressed="'+(k===ui.mr)+'"'+(f?' class="full"':'')+'><svg class="i"><use href="#'+MK[k].i+'"/></svg>'+MK[k].s+'<small>'+(f?'Бэлэн':c+' / '+q.length)+'</small></button>'}).join('')+'</div>'+
-  '<div class="mk-ph">'+MKPH.map((h,i)=>'<button type="button" data-mkp="'+i+'" aria-pressed="'+(i===ui.mp)+'">'+h+'</button>').join('')+'</div>'+
-  '<div class="mk-l2">'+(l.length?l.map(x=>{const h=MKID[x.id]&&MKID[x.id].h,o=!!ui.mh[x.id],by=x.done?[x.by,x.at].filter(Boolean).join(' · '):'';
+ const R=ckRoles(p.id),g=isCkG(p.id),ed=true;mkrLoad(p.id);const dd=mkDay(p.id);
+ const duty='<div class="mk-duty"><div class="mk-dh"><span><b>🔁 '+esc(ckSched(p.id))+'</b><small>Энэ удаа: '+esc(longDate(dd))+'</small></span><button type="button" class="pill-btn dark" data-mkroster>Хуваарь</button></div>'+
+  (R.length?'<div class="mk-dr">'+R.map(r=>{const a=mkWho(p.id,r.k,r.t),m=a?memOf(p.id,a):null;return'<span class="'+(a===uidCur?'me':'')+'">'+(m?avHTML(m,22):'<i class="pav none" style="--as:22px">?</i>')+'<em>'+esc(r.s)+'</em><b>'+(m?esc(memName(m)):'Томилоогүй')+'</b></span>'}).join('')+'</div>':'')+'</div>';
+ if(!R.length){$('pdHead').innerHTML='';
+  return duty+'<div class="ck-empty"><b>Үүргээ нэмж эхлээрэй</b><p>Жишээ нь «Магтаал», «Угтах баг», «Хүүхдийн анги». Үүрэг бүрт тухайн хүний хийх чагтуудыг жагсаана. Долоо хоног бүр шинээр эхэлж, хэн юу хийснийг түүхэнд хадгална.</p>'+(ed?'<button type="button" class="pill-btn dark" data-ckadd>+ Үүрэг нэмэх</button>':'')+'</div>'}
+ if(!R.some(r=>r.k===ui.mr))ui.mr=R[0].k;
+ const ro=R.find(r=>r.k===ui.mr),t=ro.t,st=mkSt(t),d=st.filter(x=>x.done).length,n=st.length,pct=n?Math.round(d/n*100):0;
+ $('pdHead').innerHTML='<div class="mk-hd"><div class="pdring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12"/>'+(d?'<circle cx="60" cy="60" r="48" fill="none" stroke="var(--lime)" stroke-width="12" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="'+301.6*(1-d/n)+'" transform="rotate(-90 60 60)"/>':'')+'</svg><b><span>'+pct+'<small>%</small></span></b></div><div><p>'+(!n?'Чагт нэмээгүй байна':d===n?'Бүгд бэлэн!':d?(n-d)+' ажил үлдлээ':n+' ажил хүлээж байна')+'</p>'+
+  (g?'<div class="mk-b ck"><span>'+esc(ro.s)+'</span><i><s style="width:'+(n?d/n*100:0)+'%"></s></i><em>'+d+' / '+n+'</em></div>':MKPH.map((h,i)=>{const l=st.filter(x=>mkPh(x)===i),c=l.filter(x=>x.done).length;return'<div class="mk-b"><span>'+h+'</span><i><s style="width:'+(l.length?c/l.length*100:0)+'%"></s></i><em>'+c+' / '+l.length+'</em></div>'}).join(''))+'</div></div>';
+ const l=g?st:st.filter(x=>mkPh(x)===ui.mp);
+ return duty+'<div class="mk-roles'+(g?' g':'')+'">'+R.map(r=>{const q=mkSt(r.t),c=q.filter(x=>x.done).length,f=q.length&&c===q.length;return'<button type="button" data-mkr="'+esc(r.k)+'" aria-label="'+esc(r.n)+'" aria-pressed="'+(r.k===ui.mr)+'"'+(f?' class="full"':'')+'><svg class="i"><use href="#'+r.i+'"/></svg><span class="mk-rn">'+esc(r.s)+'</span><small>'+(f?'Бэлэн':c+' / '+q.length)+'</small></button>'}).join('')+(g&&ed?'<button type="button" class="mk-add" data-ckadd aria-label="Үүрэг нэмэх"><svg class="i"><use href="#i-plus"/></svg><span class="mk-rn">Үүрэг</span><small>нэмэх</small></button>':'')+'</div>'+
+  (g?'':'<div class="mk-ph">'+MKPH.map((h,i)=>'<button type="button" data-mkp="'+i+'" aria-pressed="'+(i===ui.mp)+'">'+h+'</button>').join('')+'</div>')+
+  '<div class="mk-l2">'+(l.length?l.map(x=>{const h=ckHint(x),o=!!ui.mh[x.id],by=x.done?[x.by,x.at].filter(Boolean).join(' · '):'';
    return'<div class="mk2'+(x.done?' ok':'')+(o?' open':'')+'"><button type="button" class="mk2-c" role="checkbox" aria-checked="'+!!x.done+'" aria-label="Чагтлах" data-mkt="'+esc(x.id)+'"><span>'+okSvg+'</span></button>'+
-    '<div class="mk2-b"'+(h?' data-mkh="'+esc(x.id)+'" role="button" tabindex="0" aria-expanded="'+o+'"':'')+'><b>'+esc(x.t)+'</b>'+(by?'<small>✓ '+esc(by)+'</small>':'')+(h?'<span class="mk2-q">'+(o?'Хаах':'Яаж хийх вэ?')+'<svg class="i"><use href="#i-chev"/></svg></span>':'')+(h&&o?'<p class="mk2-h">'+esc(h)+'</p>':'')+'</div>'+'</div>'}).join(''):'<div class="empty">Энэ үед чагт алга.</div>')+'</div>'+
-  '<div class="mk-f"><button type="button" class="mk-hist" data-mkhist>📊 Түүх ба дүгнэлт</button><button type="button" data-ptid="'+esc(t.id)+'">Сэтгэгдэл бичих, ажил нэмэх'+(PJ.cc&&PJ.cc[t.id]?' ('+PJ.cc[t.id]+')':'')+'</button><button type="button" data-mknew>'+(mkArm?'Дахин дарж баталгаажуулна уу: бүх чагт арилна':'Шинэ цуглаан эхлүүлэх')+'</button></div>'}
+    '<div class="mk2-b"'+(h?' data-mkh="'+esc(x.id)+'" role="button" tabindex="0" aria-expanded="'+o+'"':'')+'><b>'+esc(x.t)+'</b>'+(by?'<small>✓ '+esc(by)+'</small>':'')+(h?'<span class="mk2-q">'+(o?'Хаах':'Яаж хийх вэ?')+'<svg class="i"><use href="#i-chev"/></svg></span>':'')+(h&&o?'<p class="mk2-h">'+esc(h)+'</p>':'')+'</div>'+'</div>'}).join(''):'<div class="empty">'+(g?'Энэ үүрэгт чагт алга. «Чагт засах» дарж нэмнэ үү.':'Энэ үед чагт алга.')+'</div>')+'</div>'+
+  '<div class="mk-f"><button type="button" class="mk-hist" data-mkhist>📊 Түүх ба дүгнэлт</button><button type="button" data-ptid="'+esc(t.id)+'">'+(g?'Чагт засах, сэтгэгдэл':'Сэтгэгдэл бичих, ажил нэмэх')+(PJ.cc&&PJ.cc[t.id]?' ('+PJ.cc[t.id]+')':'')+'</button><button type="button" data-mknew>'+(mkArm?'Дахин дарж баталгаажуулна уу: бүх чагт арилна':'Шинэ цуглаан эхлүүлэх')+'</button></div>'}
 const mkRow=steps=>{const d=steps.filter(x=>x.done).length,all=steps.length&&d===steps.length;return{steps,status:all?'done':d?'doing':'todo',done_at:all?new Date().toISOString():null}};
 function mkTick(pid,id){
- const t=mkTasks(pid)[ui.mr],x=t&&mkSt(t).find(y=>y.id===id);if(!x)return;
- {const a=mkWho(pid,ui.mr,t);if(mkCfg(pid).only_assignee&&a&&a!==uidCur&&!isOwner(pid)){toast('Энэ удаа «'+MK[ui.mr].s+'»-ийг '+memName(memOf(pid,a))+' хариуцаж байна. Зөвхөн томилогдсон хүн чагтална');return}}
+ const ro=ckRole(pid,ui.mr),t=ro&&ro.t,x=t&&mkSt(t).find(y=>y.id===id);if(!x)return;
+ {const a=mkWho(pid,ui.mr,t);if(mkCfg(pid).only_assignee&&a&&a!==uidCur&&!isOwner(pid)){toast('Энэ удаа «'+ro.s+'»-ийг '+memName(memOf(pid,a))+' хариуцаж байна. Зөвхөн томилогдсон хүн чагтална');return}}
  const tid=t.id,key=tid+id,n=new Date(),
   v=x.done?{done:false,by:'',at:''}:{done:true,by:memName(memOf(pid,uidCur)),at:pad(n.getHours())+':'+pad(n.getMinutes())};
  mkP[key]=v;renderPd();
@@ -3578,20 +3597,25 @@ function mkTick(pid,id){
   }catch(e){if(mkP[key]===v)delete mkP[key];pjFail(e)}
   if(ui.view==='pd'&&ui.pid===pid)renderPd()})}
 async function mkNew(pid){
- const p=pjOf(pid),T=Object.values(mkTasks(pid)),old=T.map(t=>({id:t.id,steps:t.steps,status:t.status,done_at:t.done_at||null,due_date:t.due_date||null,assignee:t.assignee||null})),oe=p.end_date,os=p.start_date;
- const ns=mkNext(pid,addD(today(),1)),nx=oe&&oe>=ns?addD(oe,7):ns;
+ const p=pjOf(pid),T=ckRoles(pid).map(r=>r.t),old=T.map(t=>({id:t.id,steps:t.steps,status:t.status,done_at:t.done_at||null,due_date:t.due_date||null,assignee:t.assignee||null})),oe=p.end_date,os=p.start_date;
+ const ns=mkNext(pid,addD(today(),1)),nx=oe&&oe>=ns?mkNext(pid,addD(oe,1)):ns;
  const put=async(rows,sd,ed)=>{try{for(const{id,...row}of rows){const t=pjTasks(pid).find(x=>x.id===id);if(t)Object.assign(t,row);const{error}=await sb.from('project_tasks').update(row).eq('id',id);if(error)throw error}
    const q={start_date:sd,end_date:ed};Object.assign(p,q);const{error}=await sb.from('projects').update(q).eq('id',pid);if(error)throw error}catch(e){pjFail(e)}if(ui.view==='pd')renderPd()};
  const snap=mkSnap(pid);let sid=null;
  if(snap.some(r=>r.steps.some(x=>x.done))){try{const nid=uuid(),r=await sb.from('mk_sessions').insert({id:nid,project_id:pid,service_day:oe||today(),data:snap,created_by:uidCur});if(r.error)throw r.error;sid=nid;MKH.c[pid]=null}catch(e){toast(gMissingErr(e)?'Түүх хадгалахад supabase-media-history.sql ажиллуулах шаардлагатай':'Түүх хадгалж чадсангүй: '+e.message)}}
- const TT=mkTasks(pid),roleOf=id=>Object.keys(TT).find(k=>TT[k].id===id);
+ const RR=ckRoles(pid),roleOf=id=>(RR.find(r=>r.t.id===id)||{}).k;
  ui.mp=0;await put(old.map(o=>{const r=mkRos(pid,nx,roleOf(o.id));return{id:o.id,steps:(o.steps||[]).map(x=>({id:x.id,t:x.t,done:false})),status:'todo',done_at:null,due_date:nx,...(r!==undefined?{assignee:r||null}:{})}}),today(),nx);
  toast('Чагтууд шинэчлэгдлээ'+(sid?', түүхэнд хадгаллаа':'')+'. Дараагийн цуглаан: '+shortDate(nx),async()=>{await put(old,os,oe);if(sid){await sb.from('mk_sessions').delete().eq('id',sid);MKH.c[pid]=null}})}
 
 /* ---- media roster: weekly day/time and who serves in which role ---- */
 var MKR={};
-const mkCfg=pid=>(MKR[pid]&&MKR[pid].cfg)||{weekday:0,at:'10:00',only_assignee:true};
-function mkNext(pid,from){const w=mkCfg(pid).weekday,d=from||today();return addD(d,(w-parse(d).getDay()+7)%7)}
+const mkCfg=pid=>(MKR[pid]&&MKR[pid].cfg)||{weekday:0,at:'10:00',only_assignee:true,days:null};
+/* service days of the week, e.g. [{wd:3,at:'19:00'},{wd:0,at:'10:00'}]; Monday first */
+const wdOrd=w=>(w+6)%7;
+function ckDays(pid){const c=mkCfg(pid),l=Array.isArray(c.days)&&c.days.length?c.days:[{wd:c.weekday==null?0:c.weekday,at:c.at||'10:00'}];return l.slice().sort((a,b)=>wdOrd(a.wd)-wdOrd(b.wd))}
+const ckSched=pid=>{const l=ckDays(pid);return l.length===1?WDL[l[0].wd]+' бүр · '+l[0].at:l.map(x=>WD[x.wd]+' '+x.at).join(' · ')};
+const ckAt=(pid,day)=>(ckDays(pid).find(x=>x.wd===parse(day).getDay())||{}).at||'';
+function mkNext(pid,from){const d=from||today(),w0=parse(d).getDay();let b=null;ckDays(pid).forEach(x=>{const k=(x.wd-w0+7)%7;if(b==null||k<b)b=k});return addD(d,b||0)}
 function mkDay(pid){const p=pjOf(pid),e=p&&p.end_date;return e&&e>=today()?e:mkNext(pid)}
 function mkRos(pid,day,role){const r=(MKR[pid]&&MKR[pid].rows||[]).find(x=>x.service_day===day&&x.role===role);return r?r.user_id||'':undefined}
 function mkWho(pid,role,t){const r=mkRos(pid,mkDay(pid),role);return r!==undefined?r||null:(t&&t.assignee)||null}
@@ -3600,31 +3624,35 @@ async function mkrLoad(pid,force){if(MKR[pid]&&!force)return;MKR[pid]=MKR[pid]||
  if(r.error){MKR[pid]={rows:[],missing:gMissingErr(r.error)};return}MKR[pid]={cfg:c&&c.data?c.data:null,rows:r.data||[]};if(ui.view==='pd'&&ui.pid===pid)renderPd()}
 async function mkSetWho(pid,day,role,uid){const R=MKR[pid];const i=R.rows.findIndex(x=>x.service_day===day&&x.role===role),row={project_id:pid,service_day:day,role,user_id:uid||null};if(i>-1)R.rows[i]=row;else R.rows.push(row);
  const{error}=await sb.from('mk_roster').upsert(row,{onConflict:'project_id,service_day,role'});if(error){toast(error.message);return}
- if(day===mkDay(pid)){const t=mkTasks(pid)[role];if(t&&t.assignee!==(uid||null)){t.assignee=uid||null;const u=await sb.from('project_tasks').update({assignee:uid||null}).eq('id',t.id);if(u.error)pjFail(u.error)}}
+ if(day===mkDay(pid)){const t=(ckRole(pid,role)||{}).t;if(t&&t.assignee!==(uid||null)){t.assignee=uid||null;const u=await sb.from('project_tasks').update({assignee:uid||null}).eq('id',t.id);if(u.error)pjFail(u.error)}}
  if(ui.view==='pd')renderPd()}
-function mkrDraw(){const pid=ui.pid,R=MKR[pid]||{},c=mkCfg(pid),own=isOwner(pid),T=mkTasks(pid),ks=Object.keys(MK).filter(k=>T[k]),mem=pjMembers(pid);
- if(R.missing){$('mkrBody').innerHTML='<p class="gi-note">Хуваарь гаргахын тулд Supabase дээр supabase-media-history.sql-ийг нэг удаа ажиллуулна уу.</p>';return}
- let d=mkDay(pid);const days=[];for(let k=0;k<6;k++){days.push(d);d=addD(d,7)}
+function mkrDraw(){const pid=ui.pid,R0=MKR[pid]||{},c=mkCfg(pid),own=isOwner(pid),R=ckRoles(pid),mem=pjMembers(pid),D=ckDays(pid);
+ if(R0.missing){$('mkrBody').innerHTML='<p class="gi-note">Хуваарь гаргахын тулд Supabase дээр supabase-media-history.sql-ийг нэг удаа ажиллуулна уу.</p>';return}
+ let d=mkDay(pid);const days=[];for(let k=0;k<Math.max(6,D.length*4);k++){days.push(d);d=mkNext(pid,addD(d,1))}
  const opts=v=>'<option value="">— Томилоогүй —</option>'+mem.map(m=>'<option value="'+m.user_id+'"'+(m.user_id===v?' selected':'')+'>'+esc(memName(m))+(m.user_id===uidCur?' (би)':'')+'</option>').join('');
- $('mkrBody').innerHTML=(own?'<div class="mkr-cfg"><span class="tk-lbl" style="margin-top:0">Үйлчлэх өдөр</span><div class="mkr-wd">'+[1,2,3,4,5,6,0].map(w=>'<button type="button" data-mkwd="'+w+'" aria-pressed="'+(c.weekday===w)+'">'+WD[w]+'</button>').join('')+'</div>'+
-   '<div class="mkr-row"><label>Цаг<input class="inp" type="time" id="mkrAt" value="'+esc(c.at)+'"></label><label class="ptg-r"><span><b>Зөвхөн томилогдсон хүн чагтлах</b><small>Удирдагч үргэлж чагтлах эрхтэй</small></span><input type="checkbox" class="sw" id="mkrOnly"'+(c.only_assignee?' checked':'')+'></label></div></div>'
-   :'<p class="gi-note" style="margin-top:0">🔁 '+WDL[c.weekday]+' бүр · '+esc(c.at)+(c.only_assignee?' · зөвхөн томилогдсон хүн чагтална':'')+'</p>')+
-  days.map((day,i)=>'<div class="mkr-d'+(i===0?' cur':'')+'"><div class="mkr-dh"><b>'+(i===0?'Энэ удаа · ':'')+esc(longDate(day))+'</b>'+(i>0?'<button type="button" class="mkr-cp" data-mkcp="'+day+'">Өмнөхийг хуулах</button>':'')+'</div>'+
-   ks.map(k=>{const v=mkRos(pid,day,k),cur=v!==undefined?v:(i===0?(T[k].assignee||''):'');return'<label class="mkr-r"><span><svg class="i"><use href="#'+MK[k].i+'"/></svg>'+MK[k].s+'</span><select class="inp" data-mkday="'+day+'" data-mkrole="'+k+'">'+opts(cur)+'</select></label>'}).join('')+'</div>').join('')}
+ $('mkrBody').innerHTML=(own?'<div class="mkr-cfg"><span class="tk-lbl" style="margin-top:0">Үйлчлэх өдрүүд</span><div class="mkr-wd">'+[1,2,3,4,5,6,0].map(w=>'<button type="button" data-mkwd="'+w+'" aria-pressed="'+D.some(x=>x.wd===w)+'">'+WD[w]+'</button>').join('')+'</div>'+
+   '<p class="mkr-hint">Долоо хоногт хэд хэдэн өдөр сонгож болно.</p><div class="mkr-ts">'+D.map(x=>'<label>'+WDL[x.wd]+'<input class="inp" type="time" data-mkat="'+x.wd+'" value="'+esc(x.at)+'"></label>').join('')+'</div>'+
+   '<div class="mkr-row"><label class="ptg-r"><span><b>Зөвхөн томилогдсон хүн чагтлах</b><small>Удирдагч үргэлж чагтлах эрхтэй</small></span><input type="checkbox" class="sw" id="mkrOnly"'+(c.only_assignee?' checked':'')+'></label></div></div>'
+   :'<p class="gi-note" style="margin-top:0">🔁 '+esc(ckSched(pid))+(c.only_assignee?' · зөвхөн томилогдсон хүн чагтална':'')+'</p>')+
+  (R.length?days.map((day,i)=>'<div class="mkr-d'+(i===0?' cur':'')+'"><div class="mkr-dh"><b>'+(i===0?'Энэ удаа · ':'')+esc(longDate(day))+(ckAt(pid,day)?' · '+esc(ckAt(pid,day)):'')+'</b>'+(i>0?'<button type="button" class="mkr-cp" data-mkcp="'+day+'">Өмнөх долоо хоногоос хуулах</button>':'')+'</div>'+
+   R.map(r=>{const v=mkRos(pid,day,r.k),cur=v!==undefined?v:(i===0?(r.t.assignee||''):'');return'<label class="mkr-r"><span><svg class="i"><use href="#'+r.i+'"/></svg><em>'+esc(r.s)+'</em></span><select class="inp" data-mkday="'+day+'" data-mkrole="'+esc(r.k)+'">'+opts(cur)+'</select></label>'}).join('')+'</div>').join('')
+   :'<p class="gi-note">Эхлээд үүргээ нэмнэ үү. Дараа нь энд өдөр бүрт хүн томилно.</p>')}
 async function openMkr(){const pid=ui.pid;$('mkrBody').innerHTML='<div class="empty">Ачаалж байна…</div>';closeAll();openVeil('veilMkr');await mkrLoad(pid,true);mkrDraw()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-mkroster]')){e.preventDefault();e.stopPropagation();openMkr()}},true);
 $('veilMkr').addEventListener('change',async e=>{const pid=ui.pid,sel=e.target.closest('[data-mkday]');
  if(sel){await mkSetWho(pid,sel.dataset.mkday,sel.dataset.mkrole,sel.value);toast('Хуваарь хадгалагдлаа');return}
- if(e.target.id==='mkrAt'||e.target.id==='mkrOnly')mkCfgSave(pid,{at:$('mkrAt').value||'10:00',only_assignee:$('mkrOnly').checked})});
-$('veilMkr').addEventListener('click',async e=>{const pid=ui.pid,w=e.target.closest('[data-mkwd]');if(w){await mkCfgSave(pid,{weekday:+w.dataset.mkwd});mkrDraw();return}
- const cp=e.target.closest('[data-mkcp]');if(cp){const day=cp.dataset.mkcp,prev=addD(day,-7),T=mkTasks(pid);for(const k of Object.keys(MK).filter(k=>T[k])){const v=mkRos(pid,prev,k);await mkSetWho(pid,day,k,v!==undefined?v:(prev===mkDay(pid)?T[k].assignee:null))}mkrDraw();toast('Өмнөх долоо хоногийнхыг хууллаа')}});
-async function mkCfgSave(pid,patch){const c={...mkCfg(pid),...patch,project_id:pid};MKR[pid]=MKR[pid]||{rows:[]};MKR[pid].cfg=c;const{error}=await sb.from('mk_cfg').upsert(c,{onConflict:'project_id'});if(error)toast(error.message);else toast('Тохиргоо хадгалагдлаа');
- if(patch.weekday!=null){const p=pjOf(pid),nd=mkNext(pid);if(p&&p.end_date!==nd&&!(mkSnap(pid).some(r=>r.steps.some(x=>x.done)))){p.end_date=nd;await sb.from('projects').update({end_date:nd}).eq('id',pid)}}}
+ if(e.target.id==='mkrOnly'){mkCfgSave(pid,{only_assignee:$('mkrOnly').checked});return}
+ const at=e.target.closest('[data-mkat]');if(at){const w=+at.dataset.mkat;await mkCfgSave(pid,{days:ckDays(pid).map(x=>x.wd===w?{wd:w,at:at.value||'10:00'}:x)});mkrDraw()}});
+$('veilMkr').addEventListener('click',async e=>{const pid=ui.pid,w=e.target.closest('[data-mkwd]');if(w){const v=+w.dataset.mkwd,D=ckDays(pid),has=D.some(x=>x.wd===v);if(has&&D.length===1){toast('Дор хаяж нэг өдөр сонгосон байх ёстой');return}
+  await mkCfgSave(pid,{days:has?D.filter(x=>x.wd!==v):[...D,{wd:v,at:D[D.length-1].at}]});mkrDraw();return}
+ const cp=e.target.closest('[data-mkcp]');if(cp){const day=cp.dataset.mkcp,prev=addD(day,-7);for(const r of ckRoles(pid)){const v=mkRos(pid,prev,r.k);await mkSetWho(pid,day,r.k,v!==undefined?v:(prev===mkDay(pid)?r.t.assignee:null))}mkrDraw();toast('Өмнөх долоо хоногийнхыг хууллаа')}});
+async function mkCfgSave(pid,patch){if(patch.days){const D=patch.days.slice().sort((a,b)=>wdOrd(a.wd)-wdOrd(b.wd));patch={...patch,days:D,weekday:D[0].wd,at:D[0].at}}const c={...mkCfg(pid),...patch,project_id:pid};MKR[pid]=MKR[pid]||{rows:[]};MKR[pid].cfg=c;const{error}=await sb.from('mk_cfg').upsert(c,{onConflict:'project_id'});if(error)toast(error.message);else toast('Тохиргоо хадгалагдлаа');if(ui.view==='pd'&&ui.pid===pid)setTimeout(renderPd,0);
+ if(patch.days){const p=pjOf(pid),nd=mkNext(pid);if(p&&p.end_date!==nd&&!(mkSnap(pid).some(r=>r.steps.some(x=>x.done)))){p.end_date=nd;await sb.from('projects').update({end_date:nd}).eq('id',pid)}}}
 /* ---- media checklist history: who checked what, week by week ---- */
 var MKH={c:{},pid:null,tab:'s',open:null};
-function mkSnap(pid){const T=mkTasks(pid);return Object.keys(MK).filter(k=>T[k]).map(k=>{const t=T[k],m=t.assignee?memOf(pid,t.assignee):null;
+function mkSnap(pid){return ckRoles(pid).map(r=>{const t=r.t,k=r.k,m=t.assignee?memOf(pid,t.assignee):null;
  const st=mkSt(t).map(x=>({id:x.id,t:x.t,done:!!x.done,by:x.by||'',at:x.at||''})),cnt={};st.forEach(x=>{if(x.by)cnt[x.by]=(cnt[x.by]||0)+1});const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||'';
- return{k,n:MK[k].n,aid:t.assignee||null,an:t.assignee?memName(m):top,steps:st}})}
+ return{k,n:r.n,aid:t.assignee||null,an:t.assignee?memName(m):top,steps:st}})}
 const mkPct=r=>{const n=r.steps.length;return n?Math.round(r.steps.filter(x=>x.done).length/n*100):0};
 async function mkHist(pid){MKH.pid=pid;MKH.open=null;$('mkhBody').innerHTML='<div class="empty">Ачаалж байна…</div>';openVeil('veilMkh');
  if(!MKH.c[pid]){const r=await sb.from('mk_sessions').select('*').eq('project_id',pid).order('created_at',{ascending:false}).limit(60);
@@ -3651,6 +3679,7 @@ function mkhDraw(){const pid=MKH.pid,C=MKH.c[pid]||{list:[]},cur={id:'cur',servi
 $('veilMkh').addEventListener('click',e=>{const t=e.target.closest('[data-mkht]');if(t){MKH.tab=t.dataset.mkht;mkhDraw();return}const o=e.target.closest('[data-mkho]');if(o){MKH.open=MKH.open===o.dataset.mkho?null:o.dataset.mkho;mkhDraw()}});
 $('pdBody').addEventListener('click',e=>{
  if(e.target.closest('[data-mkhist]')){e.stopPropagation();mkHist(ui.pid);return}
+ if(e.target.closest('[data-ckadd]')){e.stopPropagation();openPT(null);return}
  const a=e.target.closest('[data-mkr],[data-mkp],[data-mkt],[data-mkh],[data-mknew]');if(!a)return;e.stopPropagation();const d=a.dataset;
  if('mknew'in d){if(!mkArm){mkArm=true;renderPd();setTimeout(()=>{if(mkArm){mkArm=false;if(ui.view==='pd')renderPd()}},4000)}else{mkArm=false;mkNew(ui.pid)}return}
  if(d.mkr){ui.mr=d.mkr;ui.mp=0;try{localStorage.setItem('mn-mkrole',d.mkr)}catch(err){}}
@@ -3831,7 +3860,7 @@ document.addEventListener('click',e=>{
  const kk=k=>k.split(':')[0],x=x0.a==='msg'||x0.a==='pay'||x0.a==='day'?x0:ntfList().find(y=>kk(y.k)===kk(x0.k)&&(y.id||'')===(x0.id||''));
  if(!x){toast('✓ Энэ мэдэгдэл аль хэдийн шийдэгдсэн байна');ntfBadge();return}
  if(x.hst)ui.hst=x.hst;
- if(x.a==='task'){const it=S.items.find(i=>i.id===x.id);if(it)openTv(it)}else if(x.a==='pj'){ui.pid=x.id;ui.ptab=typeof isMk==='function'&&isMk(x.id)?'chk':'tasks';ui.pst='all';go('pd')}
+ if(x.a==='task'){const it=S.items.find(i=>i.id===x.id);if(it)openTv(it)}else if(x.a==='pj'){ui.pid=x.id;ui.ptab=typeof isCk==='function'&&isCk(x.id)?'chk':'tasks';ui.pst='all';go('pd')}
  else if(x.a==='day')openDay();else if(x.a==='pay')openPay();else if(x.a==='msg'){const i=MSGS.findIndex(m=>m.id===x.id);if(i>0)MSGS.unshift(MSGS.splice(i,1)[0]);msgShow()}else{if(x.hg){(ui.hopen=ui.hopen||{})[x.hg]=1}if(x.a==='ch')ui.cz='active';go(x.a)}
  if(x.fl)flashTo(x.fl)});
 function flashTo(sel,tries){setTimeout(()=>{const el=[...document.querySelectorAll(sel)].find(e=>e.offsetParent);if(!el){if((tries||0)<6)flashTo(sel,(tries||0)+1);else toast('✓ Энэ мэдэгдэл аль хэдийн шийдэгдсэн байна');return}
@@ -4993,7 +5022,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-push]');if
 document.addEventListener('change',e=>{if(e.target.closest('[data-pushm]')){e.target.checked?pushEnable():pushDisable();return}const c=e.target.closest('[data-pushk]');if(!c)return;S.push={...(S.push||{}),[c.dataset.pushk]:c.checked};persist()});
 /* open what a notification points to: ?n=task:<id> | pj:<id> | day | ch | cal | home */
 function navTo(q){const m=/[?&]n=([^&]+)/.exec(q||'');if(!m)return false;const v=decodeURIComponent(m[1]),[k,id]=v.split(/:(.*)/);
- if(k==='task'){const it=S.items.find(i=>i.id===id);go('home');if(it)openTv(it)}else if(k==='pj'&&id){ui.pid=id;ui.ptab=typeof isMk==='function'&&isMk(id)?'chk':'tasks';ui.pst='all';go('pd')}
+ if(k==='task'){const it=S.items.find(i=>i.id===id);go('home');if(it)openTv(it)}else if(k==='pj'&&id){ui.pid=id;ui.ptab=typeof isCk==='function'&&isCk(id)?'chk':'tasks';ui.pst='all';go('pd')}
  else if(k==='day'){go('home');openDay()}else if(['ch','cal','home','fin','plans'].includes(k))go(k);else return false;return true}
 var navPending=location.search;
 
@@ -5070,7 +5099,7 @@ function pjReset(){try{if(pjChan&&sb.removeChannel)sb.removeChannel(pjChan)}catc
 
 /* list view */
 function pjCard(p){
- const s=pjStats(p.id),mem=pjMembers(p.id),t=pjTasks(p.id),dg=t.filter(x=>x.status==='doing').length,mk=typeof isMk==='function'&&isMk(p.id),C=2*Math.PI*21;
+ const s=pjStats(p.id),mem=pjMembers(p.id),t=pjTasks(p.id),dg=t.filter(x=>x.status==='doing').length,mk=typeof isCk==='function'&&isCk(p.id),C=2*Math.PI*21;
  const when=p.end_date?(s.left>0?s.left+' өдөр үлдсэн':s.left===0?'Өнөөдөр дуусна':Math.abs(s.left)+' өдөр хэтэрсэн'):'Хугацаагүй';
  const pace=s.tp==null||!s.n?'':(s.pct-s.tp*100<=-10?'bad':s.pct-s.tp*100>=5?'ok':'mid');
  return'<article class="pjc2" data-pj="'+esc(p.id)+'" style="--c:'+esc(p.color)+'" tabindex="0" role="button">'+
@@ -5147,7 +5176,7 @@ function renderPd(){
   '<div class="pdh-foot"><span class="pavs">'+mem.slice(0,6).map(m=>avHTML(m,30)).join('')+(mem.length>6?'<span class="pav more" style="--as:30px">+'+(mem.length-6)+'</span>':'')+'</span><span class="pdh-mn">'+mem.length+' гишүүн</span>'+
   (s.base?'':'<button type="button" class="pdh-btn ghost" data-pedit>+ Төсөв</button>')+'<button type="button" class="pdh-btn" data-ptab="members"><svg class="i"><use href="#i-plus"/></svg>Урих</button></div></div>';
  $('pdMem').innerHTML='';
- const mk=isMk(p.id);if(ui.ptab==='chk'&&!mk)ui.ptab='tasks';$('v-pd').classList.toggle('mkon',ui.ptab==='chk');
+ const mk=isCk(p.id);if(ui.ptab==='chk'&&!mk)ui.ptab='tasks';$('v-pd').classList.toggle('mkon',ui.ptab==='chk');
  $('pdTabs').innerHTML=(mk?[['chk','Чагт','i-ok',0],['tasks','Ажлууд','i-list',0],['time','Хуваарь','i-cal',0],['members','Гишүүд','i-team',mem.length]]:[['tasks','Ажлууд','i-list',t.filter(x=>x.status!=='done').length],['time','Хуваарь','i-cal',0],['budget','Төсөв','i-wallet',0],['members','Гишүүд','i-team',mem.length]]).map(([k,v,ic,n])=>'<button type="button" data-ptab="'+k+'" aria-pressed="'+(ui.ptab===k)+'"><svg class="i"><use href="#'+ic+'"/></svg><span>'+v+'</span>'+(n?'<em>'+n+'</em>':'')+'</button>').join('');
  let h='';
  if(ui.ptab==='chk')h=mkRender(p);
@@ -5217,19 +5246,20 @@ function openPP(p){
  $('ppArch').hidden=!p;$('ppArch').textContent=p&&p.archived?'Архиваас гаргах':'Архивлах';$('ppDel').hidden=!(p&&isOwner(p.id));$('ppDel').textContent='Төсөл устгах';
  $('ppN').value=ppd.name;$('ppD').value=ppd.description;$('ppS').value=ppd.start_date||'';$('ppE').value=ppd.end_date||'';$('ppB').value=num(ppd.budget)||'';
  $('ppCol').innerHTML=PJCOL.map(c=>'<button type="button" data-v="'+c+'" style="--c:'+c+'" aria-pressed="'+(ppd.color===c)+'" aria-label="Өнгө"></button>').join('');
- ppTpl='';$('ppTplBox').hidden=!!p;if(!p)drawTpl();openVeil('veilPP');if(!p)setTimeout(()=>$('ppN').focus(),60);
+ $('ppCk').checked=!!(p&&p.checklist);$('ppCkR').hidden=!!(p&&isMk(p.id));ppTpl='';$('ppTplBox').hidden=!!p;if(!p)drawTpl();openVeil('veilPP');if(!p)setTimeout(()=>$('ppN').focus(),60);
 }
 $('ppCol').onclick=e=>{const b=e.target.closest('button');if(!b)return;ppd.color=b.dataset.v;$('ppCol').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===ppd.color))};
 $('ppSheet').addEventListener('submit',async e=>{
  e.preventDefault();const name=$('ppN').value.trim();if(!name){$('ppN').focus();return}
  let sd=$('ppS').value||null,ed=$('ppE').value||null;if(sd&&ed&&ed<sd)ed=sd;
- const row={name,description:$('ppD').value.trim(),color:ppd.color,start_date:sd,end_date:ed,budget:num($('ppB').value)};
+ if(!ppd.id&&$('ppCk').checked&&ppTpl!=='media'){sd=today();ed=nextSun()}
+ const row={name,description:$('ppD').value.trim(),color:ppd.color,start_date:sd,end_date:ed,budget:num($('ppB').value)},ck=$('ppCk').checked&&ppTpl!=='media';if(ck!==!!ppd.checklist&&!$('ppCkR').hidden)row.checklist=ck;
  const btn=$('ppSave');btn.disabled=true;
  try{
-  if(ppd.id){Object.assign(pjOf(ppd.id)||{},row);const{error}=await sb.from('projects').update(row).eq('id',ppd.id);if(error)throw error}
-  else{const id=uuid();const{error}=await sb.from('projects').insert({id,owner_id:uidCur,...row});if(error)throw error;await applyTpl(id,sd,ed);ui.pid=id;const mk=ppTpl==='media';ui.ptab=mk?'chk':'tasks';await pjLoad(true);closeAll();go('pd');toast(mk?'Медиа багийн checklist бэлэн. Гишүүд хэсгээс багаа уриарай.':'Төсөл үүслээ. Одоо ажлуудаа нэмж, гишүүдээ уриарай.');return}
+  if(ppd.id){Object.assign(pjOf(ppd.id)||{},row);if(row.checklist)ui.ptab='chk';const{error}=await sb.from('projects').update(row).eq('id',ppd.id);if(error)throw error}
+  else{const id=uuid();const{error}=await sb.from('projects').insert({id,owner_id:uidCur,...row});if(error)throw error;await applyTpl(id,sd,ed);ui.pid=id;const mk=ppTpl==='media';ui.ptab=mk||ck?'chk':'tasks';await pjLoad(true);closeAll();go('pd');toast(mk?'Медиа багийн checklist бэлэн. Гишүүд хэсгээс багаа уриарай.':ck?'Давтагддаг чеклист бэлэн. «+ Үүрэг нэмэх» дарж эхлээрэй.':'Төсөл үүслээ. Одоо ажлуудаа нэмж, гишүүдээ уриарай.');return}
   closeAll();render();pjLoad(true);
- }catch(err){toast('Хадгалж чадсангүй: '+pjErrMsg(err))}finally{btn.disabled=false}
+ }catch(err){toast(/checklist/.test(String(err&&err.message))?'Давтагддаг чеклист ашиглахын тулд Supabase дээр supabase-media-history.sql-ийг дахин ажиллуулна уу':'Хадгалж чадсангүй: '+pjErrMsg(err))}finally{btn.disabled=false}
 });
 $('ppArch').onclick=async()=>{const p=pjOf(ppd.id);if(!p)return;const v=!p.archived;p.archived=v;closeAll();if(v){ui.pf='arch'}render();toast(v?'Төсөл архивлагдлаа':'Төсөл архиваас гарлаа');const{error}=await sb.from('projects').update({archived:v}).eq('id',p.id);if(error)pjFail(error)};
 $('ppDel').onclick=async()=>{if(!pjDelArm){pjDelArm=true;$('ppDel').textContent='Дахин дарж баталгаажуулна уу: бүх ажил устна';return}
@@ -5243,7 +5273,7 @@ function openPT(t,preset={}){
  $('ptTitle').textContent=t?'Ажил засах':'Шинэ ажил';$('ptSave').textContent=t?'Хадгалах':'Ажил нэмэх';$('ptDel').hidden=!t;
  $('ptN').value=ptd.title;$('ptD').value=ptd.description||'';$('ptS').value=ptd.start_date||'';$('ptE').value=ptd.due_date||'';$('ptPl').value=num(ptd.planned)||'';$('ptAc').value=num(ptd.actual)||'';
  ptDelArm=false;$('ptDel').textContent='Устгах';
- {const mr=t&&mkRole(t);['ptAsL','ptAs','ptDtL','ptDtR','ptMoR'].forEach(k=>$(k).hidden=!!mr);$('ptMkInfo').hidden=!mr;if(mr){const c=mkCfg(pid),a=mkWho(pid,mr,t);$('ptMkInfo').innerHTML='<b>🔁 '+WDL[c.weekday]+' бүр · '+esc(c.at)+'</b><span>Энэ удаа ('+shortDate(mkDay(pid))+'): '+(a?esc(memName(memOf(pid,a))):'томилоогүй')+'</span><button type="button" class="pill-btn" data-mkroster>Хуваарь гаргах</button>'}}
+ {const mr=ckRoleOf(pid,t)||(!t&&isCkG(pid)?'new':null);['ptAsL','ptAs','ptDtL','ptDtR','ptMoR'].forEach(k=>$(k).hidden=!!mr);$('ptMkInfo').hidden=!mr;if(!t&&mr){$('ptTitle').textContent='Шинэ үүрэг';$('ptSave').textContent='Үүрэг нэмэх'}if(mr){const a=t?mkWho(pid,mr,t):null;$('ptMkInfo').innerHTML='<b>🔁 '+esc(ckSched(pid))+'</b><span>'+(t?'Энэ удаа ('+shortDate(mkDay(pid))+'): '+(a?esc(memName(memOf(pid,a))):'томилоогүй'):'Нэр өгөөд доорх «Дэд алхмууд»-д чагтуудаа жагсаана. Хүнээ «Хуваарь»-аас томилно.')+'</span><button type="button" class="pill-btn" data-mkroster>Хуваарь гаргах</button>'}}
  if(!t){try{const d=JSON.parse(localStorage.getItem('mn-ptdraft')||'null');if(d&&d.op==='insert'&&d.pid===pid&&Date.now()-d.ts<7*864e5){Object.assign(ptd,d.row,{id:null});$('ptN').value=d.row.title||'';$('ptD').value=d.row.description||'';$('ptS').value=d.row.start_date||'';$('ptE').value=d.row.due_date||'';$('ptPl').value=num(d.row.planned)||'';$('ptAc').value=num(d.row.actual)||'';setTimeout(()=>toast('Өмнө хадгалагдаагүй үлдсэн ажлыг сэргээлээ'),300)}}catch(e){}}
  drawPT();drawPTSteps();$('ptCmBox').hidden=!t;$('ptCmIn').value='';if(t)pcLoad(t.id);else pcTask=null;openVeil('veilPT');if(!t)setTimeout(()=>$('ptN').focus(),60);
 }
@@ -5261,7 +5291,7 @@ $('ptSheet').addEventListener('submit',async e=>{
  const row={title,description:$('ptD').value.trim(),status:ptd.status,priority:ptd.priority,assignee:ptd.assignee||null,start_date:sd,due_date:ed,planned:num($('ptPl').value),actual:num($('ptAc').value),steps:(ptd.steps||[]).filter(x=>x.t.trim()).map(x=>({id:x.id,t:x.t.trim().slice(0,140),done:!!x.done,...(x.done&&x.by?{by:x.by,at:x.at||''}:{})}))};
  const prev=ptd.id?(pjTasks(ptd.project_id).find(x=>x.id===ptd.id)||{}).status:null;
  if(row.status==='done'&&prev!=='done')row.done_at=new Date().toISOString();else if(row.status!=='done')row.done_at=null;
- const pid=ptd.project_id,id=ptd.id;closeAll();
+ const pid=ptd.project_id,id=ptd.id;if(!id&&isCkG(pid)){row.due_date=mkDay(pid);row.start_date=null}closeAll();
  try{
   if(id){const it=pjTasks(pid).find(x=>x.id===id);if(it)Object.assign(it,row);render();await ptWrite('update',row,id,pid)}
   else{const nid=uuid(),full={id:nid,project_id:pid,...row,created_at:new Date().toISOString()};(PJ.tasks[pid]=PJ.tasks[pid]||[]).push(full);render();await ptWrite('insert',{id:nid,project_id:pid,...row},nid,pid)}
@@ -5301,7 +5331,7 @@ document.addEventListener('click',async e=>{
  const mall=e.target.closest('[data-mineall]');if(mall){ui.mineAll=!ui.mineAll;renderProj();return}
  const md=e.target.closest('[data-mdone]');if(md){const r=md.closest('[data-pjt]'),t=pjTasks(r.dataset.pjt).find(x=>x.id===r.dataset.tid);if(t){const rc=md.getBoundingClientRect();ptSet(t,'done');burst(rc.left+rc.width/2,rc.top+rc.height/2);toast('«'+t.title.slice(0,26)+'» дууслаа',()=>ptSet(t,'todo'))}return}
  const mine=e.target.closest('[data-pjt]');if(mine){ui.pid=mine.dataset.pjt;ui.ptab='tasks';go('pd');const t=pjTasks(ui.pid).find(x=>x.id===mine.dataset.tid);if(t)openPT(t);return}
- const pc=e.target.closest('.pjc[data-pj],.pjc2[data-pj]');if(pc){ui.pid=pc.dataset.pj;ui.ptab=isMk(ui.pid)?'chk':'tasks';ui.pst='all';go('pd');return}
+ const pc=e.target.closest('.pjc[data-pj],.pjc2[data-pj]');if(pc){ui.pid=pc.dataset.pj;ui.ptab=isCk(ui.pid)?'chk':'tasks';ui.pst='all';go('pd');return}
  if(ui.view!=='pd')return;
  if(e.target.closest('[data-pedit]')){openPP(pjOf(ui.pid));return}
  if(e.target.closest('[data-ptadd]')){openPT(null);return}

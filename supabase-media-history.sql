@@ -53,3 +53,8 @@ create policy mkc_w on public.mk_cfg for all to authenticated
 revoke all on public.mk_roster, public.mk_cfg from anon;
 grant select, insert, update, delete on public.mk_roster, public.mk_cfg to authenticated;
 grant all on public.mk_roster, public.mk_cfg to service_role;
+
+-- Давтагддаг чеклистийн өргөтгөл: долоо хоногт хэд хэдэн өдөр (жишээ нь Лхагва 19:00, Ням 10:00),
+-- мөн ямар ч төслийг «давтагддаг чеклист» болгох тэмдэг.
+alter table public.mk_cfg add column if not exists days jsonb;
+alter table public.projects add column if not exists checklist boolean not null default false;
