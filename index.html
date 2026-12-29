@@ -1762,6 +1762,9 @@ h1.pgt strong{display:inline;font-weight:700}
 .mkh-p{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:8px}.mkh-p .rk{width:26px;text-align:center;font-weight:800;color:var(--soft)}
 .mkh-p>div{flex:1;min-width:0}.mkh-p b{font-size:15px}.mkh-p small{display:block;font-size:12px;color:var(--soft);margin-top:2px}
 .mkh-m{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:11px 14px;margin-bottom:8px}.mkh-m>div{flex:1;min-width:0}.mkh-m b{display:block;font-size:14px;line-height:1.35}.mkh-m small{font-size:12px;color:var(--soft)}.mkh-m em{color:#C0392B}
+
+.mk2-q{display:inline-flex;align-items:center;gap:3px;margin-top:5px;font-size:13px;font-weight:600;color:#7B5CD6}
+.mk2-q .i{width:14px;height:14px;transition:transform .2s}.mk2.open .mk2-q .i{transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -2492,7 +2495,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='77';
+var APPV='78';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3530,8 +3533,7 @@ function mkRender(p){
   '<div class="mk-ph">'+MKPH.map((h,i)=>'<button type="button" data-mkp="'+i+'" aria-pressed="'+(i===ui.mp)+'">'+h+'</button>').join('')+'</div>'+
   '<div class="mk-l2">'+(l.length?l.map(x=>{const h=MKID[x.id]&&MKID[x.id].h,o=!!ui.mh[x.id],by=x.done?[x.by,x.at].filter(Boolean).join(' · '):'';
    return'<div class="mk2'+(x.done?' ok':'')+(o?' open':'')+'"><button type="button" class="mk2-c" role="checkbox" aria-checked="'+!!x.done+'" aria-label="Чагтлах" data-mkt="'+esc(x.id)+'"><span>'+okSvg+'</span></button>'+
-    '<div class="mk2-b"'+(h?' data-mkh="'+esc(x.id)+'" role="button" tabindex="0" aria-expanded="'+o+'"':'')+'><b>'+esc(x.t)+'</b>'+(by?'<small>✓ '+esc(by)+'</small>':'')+(h&&o?'<p class="mk2-h">'+esc(h)+'</p>':'')+'</div>'+
-    (h?'<button type="button" class="mk2-x" data-mkh="'+esc(x.id)+'" aria-label="Яаж хийх вэ?" aria-expanded="'+o+'"><svg class="i"><use href="#i-chev"/></svg></button>':'')+'</div>'}).join(''):'<div class="empty">Энэ үед чагт алга.</div>')+'</div>'+
+    '<div class="mk2-b"'+(h?' data-mkh="'+esc(x.id)+'" role="button" tabindex="0" aria-expanded="'+o+'"':'')+'><b>'+esc(x.t)+'</b>'+(by?'<small>✓ '+esc(by)+'</small>':'')+(h?'<span class="mk2-q">'+(o?'Хаах':'Яаж хийх вэ?')+'<svg class="i"><use href="#i-chev"/></svg></span>':'')+(h&&o?'<p class="mk2-h">'+esc(h)+'</p>':'')+'</div>'+'</div>'}).join(''):'<div class="empty">Энэ үед чагт алга.</div>')+'</div>'+
   '<div class="mk-f"><button type="button" class="mk-hist" data-mkhist>📊 Түүх ба дүгнэлт</button><button type="button" data-ptid="'+esc(t.id)+'">Сэтгэгдэл бичих, ажил нэмэх'+(PJ.cc&&PJ.cc[t.id]?' ('+PJ.cc[t.id]+')':'')+'</button><button type="button" data-mknew>'+(mkArm?'Дахин дарж баталгаажуулна уу: бүх чагт арилна':'Шинэ цуглаан эхлүүлэх')+'</button></div>'}
 const mkRow=steps=>{const d=steps.filter(x=>x.done).length,all=steps.length&&d===steps.length;return{steps,status:all?'done':d?'doing':'todo',done_at:all?new Date().toISOString():null}};
 function mkTick(pid,id){
