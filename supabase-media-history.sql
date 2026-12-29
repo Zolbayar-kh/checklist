@@ -24,3 +24,32 @@ create policy mks_del on public.mk_sessions for delete to authenticated using (p
 revoke all on public.mk_sessions from anon;
 grant select, insert, delete on public.mk_sessions to authenticated;
 grant all on public.mk_sessions to service_role;
+
+-- Долоо хоног бүрийн хуваарь: аль өдөр, ямар үүргийг хэн хариуцах вэ
+create table if not exists public.mk_roster (
+  project_id  uuid not null references public.projects (id) on delete cascade,
+  service_day date not null,
+  role        text not null check (char_length(role) <= 20),
+  user_id     uuid references auth.users (id) on delete set null,
+  updated_at  timestamptz not null default now(),
+  primary key (project_id, service_day, role)
+);
+create table if not exists public.mk_cfg (
+  project_id uuid primary key references public.projects (id) on delete cascade,
+  weekday    smallint not null default 0 check (weekday between 0 and 6),
+  at         text not null default '10:00' check (char_length(at) <= 5),
+  only_assignee boolean not null default true
+);
+alter table public.mk_roster enable row level security;
+alter table public.mk_cfg enable row level security;
+drop policy if exists mkr_all on public.mk_roster;
+create policy mkr_all on public.mk_roster for all to authenticated
+  using (public.is_project_member(project_id)) with check (public.is_project_member(project_id));
+drop policy if exists mkc_sel on public.mk_cfg;
+create policy mkc_sel on public.mk_cfg for select to authenticated using (public.is_project_member(project_id));
+drop policy if exists mkc_w on public.mk_cfg;
+create policy mkc_w on public.mk_cfg for all to authenticated
+  using (public.is_project_owner(project_id)) with check (public.is_project_owner(project_id));
+revoke all on public.mk_roster, public.mk_cfg from anon;
+grant select, insert, update, delete on public.mk_roster, public.mk_cfg to authenticated;
+grant all on public.mk_roster, public.mk_cfg to service_role;
