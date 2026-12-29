@@ -2874,7 +2874,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='100';
+var APPV='101';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -5858,7 +5858,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const v=[...d
 var SL={on:false,y:0};
 function slSync(){const open=!!document.querySelector('.veil.on')||($('onb')&&!$('onb').hidden),b=document.body.style;
  if(open&&!SL.on){SL.y=window.scrollY;SL.on=true;b.position='fixed';b.top=-SL.y+'px';b.left='0';b.right='0';b.width='100%'}
- else if(!open&&SL.on){SL.on=false;b.position='';b.top='';b.left='';b.right='';b.width='';window.scrollTo(0,SL.y)}}
+ else if(!open&&SL.on){SL.on=false;b.position='';b.top='';b.left='';b.right='';b.width='';window.scrollTo(0,SL.y)}
+ if(!open&&b.overflow)b.overflow=''}
 new MutationObserver(slSync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','hidden']});
 var SWP=null;
 document.addEventListener('touchstart',e=>{if(e.touches.length!==1||SWP&&SWP.closing)return;const sh=e.target.closest('.veil.on .sheet');if(!sh||innerWidth>=760){SWP=null;return}
