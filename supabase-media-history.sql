@@ -60,3 +60,20 @@ alter table public.mk_cfg add column if not exists days jsonb;
 alter table public.projects add column if not exists checklist boolean not null default false;
 -- Давтагддаг чеклистийн үүрэг (энгийн ажлаас ялгах тэмдэг)
 alter table public.project_tasks add column if not exists ck_role boolean not null default false;
+-- supabase-roles.sql ажилласан бол засах эрхийг «editor»-оор хязгаарлана
+do $$
+begin
+  if to_regprocedure('public.is_project_editor(uuid)') is not null then
+    execute 'drop policy if exists mkr_all on public.mk_roster';
+    execute 'drop policy if exists mkr_sel on public.mk_roster';
+    execute 'drop policy if exists mkr_w on public.mk_roster';
+    execute 'create policy mkr_sel on public.mk_roster for select to authenticated using (public.is_project_member(project_id))';
+    execute 'create policy mkr_w on public.mk_roster for all to authenticated using (public.is_project_editor(project_id)) with check (public.is_project_editor(project_id))';
+    execute 'drop policy if exists mkc_w on public.mk_cfg';
+    execute 'create policy mkc_w on public.mk_cfg for all to authenticated using (public.is_project_editor(project_id)) with check (public.is_project_editor(project_id))';
+    execute 'drop policy if exists mks_ins on public.mk_sessions';
+    execute 'create policy mks_ins on public.mk_sessions for insert to authenticated with check (public.is_project_editor(project_id) and created_by = auth.uid() and pg_column_size(data) < 200000)';
+    execute 'drop policy if exists mks_del on public.mk_sessions';
+    execute 'create policy mks_del on public.mk_sessions for delete to authenticated using (public.is_project_editor(project_id))';
+  end if;
+end $$;
