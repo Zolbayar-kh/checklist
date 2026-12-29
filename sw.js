@@ -1,5 +1,5 @@
 // Zulo service worker: instant start from the saved app, background updates, offline fallback, push.
-const CACHE = 'checklist-v87';
+const CACHE = 'checklist-v88';
 const CORE = ['./', 'index.html', 'config.js', 'vendor/supabase.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
