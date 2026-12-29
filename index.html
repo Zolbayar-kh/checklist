@@ -970,7 +970,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .mm-ich>:first-child{background:linear-gradient(135deg,#FFC27A,#FF8A1F);color:#fff}.mm-ich>:first-child small{color:rgba(255,255,255,.85)}
 .mm-inote{margin:16px 0 0;font-size:12.5px;color:var(--soft)}
 .ic-btn{width:36px;height:36px;border-radius:50%;border:0;background:var(--g3);color:var(--soft);display:grid;place-items:center;cursor:pointer;flex:none}.ic-btn .i{width:17px;height:17px}.ic-btn.ic-del:hover,.ic-btn.ic-del:active{color:#E03131;background:#FFF0F0}
-.fm-acts{display:flex;gap:6px}.fm-avs .ic-btn{margin-left:8px}.st-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.fm-acts{display:flex;gap:6px}.hi .fam-tb{display:flex;align-items:center;gap:8px;min-width:0}#v-fam .hi{min-width:0}#famT{color:var(--ink);font-size:18px;font-weight:600;margin:0}.fam-tb>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ic-btn.sm{width:32px;height:32px;background:var(--card)}.ic-btn.sm .i{width:15px;height:15px}.fm-avs .ic-btn{margin-left:8px}.st-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
 .fm-sec{margin-bottom:10px}.fm-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:2px 4px 6px}.fm-row::-webkit-scrollbar{display:none}
 .fm-al{flex:0 0 140px;display:grid;justify-items:start;gap:2px;border:0;border-radius:22px;padding:14px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);background:linear-gradient(135deg,#E8F4FF,#FFF1E6);box-shadow:0 10px 24px -18px rgba(120,70,30,.45)}
 .fm-al.add{background:var(--card);border:1.5px dashed color-mix(in srgb,var(--soft) 40%,transparent);box-shadow:none}.fm-e{font-size:30px;line-height:1.1;margin-bottom:4px}.fm-al b{font-size:14.5px}.fm-al small{font-size:12px;color:var(--soft)}
@@ -2286,7 +2286,7 @@ h1.pgt strong{display:inline;font-weight:700}
  <section id="v-fam" hidden>
   <div class="top">
    <button class="circle" type="button" data-go="mem" aria-label="Буцах"><svg class="i"><use href="#i-l"/></svg></button>
-   <div class="hi"><b id="famT">Гэр бүлийн цомог</b><span id="famSub"></span></div>
+   <div class="hi"><b class="fam-tb"><span id="famT">Гэр бүлийн цомог</span><button type="button" class="ic-btn sm" id="famEd" data-fmedit aria-label="Цомог засах" hidden><svg class="i"><use href="#i-edit"/></svg></button></b><span id="famSub"></span></div>
    <button class="circle dark" type="button" data-fminv aria-label="Урих"><svg class="i"><use href="#i-team"/></svg></button>
   </div>
   <div id="famBody"></div>
@@ -2878,7 +2878,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='102';
+var APPV='103';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3765,8 +3765,8 @@ function famMediaHTML(it){const M=it.media||[],ph=M.filter(x=>x.k==='ph'),vd=M.f
   (vd.length?'<div class="mv-vd">'+vd.map(x=>'<button type="button" class="mv-v" data-fmvd="'+esc(x.p)+'">'+(x.th?'<img data-fmimg="'+esc(x.th)+'" alt="">':'')+'<span>▶</span></button>').join('')+'</div>':'')+
   (au.length?'<div class="mv-au">'+au.map(x=>'<button type="button" class="mv-a" data-fmau="'+esc(x.p)+'"><span>▶</span><b>Дуу хоолой</b><small>'+fmtDur(x.dur||0)+'</small></button>').join('')+'</div>':'')}
 function renderFam(){const a=FAM.list.find(x=>x.id===FAM.cur);if(!a){go('mem');return}const mm=FAM.mem[a.id]||[],own=a.owner===uidCur,L=FAM.items[a.id];famItems(a.id);
- $('famT').textContent=(a.emoji||'')+' '+a.name;$('famSub').textContent=mm.length+' гишүүн';
- let h='<div class="fm-avs">'+mm.slice(0,8).map(m=>famAv(m.name||'?',34)).join('')+'<button type="button" class="fm-inv" data-fminv>+ Урих</button>'+(own?'<button type="button" class="ic-btn" data-fmedit aria-label="Цомог засах"><svg class="i"><use href="#i-edit"/></svg></button>':'')+'</div>'+
+ $('famT').textContent=(a.emoji||'')+' '+a.name;$('famEd').hidden=!own;$('famSub').textContent=mm.length+' гишүүн';
+ let h='<div class="fm-avs">'+mm.slice(0,8).map(m=>famAv(m.name||'?',34)).join('')+'<button type="button" class="fm-inv" data-fminv>+ Урих</button>'+'</div>'+
   '<div class="fm-act"><button type="button" data-fmadd><span>📸</span><b>Дурсамж нэмэх</b><small>Зураг, бичлэг, дуу, бичиг</small></button><button type="button" data-stnew><span>🎙</span><b>Түүх ярилцлага</b><small>Өвөө, эмээгээс асууж бичих</small></button></div>'+
   '<div class="mm-fl">'+[['mem','Дурсамж'],['story','🎙 Түүхүүд'],['members','Гишүүд']].map(([k,v])=>'<button type="button" data-fmtab="'+k+'" aria-pressed="'+(FAM.tab===k)+'">'+v+'</button>').join('')+'</div>';
  if(FAM.tab==='members'){h+='<div class="fm-mem">'+mm.map(m=>'<div class="fm-m">'+famAv(m.name||'?',40)+'<span><b>'+esc(m.name||'Гишүүн')+(m.user_id===uidCur?' (та)':'')+'</b><small>'+(m.role==='owner'?'Эзэн':'Гишүүн')+'</small></span>'+(own&&m.user_id!==uidCur?'<button type="button" class="pf-rm" data-fmkick="'+m.user_id+'">Хасах</button>':'')+'</div>').join('')+'</div>'+
