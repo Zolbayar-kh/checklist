@@ -1251,6 +1251,13 @@ main>section:not([hidden]){animation:viewIn .38s cubic-bezier(.2,.8,.2,1)}
 .auth .big{margin-top:6px}
 .amsg{font-size:14px;color:var(--soft);min-height:20px;line-height:1.4}
 .amsg.bad{color:var(--high)}
+.arow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.arow .alink{justify-self:auto}
+.arem{display:flex;align-items:center;gap:9px;min-height:40px;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.arem input{position:absolute;opacity:0;width:1px;height:1px}
+.arem-b{width:22px;height:22px;border-radius:7px;border:2px solid color-mix(in srgb,var(--soft) 60%,transparent);display:grid;place-items:center;transition:.15s}
+.arem-b svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.arem input:checked+.arem-b{background:#FF8A1F;border-color:#FF8A1F}.arem input:checked+.arem-b svg{opacity:1}
+.arem input:focus-visible+.arem-b{outline:2px solid #FFC27A;outline-offset:2px}
 .alink{border:0;background:none;color:var(--doing);font-weight:500;min-height:40px;justify-self:start;padding:0}
 .aor{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px;margin:8px 0 2px}
 .aor::before,.aor::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -2506,7 +2513,7 @@ h1.pgt strong{display:inline;font-weight:700}
      <div class="pwrap"><input class="inp" id="aPass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Нууц үг (6+ тэмдэгт)" aria-label="Нууц үг"><button type="button" class="peye" data-eye="aPass" aria-label="Нууц үгийг харуулах" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
      <button class="big" type="submit" id="aSubmit">Нэвтрэх</button>
      <div class="amsg" id="aMsg" role="status"></div>
-     <button class="alink" type="button" id="aForgot">Нууц үгээ мартсан уу?</button>
+     <div class="arow"><label class="arem"><input type="checkbox" id="aRem" checked><span class="arem-b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Намайг сана</label><button class="alink" type="button" id="aForgot">Нууц үгээ мартсан уу?</button></div>
     </div>
     <div class="aor">эсвэл</div>
     <div class="aso" id="aSocial">
@@ -2532,7 +2539,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='81';
+var APPV='82';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -4263,6 +4270,8 @@ document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.d
 const CFG=window.APP_CONFIG||{};
 const cfgOk=!!(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&!/YOUR_|ЭНД_/i.test(CFG.SUPABASE_URL+CFG.SUPABASE_ANON_KEY));
 let sb=null,uidCur=null,emailCur='',mode=null,deferredPrompt=null,pendingImport=null;
+/* «Намайг сана» унтраалттай нэвтэрсэн бол апп хаагдахад гарна */
+try{if(localStorage.getItem('zw-norem')==='1'&&!sessionStorage.getItem('zw-live'))Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
 try{if(cfgOk&&window.supabase)sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){sb=null}
 try{window.__zcl=sb;window.__zflush&&__zflush()}catch(e){}
 const appUrl=location.origin+location.pathname;
@@ -4842,6 +4851,8 @@ const authErr=e=>{const m=String(e&&e.message||e||'');
  if(/rate limit|too many/i.test(m))return'Хэт олон оролдлого хийлээ. Түр хүлээгээд дахин оролдоно уу.';
  if(/fetch|network/i.test(m))return'Интернет холболтоо шалгана уу.';
  return'Алдаа гарлаа: '+m};
+try{const r=localStorage.getItem('zw-norem')!=='1',em=localStorage.getItem('zw-email');$('aRem').checked=r;if(r&&em&&!$('aEmail').value)$('aEmail').value=em}catch(e){}
+function aRemSave(email){try{const r=$('aRem').checked;sessionStorage.setItem('zw-live','1');if(r){localStorage.removeItem('zw-norem');localStorage.setItem('zw-email',email)}else{localStorage.setItem('zw-norem','1');localStorage.removeItem('zw-email')}}catch(e){}}
 $('aTabs').onclick=e=>{const b=e.target.closest('button');if(b){aTab=b.dataset.v;drawTab()}};
 $('aForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!sb)return;
@@ -4850,9 +4861,9 @@ $('aForm').addEventListener('submit',async e=>{
  if(!email){$('aEmail').focus();window.amood&&amood('no');return}if(password.length<6){aSay('Нууц үг хамгийн багадаа 6 тэмдэгт байна.',true);$('aPass').focus();return}
  const btn=$('aSubmit');btn.disabled=true;aSay('Түр хүлээнэ үү…');
  try{
-  if(aTab==='in'){const{data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;startSession(data.user)}
+  if(aTab==='in'){const{data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;aRemSave(email);startSession(data.user)}
   else{const{data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:appUrl,data:{full_name:nm}}});if(error)throw error;
-   if(data.session)startSession(data.user);
+   if(data.session){aRemSave(email);startSession(data.user)}
    else{aTab='in';drawTab();aSay('Баталгаажуулах холбоосыг '+email+' хаяг руу илгээлээ. Холбоос дээр дарсны дараа энд нэвтэрнэ үү.')}}
  }catch(err){aSay(authErr(err),true)}finally{btn.disabled=false}
 });
@@ -4863,6 +4874,7 @@ $('aLocal').onclick=startLocal;$('aLocal').hidden=!!sb;
 {const OA=(window.APP_CONFIG||{}).OAUTH;if(Array.isArray(OA))document.querySelectorAll('[data-oauth]').forEach(b=>b.hidden=!OA.includes(b.dataset.oauth));}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-oauth]');if(!b||!sb)return;const p=b.dataset.oauth,nm=p==='google'?'Google':'Apple';
  b.disabled=true;aSay(nm+' руу шилжиж байна…');
+ try{sessionStorage.setItem('zw-live','1');if($('aRem').checked)localStorage.removeItem('zw-norem');else localStorage.setItem('zw-norem','1')}catch(e){}
  try{const{data,error}=await sb.auth.signInWithOAuth({provider:p,options:{redirectTo:appUrl,skipBrowserRedirect:true}});if(error)throw error;
   // make sure the provider is switched on before leaving the app (otherwise Supabase shows a raw JSON error page)
   try{const r=await fetch(data.url,{redirect:'manual'});if(r.type!=='opaqueredirect'&&r.status>=400){const j=await r.json().catch(()=>({}));throw new Error(/not enabled|unsupported provider/i.test(j.msg||j.error_description||j.message||'')?nm+' нэвтрэлт хараахан идэвхжээгүй байна.':(j.msg||'Алдаа '+r.status))}}catch(err){if(err instanceof TypeError){}else throw err}
