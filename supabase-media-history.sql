@@ -58,3 +58,5 @@ grant all on public.mk_roster, public.mk_cfg to service_role;
 -- мөн ямар ч төслийг «давтагддаг чеклист» болгох тэмдэг.
 alter table public.mk_cfg add column if not exists days jsonb;
 alter table public.projects add column if not exists checklist boolean not null default false;
+-- Давтагддаг чеклистийн үүрэг (энгийн ажлаас ялгах тэмдэг)
+alter table public.project_tasks add column if not exists ck_role boolean not null default false;
