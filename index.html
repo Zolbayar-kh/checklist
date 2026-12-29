@@ -1567,7 +1567,8 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 
 /* sheets: soft dismiss (tap outside, swipe down), no background scroll */
 .sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.sheet.drag{transition:none!important;animation:none!important}
+.sheet.drag{transition:none!important}
+.veil .sheet{overscroll-behavior-y:none}
 .sheet.snap{transition:transform .22s cubic-bezier(.2,.8,.2,1)!important}
 @media(max-width:759px){.veil .sheet{position:relative;padding-top:22px}.veil .sheet::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:9px;background:color-mix(in srgb,var(--ink) 16%,transparent);pointer-events:none}}
 
@@ -2400,7 +2401,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='68';
+var APPV='69';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -4783,15 +4784,20 @@ function slSync(){const open=!!document.querySelector('.veil.on')||($('onb')&&!$
  else if(!open&&SL.on){SL.on=false;b.position='';b.top='';b.left='';b.right='';b.width='';window.scrollTo(0,SL.y)}}
 new MutationObserver(slSync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','hidden']});
 var SWP=null;
-document.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const sh=e.target.closest('.veil.on .sheet');if(!sh||innerWidth>=760)return;
- SWP={sh,y0:e.touches[0].clientY,x0:e.touches[0].clientX,dy:0,t:Date.now(),top:sh.scrollTop<=0}},{passive:true});
-document.addEventListener('touchmove',e=>{if(!SWP)return;const t=e.touches[0],dy=t.clientY-SWP.y0,dx=Math.abs(t.clientX-SWP.x0);
- if(!SWP.dy){if(!SWP.top||dy<=6||dx>dy||SWP.sh.scrollTop>0){if(dy<-6||dx>12)SWP=null;return}}
- e.preventDefault();SWP.dy=Math.max(0,dy);SWP.sh.classList.add('drag');SWP.sh.style.transform='translateY('+SWP.dy+'px)'},{passive:false});
-document.addEventListener('touchend',()=>{if(!SWP)return;const{sh,dy,t}=SWP;SWP=null;if(!dy)return;sh.classList.remove('drag');sh.classList.add('snap');
- const fast=dy>40&&dy/(Date.now()-t)>.6;
- if(dy>110||fast){sh.style.transform='translateY(110%)';setTimeout(()=>{sh.classList.remove('snap');sh.style.transform='';veilDismiss(sh.closest('.veil'))},200)}
- else{sh.style.transform='';setTimeout(()=>sh.classList.remove('snap'),230)}});
+document.addEventListener('touchstart',e=>{if(e.touches.length!==1||SWP&&SWP.closing)return;const sh=e.target.closest('.veil.on .sheet');if(!sh||innerWidth>=760){SWP=null;return}
+ if(e.target.closest('input,textarea,select,[contenteditable],.tk-car,.wk-prev,.gl-n'))return;
+ SWP={sh,v:sh.closest('.veil'),y0:e.touches[0].clientY,x0:e.touches[0].clientX,dy:0,t:Date.now(),top:sh.scrollTop<=0,lock:''}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!SWP||SWP.closing)return;const t=e.touches[0],dy=t.clientY-SWP.y0,dx=Math.abs(t.clientX-SWP.x0);
+ if(!SWP.lock){if(Math.abs(dy)<4&&dx<4)return;SWP.lock=(dy>0&&dy>=dx&&SWP.top&&SWP.sh.scrollTop<=0)?'drag':'no'}
+ if(SWP.lock!=='drag'){SWP=null;return}
+ e.preventDefault();const d=Math.max(0,dy);SWP.dy=d;SWP.sh.classList.add('drag');SWP.sh.style.transform='translate3d(0,'+d+'px,0)';
+ SWP.v.style.backgroundColor='rgba(20,10,30,'+(0.35*Math.max(0,1-d/(SWP.sh.offsetHeight||600))).toFixed(3)+')'},{passive:false});
+function swpEnd(){if(!SWP||SWP.closing)return;const S0=SWP,{sh,v,dy,t}=S0;if(!dy){SWP=null;return}sh.classList.remove('drag');sh.classList.add('snap');v.style.transition='background-color .22s';
+ const fast=dy>36&&dy/(Date.now()-t)>.55;
+ if(dy>Math.min(140,sh.offsetHeight*.28)||fast){S0.closing=true;sh.style.transform='translate3d(0,105%,0)';v.style.backgroundColor='rgba(20,10,30,0)';
+  setTimeout(()=>{veilDismiss(v);sh.classList.remove('snap');sh.style.transform='';v.style.backgroundColor='';v.style.transition='';SWP=null},220)}
+ else{SWP=null;sh.style.transform='';v.style.backgroundColor='';setTimeout(()=>{sh.classList.remove('snap');v.style.transition=''},240)}}
+document.addEventListener('touchend',swpEnd);document.addEventListener('touchcancel',swpEnd);
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='nav'&&mode)navTo(e.data.url)});
 var T0=Date.now(),TOUCHED=false;['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{TOUCHED=true},{once:true,capture:true}));
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(!e.data||e.data.type!=='update')return;
