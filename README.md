@@ -1,4 +1,4 @@
-# Zulo
+# Oddo
 
 Утсанд апп шиг суудаг, интернетгүй үед ч ажилладаг, имэйлээрээ нэвтэрч бүх төхөөрөмж дээрээ ижил өгөгдөлтэй ашигладаг хувилбар.
 
@@ -157,7 +157,7 @@ Supabase → **SQL Editor** дээр `supabase-memories.sql`-ийг нэг уд�
 ## Push мэдэгдэл (утсан дээр)
 
 Апп хаалттай байсан ч цагтай ажил, багийн шинэ ажил, сэтгэгдэл, өглөөний тойм, оройн дүгнэлтийг утсанд сануулна.
-Store шаардлагагүй (Web Push). iPhone дээр Zulo-г **Home Screen**-д суулгасан байх ёстой (iOS 16.4+).
+Store шаардлагагүй (Web Push). iPhone дээр Oddo-г **Home Screen**-д суулгасан байх ёстой (iOS 16.4+).
 
 1. **Edge Function байршуулах:** Supabase → **Edge Functions** → **Deploy a new function** → **Via Editor**.
    Нэрийг яг `push` гэж өгөөд, `supabase/functions/push/index.ts`-ийн агуулгыг бүтнээр нь хуулж буулгаад **Deploy**.
@@ -198,7 +198,7 @@ SQL Editor дээр `supabase-rewards.sql`-ийг ажиллуулна. Адми
 ## Google / Apple-ээр нэвтрэх
 
 **Google**
-1. https://console.cloud.google.com → APIs & Services → **OAuth consent screen** (External, нэр: Zulo, имэйл).
+1. https://console.cloud.google.com → APIs & Services → **OAuth consent screen** (External, нэр: Oddo, имэйл).
 2. **Credentials → Create credentials → OAuth client ID → Web application**
    - Authorized JavaScript origins: `https://zolbayar-kh.github.io`
    - Authorized redirect URIs: `https://ywiwvssodziuxmpssdnt.supabase.co/auth/v1/callback`
@@ -215,7 +215,7 @@ Redirect URLs-д `https://zolbayar-kh.github.io/checklist/**` нэмнэ. Идэ
 
 ## Найзтайгаа хамт challenge
 1. Supabase → SQL Editor дээр `supabase-group-challenges.sql`-ийг нэг удаа ажиллуулна (дахин ажиллуулахад аюулгүй).
-2. Challenge → **+** → «👥 Найзуудтайгаа хамт» асаагаад үүсгэнэ. Урилгын холбоосыг Messenger/Viber-ээр илгээх эсвэл Zulo бүртгэлийн имэйлээр урина.
+2. Challenge → **+** → «👥 Найзуудтайгаа хамт» асаагаад үүсгэнэ. Урилгын холбоосыг Messenger/Viber-ээр илгээх эсвэл Oddo бүртгэлийн имэйлээр урина.
 3. Нэг самбар дээр бүх оролцогчийн өнөөдрийн төлөв, цуваа, эрэмбэ харагдана. Хийсэн найздаа 👏 🔥, хийгээгүйд 🔔 сануулга (push) илгээнэ (хүн бүрт өдөрт 1 удаа).
 4. Медаль: 7 / 21 / 30 / 66 / 100 хоног дараалан. Цуваа хамгаалах ❄️: 30 хоног тутамд 1 удаа өчигдрийн тасалсан өдрийг хамгаална.
 

@@ -1,4 +1,4 @@
-// Zulo QPay: yearly plan payment through QPay merchant API v2.
+// Oddo QPay: yearly plan payment through QPay merchant API v2.
 // Deploy as Edge Function "qpay" with JWT verification OFF (it checks the user's token itself).
 // Secrets (Edge Functions → Secrets): QPAY_USERNAME, QPAY_PASSWORD, QPAY_INVOICE_CODE,
 //   optional QPAY_SANDBOX=1 (test environment), ZULO_PRICE (default 29000), ZULO_MONTHS (default 12).
@@ -97,7 +97,7 @@ Deno.serve(async (req) => {
       if (old && old[0]?.qpay_invoice_id) { const o = old[0]; return json({ id: o.id, amount: o.amount, qr_image: o.qr_image, qr_text: o.qr_text, short_url: o.short_url, urls: o.urls }); }
       const { data: row, error } = await db.from("qpay_invoices").insert({ user_id: u.user.id, amount, months, kind: isSto ? "storage" : "plan", gb }).select().single();
       if (error) throw new Error(error.message);
-      const inv = await createInvoice({ ref: "ZULO" + row.id.replace(/-/g, "").slice(0, 20).toUpperCase(), amount, desc: isSto ? `Zulo хадгалалт +${gb} GB (12 сар)` : `Zulo жилийн эрх (${months} сар)`, receiver: u.user.email || "terminal", callback: fnUrl + "?cb=" + row.id });
+      const inv = await createInvoice({ ref: "ZULO" + row.id.replace(/-/g, "").slice(0, 20).toUpperCase(), amount, desc: isSto ? `Oddo хадгалалт +${gb} GB (12 сар)` : `Oddo жилийн эрх (${months} сар)`, receiver: u.user.email || "terminal", callback: fnUrl + "?cb=" + row.id });
       await db.from("qpay_invoices").update({ qpay_invoice_id: inv.invoice_id, qr_text: inv.qr_text, qr_image: inv.qr_image, short_url: inv.short_url, urls: inv.urls }).eq("id", row.id);
       return json({ id: row.id, amount, kind: isSto ? "storage" : "plan", gb, ...inv });
     }

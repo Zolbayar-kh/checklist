@@ -1,5 +1,5 @@
-// Zulo service worker: instant start from the saved app, background updates, offline fallback, push.
-const CACHE = 'checklist-v104';
+// Oddo service worker: instant start from the saved app, background updates, offline fallback, push.
+const CACHE = 'checklist-v105';
 const CORE = ['./', 'index.html', 'config.js', 'vendor/supabase.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
@@ -65,8 +65,8 @@ self.addEventListener('fetch', e => {
 // Push notifications (sent by the Supabase "push" function)
 self.addEventListener('push', e => {
   let m = {};
-  try { m = e.data ? e.data.json() : {}; } catch (err) { m = { title: 'Zulo', body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(m.title || 'Zulo', {
+  try { m = e.data ? e.data.json() : {}; } catch (err) { m = { title: 'Oddo', body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(m.title || 'Oddo', {
     body: m.body || '', tag: m.tag || undefined, renotify: !!m.tag,
     icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: m.url || '' }
   }));

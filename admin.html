@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Zulo · Админ</title>
+<title>Oddo · Админ</title>
 <link rel="icon" href="icons/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -134,14 +134,14 @@ const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{
 let me=null,tab='overview',D={},q='',fst='';
 const rpc=async(f,a)=>{const{data,error}=await sb.rpc(f,a||{});if(error)throw error;return data};
 
-function login(msg){app.innerHTML='<form class="login" id="lf"><div class="zw">zulo</div><p class="muted">Админ самбар</p><input id="le" type="email" placeholder="Имэйл" autocomplete="email" required><input id="lp" type="password" placeholder="Нууц үг" autocomplete="current-password" required><button class="btn" type="submit">Нэвтрэх</button><div class="msg">'+esc(msg||'')+'</div></form>';
+function login(msg){app.innerHTML='<form class="login" id="lf"><div class="zw">oddo</div><p class="muted">Админ самбар</p><input id="le" type="email" placeholder="Имэйл" autocomplete="email" required><input id="lp" type="password" placeholder="Нууц үг" autocomplete="current-password" required><button class="btn" type="submit">Нэвтрэх</button><div class="msg">'+esc(msg||'')+'</div></form>';
  $('lf').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});if(error)return login('Нэвтэрч чадсангүй: '+error.message);boot()}}
 
 async function boot(){
  const{data}=await sb.auth.getSession();me=data.session&&data.session.user;
  if(!me)return login();
  let ok=false;try{ok=await rpc('is_admin')}catch(e){return login('supabase-qpay-admin.sql ажиллуулаагүй байна.')}
- if(!ok){app.innerHTML='<div class="login"><div class="zw">zulo</div><p>'+esc(me.email)+' админ эрхгүй байна.</p><p class="muted">SQL Editor дээр: insert into public.admins (user_id) select id from auth.users where email = \''+esc(me.email)+'\';</p><button class="btn" id="lo">Гарах</button></div>';$('lo').onclick=async()=>{await sb.auth.signOut();login()};return}
+ if(!ok){app.innerHTML='<div class="login"><div class="zw">oddo</div><p>'+esc(me.email)+' админ эрхгүй байна.</p><p class="muted">SQL Editor дээр: insert into public.admins (user_id) select id from auth.users where email = \''+esc(me.email)+'\';</p><button class="btn" id="lo">Гарах</button></div>';$('lo').onclick=async()=>{await sb.auth.signOut();login()};return}
  await load();draw()}
 
 async function load(){
@@ -151,7 +151,7 @@ async function load(){
 const IC={ref:'<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/>',app:'<path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19.5z"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>'};
 const ic=k=>'<svg viewBox="0 0 24 24">'+IC[k]+'</svg>';
 function draw(){const s=D.st||{},h=new Date().getHours();
- app.innerHTML='<header><div class="logo"><img src="icons/icon-192.png" alt=""><span class="zw">zulo</span><span class="tag">ADMIN</span></div><nav class="tabs">'+
+ app.innerHTML='<header><div class="logo"><img src="icons/icon-192.png" alt=""><span class="zw">oddo</span><span class="tag">ADMIN</span></div><nav class="tabs">'+
   [['overview','Тойм'],['users','Хэрэглэгчид'],['rw','Урамшуулал'],['ch','Challenge'],['pay','Төлбөр',s.pending_manual],['fb','Санал хүсэлт',s.feedback_open],['err','Алдаа',ER.open]].map(([k,l,n])=>'<button type="button" data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+l+(n?'<em>'+n+'</em>':'')+'</button>').join('')+
   '</nav><div class="hdr-r"><button class="ib" id="rf" title="Шинэчлэх">'+ic('ref')+'</button><a class="ib" href="./" title="Апп">'+ic('app')+'</a><button class="ib" id="lo" title="Гарах">'+ic('out')+'</button>'+
   '<div class="who"><span class="av">'+esc((me.email||'?')[0].toUpperCase())+'</span><span><b>Админ</b><small>'+esc(me.email)+'</small></span></div></div></header>'+
@@ -229,7 +229,7 @@ function dRw(){if(!RW.leaders&&!RW.err){$('tb').innerHTML='<div class="card empt
    '<div class="btns" style="margin:12px 0 0"><button class="bt" id="gX">Болих</button><button class="bt dark" id="gS">Илгээх</button></div></div></div>'}
 let GIFT={id:'',m:3};
 function giftText(){const rk=GIFT.rk,m=GIFT.m;$('gT').value=rk<=3?'Баяр хүргэе! Та шилдэг '+rk+'-т орлоо 🏆':'Баярлалаа! Таны хичээл зүтгэлд 🎉';
- $('gB').value='Та сүүлийн '+RW.days+' хоногт Zulo-г хамгийн идэвхтэй ашигласан хэрэглэгчдийн нэг боллоо ('+GIFT.sc+' оноо).'+(m?' Танд '+m+' сарын эрхийг бэлэглэж байна.':'')+' Цаашид ч амжилт хүсье!'}
+ $('gB').value='Та сүүлийн '+RW.days+' хоногт Oddo-г хамгийн идэвхтэй ашигласан хэрэглэгчдийн нэг боллоо ('+GIFT.sc+' оноо).'+(m?' Танд '+m+' сарын эрхийг бэлэглэж байна.':'')+' Цаашид ч амжилт хүсье!'}
 document.addEventListener('click',async e=>{
  const d=e.target.closest('[data-rwd]');if(d){RW.days=+d.dataset.rwd;RW.leaders=null;dRw();return}
  const sg=e.target.closest('[data-seg]');if(sg){RW.seg=sg.dataset.seg;document.querySelectorAll('[data-seg]').forEach(b=>b.setAttribute('aria-pressed',b===sg));return}

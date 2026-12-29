@@ -1,4 +1,4 @@
-// Zulo push: sends Web Push notifications (RFC 8291 encryption + VAPID, WebCrypto only).
+// Oddo push: sends Web Push notifications (RFC 8291 encryption + VAPID, WebCrypto only).
 // Deploy as Edge Function "push" with JWT verification OFF. It authenticates callers itself:
 //   GET  ?pub=1                      -> { key }  public VAPID key for the app (safe to expose)
 //   POST {test:true}  + user's JWT   -> sends a test notification to that user's devices
@@ -165,7 +165,7 @@ Deno.serve(async (req) => {
       const { data: u } = await db.auth.getUser(tok);
       if (!u?.user) return json({ error: "sign in" }, 401);
       const { data: subs } = await db.from("push_subs").select("*").eq("user_id", u.user.id);
-      const ok = await deliver(subs || [], { title: "Zulo мэдэгдэл ажиллаж байна 🎉", body: "Цаг нь болсон ажлаа энд сануулна.", url: "?n=home", tag: "test" });
+      const ok = await deliver(subs || [], { title: "Oddo мэдэгдэл ажиллаж байна 🎉", body: "Цаг нь болсон ажлаа энд сануулна.", url: "?n=home", tag: "test" });
       return json({ sent: ok, devices: (subs || []).length });
     }
 
