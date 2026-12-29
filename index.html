@@ -1685,10 +1685,51 @@ h1.pgt strong{display:inline;font-weight:700}
 #sheet .tk-flow button[aria-pressed=true]{color:var(--ink)}
 #sheet .tk-flow[data-v=todo] [data-v=todo] .tf-d{transform:scale(1.06)}
 @keyframes tfPulse{50%{box-shadow:0 6px 16px rgba(245,106,0,.35),0 0 0 7px rgba(255,138,31,.15)}}
+/* same flow in task detail */
+.tvsheet .tk-flow{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-radius:22px;padding:14px 6px 10px;box-shadow:0 2px 10px rgba(80,40,20,.04)}
+.tvsheet .tf-line{position:absolute;left:calc(100%/6);right:calc(100%/6);top:33px;height:4px;border-radius:9px;background:var(--line);overflow:hidden}
+.tvsheet .tf-line b{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#FFC27A,#FF8A1F);transition:width .35s cubic-bezier(.2,.8,.2,1),background .3s}
+.tvsheet .tk-flow[data-v=doing] .tf-line b{width:50%}
+.tvsheet .tk-flow[data-v=done] .tf-line b{width:100%;background:linear-gradient(90deg,#FFC27A,#FF8A1F 45%,#3fb26b)}
+.tvsheet .tk-flow button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;cursor:pointer;color:var(--soft)}
+.tvsheet .tf-d{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);transition:all .25s}
+.tvsheet .tf-d svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tvsheet .tk-flow button[data-v=todo] .tf-d svg circle{fill:currentColor;stroke:none}
+.tvsheet .tk-flow em{font-style:normal;font-size:13px;font-weight:600}
+/* reached steps */
+.tvsheet .tk-flow[data-v=todo] [data-v=todo] .tf-d,.tvsheet .tk-flow[data-v=doing] [data-v=todo] .tf-d,.tvsheet .tk-flow[data-v=done] [data-v=todo] .tf-d{background:#FFF1E2;color:#F56A00;box-shadow:inset 0 0 0 2px #FFC27A}
+.tvsheet .tk-flow[data-v=doing] [data-v=doing] .tf-d{background:linear-gradient(135deg,#FFC27A,#F56A00);color:#fff;box-shadow:0 6px 16px rgba(245,106,0,.35);animation:tfPulse2 1.8s ease-in-out infinite}
+.tvsheet .tk-flow[data-v=done] [data-v=doing] .tf-d{background:#FFF1E2;color:#F56A00;box-shadow:inset 0 0 0 2px #FFC27A}
+.tvsheet .tk-flow[data-v=done] [data-v=done] .tf-d{background:linear-gradient(135deg,#6fd08f,#2f9e5b);color:#fff;box-shadow:0 6px 16px rgba(47,158,91,.35)}
+.tvsheet .tk-flow button[aria-pressed=true]{color:var(--ink)}
+.tvsheet .tk-flow[data-v=todo] [data-v=todo] .tf-d{transform:scale(1.06)}
+@keyframes tfPulse2{50%{box-shadow:0 6px 16px rgba(245,106,0,.35),0 0 0 7px rgba(255,138,31,.15)}}
 @media(prefers-reduced-motion:reduce){#sheet .tf-d{animation:none!important}}
 
 @media(max-width:1039px){.toast{top:calc(max(12px,env(safe-area-inset-top)) + 16px)!important}}
 .toast.sticky{box-shadow:0 0 0 2px #FFC27A,0 12px 32px -10px rgba(80,40,10,.35)!important}
+
+/* task detail */
+.tvsheet .tv-ed{background:linear-gradient(135deg,#FFC27A,#F56A00);color:#fff;box-shadow:0 6px 14px rgba(245,106,0,.3)}
+.tv-top{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.tv-cat{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,var(--card));color:color-mix(in srgb,var(--c) 75%,var(--ink))}.tv-cat i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.tv-late{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--highBg,#fde8e8);color:var(--high,#d33)}
+.tv-chip{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--card);color:var(--soft)}
+.tv-t{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.015em;margin:4px 2px 6px}.tv-t.dn{text-decoration:line-through;color:var(--soft)}
+.tv-d{margin:0 2px 14px;color:color-mix(in srgb,var(--ink) 78%,transparent);font-size:15px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.tv-add{border:0;background:none;color:var(--soft);font:inherit;font-size:14px;padding:2px 2px 12px;cursor:pointer}
+.tvsheet .tk-flow{margin-bottom:12px}
+.tv-card{background:var(--card);border-radius:22px;padding:2px 16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(80,40,20,.04)}
+.tv-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;border-top:1px solid var(--line)}.tv-row:first-child{border-top:0}
+.tv-k{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--soft);font-weight:500}.tv-k .i{width:18px;height:18px}.tv-k .tk-cur{width:18px;text-align:center}
+.tv-v{display:flex;align-items:center;gap:8px;font-size:14.5px;text-align:right}.tv-v b{font-weight:600}.tv-v b.bad{color:var(--high,#d33)}.tv-v em{font-style:normal;font-weight:700;background:color-mix(in srgb,var(--ink) 6%,transparent);padding:3px 9px;border-radius:9px}
+.tv-pr{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}.tv-pr.p-low{background:var(--lowBg);color:var(--low)}.tv-pr.p-med{background:var(--medBg);color:var(--med)}.tv-pr.p-high{background:var(--highBg);color:var(--high)}
+.tv-steps{padding:12px 16px}.tv-sh{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}.tv-sh span{color:var(--soft);font-weight:600}
+.tv-bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:6px}.tv-bar i{display:block;height:100%;background:linear-gradient(90deg,#FFC27A,#FF8A1F);border-radius:9px;transition:width .3s}
+.tv-s{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:9px 0;font:inherit;font-size:15px;text-align:left;color:inherit;cursor:pointer;border-top:1px solid var(--line)}
+.tv-s .tv-sc{width:24px;height:24px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center;flex:none}.tv-s .tv-sc svg{width:14px;height:14px;opacity:0;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tv-s.ok .tv-sc{background:var(--low);border-color:var(--low);color:#fff}.tv-s.ok .tv-sc svg{opacity:1}.tv-s.ok span:last-child{text-decoration:line-through;color:var(--soft)}
+.tv-act{margin:4px 0 calc(8px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -2127,6 +2168,12 @@ h1.pgt strong{display:inline;font-weight:700}
   <button type="button" class="ob-back" id="ccDl" style="width:100%">Зураг татах</button>
  </div>
 </div>
+<div class="veil" id="veilTv">
+ <div class="sheet tvsheet" role="dialog" aria-modal="true" aria-labelledby="tvH">
+  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="tvH">Ажил</b><button class="circle tv-ed" type="button" id="tvEdit" aria-label="Засах" title="Засах"><svg class="i"><use href="#i-edit"/></svg></button></div>
+  <div id="tvBody"></div>
+ </div>
+</div>
 <div class="veil" id="veilMsg">
  <div class="sheet msgs" role="dialog" aria-modal="true" aria-labelledby="msgT">
   <div class="msg-art"><div class="mz" data-mz></div><span class="msg-gift" id="msgIc">🎁</span></div>
@@ -2404,7 +2451,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='73';
+var APPV='74';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -2803,6 +2850,33 @@ $('fD').addEventListener('input',tkGrow);
 $('sheet').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;const t=e.target;if(t.tagName!=='INPUT')return;e.preventDefault();
  if(t.id==='fT'){$('fD').focus();return}if(t.closest('#fSteps'))return;t.blur()});
 
+
+/* ---- task detail (read view; pencil opens the editor) ---- */
+var TV=null;
+function openTv(it){TV=it.id;tvDraw();if(!$('veilTv').classList.contains('on')){closeAll();openVeil('veilTv')}}
+function tvDraw(){const it=S.items.find(i=>i.id===TV);if(!it){closeAll();return}
+ const c=catOf(it.cat),t=today(),late=it.due&&it.due<t&&it.status!=='done',dd=it.due?(it.due===t?'Өнөөдөр':it.due===addD(t,1)?'Маргааш':it.due===addD(t,-1)?'Өчигдөр':longDate(it.due)):'Огноо тавиагүй';
+ const sd=it.steps.filter(x=>x.done).length,sp=it.steps.length?Math.round(sd/it.steps.length*100):0;
+ const flow='<div class="tk-flow" id="tvFlow" data-v="'+it.status+'"><i class="tf-line"><b></b></i>'+[['todo','Хийх','<circle cx="12" cy="12" r="4"/>'],['doing','Хийгдэж буй','<path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="8" fill="none"/>'],['done','Дууссан','<path d="M6 12.5l4 4 8-9"/>']].map(([k,l,svg])=>'<button type="button" data-tvst="'+k+'" data-v="'+k+'" aria-pressed="'+(it.status===k)+'"><span class="tf-d"><svg viewBox="0 0 24 24">'+svg+'</svg></span><em>'+l+'</em></button>').join('')+'</div>';
+ const row=(ic,k,v,cls)=>'<div class="tv-row'+(cls?' '+cls:'')+'"><span class="tv-k">'+ic+k+'</span><span class="tv-v">'+v+'</span></div>';
+ const IC={d:'<svg class="i" viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>',r:'<svg class="i"><use href="#i-rep"/></svg>',m:'<b class="tk-cur">₮</b>',p:'<svg class="i" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>'};
+ const act=it.status==='todo'?['doing','▶ Эхлүүлэх']:it.status==='doing'?['done','✓ Дуусгах']:['todo','↺ Дахин нээх'];
+ $('tvBody').innerHTML='<div class="tv-top"><span class="tv-cat" style="--c:'+col(c)+'"><i></i>'+esc(c.name)+'</span>'+(late?'<span class="tv-late">Хоцорсон</span>':'')+'</div>'+
+  '<h2 class="tv-t'+(it.status==='done'?' dn':'')+'">'+esc(it.title)+'</h2>'+(it.desc?'<p class="tv-d">'+esc(it.desc)+'</p>':'<button type="button" class="tv-add" data-tvedit>+ Тайлбар нэмэх</button>')+
+  flow+
+  '<div class="tv-card">'+row(IC.d,'Огноо','<b class="'+(late?'bad':'')+'">'+dd+'</b>'+(it.time?'<em>'+esc(it.time)+'</em>':''))+row(IC.p,'Чухалчлал','<span class="tv-pr p-'+it.prio+'">'+PR[it.prio||'med']+'</span>')+row(IC.r,'Давтамж',it.repeat?REP[it.repeat]:'<span class="muted">Давтагдахгүй</span>')+(it.amount?row(IC.m,'Дүн','<b>'+money(it.amount)+'</b>'):'')+'</div>'+
+  (it.steps.length?'<div class="tv-card tv-steps"><div class="tv-sh"><b>Алхамууд</b><span>'+sd+'/'+it.steps.length+'</span></div><div class="tv-bar"><i style="width:'+sp+'%"></i></div>'+it.steps.map((x,k)=>'<button type="button" class="tv-s'+(x.done?' ok':'')+'" data-tvs="'+k+'"><span class="tv-sc">'+okSvg+'</span><span>'+esc(x.t||('Алхам '+(k+1)))+'</span></button>').join('')+'</div>':'')+
+  '<button type="button" class="big tv-act" data-tvgo="'+act[0]+'">'+act[1]+'</button>';
+}
+function tvSet(st,el){const it=S.items.find(i=>i.id===TV);if(!it||it.status===st)return;if(st==='done')it.steps.forEach(x=>x.done=true);setSt(it,st);commit();tvDraw();
+ if(st==='done'){const r=(el||$('tvBody')).getBoundingClientRect();popDone(it.id,r.left+r.width/2,r.top+r.height/2);toast('🎉 Ажил дууслаа')}else toast(st==='doing'?'Хийгдэж буй боллоо':'Дахин нээгдлээ')}
+$('veilTv').addEventListener('click',e=>{
+ const f=e.target.closest('[data-tvst]');if(f){tvSet(f.dataset.tvst,f);return}
+ const g=e.target.closest('[data-tvgo]');if(g){tvSet(g.dataset.tvgo,g);return}
+ const sb_=e.target.closest('[data-tvs]');if(sb_){const it=S.items.find(i=>i.id===TV);if(!it)return;const x=it.steps[+sb_.dataset.tvs];x.done=!x.done;
+  const all=it.steps.every(y=>y.done);if(all&&it.status!=='done'){tvSet('done',sb_);return}if(!all&&it.status==='todo')setSt(it,'doing');commit();tvDraw();return}
+ if(e.target.closest('[data-tvedit]'))$('tvEdit').click()});
+$('tvEdit').onclick=()=>{const it=S.items.find(i=>i.id===TV);if(!it)return;$('veilTv').classList.remove('on');openSheet(it)};
 function closeSheet(){$('veil').classList.remove('on');document.body.style.overflow='';draft=null}
 $('sClose').onclick=closeSheet;
 $('veil').addEventListener('click',e=>{if(e.target===$('veil'))closeSheet()});
@@ -2923,7 +2997,7 @@ function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<to
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
+function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
@@ -3615,7 +3689,7 @@ document.addEventListener('click',e=>{
  const kk=k=>k.split(':')[0],x=x0.a==='msg'||x0.a==='pay'||x0.a==='day'?x0:ntfList().find(y=>kk(y.k)===kk(x0.k)&&(y.id||'')===(x0.id||''));
  if(!x){toast('✓ Энэ мэдэгдэл аль хэдийн шийдэгдсэн байна');ntfBadge();return}
  if(x.hst)ui.hst=x.hst;
- if(x.a==='task'){const it=S.items.find(i=>i.id===x.id);if(it)openSheet(it)}else if(x.a==='pj'){ui.pid=x.id;ui.ptab=typeof isMk==='function'&&isMk(x.id)?'chk':'tasks';ui.pst='all';go('pd')}
+ if(x.a==='task'){const it=S.items.find(i=>i.id===x.id);if(it)openTv(it)}else if(x.a==='pj'){ui.pid=x.id;ui.ptab=typeof isMk==='function'&&isMk(x.id)?'chk':'tasks';ui.pst='all';go('pd')}
  else if(x.a==='day')openDay();else if(x.a==='pay')openPay();else if(x.a==='msg'){const i=MSGS.findIndex(m=>m.id===x.id);if(i>0)MSGS.unshift(MSGS.splice(i,1)[0]);msgShow()}else{if(x.hg){(ui.hopen=ui.hopen||{})[x.hg]=1}if(x.a==='ch')ui.cz='active';go(x.a)}
  if(x.fl)flashTo(x.fl)});
 function flashTo(sel,tries){setTimeout(()=>{const el=[...document.querySelectorAll(sel)].find(e=>e.offsetParent);if(!el){if((tries||0)<6)flashTo(sel,(tries||0)+1);else toast('✓ Энэ мэдэгдэл аль хэдийн шийдэгдсэн байна');return}
@@ -3723,7 +3797,7 @@ document.addEventListener('click',e=>{
   if(!it)return;
   if(act&&act.dataset.act==='tog'){const st={todo:'doing',doing:'done',done:'todo'}[it.status]||'doing';if(st==='doing'){if(ui.view==='home'&&ui.hst==='todo')HOLD.add(it.id);setSt(it,st);commit();toast('Хийгдэж буй боллоо · дахин дарвал дуусна');return}if(st==='done')it.steps.forEach(s=>s.done=true);setSt(it,st);const rc=act.getBoundingClientRect();commit();if(st==='done')popDone(it.id,rc.left+rc.width/2,rc.top+rc.height/2)}
   else if(act&&act.dataset.act==='cyc'){const nx={todo:'doing',doing:'done',done:'todo'}[it.status];setSt(it,nx);const rc=act.getBoundingClientRect();commit();if(nx==='done')popDone(it.id,rc.left+rc.width/2,rc.top+rc.height/2)}
-  else openSheet(it);
+  else openTv(it);
   return}
  const hg=e.target.closest('[data-hg]');if(hg){const k=hg.dataset.hg;ui.hopen[k]=!ui.hopen[k];renderHome();return}
  const st=e.target.closest('[data-st]');if(st){ui.hst=st.dataset.st;HOLD.clear();renderHome();return}
@@ -3736,7 +3810,7 @@ document.addEventListener('click',e=>{
  const mn=e.target.closest('[data-mn]');if(mn){const[y,m]=ui.mref.split('-').map(Number),d=new Date(y,m-1+(+mn.dataset.mn),1);ui.mref=d.getFullYear()+'-'+pad(d.getMonth()+1);renderCal();return}
  const ccat=e.target.closest('[data-ccat]');if(ccat){ui.ccat=ccat.dataset.ccat;renderCal();return}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('task')){const it=S.items.find(i=>i.id===e.target.dataset.id);if(it)openSheet(it)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('task')){const it=S.items.find(i=>i.id===e.target.dataset.id);if(it)openTv(it)}});
 $('monthBtn').onclick=()=>{ui.month=!ui.month;ui.mref=ui.sel.slice(0,7);renderCal()};
 $('wPrev').onclick=()=>{ui.sel=addD(ui.sel,-7);renderCal()};
 $('wNext').onclick=()=>{ui.sel=addD(ui.sel,7);renderCal()};
@@ -4777,7 +4851,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-push]');if
 document.addEventListener('change',e=>{if(e.target.closest('[data-pushm]')){e.target.checked?pushEnable():pushDisable();return}const c=e.target.closest('[data-pushk]');if(!c)return;S.push={...(S.push||{}),[c.dataset.pushk]:c.checked};persist()});
 /* open what a notification points to: ?n=task:<id> | pj:<id> | day | ch | cal | home */
 function navTo(q){const m=/[?&]n=([^&]+)/.exec(q||'');if(!m)return false;const v=decodeURIComponent(m[1]),[k,id]=v.split(/:(.*)/);
- if(k==='task'){const it=S.items.find(i=>i.id===id);go('home');if(it)openSheet(it)}else if(k==='pj'&&id){ui.pid=id;ui.ptab=typeof isMk==='function'&&isMk(id)?'chk':'tasks';ui.pst='all';go('pd')}
+ if(k==='task'){const it=S.items.find(i=>i.id===id);go('home');if(it)openTv(it)}else if(k==='pj'&&id){ui.pid=id;ui.ptab=typeof isMk==='function'&&isMk(id)?'chk':'tasks';ui.pst='all';go('pd')}
  else if(k==='day'){go('home');openDay()}else if(['ch','cal','home','fin','plans'].includes(k))go(k);else return false;return true}
 var navPending=location.search;
 
