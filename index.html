@@ -1599,6 +1599,18 @@ h1.pgt strong{display:inline;font-weight:700}
 .ntm-t em{display:flex;align-items:center;gap:6px;font-style:normal;color:var(--soft);font-size:11.5px;margin-top:5px}.ntm-t em i{font-style:normal;font-weight:700;color:#1f8a52;background:#E7F7EE;border-radius:999px;padding:1px 7px}
 
 .ntf-push{position:relative}.ntf-push u{position:absolute;top:6px;right:8px;text-decoration:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff;background:rgba(255,255,255,.22);cursor:pointer}
+
+/* toast: light glass pill with status icon */
+.toast{background:color-mix(in srgb,#fff 90%,transparent)!important;color:var(--ink)!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 12px 32px -10px rgba(80,40,10,.35),0 2px 6px rgba(80,40,10,.08)!important;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);padding:7px 8px 7px 8px!important;gap:10px!important;font-weight:500;cursor:pointer}
+@media(max-width:1039px){.toast{left:0!important;right:0!important;margin:0 auto;width:fit-content!important;max-width:calc(100% - 24px)!important;border-radius:999px!important;transform:none!important;--tx:0}}
+.toast .t-ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;line-height:1}
+.toast .t-ic.ok{background:linear-gradient(135deg,#FFC27A,#F56A00);box-shadow:0 4px 10px rgba(245,106,0,.3)}
+.toast .t-ic.ok::before{content:"";width:12px;height:7px;border:2.5px solid #fff;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+.toast .t-ic.bad{background:#FDE8E8;color:#D93636;font-weight:800;font-size:15px}
+.toast .t-ic.emo{background:#FFF4E8}
+.toast #toastMsg{padding-right:10px}
+.toast button{border-radius:999px!important;background:var(--ink)!important;color:#fff!important}
+@media(prefers-color-scheme:dark){.toast{background:color-mix(in srgb,#2a211b 92%,transparent)!important;color:#fff!important;border-color:rgba(255,255,255,.08)!important}}
 </style>
 </head>
 <body>
@@ -2307,13 +2319,13 @@ h1.pgt strong{display:inline;font-weight:700}
   </form>
  </div>
 </div>
-<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" id="undo">Буцаах</button></div>
+<div class="toast" id="toast" role="status"><i class="t-ic" id="toastIc" aria-hidden="true"></i><span id="toastMsg"></span><button type="button" id="undo">Буцаах</button></div>
 
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='63';
+var APPV='64';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -2731,7 +2743,11 @@ $('sheet').addEventListener('submit',e=>{
 function removeWithUndo(arr,obj,label){const k=arr.indexOf(obj);if(k<0)return;arr.splice(k,1);toast('«'+obj.title.slice(0,30)+'» '+label,()=>arr.splice(Math.min(k,arr.length),0,obj))}
 $('fDel').onclick=()=>{const it=S.items.find(i=>i.id===draft.id);closeSheet();if(it)removeWithUndo(S.items,it,'устгагдлаа');commit()};
 $('fRep').onclick=e=>{const b=e.target.closest('button');if(b){draft.repeat=b.dataset.v;drawSheet()}};
-function toast(m,fn,label){$('toastMsg').textContent=m;undoFn=fn||null;$('undo').hidden=!fn;$('undo').textContent=label||'Буцаах';$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),6000)}
+function toast(m,fn,label){m=String(m||'');const em=/^(\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic})*|✓)\s*/u.exec(m),bad=/чадсангүй|Алдаа|алдаа|шаардлагатай|хүчингүй|буруу|олдсонгүй/.test(m);
+ const t=$('toast'),ic=$('toastIc');ic.className='t-ic '+(em?'emo':bad?'bad':'ok');ic.textContent=em?(em[1]==='✓'?'':em[1]):bad?'!':'';if(em)m=m.slice(em[0].length);
+ $('toastMsg').textContent=m;undoFn=fn||null;$('undo').hidden=!fn;$('undo').textContent=label||'Буцаах';
+ t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),fn?6000:3600)}
+document.addEventListener('click',e=>{if(e.target.closest('#toast')&&!e.target.closest('#undo')){clearTimeout(toastT);$('toast').classList.remove('on')}});
 $('undo').onclick=()=>{if(undoFn){const f=undoFn;undoFn=null;f();persist();render()}$('toast').classList.remove('on')};
 
 /* plan sheet */
@@ -5007,7 +5023,7 @@ async function boot(){
  else if(pref==='local')startLocal();
  else showAuth();
 }
-window.__app={get S(){return S},setSt:(i,s)=>setSt(i,s),get uid(){return uidCur},pull:()=>pull(),today,addD,commit,render,ui,get PJ(){return PJ}};
+window.__app={toast,get S(){return S},setSt:(i,s)=>setSt(i,s),get uid(){return uidCur},pull:()=>pull(),today,addD,commit,render,ui,get PJ(){return PJ}};
 renderInstallBar();
 boot();
 
