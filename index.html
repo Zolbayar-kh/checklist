@@ -1432,6 +1432,15 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 .mk-roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .mk-roles button{border:0;border-radius:20px;background:var(--card);color:var(--soft);min-height:78px;padding:8px 2px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:13.5px;font-weight:600}
 .mk-roles small{font-size:12px;font-weight:500}
+.ri{width:30px;height:30px;display:block;overflow:visible}.mk-roles .ri{margin-bottom:2px;transition:transform .2s}.mk-roles button[aria-pressed=true] .ri{transform:scale(1.08)}
+.mk-dr em .ri,.mkr-r .ri{width:16px;height:16px;display:inline-block;vertical-align:-3px;margin-right:4px}
+.ri-pulse{transform-box:fill-box;transform-origin:center;animation:riPulse 1.4s ease-out infinite}
+@keyframes riPulse{0%{transform:scale(.7);opacity:.55}100%{transform:scale(2.1);opacity:0}}.ri-pulse.d2{animation-delay:.7s}
+.ri-glow{transform-box:fill-box;transform-origin:center;animation:riGlow 2.4s ease-in-out infinite}
+@keyframes riGlow{0%,100%{opacity:.12;transform:scale(.85)}50%{opacity:.35;transform:scale(1.05)}}
+.mk-roles button[aria-pressed=true] .ri-k1{animation:riK 1.6s ease-in-out infinite}.mk-roles button[aria-pressed=true] .ri-k2{animation:riK 1.6s .3s ease-in-out infinite reverse}.mk-roles button[aria-pressed=true] .ri-k3{animation:riK 1.6s .6s ease-in-out infinite}
+@keyframes riK{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.ri-pulse,.ri-glow,.ri-k1,.ri-k2,.ri-k3{animation:none!important}}
 .mk-roles.g{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.mk-rn{max-width:100%;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mk-roles .mk-add{background:none;border:1.5px dashed color-mix(in srgb,var(--soft) 45%,transparent);color:var(--soft)}
 .ck-empty{background:var(--card);border-radius:24px;padding:22px 18px;text-align:center;border:1.5px dashed color-mix(in srgb,var(--soft) 40%,transparent)}.ck-empty b{font-size:17px}.ck-empty p{color:var(--soft);font-size:14px;margin:8px 0 14px;line-height:1.45}
@@ -2579,7 +2588,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='85';
+var APPV='86';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3624,6 +3633,14 @@ function ckSchedHTML(p){mkrLoad(p.id);const R=ckRoles(p.id);let d=mkDay(p.id);co
    return'<div class="cks-sel"><div class="cks-st"><b>'+esc(longDate(sel))+(at?' · '+esc(at):'')+'</b>'+(si===0?'<i class="cks-tag">Энэ удаа</i>':mineOn(sel,si)?'<i class="cks-tag me">Та үйлчилнэ</i>':'')+'<small>'+n+' / '+R.length+' томилогдсон</small></div>'+
     R.map(r=>{const u=who(sel,si,r),m=u?memOf(p.id,u):null;return'<div class="cks-p'+(u&&u===uidCur?' me':'')+'">'+(m?avHTML(m,34):'<i class="pav none" style="--as:34px">?</i>')+'<span><b>'+(m?esc(memName(m))+(u===uidCur?' (та)':''):'Томилоогүй')+'</b><small>'+esc(r.n)+'</small></span></div>'}).join('')+'</div>'})()
   :'<p class="gi-note">Чагт табаас үүргээ нэмсний дараа энд хуваарь харагдана.</p>')+'</div>'}
+/* colourful role icons */
+const RICON={
+ 'i-pc':'<svg class="ri" viewBox="0 0 32 32"><defs><linearGradient id="riPc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EA8FF"/><stop offset="1" stop-color="#6A4DFF"/></linearGradient></defs><rect x="3" y="5" width="26" height="17" rx="4" fill="url(#riPc)"/><rect x="6" y="8" width="20" height="11" rx="2" fill="#fff" opacity=".22"/><path d="M14 11.2v5.6l4.6-2.8z" fill="#fff"/><path d="M12 27h8M16 22v5" stroke="#9AA3B5" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ 'i-cam':'<svg class="ri" viewBox="0 0 32 32"><circle class="ri-pulse" cx="16" cy="16" r="7" fill="#FF3B3B"/><circle class="ri-pulse d2" cx="16" cy="16" r="7" fill="#FF3B3B"/><path d="M8.2 8.2a11 11 0 0 0 0 15.6M23.8 8.2a11 11 0 0 1 0 15.6" stroke="#FF8787" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="16" cy="16" r="5" fill="#F03E3E"/><circle cx="14.4" cy="14.4" r="1.6" fill="#fff" opacity=".7"/></svg>',
+ 'i-bulb':'<svg class="ri" viewBox="0 0 32 32"><defs><radialGradient id="riBl" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#FFF6C2"/><stop offset=".55" stop-color="#FFD43B"/><stop offset="1" stop-color="#FF9F1C"/></radialGradient></defs><circle class="ri-glow" cx="16" cy="13" r="12" fill="#FFD43B" opacity=".25"/><path d="M16 4a8.5 8.5 0 0 0-5 15.4c.9.7 1.5 1.7 1.5 2.8V23h7v-.8c0-1.1.6-2.1 1.5-2.8A8.5 8.5 0 0 0 16 4z" fill="url(#riBl)"/><path d="M13 13.5l3 3 3-3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.5" y="23.5" width="7" height="2.6" rx="1.2" fill="#8B94A7"/><rect x="13.5" y="26.6" width="5" height="2.4" rx="1.2" fill="#6B7487"/></svg>',
+ 'i-mix':'<svg class="ri" viewBox="0 0 32 32"><g stroke-linecap="round" stroke-width="3"><path d="M8 5v22" stroke="#B8F0E4"/><path d="M16 5v22" stroke="#DCD3FF"/><path d="M24 5v22" stroke="#FFD9B5"/></g><rect class="ri-k1" x="4" y="15" width="8" height="5" rx="2.5" fill="#12B886"/><rect class="ri-k2" x="12" y="8" width="8" height="5" rx="2.5" fill="#7048E8"/><rect class="ri-k3" x="20" y="19" width="8" height="5" rx="2.5" fill="#FF8A1F"/></svg>',
+ 'i-ok':'<svg class="ri" viewBox="0 0 32 32"><defs><linearGradient id="riOk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC27A"/><stop offset="1" stop-color="#F56A00"/></linearGradient></defs><rect x="4" y="4" width="24" height="24" rx="8" fill="url(#riOk)"/><path d="M10.5 16.5l3.8 3.8 7.5-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const rIcon=i=>RICON[i]||'<svg class="i"><use href="#'+i+'"/></svg>';
 const ckHint=x=>MKID[x.id]?MKID[x.id].h:(x.h||'');
 const nextSun=()=>addD(today(),(7-parse(today()).getDay())%7);
 let mkP={},mkQ={},mkArm=false;
@@ -3633,7 +3650,7 @@ const mkPh=x=>MKID[x.id]?MKID[x.id].p:(+x.p||0);
 function mkRender(p){
  const R=ckRoles(p.id),g=isCkG(p.id),ed=canEd(p.id);mkrLoad(p.id);const dd=mkDay(p.id);
  const duty='<div class="mk-duty"><div class="mk-dh"><span><b>🔁 '+esc(ckSched(p.id))+'</b><small>Энэ удаа: '+esc(longDate(dd))+'</small></span><button type="button" class="pill-btn dark" data-mkroster>Хуваарь</button></div>'+
-  (R.length?'<div class="mk-dr">'+R.map(r=>{const a=mkWho(p.id,r.k,r.t),m=a?memOf(p.id,a):null;return'<span class="'+(a===uidCur?'me':'')+'">'+(m?avHTML(m,22):'<i class="pav none" style="--as:22px">?</i>')+'<em>'+esc(r.s)+'</em><b>'+(m?esc(memName(m)):'Томилоогүй')+'</b></span>'}).join('')+'</div>':'')+'</div>';
+  (R.length?'<div class="mk-dr">'+R.map(r=>{const a=mkWho(p.id,r.k,r.t),m=a?memOf(p.id,a):null;return'<span class="'+(a===uidCur?'me':'')+'">'+(m?avHTML(m,22):'<i class="pav none" style="--as:22px">?</i>')+'<em>'+rIcon(r.i)+esc(r.s)+'</em><b>'+(m?esc(memName(m)):'Томилоогүй')+'</b></span>'}).join('')+'</div>':'')+'</div>';
  if(!R.length){$('pdHead').innerHTML='';
   return duty+'<div class="ck-empty"><b>Үүргээ нэмж эхлээрэй</b><p>Жишээ нь «Магтаал», «Угтах баг», «Хүүхдийн анги». Үүрэг бүрт тухайн хүний хийх чагтуудыг жагсаана. Долоо хоног бүр шинээр эхэлж, хэн юу хийснийг түүхэнд хадгална.</p>'+(ed?'<button type="button" class="pill-btn dark" data-ckadd>+ Үүрэг нэмэх</button>':'')+'</div>'}
  if(!R.some(r=>r.k===ui.mr))ui.mr=R[0].k;
@@ -3641,7 +3658,7 @@ function mkRender(p){
  $('pdHead').innerHTML='<div class="mk-hd"><div class="pdring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12"/>'+(d?'<circle cx="60" cy="60" r="48" fill="none" stroke="var(--lime)" stroke-width="12" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="'+301.6*(1-d/n)+'" transform="rotate(-90 60 60)"/>':'')+'</svg><b><span>'+pct+'<small>%</small></span></b></div><div><p>'+(!n?'Чагт нэмээгүй байна':d===n?'Бүгд бэлэн!':d?(n-d)+' ажил үлдлээ':n+' ажил хүлээж байна')+'</p>'+
   (g?'<div class="mk-b ck"><span>'+esc(ro.s)+'</span><i><s style="width:'+(n?d/n*100:0)+'%"></s></i><em>'+d+' / '+n+'</em></div>':MKPH.map((h,i)=>{const l=st.filter(x=>mkPh(x)===i),c=l.filter(x=>x.done).length;return'<div class="mk-b"><span>'+h+'</span><i><s style="width:'+(l.length?c/l.length*100:0)+'%"></s></i><em>'+c+' / '+l.length+'</em></div>'}).join(''))+'</div></div>';
  const l=g?st:st.filter(x=>mkPh(x)===ui.mp);
- return duty+'<div class="mk-roles'+(g?' g':'')+'">'+R.map(r=>{const q=mkSt(r.t),c=q.filter(x=>x.done).length,f=q.length&&c===q.length;return'<button type="button" data-mkr="'+esc(r.k)+'" aria-label="'+esc(r.n)+'" aria-pressed="'+(r.k===ui.mr)+'"'+(f?' class="full"':'')+'><svg class="i"><use href="#'+r.i+'"/></svg><span class="mk-rn">'+esc(r.s)+'</span><small>'+(f?'Бэлэн':c+' / '+q.length)+'</small></button>'}).join('')+(g&&ed?'<button type="button" class="mk-add" data-ckadd aria-label="Үүрэг нэмэх"><svg class="i"><use href="#i-plus"/></svg><span class="mk-rn">Үүрэг</span><small>нэмэх</small></button>':'')+'</div>'+
+ return duty+'<div class="mk-roles'+(g?' g':'')+'">'+R.map(r=>{const q=mkSt(r.t),c=q.filter(x=>x.done).length,f=q.length&&c===q.length;return'<button type="button" data-mkr="'+esc(r.k)+'" aria-label="'+esc(r.n)+'" aria-pressed="'+(r.k===ui.mr)+'"'+(f?' class="full"':'')+'>'+rIcon(r.i)+'<span class="mk-rn">'+esc(r.s)+'</span><small>'+(f?'Бэлэн':c+' / '+q.length)+'</small></button>'}).join('')+(g&&ed?'<button type="button" class="mk-add" data-ckadd aria-label="Үүрэг нэмэх"><svg class="i"><use href="#i-plus"/></svg><span class="mk-rn">Үүрэг</span><small>нэмэх</small></button>':'')+'</div>'+
   (g?'':'<div class="mk-ph">'+MKPH.map((h,i)=>'<button type="button" data-mkp="'+i+'" aria-pressed="'+(i===ui.mp)+'">'+h+'</button>').join('')+'</div>')+
   '<div class="mk-l2">'+(l.length?l.map(x=>{const h=ckHint(x),o=!!ui.mh[x.id],by=x.done?[x.by,x.at].filter(Boolean).join(' · '):'';
    return'<div class="mk2'+(x.done?' ok':'')+(o?' open':'')+'"><button type="button" class="mk2-c" role="checkbox" aria-checked="'+!!x.done+'" aria-label="Чагтлах" data-mkt="'+esc(x.id)+'"><span>'+okSvg+'</span></button>'+
@@ -3700,7 +3717,7 @@ function mkrDraw(){const pid=ui.pid,R0=MKR[pid]||{},c=mkCfg(pid),own=canEd(pid),
    '<div class="mkr-row"><label class="ptg-r"><span><b>Зөвхөн томилогдсон хүн чагтлах</b><small>Удирдагч үргэлж чагтлах эрхтэй</small></span><input type="checkbox" class="sw" id="mkrOnly"'+(c.only_assignee?' checked':'')+'></label></div></div>'
    :'<p class="gi-note" style="margin-top:0">🔁 '+esc(ckSched(pid))+(c.only_assignee?' · зөвхөн томилогдсон хүн чагтална':'')+'<br>Хуваарийг «Засах, нэмэх» эрхтэй хүн гаргана.</p>')+
   (R.length?days.map((day,i)=>'<div class="mkr-d'+(i===0?' cur':'')+'"><div class="mkr-dh"><b>'+(i===0?'Энэ удаа · ':'')+esc(longDate(day))+(ckAt(pid,day)?' · '+esc(ckAt(pid,day)):'')+'</b>'+(i>0&&own?'<button type="button" class="mkr-cp" data-mkcp="'+day+'">Өмнөх долоо хоногоос хуулах</button>':'')+'</div>'+
-   R.map(r=>{const v=mkRos(pid,day,r.k),cur=v!==undefined?v:(i===0?(r.t.assignee||''):'');return'<label class="mkr-r"><span><svg class="i"><use href="#'+r.i+'"/></svg><em>'+esc(r.s)+'</em></span><select class="inp" data-mkday="'+day+'" data-mkrole="'+esc(r.k)+'"'+(own?'':' disabled')+'>'+opts(cur)+'</select></label>'}).join('')+'</div>').join('')
+   R.map(r=>{const v=mkRos(pid,day,r.k),cur=v!==undefined?v:(i===0?(r.t.assignee||''):'');return'<label class="mkr-r"><span>'+rIcon(r.i)+'<em>'+esc(r.s)+'</em></span><select class="inp" data-mkday="'+day+'" data-mkrole="'+esc(r.k)+'"'+(own?'':' disabled')+'>'+opts(cur)+'</select></label>'}).join('')+'</div>').join('')
    :'<p class="gi-note">Эхлээд үүргээ нэмнэ үү. Дараа нь энд өдөр бүрт хүн томилно.</p>')}
 async function openMkr(){const pid=ui.pid;$('mkrBody').innerHTML='<div class="empty">Ачаалж байна…</div>';closeAll();openVeil('veilMkr');await mkrLoad(pid,true);mkrDraw()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-mkroster]')){e.preventDefault();e.stopPropagation();openMkr()}},true);
