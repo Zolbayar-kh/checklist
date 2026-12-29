@@ -994,6 +994,16 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .st-rec{text-align:center;margin:18px 0 6px}.st-mic{width:96px;height:96px;border-radius:50%;border:0;background:radial-gradient(circle at 30% 30%,#FF8A8A,#E03131);color:#fff;font-size:40px;cursor:pointer;box-shadow:0 0 0 10px rgba(224,49,49,.12),0 16px 30px -12px rgba(224,49,49,.6);animation:micP 2s ease-in-out infinite}
 @keyframes micP{50%{box-shadow:0 0 0 18px rgba(224,49,49,.06),0 16px 30px -12px rgba(224,49,49,.6)}}.st-hint{color:var(--soft);font-size:13.5px;margin:10px 0 0}
 .st-phl{display:flex;align-items:center;gap:10px;margin:10px 0;color:var(--soft);font-size:14px;cursor:pointer}.st-phl img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.sto-bar{height:8px;border-radius:5px;background:color-mix(in srgb,var(--soft) 18%,transparent);overflow:hidden;margin:6px 0 4px}.sto-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#FFC27A,#FF8A1F)}.sto-bar.warn i{background:linear-gradient(90deg,#FF8A1F,#E03131)}
+.sto-card{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--card);border-radius:20px;padding:12px 14px;margin-top:18px;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}.sto-card>span:first-child{font-size:22px}.sto-card>span:nth-child(2){flex:1;display:grid;min-width:0}.sto-card b{font-size:14.5px}.sto-card small{font-size:12px;color:var(--soft)}
+.sto-card em{font-style:normal;font-weight:700;color:var(--soft)}.sto-card.warn{box-shadow:inset 0 0 0 2px #FF8A1F}.sto-card.warn em{color:#fff;background:#F56A00;border-radius:999px;padding:6px 12px;font-size:13px}
+.sto-msg{background:#FFF0F0;color:#C92A2A;border-radius:16px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.sto-hero{background:var(--card);border-radius:22px;padding:18px}.sto-hero>b{font-size:30px}.sto-hero>span{font-size:16px;color:var(--soft);margin-left:6px}.sto-hero .sto-bar{height:12px;margin:10px 0 8px}.sto-hero small{color:var(--soft);font-size:13px}
+.sto-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sto-ex span{font-size:12.5px;background:#FFF4E8;color:#C2611B;border-radius:999px;padding:4px 10px;font-weight:600}
+.sto-up{display:grid;gap:2px;width:100%;border:0;border-radius:20px;padding:14px 16px;margin-top:12px;text-align:left;font:inherit;cursor:pointer;color:#fff;background:linear-gradient(135deg,#2b1d14,#5a3316)}.sto-up small{color:#FFC27A}
+.sto-packs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sto-packs button{display:grid;justify-items:center;gap:2px;border:0;border-radius:20px;padding:14px 6px;background:var(--card);font:inherit;cursor:pointer;color:var(--ink);text-align:center}
+.sto-packs b{font-size:19px}.sto-packs em{font-style:normal;font-weight:700;color:#F56A00;font-size:14px}.sto-packs small{font-size:11px;color:var(--soft);line-height:1.3}.sto-packs .pop{box-shadow:inset 0 0 0 2px #FF8A1F;background:#FFF8F0}
+.sto-buyh{display:grid;justify-items:center;gap:2px;margin-bottom:12px}.sto-buyh span{font-size:40px}.sto-buyh b{font-size:20px}.sto-buyh small{color:var(--soft)}
 .gf-btn{display:block;width:100%;margin-top:14px;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:700;font-size:15.5px;color:#fff;background:linear-gradient(135deg,#FF7A9A,#F56A00);box-shadow:0 12px 24px -14px rgba(245,106,0,.7);cursor:pointer}
 .gf-prev{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:10px;margin-bottom:6px}.gf-prev img,.gf-pe{width:54px;height:54px;border-radius:14px;object-fit:cover;background:#FFF4E8;display:grid;place-items:center;font-size:24px;flex:none}.gf-pe .mood-svg{width:36px;height:36px}
 .gf-prev>span:last-child{display:grid;min-width:0}.gf-prev b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gf-prev small{color:var(--soft);font-size:12.5px}
@@ -2223,6 +2233,7 @@ h1.pgt strong{display:inline;font-weight:700}
   </div>
   <h4 class="mgh">Бүртгэл</h4>
   <div class="mlist">
+   <button class="mr" type="button" data-sto><span class="mr-i t-mem">💾</span><span class="mr-t"><b>Хадгалалт</b><small id="meStoSub">Зураг, бичлэг, дуу хоолой</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
    <button class="mr" type="button" id="meSyncNow"><span class="mr-i t-or"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></span><span class="mr-t"><b>Одоо синк хийх</b><small>Бүх төхөөрөмжөө шинэчлэх</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
    <details class="mdet" id="pwBox"><summary class="mr"><span class="mr-i t-li"><svg class="i" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13zM12 15v2"/></svg></span><span class="mr-t"><b>Нууц үг солих</b></span><svg class="i mr-c"><use href="#i-chev"/></svg></summary><div class="mdb">
    <div class="pwrap"><input class="inp" id="meCur" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Одоогийн нууц үг (мэдэхгүй бол хоосон орхино)" aria-label="Одоогийн нууц үг"><button type="button" class="peye" data-eye="meCur" aria-label="Нууц үгийг харуулах" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
@@ -2510,6 +2521,12 @@ h1.pgt strong{display:inline;font-weight:700}
  <div class="sheet stsheet" role="dialog" aria-modal="true" aria-labelledby="stT">
   <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="stT">🎙 Түүх ярилцлага</b><span style="width:44px"></span></div>
   <div id="stBody"></div>
+ </div>
+</div>
+<div class="veil" id="veilSto">
+ <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stoT">
+  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="stoT">💾 Хадгалалт</b><span style="width:44px"></span></div>
+  <div id="stoBody"></div>
  </div>
 </div>
 <div class="veil pinveil" id="veilPin">
@@ -2857,7 +2874,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='98';
+var APPV='99';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3403,7 +3420,7 @@ function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<to
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){if(typeof MMR!=='undefined'&&MMR)mmRecStop(true);if(typeof REC!=='undefined'&&REC)recStop(true);['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv','veilMkh','veilMkr','veilPf','veilMm','veilMv','veilPin','veilGf','veilGv','veilFn','veilFi','veilSt'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
+function closeAll(){if(typeof MMR!=='undefined'&&MMR)mmRecStop(true);if(typeof REC!=='undefined'&&REC)recStop(true);['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv','veilMkh','veilMkr','veilPf','veilMm','veilMv','veilPin','veilGf','veilGv','veilFn','veilFi','veilSt','veilSto'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
@@ -3585,6 +3602,7 @@ function renderMem(){if(!memOpen()){$('memSub').textContent='Түгжээтэй'
  else if(MM.f==='sent')h+=sentHTML();
  else if(!L.length)h+='<div class="empty">Энэ шүүлтүүрт дурсамж алга.</div>';
  else{let cur='';L.forEach(m=>{const k=m.d.slice(0,7);if(k!==cur){if(cur)h+='</div>';cur=k;h+='<div class="mm-sh">'+k.slice(0,4)+' оны '+MN[+k.slice(5)-1]+'-р сар</div><div class="mm-tl">'}h+=mmCard(m)});h+='</div>'}
+ h+=stoCard();if(mode==='cloud')stoLoad();
  h+='<div class="mm-set"><span>🔒</span><span><b>PIN түгжээ</b><small>'+(S.mpin?'Идэвхтэй · 10 минут идэвхгүй бол дахин түгжинэ':'Утсаа бусдад өгөхөд дурсамжаа хамгаална')+'</small></span><button type="button" class="pill-btn'+(S.mpin?'':' dark')+'" data-mmpin>'+(S.mpin?'Унтраах':'Асаах')+'</button></div>';
  $('memBody').innerHTML=h;if(mode==='cloud')vdThumbs($('memBody'))}
 function mmAuDraw(){$('mmAu').innerHTML=MM.au.map((a,i)=>'<div class="mm-ai"><button type="button" class="mm-ap" data-mmap="'+esc(a.p)+'">▶</button><span>🎙 Дуу хоолой · '+fmtDur(a.dur||0)+'</span><button type="button" class="x" data-mmrmau="'+i+'" aria-label="Хасах">×</button></div>').join('')+MM.addA.map((a,i)=>'<div class="mm-ai new"><audio src="'+a.u+'" controls preload="metadata"></audio><button type="button" class="x" data-mmrmaa="'+i+'" aria-label="Хасах">×</button></div>').join('')}
@@ -3766,10 +3784,10 @@ async function famJoinCheck(){if(!FJOIN||mode!=='cloud'||FAM.missing)return;cons
  const j=await sb.rpc('fam_join',{p_code:code,p_name:famMy()});if(j.error){toast(j.error.message);return}await famLoad(true);openFam(p.id);toast('🎉 Гэр бүлийн цомогт нэгдлээ!')}
 /* audio recorder shared by composer and stories */
 function recStart(panel,onDone){if(!navigator.mediaDevices||!window.MediaRecorder){toast('Энэ төхөөрөмж дуу бичихийг дэмжихгүй байна');return}
- navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'',rec=new MediaRecorder(st,mt?{mimeType:mt}:undefined),ch=[],t0=Date.now();
+ navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'',rec=new MediaRecorder(st,{...(mt?{mimeType:mt}:{}),audioBitsPerSecond:32000}),ch=[],t0=Date.now();
   const r={rec,st,panel,cancel:false};REC=r;rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
   rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(r.cancel||!ch.length)return;const b=new Blob(ch,{type:(rec.mimeType||mt||'audio/webm').split(';')[0]});onDone({b,u:URL.createObjectURL(b),dur:(Date.now()-t0)/1000})};
-  rec.start(500);panel.hidden=false;const te=panel.querySelector('.rec-t');r.t=setInterval(()=>{const s0=(Date.now()-t0)/1000;if(te)te.textContent=fmtDur(s0);if(s0>=600)recStop()},250);if(panel.onstart)panel.onstart()
+  rec.start(500);panel.hidden=false;const te=panel.querySelector('.rec-t');r.t=setInterval(()=>{const s0=(Date.now()-t0)/1000;if(te)te.textContent=fmtDur(s0);if(s0>=3600)recStop()},250);if(panel.onstart)panel.onstart()
  }).catch(()=>toast('Микрофоны зөвшөөрөл өгөөгүй байна'))}
 function recStop(cancel){if(!REC)return;const r=REC;REC=null;clearInterval(r.t);r.cancel=!!cancel;try{r.rec.state!=='inactive'&&r.rec.stop()}catch(e){r.st.getTracks().forEach(t=>t.stop())}r.panel.hidden=true;if(r.panel.onend)r.panel.onend()}
 async function famUpload(aid,blob,ext,type){const p=aid+'/'+uidCur+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+'.'+ext;const up=await sb.storage.from('family').upload(p,blob,{contentType:type,upsert:false});if(up.error)throw new Error(/bucket|not found/i.test(up.error.message)?'supabase-family.sql ажиллуулах шаардлагатай':up.error.message);return p}
@@ -3787,9 +3805,10 @@ $('fiRec').onstart=()=>{$('fiTools').hidden=true};$('fiRec').onend=()=>{$('fiToo
 $('fiF').addEventListener('click',e=>{if(e.target.closest('[data-recfor=fi]')){recStart($('fiRec'),a=>{FI.au.push(a);fiDraw()});return}if(e.target.closest('#fiRec [data-recs]')){recStop();return}if(e.target.closest('#fiRec [data-recx]')){recStop(true);return}
  const a=e.target.closest('[data-fiax]');if(a){FI.au.splice(+a.dataset.fiax,1);fiDraw();return}const v=e.target.closest('[data-fivx]');if(v){FI.vd.splice(+v.dataset.fivx,1);fiDraw();return}const p=e.target.closest('[data-fipx]');if(p){FI.ph.splice(+p.dataset.fipx,1);fiDraw()}});
 $('fiF').addEventListener('submit',async e=>{e.preventDefault();if(REC){toast('Эхлээд бичлэгээ зогсооно уу');return}const t=$('fiTi').value.trim(),x=$('fiX').value.trim();
- if(!t&&!x&&!FI.ph.length&&!FI.vd.length&&!FI.au.length){toast('Юу ч болов нэмээрэй');return}const b=$('fiSave');b.disabled=true;b.textContent='Хуулж байна…';const aid=FAM.cur;
+ if(!t&&!x&&!FI.ph.length&&!FI.vd.length&&!FI.au.length){toast('Юу ч болов нэмээрэй');return}const upB=FI.ph.reduce((a,x)=>a+Math.min(x.f.size,600000),0)+FI.vd.reduce((a,x)=>a+x.f.size+60000,0)+FI.au.reduce((a,x)=>a+x.b.size,0);if(upB&&!stoNeed(upB))return;
+ const b=$('fiSave');b.disabled=true;b.textContent='Хуулж байна…';const aid=FAM.cur;
  try{const media=await famMedia(aid,FI.ph.map(p=>p.f),FI.vd,FI.au),row={id:uuid(),album_id:aid,author:uidCur,author_name:famMy(),kind:'mem',d:$('fiD').value||today(),t:t.slice(0,120),x:x.slice(0,20000),media,created_at:new Date().toISOString()};
-  const{error}=await sb.from('fam_items').insert(row);if(error)throw error;(FAM.items[aid]=FAM.items[aid]||[]).unshift(row);FAM.tab='mem';closeAll();renderFam();toast('Цомогт нэмэгдлээ ✨')}catch(err){toast(err.message||String(err))}finally{b.disabled=false;b.textContent='Цомогт нэмэх'}});
+  const{error}=await sb.from('fam_items').insert(row);if(error)throw error;if(upB)stoAdd(upB);(FAM.items[aid]=FAM.items[aid]||[]).unshift(row);FAM.tab='mem';closeAll();renderFam();toast('Цомогт нэмэгдлээ ✨')}catch(err){toast(err.message||String(err))}finally{b.disabled=false;b.textContent='Цомогт нэмэх'}});
 /* story interview */
 function stPick(sj){const done=new Set((FAM.items[FAM.cur]||[]).filter(x=>x.kind==='story'&&x.subject===sj).map(x=>x.q));const all=[];STQ.forEach(([c,l])=>l.forEach(q=>all.push([c,q])));const left=all.filter(([c,q])=>!done.has(q)&&(!SQ.cat||SQ.cat===c));const pool=left.length?left:all.filter(([c])=>!SQ.cat||SQ.cat===c);return pool[Math.floor(Math.random()*pool.length)]}
 function stDraw(){const b=$('stBody'),L=FAM.items[FAM.cur]||[];
@@ -3816,9 +3835,9 @@ $('stBody').addEventListener('click',async e=>{const sj=e.target.closest('[data-
  if(e.target.closest('[data-strec]')){const p=$('stRec');p.onstart=()=>{const r=$('stBody').querySelector('.st-rec');if(r)r.hidden=true};p.onend=()=>{};recStart(p,a=>{SQ.a=a;stDraw()});return}
  if(e.target.closest('#stRec [data-recs]')){recStop();return}if(e.target.closest('#stRec [data-recx]')){recStop(true);stDraw();return}
  if(e.target.closest('[data-stredo]')){SQ.a=null;stDraw();return}
- const sv=e.target.closest('[data-stsave]');if(sv){if(REC){toast('Эхлээд бичлэгээ зогсооно уу');return}sv.disabled=true;sv.textContent='Хадгалж байна…';const aid=FAM.cur;
+ const sv=e.target.closest('[data-stsave]');if(sv){if(REC){toast('Эхлээд бичлэгээ зогсооно уу');return}{const upB=(SQ.a?SQ.a.b.size:0)+(SQ.ph?Math.min(SQ.ph.f.size,600000):0);if(upB&&!stoNeed(upB))return;SQ.upB=upB}sv.disabled=true;sv.textContent='Хадгалж байна…';const aid=FAM.cur;
   try{const media=await famMedia(aid,SQ.ph?[SQ.ph.f]:[],[],SQ.a?[SQ.a]:[]),row={id:uuid(),album_id:aid,author:uidCur,author_name:famMy(),kind:'story',subject:SQ.sj,q:SQ.q[1],d:today(),t:'',x:(SQ.note||'').trim().slice(0,5000),media,created_at:new Date().toISOString()};
-   const{error}=await sb.from('fam_items').insert(row);if(error)throw error;(FAM.items[aid]=FAM.items[aid]||[]).unshift(row);toast('🎙 Түүх хадгалагдлаа. Дараагийн асуулт!');burst(innerWidth/2,innerHeight*.3,24);
+   const{error}=await sb.from('fam_items').insert(row);if(error)throw error;if(SQ.upB)stoAdd(SQ.upB);(FAM.items[aid]=FAM.items[aid]||[]).unshift(row);toast('🎙 Түүх хадгалагдлаа. Дараагийн асуулт!');burst(innerWidth/2,innerHeight*.3,24);
    SQ={...ST,q:null,a:null,ph:null,note:''};stDraw();FAM.tab='story';if(ui.view==='fam')renderFam()}catch(err){toast(err.message||String(err));sv.disabled=false;sv.textContent='Хадгалах'}}});
 /* new album */
 const FEM=['👨‍👩‍👧','👨‍👩‍👦‍👦','🏡','❤️','🌳','🐎','⭐','🎉'];let fnEm=FEM[0];
@@ -3840,6 +3859,32 @@ document.addEventListener('click',async e=>{const t=e.target;
  const kk=t.closest('[data-fmkick]');if(kk){const{error}=await sb.from('fam_members').delete().eq('album_id',FAM.cur).eq('user_id',kk.dataset.fmkick);if(error){toast(error.message);return}FAM.mem[FAM.cur]=(FAM.mem[FAM.cur]||[]).filter(m=>m.user_id!==kk.dataset.fmkick);renderFam();return}
  const lv=t.closest('[data-fmleave],[data-fmdel]');if(lv){const del='fmdel'in lv.dataset,a=await askConfirm({title:del?'Цомгийг устгах уу?':'Цомгоос гарах уу?',text:del?'Бүх гишүүдийн нэмсэн дурсамж, түүх устна. Буцаах боломжгүй.':'Дахин нэгдэхийн тулд урилга хэрэгтэй.',ok:del?'Устгах':'Гарах'});if(a!=='ok')return;
   const r=del?await sb.from('fam_albums').delete().eq('id',FAM.cur):await sb.from('fam_members').delete().eq('album_id',FAM.cur).eq('user_id',uidCur);if(r.error){toast(r.error.message);return}FAM.list=FAM.list.filter(x=>x.id!==FAM.cur);go('mem');toast(del?'Цомог устгагдлаа':'Цомгоос гарлаа')}});
+/* ---- 💾 хадгалалтын хязгаар ---- */
+var STO={used:0,quota:0,base:1,extra:0,list:[],ok:false,at:0};
+const STO_PACKS=[[10,14900],[50,49900],[100,89900]];
+const gbF=b=>{const g=b/1073741824;return g>=10?g.toFixed(0):g>=1?g.toFixed(1):g>=0.01?g.toFixed(2):'0'};
+const stoUsedF=b=>b<1073741824?(b/1048576).toFixed(b<10485760?1:0)+' MB':gbF(b)+' GB';
+async function stoLoad(force){if(mode!=='cloud'||(!force&&Date.now()-STO.at<60000))return;STO.at=Date.now();
+ try{const r=await sb.rpc('my_storage');if(r.error||!r.data)return;const d=r.data;STO={used:+d.used||0,quota:+d.quota||0,base:d.base_gb,extra:d.extra_gb,list:d.extra||[],ok:true,at:Date.now()}}catch(e){return}stoPaint()}
+function stoPct(){return STO.quota?Math.min(100,STO.used/STO.quota*100):0}
+function stoBar(){const p=stoPct();return'<div class="sto-bar'+(p>=85?' warn':'')+'"><i style="width:'+Math.max(2,p)+'%"></i></div>'}
+function stoPaint(){if($('meStoSub'))$('meStoSub').textContent=STO.ok?stoUsedF(STO.used)+' / '+gbF(STO.quota)+' GB ашигласан':'Зураг, бичлэг, дуу хоолой';if(ui.view==='mem'&&$('memSto'))$('memSto').outerHTML=stoCard()}
+function stoCard(){if(!STO.ok)return'<div id="memSto"></div>';const p=stoPct();return'<button type="button" class="sto-card'+(p>=85?' warn':'')+'" id="memSto" data-sto><span>💾</span><span><b>Хадгалалт · '+stoUsedF(STO.used)+' / '+gbF(STO.quota)+' GB</b>'+stoBar()+'<small>'+(p>=100?'Дүүрсэн. Шинэ зураг, бичлэг нэмэхийн тулд хадгалалт нэмнэ үү':p>=85?'Дүүрэх дөхлөө, хадгалалт нэмэх':'Зураг, бичлэг, дуу хоолой')+'</small></span><em>'+(p>=85?'Нэмэх':'›')+'</em></button>'}
+function openSto(msg){if(mode!=='cloud'){toast('Нэвтэрсэн байх шаардлагатай');return}stoLoad(true);const p=stoPct();
+ $('stoBody').innerHTML=(msg?'<div class="sto-msg">'+esc(msg)+'</div>':'')+
+  '<div class="sto-hero"><b>'+stoUsedF(STO.used)+'</b><span>/ '+gbF(STO.quota)+' GB</span>'+stoBar()+'<small>'+(STO.base===10?'Жилийн эрх: 10 GB':'Туршилтын хугацаа: 1 GB')+(STO.extra?' · Нэмэлт: '+STO.extra+' GB':'')+'</small></div>'+
+  (STO.list.length?'<div class="sto-ex">'+STO.list.map(x=>'<span>+'+x.gb+' GB · '+shortDate(x.until)+' хүртэл</span>').join('')+'</div>':'')+
+  (STO.base===1?'<button type="button" class="sto-up" data-pay><b>Жилийн эрх авах · 10 GB</b><small>29,000₮ / жил — бүх боломж + 10 GB хадгалалт</small></button>':'')+
+  '<span class="fl">Хадгалалт нэмэх (1 жил)</span><div class="sto-packs">'+STO_PACKS.map(([g,pr],i)=>'<button type="button" data-stobuy="'+g+'"'+(i===1?' class="pop"':'')+'><b>+'+g+' GB</b><em>'+money(pr)+'</em><small>'+(i===1?'Хамгийн их сонгодог':i===0?'Жилийн бичлэг, ярилцлагад':'Гэр бүлийн архив')+'</small></button>').join('')+'</div>'+
+  '<p class="dhint">Дуу хоолой маш бага зай эзэлдэг: 1 цагийн яриа ≈ 15 MB. Бичлэг хамгийн их зай эзэлнэ: 1 минут ≈ 60–130 MB.</p>';
+ closeAll();openVeil('veilSto')}
+function stoNeed(bytes){if(!STO.ok||mode!=='cloud')return true;if(STO.used+bytes<=STO.quota)return true;
+ openSto('Хадгалалт хүрэлцэхгүй байна: '+stoUsedF(bytes)+' хэрэгтэй, '+stoUsedF(Math.max(0,STO.quota-STO.used))+' үлдсэн.');return false}
+function stoAdd(bytes){STO.used+=bytes;stoPaint();setTimeout(()=>stoLoad(true),3000)}
+function stoBuy(gb){const pr=(STO_PACKS.find(x=>x[0]===gb)||[0,0])[1];QP.kind='storage';QP.gb=gb;QP.inv=null;
+ $('payT').textContent='Хадгалалт +'+gb+' GB';$('payBody').innerHTML='<div class="sto-buyh"><span>💾</span><b>+'+gb+' GB хадгалалт</b><small>'+money(pr)+' · 12 сар</small></div><div id="qpBox"></div>';
+ closeAll();openVeil('veilPay');qpCreate()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-sto]')){openSto();return}const b=e.target.closest('[data-stobuy]');if(b)stoBuy(+b.dataset.stobuy)});
 function mmGreet(d){const h=new Date().getHours(),nm=MYNAME?MYNAME+', ':'',mo=(S.days[d]||{}).mood||0,isT=d===today(),pk=a=>a[Math.floor(Math.random()*a.length)];
  if(!isT)return[nm+longDate(d).split(',')[0]+'-нд юу болсон бэ?','Тэр өдрийн нэг мөчийг ч гэсэн үлдээе. Цаг хугацаа өнгөрөх тусам үнэ цэнэтэй болно.'];
  if(mo&&mo<=2)return[pk([nm+'хэцүү өдөр байв уу?',nm+'өнөөдөр жаахан хүнд байсан бололтой']),pk(['Зүгээр ээ, ийм өдөр ч бий. Бичээд, ярьж гаргачихвал сэтгэл хөнгөрнө шүү 🤍','Юу ч болсон бай, та сайн тэвчлээ. Сэтгэлд байгаагаа энд үлдээгээрэй 🤍'])];
@@ -3884,11 +3929,11 @@ $('mmRec').onclick=async()=>{if(mode!=='cloud'){toast('Дуу хоолой ха�
  if(!navigator.mediaDevices||!window.MediaRecorder){toast('Энэ төхөөрөмж дуу бичихийг дэмжихгүй байна');return}
  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast('Микрофоны зөвшөөрөл өгөөгүй байна');return}
  const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
- const rec=new MediaRecorder(st,mt?{mimeType:mt}:undefined),ch=[],t0=Date.now(),r={rec,st,t:0};MMR=r;
+ const rec=new MediaRecorder(st,{...(mt?{mimeType:mt}:{}),audioBitsPerSecond:32000}),ch=[],t0=Date.now(),r={rec,st,t:0};MMR=r;
  rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
  rec.onstop=()=>{if(r.cancel||!ch.length)return;const b=new Blob(ch,{type:(rec.mimeType||mt||'audio/webm').split(';')[0]});MM.addA.push({b,u:URL.createObjectURL(b),dur:(Date.now()-t0)/1000});mmAuDraw()};
  rec.start(500);$('mmRecP').hidden=false;$('mmTools').hidden=true;$('mmRecT').textContent='0:00';
- r.t=setInterval(()=>{const sec=(Date.now()-t0)/1000;$('mmRecT').textContent=fmtDur(sec);if(sec>=300){mmRecStop();toast('5 минутаар зогслоо')}},250)};
+ r.t=setInterval(()=>{const sec=(Date.now()-t0)/1000;$('mmRecT').textContent=fmtDur(sec);if(sec>=3600){mmRecStop();toast('60 минутаар зогслоо')}},250)};
 $('mmRecS').onclick=()=>mmRecStop();$('mmRecX').onclick=()=>mmRecStop(true);
 $('mmPh').onclick=e=>{const v=e.target.closest('[data-mmrmv]');if(v){const x=MM.vd.splice(+v.dataset.mmrmv,1)[0];MM.rm.push(x.p);if(x.th)MM.rm.push(x.th);mmPhDraw();return}
  const va=e.target.closest('[data-mmrmva]');if(va){MM.addV.splice(+va.dataset.mmrmva,1);mmPhDraw();return}
@@ -3897,6 +3942,7 @@ $('mmF').addEventListener('submit',async e=>{e.preventDefault();{const st=$('mmF
  if(MMR){toast('Эхлээд дуу бичлэгээ зогсооно уу');return}
  if(!t&&!x&&!MM.ph.length&&!MM.add.length&&!MM.vd.length&&!MM.addV.length&&!MM.au.length&&!MM.addA.length){$('mmX').focus();toast('Бичих, зураг, бичлэг эсвэл дуу хоолойгоор үлдээгээрэй');return}
  const btn=$('mmSave');btn.disabled=true;btn.textContent=(MM.add.length||MM.addV.length||MM.addA.length)?'Хуулж байна…':'Хадгалж байна…';
+ const upB=MM.add.reduce((a,x)=>a+Math.min(x.f.size,600000),0)+MM.addV.reduce((a,x)=>a+x.f.size+60000,0)+MM.addA.reduce((a,x)=>a+x.b.size,0);if(upB&&!stoNeed(upB)){btn.disabled=false;btn.textContent='Хадгалах';return}
  const id=MM.e?MM.e.id:uid(),ph=MM.ph.slice(),vd=MM.vd.slice(),au=MM.au.slice();
  const upErr=e=>new Error(/bucket|not found|mime|type/i.test(e.message)?'Хадгалахын тулд Supabase дээр supabase-memories.sql-ийг дахин ажиллуулна уу':e.message),rnd=()=>Math.random().toString(36).slice(2,8);
  try{for(const a of MM.add){const blob=await gShrink(a.f,1600),p=uidCur+'/mem/'+id+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
@@ -3908,6 +3954,7 @@ $('mmF').addEventListener('submit',async e=>{e.preventDefault();{const st=$('mmF
    const up=await sb.storage.from('memories').upload(p,a.b,{contentType:ty,upsert:false});if(up.error)throw upErr(up.error);au.push({p,dur:a.dur||0})}
  }catch(err){btn.disabled=false;btn.textContent='Хадгалах';toast(err.message||String(err));return}
  const lk=$('mmCapOn').checked&&$('mmCapD').value>today()?$('mmCapD').value:'';
+ if(upB)stoAdd(upB);
  const row={id,d,t:t.slice(0,120),x:x.slice(0,20000),mood:MM.mood||0,ph,vd,au,lock:lk,op:lk?0:(MM.e&&MM.e.op||0),fav:!!MM.fav,ts:MM.e?MM.e.ts:Date.now()};
  S.mems=S.mems||[];const i=S.mems.findIndex(m=>m.id===id);if(i>-1)S.mems[i]=row;else S.mems.push(row);
  if(row.mood&&!(S.days[d]&&S.days[d].mood))S.days[d]={...(S.days[d]||{}),mood:row.mood,ts:Date.now()};
@@ -4458,7 +4505,7 @@ function canCreate(){if(ACC.state!=='expired')return true;openPay();return false
 function accBanner(){const a=ACC;if(a.state==='trial'&&a.left<=3)return'<button type="button" class="accb" data-pay><span><b>Үнэгүй хугацаа '+(a.left?a.left+' хоногийн дараа':'өнөөдөр')+' дуусна</b><small>Жилд '+money(PRICE)+' · бүх боломж</small></span><em>Сунгах</em></button>';
  if(a.state==='expired')return'<button type="button" class="accb bad" data-pay><span><b>'+(a.pending?'Төлбөр шалгагдаж байна':'Эрхийн хугацаа дууссан')+'</b><small>'+(a.pending?'Баталгаажмагц бүрэн нээгдэнэ':'Мэдээлэл тань хадгалагдсан. Шинээр нэмэхийн тулд сунгана уу.')+'</small></span><em>'+(a.pending?'Харах':'Сунгах')+'</em></button>';return''}
 function accLine(){const a=ACC;return a.state==='paid'?'Жилийн эрх · '+shortDate(a.until)+' хүртэл':a.state==='trial'?'Үнэгүй туршилт · '+a.left+' хоног үлдсэн':a.state==='expired'?'Хугацаа дууссан':''}
-function openPay(){const P=(window.APP_CONFIG||{}).PAY||{},CFGc=window.APP_CONFIG||{},a=ACC,ready=!!(P.account&&P.bank);
+function openPay(){QP.kind='';QP.inv=null;if($('payT'))$('payT').textContent='Эрх сунгах';const P=(window.APP_CONFIG||{}).PAY||{},CFGc=window.APP_CONFIG||{},a=ACC,ready=!!(P.account&&P.bank);
  $('payBody').innerHTML='<div class="pay-hero"><b>Zulo · жилийн эрх</b><div class="pay-p">'+money(PRICE)+'<small> / жил</small></div><p>'+(a.state==='trial'?'Үнэгүй хугацаа '+a.left+' хоног үлдсэн. Төлсөн өдрөөс эхлэн 1 жилийн эрх нээгдэнэ.':a.state==='paid'?shortDate(a.until)+' хүртэл идэвхтэй. Сунгавал тэр өдрөөс 1 жил нэмэгдэнэ.':'Хугацаа дууссан ч таны бүх мэдээлэл хадгалагдсан.')+'</p></div>'+
   (REF.pending?'<div class="pay-wait" style="background:#FFF4E8;color:#a34800">🎁 Найзын урилгаар нэгдсэн тул эрх авахад +1 сар нэмэгдэнэ</div>':'')+'<ul class="pay-f"><li>Ажил, хуваарь, төлөвлөгөө, challenge хязгааргүй</li><li>Санхүү, төсөв, хуримтлал</li><li>Багийн төсөл, гишүүд, сэтгэгдэл</li><li>Өдөр, сар, жилийн дүгнэлт ба шинжилгээ</li><li>Бүх төхөөрөмж дээр синк</li></ul>'+
   (a.pending?'<div class="pay-wait">Таны төлбөрийн мэдэгдэл хүлээгдэж байна. Ихэвчлэн 24 цагийн дотор идэвхжинэ.</div>':'')+
@@ -4500,7 +4547,7 @@ async function qpCall(body){const{data}=await sb.auth.getSession(),t=data&&data.
  const j=r?await r.json().catch(()=>({})):{error:'Интернетэд холбогдож чадсангүй'};if(!r||!r.ok||j.error)throw new Error(j.error||('Алдаа '+(r&&r.status)));return j}
 const isPhone=()=>matchMedia('(max-width:1039px)').matches&&('ontouchstart' in window||navigator.maxTouchPoints>0);
 async function qpCreate(){const box=$('qpBox');if(!box)return;box.innerHTML='<div class="qp-wait"><span class="vd-spin"></span>QPay нэхэмжлэл үүсгэж байна…</div>';
- try{QP.inv=await qpCall({action:'create'});qpDraw();qpPoll()}catch(e){box.innerHTML='<div class="pay-wait">'+esc(String(e.message||e))+'</div><button class="qp-btn" type="button" data-qp="create"><span class="qp-logo">Q</span>Дахин оролдох</button>'}}
+ try{QP.inv=await qpCall(QP.kind==='storage'?{action:'create',kind:'storage',pack:QP.gb}:{action:'create'});qpDraw();qpPoll()}catch(e){box.innerHTML='<div class="pay-wait">'+esc(String(e.message||e))+'</div><button class="qp-btn" type="button" data-qp="create"><span class="qp-logo">Q</span>Дахин оролдох</button>'}}
 function qpDraw(){const box=$('qpBox'),v=QP.inv;if(!box||!v)return;const phone=isPhone();
  const banks=(v.urls||[]).filter(u=>u&&u.link).map(u=>'<a class="qp-bank" href="'+esc(u.link)+'"><img src="'+esc(u.logo||'')+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span>'+esc(u.description||u.name||'')+'</span></a>').join('');
  const qr=v.qr_image?'<img class="qp-qr" alt="QPay QR код" src="data:image/png;base64,'+v.qr_image+'">':'';
@@ -4511,8 +4558,8 @@ function qpDraw(){const box=$('qpBox'),v=QP.inv;if(!box||!v)return;const phone=i
   '<div class="qp-st" id="qpSt"><span class="vd-spin"></span>Төлбөр хүлээж байна…</div><button class="ghostbtn" type="button" data-qp="check">Төлсөн, шалгах</button></div>'}
 function qpPoll(){clearInterval(QP.timer);QP.until=Date.now()+15*60000;QP.timer=setInterval(()=>{if(!$('veilPay').classList.contains('on')||Date.now()>QP.until){clearInterval(QP.timer);return}qpCheck(false)},4000)}
 async function qpCheck(manual){if(!QP.inv)return;try{const r=await qpCall({action:'check',id:QP.inv.id});
-  if(r.paid){clearInterval(QP.timer);const box=$('qpBox');if(box)box.innerHTML='<div class="qp-done"><div class="qp-ok">✓</div><b>Төлбөр амжилттай!</b><span>Эрх тань '+(r.until?esc(shortDate(r.until))+' хүртэл':'')+' сунгагдлаа. Баярлалаа!</span></div>';
-   QP.inv=null;burst(innerWidth/2,innerHeight*.4,40);await accLoad();render();toast('Жилийн эрх идэвхжлээ 🎉')}
+  if(r.paid){clearInterval(QP.timer);const box=$('qpBox'),st=QP.kind==='storage';if(box)box.innerHTML='<div class="qp-done"><div class="qp-ok">✓</div><b>Төлбөр амжилттай!</b><span>'+(st?'+'+QP.gb+' GB хадгалалт '+(r.until?esc(shortDate(r.until))+' хүртэл':'')+' нэмэгдлээ.':'Эрх тань '+(r.until?esc(shortDate(r.until))+' хүртэл':'')+' сунгагдлаа.')+' Баярлалаа!</span></div>';
+   QP.inv=null;burst(innerWidth/2,innerHeight*.4,40);if(st){QP.kind='';await stoLoad(true);toast('💾 Хадгалалт нэмэгдлээ')}else{await accLoad();stoLoad(true);render();toast('Жилийн эрх идэвхжлээ 🎉')}}
   else if(manual){const st=$('qpSt');if(st)st.innerHTML='Төлбөр одоогоор ороогүй байна. Төлсний дараа хэдэн секунд хүлээгээд дахин шалгана уу.'}}
  catch(e){if(manual)toast(String(e.message||e))}}
 /* feedback + error log */
@@ -5698,7 +5745,7 @@ $('aReset').addEventListener('submit',async e=>{e.preventDefault();const p=$('aN
 function renderMe(){
  const cloud=mode==='cloud';
  if(typeof REF!=='undefined'){$('meRef').hidden=!cloud||REF.missing;$('meRefS').textContent=REF.invited?REF.invited+' найз урьсан · '+REF.paid+' нь эрх авсан · +'+Math.min(12,REF.paid)+' сар бэлэг':'Найз тань эрх авахад хоёулаа +1 сар'}
- {const n=(S.mems||[]).length;if($('meMemSub'))$('meMemSub').textContent=n?n+' дурсамж · сүүлийнх '+shortDate((S.mems||[]).map(m=>m.d).sort().pop()):'Өдрийн тэмдэглэл, зураг, мөчүүд'}$('meAv').textContent=cloud?avInit():'·';avPaint($('meAv'));$('meEdit').hidden=!cloud;
+ if(mode==='cloud')stoLoad();{const n=(S.mems||[]).length;if($('meMemSub'))$('meMemSub').textContent=n?n+' дурсамж · сүүлийнх '+shortDate((S.mems||[]).map(m=>m.d).sort().pop()):'Өдрийн тэмдэглэл, зураг, мөчүүд'}$('meAv').textContent=cloud?avInit():'·';avPaint($('meAv'));$('meEdit').hidden=!cloud;
  $('meName').textContent=cloud?emailCur:'Бүртгэлгүй горим';
  $('meSub').textContent=cloud?'Бүх төхөөрөмж дээр синк хийгдэнэ':'Өгөгдөл зөвхөн энэ төхөөрөмжид хадгалагдаж байна';
  if(cloud&&MYNAME){$('meName').textContent=MYNAME;$('meSub').textContent=emailCur}

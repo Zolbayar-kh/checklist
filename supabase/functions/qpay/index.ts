@@ -87,15 +87,19 @@ Deno.serve(async (req) => {
 
     if (body.action === "create") {
       if (!env("QPAY_USERNAME") || !env("QPAY_INVOICE_CODE")) return json({ error: "QPay тохируулагдаагүй байна" }, 503);
-      const amount = Math.round(+env("ZULO_PRICE", "29000")) || 29000, months = Math.round(+env("ZULO_MONTHS", "12")) || 12;
-      const { data: old } = await db.from("qpay_invoices").select("*").eq("user_id", u.user.id).eq("status", "pending").eq("amount", amount)
+      // хадгалалтын багц: GB -> үнэ (₮). Өөрчлөх бол ZULO_STORAGE_PACKS="10:14900,50:49900,100:89900"
+      const packs: Record<string, number> = Object.fromEntries(env("ZULO_STORAGE_PACKS", "10:14900,50:49900,100:89900").split(",").map((x) => x.split(":")).map(([g, p]) => [g.trim(), Math.round(+p)]));
+      const isSto = body.kind === "storage", gb = isSto ? Math.round(+body.pack || 0) : 0;
+      if (isSto && !packs[String(gb)]) return json({ error: "Ийм багц алга" }, 400);
+      const amount = isSto ? packs[String(gb)] : (Math.round(+env("ZULO_PRICE", "29000")) || 29000), months = isSto ? 12 : (Math.round(+env("ZULO_MONTHS", "12")) || 12);
+      const { data: old } = await db.from("qpay_invoices").select("*").eq("user_id", u.user.id).eq("status", "pending").eq("amount", amount).eq("kind", isSto ? "storage" : "plan")
         .gt("created_at", new Date(Date.now() - 20 * 60_000).toISOString()).order("created_at", { ascending: false }).limit(1);
       if (old && old[0]?.qpay_invoice_id) { const o = old[0]; return json({ id: o.id, amount: o.amount, qr_image: o.qr_image, qr_text: o.qr_text, short_url: o.short_url, urls: o.urls }); }
-      const { data: row, error } = await db.from("qpay_invoices").insert({ user_id: u.user.id, amount, months }).select().single();
+      const { data: row, error } = await db.from("qpay_invoices").insert({ user_id: u.user.id, amount, months, kind: isSto ? "storage" : "plan", gb }).select().single();
       if (error) throw new Error(error.message);
-      const inv = await createInvoice({ ref: "ZULO" + row.id.replace(/-/g, "").slice(0, 20).toUpperCase(), amount, desc: `Zulo жилийн эрх (${months} сар)`, receiver: u.user.email || "terminal", callback: fnUrl + "?cb=" + row.id });
+      const inv = await createInvoice({ ref: "ZULO" + row.id.replace(/-/g, "").slice(0, 20).toUpperCase(), amount, desc: isSto ? `Zulo хадгалалт +${gb} GB (12 сар)` : `Zulo жилийн эрх (${months} сар)`, receiver: u.user.email || "terminal", callback: fnUrl + "?cb=" + row.id });
       await db.from("qpay_invoices").update({ qpay_invoice_id: inv.invoice_id, qr_text: inv.qr_text, qr_image: inv.qr_image, short_url: inv.short_url, urls: inv.urls }).eq("id", row.id);
-      return json({ id: row.id, amount, ...inv });
+      return json({ id: row.id, amount, kind: isSto ? "storage" : "plan", gb, ...inv });
     }
     if (body.action === "check") {
       const { data: row } = await db.from("qpay_invoices").select("*").eq("id", body.id).eq("user_id", u.user.id).maybeSingle();
