@@ -2295,7 +2295,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='60';
+var APPV='61';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3451,11 +3451,11 @@ function ntfList(){
  const td=today(),out=[],dt=new Date(),now=pad(dt.getHours())+':'+pad(dt.getMinutes()),hr=dt.getHours();
  const real=S.items.filter(i=>!i.sample&&i.status!=='done');
  const late=real.filter(i=>i.due&&i.due<td);
- if(late.length)out.push({k:'late:'+td+':'+late.length,ic:'clock',tone:'bad',t:late.length+' ажил хоцорсон байна',s:late.slice(0,2).map(i=>i.title).join(', ')+(late.length>2?'…':''),a:'home',hg:'late',fl:'#v-home .tgroup.g-late'});
+ if(late.length)out.push({k:'late:'+td+':'+late.length,ic:'clock',tone:'bad',t:late.length+' ажил хоцорсон байна',s:late.slice(0,2).map(i=>i.title).join(', ')+(late.length>2?'…':''),a:'home',hg:'late',hst:late.some(i=>i.status==='todo')?'todo':'doing',fl:'#v-home .tgroup.g-late'});
  const up=real.filter(i=>i.due===td&&i.time&&i.time>=now).sort((a,b)=>a.time.localeCompare(b.time))[0];
- if(up)out.push({k:'next:'+up.id+':'+td,ic:'bell',tone:'or',t:up.time+' · '+up.title,s:'Өнөөдрийн дараагийн ажил',a:'home',hg:'today',fl:'#v-home [data-id="'+up.id+'"]',id:up.id});
+ if(up)out.push({k:'next:'+up.id+':'+td,ic:'bell',tone:'or',t:up.time+' · '+up.title,s:'Өнөөдрийн дараагийн ажил',a:'home',hg:'today',hst:up.status,fl:'#v-home [data-id="'+up.id+'"]',id:up.id});
  const tdl=real.filter(i=>i.due===td).length;
- if(tdl&&hr<12)out.push({k:'today:'+td,ic:'sun',tone:'or',t:'Өнөөдөр '+tdl+' ажил хийхээр төлөвлөсөн',s:'Өдрөө амжилттай эхлүүлээрэй',a:'home',hg:'today',fl:'#v-home .tgroup.g-today'});
+ if(tdl&&hr<12)out.push({k:'today:'+td,ic:'sun',tone:'or',t:'Өнөөдөр '+tdl+' ажил хийхээр төлөвлөсөн',s:'Өдрөө амжилттай эхлүүлээрэй',a:'home',hg:'today',hst:'todo',fl:'#v-home .tgroup.g-today'});
  if(typeof PJ!=='undefined'&&PJ.loaded&&mode==='cloud'){
   const mine=PJ.list.filter(p=>!p.archived).flatMap(p=>pjTasks(p.id).filter(t=>t.assignee===uidCur&&t.status!=='done'&&t.due_date&&t.due_date<=td).map(t=>({t,p})));
   mine.slice(0,4).forEach(({t,p})=>out.push({k:'pj:'+t.id+':'+td,ic:'team',tone:t.due_date<td?'bad':'li',t:t.title,s:p.name+' · '+(t.due_date<td?Math.abs(dDiff(td,t.due_date))+' өдөр хоцорсон':'Өнөөдөр дуусах'),a:'pj',id:p.id,fl:'[data-tid="'+t.id+'"]'}))}
@@ -3477,11 +3477,14 @@ function openNtf(){const L=ntfList(),seen=new Set(ntfSeen());
 let ntfCur=[];
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-ntf]')){openNtf();return}
- const b=e.target.closest('[data-ntfa]');if(!b)return;const x=ntfCur[+b.dataset.ntfa];if(!x)return;closeAll();
+ const b=e.target.closest('[data-ntfa]');if(!b)return;const x0=ntfCur[+b.dataset.ntfa];if(!x0)return;closeAll();
+ const kk=k=>k.split(':')[0],x=x0.a==='msg'||x0.a==='pay'||x0.a==='day'?x0:ntfList().find(y=>kk(y.k)===kk(x0.k)&&(y.id||'')===(x0.id||''));
+ if(!x){toast('✓ Энэ мэдэгдэл аль хэдийн шийдэгдсэн байна');ntfBadge();return}
+ if(x.hst)ui.hst=x.hst;
  if(x.a==='task'){const it=S.items.find(i=>i.id===x.id);if(it)openSheet(it)}else if(x.a==='pj'){ui.pid=x.id;ui.ptab=typeof isMk==='function'&&isMk(x.id)?'chk':'tasks';ui.pst='all';go('pd')}
  else if(x.a==='day')openDay();else if(x.a==='pay')openPay();else if(x.a==='msg'){const i=MSGS.findIndex(m=>m.id===x.id);if(i>0)MSGS.unshift(MSGS.splice(i,1)[0]);msgShow()}else{if(x.hg){(ui.hopen=ui.hopen||{})[x.hg]=1}if(x.a==='ch')ui.cz='active';go(x.a)}
  if(x.fl)flashTo(x.fl)});
-function flashTo(sel,tries){setTimeout(()=>{const el=[...document.querySelectorAll(sel)].find(e=>e.offsetParent);if(!el){if((tries||0)<6)flashTo(sel,(tries||0)+1);return}
+function flashTo(sel,tries){setTimeout(()=>{const el=[...document.querySelectorAll(sel)].find(e=>e.offsetParent);if(!el){if((tries||0)<6)flashTo(sel,(tries||0)+1);else toast('✓ Энэ мэдэгдэл аль хэдийн шийдэгдсэн байна');return}
  el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2200)},tries?250:160)}
 setInterval(()=>{if(!document.hidden)ntfBadge()},60000);
 
