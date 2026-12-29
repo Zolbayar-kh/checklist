@@ -1,10 +1,11 @@
--- Zulo: өдрийн дүгнэлтийн видео, зургийн дурсамж (Supabase Storage).
+-- Zulo: «Миний дурсамж»-ийн зураг, бичлэг, дуу хоолой (Supabase Storage).
 -- Supabase → SQL Editor дээр нэг удаа ажиллуулна. Дахин ажиллуулахад аюулгүй.
 -- Файл бүр "<хэрэглэгчийн id>/<огноо>/<файл>" замаар хадгалагдаж, зөвхөн эзэн нь харж чадна.
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('memories', 'memories', false, 52428800,
-        array['video/mp4','video/quicktime','video/webm','video/x-m4v','image/jpeg','image/png','image/webp'])
+        array['video/mp4','video/quicktime','video/webm','video/x-m4v','image/jpeg','image/png','image/webp',
+              'audio/webm','audio/mp4','audio/x-m4a','audio/m4a','audio/aac','audio/mpeg','audio/ogg','audio/wav'])
 on conflict (id) do update
   set public = false,
       file_size_limit = excluded.file_size_limit,
