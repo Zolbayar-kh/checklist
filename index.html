@@ -1656,6 +1656,14 @@ h1.pgt strong{display:inline;font-weight:700}
 #sheet .two-mini{display:grid!important;grid-template-columns:1.4fr 1fr;gap:8px;width:100%}
 #sheet .two-mini .inp{width:100%!important;max-width:none!important;min-height:44px;font-size:15px;-webkit-appearance:none;appearance:none;text-align:left;display:flex;align-items:center}
 #sheet .two-mini input::-webkit-date-and-time-value{text-align:left}
+
+#sheet .tk-car{scroll-snap-type:none;scroll-padding-left:16px}
+#sheet .pick.cats button,#sheet .tk-pr button,#sheet .tk-rp button{min-height:42px;font-size:14.5px;padding:0 14px}
+#sheet .tk-pr{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}
+#sheet .tk-rp{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#sheet .tk-rp button{padding:0 6px;font-size:14px}
+@media(max-width:360px){#sheet .tk-rp{grid-template-columns:repeat(2,1fr)}}
+#sheet #fSave{position:static!important;box-shadow:none!important;margin-top:18px!important}
 </style>
 </head>
 <body>
@@ -2238,10 +2246,12 @@ h1.pgt strong{display:inline;font-weight:700}
   <div class="pick seg3" id="fStatus" aria-label="Төлөв"><button type="button" class="s" data-v="todo">Хийх</button><button type="button" class="s" data-v="doing">Хийгдэж буй</button><button type="button" class="s" data-v="done">Дууссан</button></div>
   <div class="tk-lbl">Ангилал</div>
   <div class="pick cats tk-car" id="fCats"></div>
+  <div class="tk-lbl">Чухалчлал</div>
+  <div class="pick tk-pr" id="fPrio"><button type="button" class="p-low" data-v="low">Бага</button><button type="button" class="p-med" data-v="med">Дунд</button><button type="button" class="p-high" data-v="high">Өндөр</button></div>
+  <div class="tk-lbl">Давтамж</div>
+  <div class="pick tk-rp" id="fRep"><button type="button" class="s" data-v="">Үгүй</button><button type="button" class="s" data-v="daily">Өдөр бүр</button><button type="button" class="s" data-v="weekly">7 хоног бүр</button><button type="button" class="s" data-v="monthly">Сар бүр</button></div>
   <div class="tk-props">
    <div class="tk-row col"><span class="tk-k"><svg class="i" viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Огноо ба цаг</span><span class="tk-v two-mini"><input class="inp" id="fDate" type="date" aria-label="Огноо"><input class="inp" id="fTime" type="time" aria-label="Цаг"></span></div>
-   <div class="tk-row"><span class="tk-k"><svg class="i" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Чухалчлал</span><span class="tk-v"><span class="pick mini" id="fPrio"><button type="button" class="p-low" data-v="low">Бага</button><button type="button" class="p-med" data-v="med">Дунд</button><button type="button" class="p-high" data-v="high">Өндөр</button></span></span></div>
-   <div class="tk-row col"><span class="tk-k"><svg class="i"><use href="#i-rep"/></svg>Давтамж</span><div class="pick mini tk-car" id="fRep"><button type="button" class="s" data-v="">Үгүй</button><button type="button" class="s" data-v="daily">Өдөр бүр</button><button type="button" class="s" data-v="weekly">7 хоног бүр</button><button type="button" class="s" data-v="monthly">Сар бүр</button></div></div>
    <div class="tk-row"><span class="tk-k"><b class="tk-cur">₮</b>Дүн</span><span class="tk-v"><input class="inp tk-amt" id="fA" type="number" inputmode="numeric" min="0" step="any" placeholder="0"></span></div>
   </div>
   <details class="tk-steps" id="fStepBox"><summary><span><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Алхамууд</span><em id="fStepN"></em><svg class="i chev"><use href="#i-chev"/></svg></summary>
@@ -2368,7 +2378,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='66';
+var APPV='67';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
