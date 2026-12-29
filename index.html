@@ -275,9 +275,9 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
 .fhead .bb .mbar{background:rgba(255,255,255,.14)}
 .fhead .bb .mbar i{background:var(--lime)}
 .fhead .bb.over .mbar i{background:#ff8a8a}
-.jar{width:300px;background:var(--card);border-radius:26px;padding:16px;cursor:pointer;display:grid;grid-template-columns:118px minmax(0,1fr);gap:0 14px;position:relative;overflow:hidden}
+.jar{width:300px;background:var(--card);border-radius:26px;padding:16px;cursor:pointer;display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 14px;position:relative;overflow:hidden}
 .jar::before{content:"";position:absolute;inset:0 0 auto 0;height:120px;background:linear-gradient(180deg,color-mix(in srgb,var(--jc) 14%,transparent),transparent);pointer-events:none}
-.jar svg{display:block;width:118px;height:98px;grid-row:1/4;align-self:center;position:relative}
+.jar svg{display:block;width:92px;height:118px;grid-row:1/4;align-self:center;position:relative}
 .jar .wave{animation:wv 3.2s linear infinite}
 .jar .wave2{animation:wv 5s linear infinite reverse;opacity:.55}
 @keyframes wv{to{transform:translateX(-40px)}}
@@ -1088,6 +1088,11 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .jpm.in{background:var(--dark);color:var(--onDark)}
 .jpm.out{background:var(--g3);color:var(--ink)}
 .jpm:active{transform:scale(.92)}
+.jar .jdrop{animation:jDrop 2.8s ease-in-out infinite}
+@keyframes jDrop{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.jar .jglow{animation:jGlow 2.4s ease-in-out infinite}
+@keyframes jGlow{0%,100%{opacity:.75}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.jar .jdrop,.jar .jglow{animation:none}}
 /* ---- compact plan cards ---- */
 .plc{background:var(--card);border-radius:22px;padding:14px 14px 12px 16px;cursor:pointer;position:relative;overflow:hidden;display:grid;gap:10px;animation:rise .45s ease both;transition:transform .15s,box-shadow .2s}
 .plc::before{content:"";position:absolute;left:0;top:16px;width:4px;height:36px;border-radius:0 4px 4px 0;background:var(--c)}
@@ -3329,39 +3334,34 @@ let xd=null,jd=null;
 const monthName=m=>{const[y,mo]=m.split('-');return y+' оны '+(+mo)+'-р сар'};
 const signMoney=n=>(n<0?'−':'')+money(Math.abs(n));
 function jarSvg(j,k){
- // glass piggy bank filled with gold coins up to the saved share
- const p=j.target?Math.min(1,j.saved/j.target):0,c=PAL[j.color]||PAL.teal,id='pg'+k,top=24,bot=83,lvl=bot-(bot-top)*p;
- let coins='';
- if(p>0){for(let r=0,y=bot-2;y>=lvl-2;r++,y-=5.2){for(let x=16+(r%2?7:0);x<=108;x+=14){const w=(r*7+x)%3;coins+='<g transform="translate('+x+' '+y.toFixed(1)+') rotate('+((r*13+x*7)%24-12)+')"><ellipse rx="8.6" ry="3.9" fill="#B87A0E"/><ellipse cy="-1.3" rx="8.6" ry="3.6" fill="url(#'+id+'c)"/>'+(w===0?'<ellipse cy="-1.3" rx="5" ry="1.9" fill="none" stroke="#C88A12" stroke-width=".8"/>':'')+'</g>'}}
-  const face=[[38,lvl+6],[66,lvl+4],[88,lvl+9],[52,lvl+12]].filter(([,y])=>y<bot-6&&p>.15).map(([x,y],i)=>'<g transform="translate('+x+' '+y.toFixed(1)+') rotate('+(i*23-20)+')"><circle r="7.2" fill="#B87A0E"/><circle r="6.6" fill="url(#'+id+'f)"/><circle r="4.4" fill="none" stroke="#C88A12" stroke-width=".9"/><text y="2.6" text-anchor="middle" font-size="7" font-weight="800" fill="#A86A00" font-family="Manrope,Onest,sans-serif">₮</text></g>').join('');
-  coins+=face}
- const body='M60 22c26 0 45 13 45 31s-19 31-45 31S15 71 15 53s19-31 45-31z';
- return'<svg viewBox="0 0 120 100" aria-hidden="true"><defs><clipPath id="'+id+'"><path d="'+body+'"/></clipPath>'+
-  '<linearGradient id="'+id+'c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A6"/><stop offset=".5" stop-color="#F5C542"/><stop offset="1" stop-color="#D99A1C"/></linearGradient>'+
-  '<radialGradient id="'+id+'f" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".6" stop-color="#F2BE3A"/><stop offset="1" stop-color="#D4951A"/></radialGradient>'+
-  '<linearGradient id="'+id+'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="'+c+'" stop-opacity=".22"/></linearGradient>'+
-  '<linearGradient id="'+id+'n" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#d9dde3"/><stop offset="1" stop-color="#9aa1ab"/></linearGradient></defs>'+
-  '<ellipse cx="62" cy="95" rx="40" ry="3.2" fill="var(--ink)" opacity=".1"/>'+
-  // back legs, tail
-  '<rect x="44" y="74" width="11" height="16" rx="5" fill="#fff" fill-opacity=".4" stroke="var(--ink)" stroke-opacity=".12"/><rect x="82" y="73" width="11" height="16" rx="5" fill="#fff" fill-opacity=".4" stroke="var(--ink)" stroke-opacity=".12"/>'+
-  '<path d="M105 48c5-1 7 3 5 6s-6 1-4-2" fill="none" stroke="var(--ink)" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/>'+
-  // glass body + coins
-  '<path d="'+body+'" fill="'+c+'" fill-opacity=".07"/>'+
-  '<g clip-path="url(#'+id+')">'+coins+'</g>'+
-  '<path d="'+body+'" fill="url(#'+id+'g)" fill-opacity=".55"/>'+
-  '<path d="'+body+'" fill="none" stroke="var(--ink)" stroke-opacity=".2" stroke-width="1.6"/>'+
-  // ears
-  '<path d="M52 24c1-6 4-11 9-12 3 0 4 4 3 8" fill="#fff" fill-opacity=".45" stroke="var(--ink)" stroke-opacity=".16" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>'+
-  '<path d="M33 31c-2-7-1-14 4-16 4-1 9 3 11 9" fill="#fff" fill-opacity=".6" stroke="var(--ink)" stroke-opacity=".2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'+
-  // front legs
-  '<path d="M30 76v11a5 5 0 0 0 5 5h3a5 5 0 0 0 5-5v-8" fill="#fff" fill-opacity=".65" stroke="var(--ink)" stroke-opacity=".18" stroke-width="1.3"/>'+
-  '<path d="M68 81v6a5 5 0 0 0 5 5h3a5 5 0 0 0 5-5v-10" fill="#fff" fill-opacity=".65" stroke="var(--ink)" stroke-opacity=".18" stroke-width="1.3"/>'+
-  // snout, eye, slot, shine
-  '<ellipse cx="16" cy="57" rx="7.5" ry="9.5" fill="url(#'+id+'n)" stroke="var(--ink)" stroke-opacity=".22" stroke-width="1.2"/><ellipse cx="14" cy="53.5" rx="1.3" ry="2.1" fill="#3a2a20"/><ellipse cx="14" cy="60.5" rx="1.3" ry="2.1" fill="#3a2a20"/>'+
-  '<circle cx="33" cy="43" r="2.8" fill="#2A1A10"/><circle cx="32.1" cy="42.1" r=".85" fill="#fff"/><ellipse cx="30" cy="51" rx="4" ry="2.4" fill="#FF9AA8" opacity=".35"/>'+
-  '<rect x="54" y="20.5" width="20" height="3.6" rx="1.8" fill="#2A1A10" opacity=".75"/>'+
-  '<path d="M30 34c7-6 16-9 24-9.5" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linecap="round"/>'+
-  '<path d="M96 40c3 4 4 9 3 14" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.2" stroke-linecap="round"/></svg>';
+ // 3D glass jar with chrome caps, glowing coin slot and a stack of gold ₮ coins (height = saved share)
+ const p=j.target?Math.min(1,j.saved/j.target):0,id='jr'+k,n=p>0?Math.max(1,Math.round(p*11)):0,full=p>=1;
+ const coin=(cx,cy,rx,ry,t)=>'<g><ellipse cx="'+cx+'" cy="'+(cy+t)+'" rx="'+rx+'" ry="'+ry+'" fill="#A9690A"/><rect x="'+(cx-rx)+'" y="'+cy+'" width="'+(rx*2)+'" height="'+t+'" fill="url(#'+id+'e)"/><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="url(#'+id+'t)"/><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(rx*.68)+'" ry="'+(ry*.62)+'" fill="none" stroke="#C98A12" stroke-width=".9" opacity=".8"/></g>';
+ let stack='';for(let i=0;i<n;i++){const y=96-i*5.4,dx=((i*37)%7-3)*.6;stack+=coin(50+dx,y,19,5.2,3.4)}
+ const up=p>.35?'<g transform="translate('+(full?38:62)+' '+(96-n*5.4+2)+') rotate(-8)"><ellipse cx="0" cy="0" rx="3.2" ry="12" fill="#A9690A"/><ellipse cx="1.6" cy="0" rx="11" ry="12" fill="url(#'+id+'f)"/><ellipse cx="1.6" cy="0" rx="7.6" ry="8.4" fill="none" stroke="#C98A12" stroke-width="1"/><text x="1.6" y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#9A5E00" font-family="Manrope,Onest,sans-serif">₮</text></g>':'';
+ const drop=full?'':'<g class="jdrop"><ellipse cx="50" cy="3" rx="2.6" ry="9" fill="#A9690A"/><ellipse cx="51.5" cy="3" rx="8.5" ry="9" fill="url(#'+id+'f)"/><text x="51.5" y="6.2" text-anchor="middle" font-size="8.5" font-weight="800" fill="#9A5E00" font-family="Manrope,Onest,sans-serif">₮</text></g>';
+ return'<svg viewBox="0 -8 100 128" aria-hidden="true"><defs>'+
+  '<linearGradient id="'+id+'m" x1="0" x2="1"><stop offset="0" stop-color="#8E949C"/><stop offset=".18" stop-color="#F4F6F8"/><stop offset=".4" stop-color="#B9BEC5"/><stop offset=".7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#7D838B"/></linearGradient>'+
+  '<linearGradient id="'+id+'g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".12" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset=".92" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>'+
+  '<linearGradient id="'+id+'e" x1="0" x2="1"><stop offset="0" stop-color="#B57410"/><stop offset=".35" stop-color="#F2C14A"/><stop offset=".65" stop-color="#E0A42A"/><stop offset="1" stop-color="#9C5F06"/></linearGradient>'+
+  '<linearGradient id="'+id+'t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B0"/><stop offset=".55" stop-color="#F6C64A"/><stop offset="1" stop-color="#DDA02A"/></linearGradient>'+
+  '<radialGradient id="'+id+'f" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFF4C4"/><stop offset=".6" stop-color="#F3C042"/><stop offset="1" stop-color="#D3931A"/></radialGradient>'+
+  '<radialGradient id="'+id+'o" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#FF8A1F" stop-opacity="0"/><stop offset=".78" stop-color="#FF8A1F" stop-opacity=".95"/><stop offset="1" stop-color="#FFC27A" stop-opacity="0"/></radialGradient>'+
+  '</defs>'+
+  '<ellipse cx="50" cy="116" rx="36" ry="4" fill="var(--ink)" opacity=".12"/>'+
+  // bottom cap
+  '<path d="M17 101v8c0 4 15 7 33 7s33-3 33-7v-8z" fill="url(#'+id+'m)"/><ellipse cx="50" cy="101" rx="33" ry="7" fill="#E9ECEF"/>'+
+  // glass back wall
+  '<path d="M20 26v74c0 3.5 13.4 6.4 30 6.4s30-2.9 30-6.4V26" fill="var(--jc)" fill-opacity=".08"/>'+
+  '<ellipse cx="50" cy="100" rx="30" ry="6.4" fill="#fff" fill-opacity=".35"/>'+
+  stack+up+
+  // glass front
+  '<path d="M20 26v74c0 3.5 13.4 6.4 30 6.4s30-2.9 30-6.4V26" fill="url(#'+id+'g)" stroke="var(--ink)" stroke-opacity=".14" stroke-width="1.2"/>'+
+  '<rect x="25" y="32" width="3.4" height="62" rx="1.7" fill="#fff" opacity=".7"/><rect x="72" y="34" width="2" height="54" rx="1" fill="#fff" opacity=".45"/>'+
+  // top cap with glowing slot
+  '<path d="M17 18v8c0 4 15 7 33 7s33-3 33-7v-8z" fill="url(#'+id+'m)"/><ellipse cx="50" cy="18" rx="33" ry="7" fill="#F3F5F7"/>'+
+  '<ellipse cx="50" cy="18" rx="22" ry="4.8" fill="url(#'+id+'o)" class="jglow"/><ellipse cx="50" cy="18" rx="15" ry="3.2" fill="#C9CDD2"/><rect x="43" y="16.8" width="14" height="2.4" rx="1.2" fill="#2A1A10" opacity=".7"/>'+
+  drop+'</svg>';
 }
 function renderFin(){
  const m=ui.fm,list=S.tx.filter(x=>x.date.slice(0,7)===m);
