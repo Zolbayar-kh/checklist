@@ -957,7 +957,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .mm-fav{margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);font-size:22px;color:#F03E3E;cursor:pointer}
 .mm-title{width:100%;border:0;background:none;font:inherit;font-size:22px;font-weight:700;color:var(--ink);padding:6px 2px;outline:0;font-family:Georgia,serif}
 .mm-mood{display:flex;gap:8px;margin:6px 0 10px}.mm-mood button{border:0;background:none;padding:2px;opacity:.45;cursor:pointer;transition:.15s}.mm-mood button[aria-pressed=true]{opacity:1;transform:scale(1.12)}.mm-mood .mood-svg{width:36px;height:36px;display:block}
-.mm-paper{background:#FFFDF8;border-radius:20px;padding:14px 16px;box-shadow:inset 0 0 0 1px #F3E3CF;background-image:repeating-linear-gradient(transparent 0 29px,#F5E6D3 29px 30px);background-position:0 46px}
+.mm-paper{background:#FFFDF8;border-radius:20px;padding:14px 16px;box-shadow:inset 0 0 0 1px #F3E3CF;background-image:repeating-linear-gradient(transparent 0 29px,#F5E6D3 29px 30px);background-position:0 14px}
 .mm-q{margin:0 0 6px;font-family:Georgia,serif;font-style:italic;color:#C2611B;font-size:15px}
 .mm-paper textarea{width:100%;border:0;background:none;resize:vertical;font:inherit;font-size:16.5px;line-height:30px;color:#3b2a1d;outline:0;min-height:240px}
 .mmsheet.intro>:not(.shead):not(#mmIntro){display:none!important}.mmsheet.intro .shead button[type=submit]{visibility:hidden}
@@ -2361,7 +2361,7 @@ h1.pgt strong{display:inline;font-weight:700}
   <div class="mm-top"><label class="mm-date"><svg class="i"><use href="#i-cal"/></svg><span id="mmDl"></span><input type="date" id="mmD"></label><button type="button" class="mm-fav" id="mmFav" aria-pressed="false" aria-label="Дуртай">♡</button></div>
   <input class="mm-title" id="mmTi" maxlength="120" placeholder="Гарчиг (заавал биш)">
   <div class="mm-mood" id="mmMood"></div>
-  <div class="mm-paper"><p class="mm-q" id="mmQ"></p><textarea id="mmX" rows="9" placeholder="Өнөөдөр юу болов? Юу мэдэрсэн бэ?"></textarea></div>
+  <div class="mm-paper"><p class="mm-q" id="mmQ" hidden></p><textarea id="mmX" rows="9" placeholder="Өнөөдөр юу болов? Юу мэдэрсэн бэ?"></textarea></div>
   <div class="mm-tools" id="mmTools"><label for="mmFile"><span>📷</span>Зураг</label><label for="mmVid"><span>🎬</span>Бичлэг</label><button type="button" id="mmRec"><span>🎙</span>Дуу хоолой</button></div>
   <div class="mm-rec" id="mmRecP" hidden><i></i><b id="mmRecT">0:00</b><span>Бичиж байна…</span><button type="button" id="mmRecX">Болих</button><button type="button" class="pill-btn dark" id="mmRecS">Зогсоох</button></div>
   <div class="mm-au" id="mmAu"></div>
@@ -2719,7 +2719,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='91';
+var APPV='92';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3453,7 +3453,7 @@ function mmPhDraw(){mmAuDraw();const vt=MM.vd.map((v,i)=>'<div class="mm-pi vid"
  const l0=MM.ph.map((p,i)=>'<div class="mm-pi">'+mmImg(p)+'<button type="button" data-mmrm="'+i+'" aria-label="Зураг хасах">×</button></div>').join('')+MM.add.map((f,i)=>'<div class="mm-pi"><img src="'+f.u+'" alt=""><button type="button" data-mmrma="'+i+'" aria-label="Зураг хасах">×</button></div>').join('');
  $('mmPh').innerHTML=vt+l0;$('mmTools').classList.toggle('off',mode!=='cloud');if(mode==='cloud')vdThumbs($('mmPh'))}
 function mmMoodDraw(){$('mmMood').innerHTML=MOODS.map(([v,e,n])=>'<button type="button" data-mmmood="'+v+'" aria-pressed="'+(MM.mood===v)+'" aria-label="'+n+'">'+moodSVG(v)+'</button>').join('')}
-function mmDl(){const v=$('mmD').value||today();$('mmDl').textContent=longDate(v);$('mmQ').textContent=mmQ(v)}
+function mmDl(){const v=$('mmD').value||today();$('mmDl').textContent=longDate(v);$('mmQ').textContent=mmQ(v);$('mmX').placeholder=mmQ(v)}
 /* ---- цагийн капсул ---- */
 const mmLocked=m=>!!(m&&m.lock&&m.lock>today());
 const mmLeft=m=>dDiff(today(),m.lock);
