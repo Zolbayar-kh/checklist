@@ -103,6 +103,16 @@ tr:hover td{background:light-dark(#FAFAFA,#26211e)}
 .empty{color:var(--soft);text-align:center;padding:30px}
 @media(max-width:1100px){.ov{grid-template-columns:1fr 1fr}.ov>.card:last-child{grid-column:1/-1}.ov2{grid-template-columns:1fr}}
 @media(max-width:700px){.wrap{margin:0;border-radius:0;padding:14px}.ov{grid-template-columns:1fr}.tabs{order:3;width:100%;overflow-x:auto}.who small{display:none}}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.errs{display:grid;gap:8px;margin-top:12px}.eri{border:1px solid var(--line);border-radius:16px;padding:10px 12px}.eri.done{opacity:.55}
+.eri .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.eri .em{flex:1 1 280px;font-size:13px;word-break:break-word;font-family:ui-monospace,Menlo,monospace}
+.pillx{font-size:11.5px;font-weight:700;background:#FFF4E8;color:#a34800;border-radius:999px;padding:3px 8px}
+.eri pre{margin:10px 0 0;background:var(--tile);border-radius:12px;padding:10px;font-size:11.5px;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto}
+.g.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:14px}@media(max-width:900px){.g.two{grid-template-columns:1fr}}
+.rf{display:grid;gap:10px;margin-top:12px}.rf label small{display:block;font-size:12px;color:var(--soft);margin:0 2px 4px}.rf .r2{display:flex;gap:8px}.rf .r2>*{flex:1}.btn.big{padding:12px;font-size:14px}
+.chl{display:grid;gap:6px;margin-top:10px}.chi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);cursor:pointer}.chi:hover{background:var(--tile)}.chi.done{opacity:.55}
+.chi .e{font-size:22px}.chi>div{flex:1;min-width:0}.chi b{display:block;font-size:14px}.chi small{font-size:12px}
 </style>
 </head>
 <body>
@@ -142,13 +152,13 @@ const IC={ref:'<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.
 const ic=k=>'<svg viewBox="0 0 24 24">'+IC[k]+'</svg>';
 function draw(){const s=D.st||{},h=new Date().getHours();
  app.innerHTML='<header><div class="logo"><img src="icons/icon-192.png" alt=""><span class="zw">zulo</span><span class="tag">ADMIN</span></div><nav class="tabs">'+
-  [['overview','Тойм'],['users','Хэрэглэгчид'],['rw','Урамшуулал'],['pay','Төлбөр',s.pending_manual],['fb','Санал хүсэлт',s.feedback_open]].map(([k,l,n])=>'<button type="button" data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+l+(n?'<em>'+n+'</em>':'')+'</button>').join('')+
+  [['overview','Тойм'],['users','Хэрэглэгчид'],['rw','Урамшуулал'],['ch','Challenge'],['pay','Төлбөр',s.pending_manual],['fb','Санал хүсэлт',s.feedback_open],['err','Алдаа',ER.open]].map(([k,l,n])=>'<button type="button" data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+l+(n?'<em>'+n+'</em>':'')+'</button>').join('')+
   '</nav><div class="hdr-r"><button class="ib" id="rf" title="Шинэчлэх">'+ic('ref')+'</button><a class="ib" href="./" title="Апп">'+ic('app')+'</a><button class="ib" id="lo" title="Гарах">'+ic('out')+'</button>'+
   '<div class="who"><span class="av">'+esc((me.email||'?')[0].toUpperCase())+'</span><span><b>Админ</b><small>'+esc(me.email)+'</small></span></div></div></header>'+
   (tab==='overview'?'<div class="hello"><h1>'+(h<11?'Өглөөний мэнд':h<18?'Өдрийн мэнд':'Оройн мэнд')+'</h1><p>Хэрэглэгч, төлбөр, санал хүсэлтээ нэг дороос хянаарай.</p></div>':'')+'<div id="tb"></div>';
  $('lo').onclick=async()=>{await sb.auth.signOut();login()};
  $('rf').onclick=async()=>{await load();draw();toast('Шинэчлэгдлээ')};
- ({overview:dOver,users:dUsers,rw:dRw,pay:dPay,fb:dFb})[tab]()}
+ ({overview:dOver,users:dUsers,rw:dRw,ch:dCh,pay:dPay,fb:dFb,err:dErr})[tab]()}
 
 function dOver(){const s=D.st,sg=D.sg.slice(-14),mx=Math.max(1,...sg.map(x=>+x.signups+ +x.payments)),tot=Math.max(1,s.paid+s.trial+s.expired),conv=s.paid+s.expired?Math.round(s.paid/(s.paid+s.expired)*100):0;
  const K=(l,v,i,sub,hi)=>'<div class="k'+(hi?' hi':'')+'"><div class="t">'+l+'<i>'+i+'</i></div><b>'+v+'</b><span class="muted">'+sub+'</span></div>';
@@ -233,8 +243,50 @@ document.addEventListener('click',async e=>{
   if(!confirm(seg+' хэрэглэгчид «'+t+'» зурвас'+(RW.bk==='reward'&&RW.bm?' болон +'+RW.bm+' сарын эрх':'')+' илгээх үү?'))return;const b=e.target.closest('#bSend');b.disabled=true;
   try{const n=await rpc('admin_broadcast',{p_state:RW.seg,p_months:RW.bk==='reward'?RW.bm:0,p_title:t,p_body:$('bB').value.trim(),p_kind:RW.bk==='reward'?null:RW.bk,p_cta:$('bC').value.trim()});toast(n+' хэрэглэгчид илгээлээ');RW.leaders=null;await load();draw()}catch(err){b.disabled=false;toast(err.message)}return}
 });
+/* ---- client errors ---- */
+let ER={days:7,list:null,err:'',open:0,openH:null};
+async function erLoad(){try{ER.list=await rpc('admin_errors',{p_days:ER.days})||[];ER.err='';ER.open=ER.list.filter(x=>!x.resolved).length}catch(e){ER.list=[];ER.err=/admin_errors|function|schema/i.test(e.message)?'supabase-challenges-v2.sql-ийг SQL Editor дээр ажиллуулна уу.':e.message}}
+function dErr(){if(!ER.list){$('tb').innerHTML='<div class="card empty">Ачаалж байна…</div>';erLoad().then(()=>tab==='err'&&draw());return}
+ if(ER.err){$('tb').innerHTML='<div class="card empty">'+esc(ER.err)+'</div>';return}
+ const dev=ua=>/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':'Бусад';
+ $('tb').innerHTML='<div class="card"><div class="tools"><div><h2>Апп-ын алдаа</h2><div class="sub">Хэрэглэгчийн төхөөрөмж дээр гарсан алдаа · ижил алдааг нэгтгэв</div></div><div class="chips">'+[1,7,30].map(d=>'<button class="chip" data-erd="'+d+'" aria-pressed="'+(ER.days===d)+'">'+d+' хоног</button>').join('')+'</div></div>'+
+  (ER.list.length?'<div class="errs">'+ER.list.map(x=>'<div class="eri'+(x.resolved?' done':'')+'"><div class="h"><b class="em">'+esc(x.msg)+'</b><span class="pillx">'+x.total+'×</span><span class="pillx">'+x.users+' хэрэглэгч</span><span class="muted">'+ago(x.last_at)+' · v'+esc(x.ver||'?')+' · '+dev(x.ua||'')+'</span>'+
+   '<button class="btn" data-erx="'+esc(x.hash)+'">Дэлгэрэнгүй</button><button class="btn '+(x.resolved?'':'ok')+'" data-err="'+esc(x.hash)+'" data-done="'+!x.resolved+'">'+(x.resolved?'Буцаах':'Засагдсан ✓')+'</button></div>'+
+   (ER.openH===x.hash?'<pre>'+esc((x.stack||'')+'\n\nURL: '+(x.url||'')+'\nUA: '+(x.ua||'')+'\nХэрэглэгч: '+(x.emails||'нэвтрээгүй'))+'</pre>':'')+'</div>').join('')+'</div>':'<div class="empty">Энэ хугацаанд алдаа бүртгэгдээгүй 🎉</div>')+'</div>'}
+
+/* ---- public monthly challenges ---- */
+let CH={list:null,err:'',board:null,cur:null,kind:'check'};
+async function chLoad(){try{CH.list=await rpc('admin_gch_list')||[];CH.err=''}catch(e){CH.list=[];CH.err=/admin_gch|function|schema/i.test(e.message)?'supabase-group-challenges.sql, дараа нь supabase-challenges-v2.sql-ийг SQL Editor дээр ажиллуулна уу.':e.message}}
+function nm1(){const d=new Date();return new Date(d.getFullYear(),d.getMonth()+1,1)}
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dCh(){if(!CH.list){$('tb').innerHTML='<div class="card empty">Ачаалж байна…</div>';chLoad().then(()=>tab==='ch'&&dCh());return}
+ if(CH.err){$('tb').innerHTML='<div class="card empty">'+esc(CH.err)+'</div>';return}
+ const n1=nm1(),dim=new Date(n1.getFullYear(),n1.getMonth()+1,0).getDate(),fmt=v=>(+v||0).toLocaleString('en-US');
+ $('tb').innerHTML='<div class="g two"><div class="card"><h2>Сарын challenge зарлах</h2><div class="sub">Бүх хэрэглэгчийн Challenge хэсэгт «Нэгдэх» товчтой гарна.</div><form class="rf" id="chF">'+
+  '<div class="r2"><input class="fi" id="cE" maxlength="4" value="🏆" style="max-width:70px;text-align:center"><input class="fi" id="cTt" maxlength="80" placeholder="Жишээ: 1-р сарын 10,000 алхам" required></div>'+
+  '<div class="r2"><label><small>Эхлэх өдөр</small><input class="fi" id="cSt" type="date" value="'+ymd(n1)+'"></label><label><small>Хоног</small><input class="fi" id="cDy" type="number" min="3" max="365" value="'+dim+'"></label></div>'+
+  '<div class="chips">'+[['check','✓ Хийсэн эсэх'],['count','🔢 Тоогоор']].map(([k,l])=>'<button type="button" class="chip" data-ck="'+k+'" aria-pressed="'+(CH.kind===k)+'">'+l+'</button>').join('')+'</div>'+
+  (CH.kind==='count'?'<div class="r2"><label><small>Нэгж</small><input class="fi" id="cU" maxlength="20" placeholder="алхам, км, хуудас"></label><label><small>Өдрийн зорилго</small><input class="fi" id="cTg" type="number" min="0" placeholder="10000"></label></div>':'')+
+  '<label><small>Хамтын зорилго (заавал биш)</small><input class="fi" id="cG" type="number" min="0" placeholder="Жишээ: 1000000"></label>'+
+  '<button class="btn pri big" type="submit">Зарлах</button></form></div>'+
+  '<div class="card"><h2>Зарласан challenge-ууд</h2>'+(CH.list.length?'<div class="chl">'+CH.list.map(c=>'<div class="chi'+(c.archived?' done':'')+'" data-chb="'+c.id+'"><span class="e">'+esc(c.emoji)+'</span><div><b>'+esc(c.title)+'</b><small class="muted">'+d8(c.start)+' · '+c.days+' хоног · '+c.members+' оролцогч · '+fmt(c.checks)+' тэмдэглэгээ'+(c.kind==='count'?' · нийт '+fmt(c.total)+' '+esc(c.unit):'')+(+c.team_goal?' / '+fmt(c.team_goal):'')+'</small></div><span class="muted">›</span></div>').join('')+'</div>':'<div class="empty">Одоогоор алга</div>')+'</div></div>'+
+  (CH.cur?'<div class="card" id="chBd"><div class="tools"><h2>Оролцогчид</h2><button class="btn" data-charc="'+CH.cur+'">'+((CH.list.find(c=>c.id===CH.cur)||{}).archived?'Дахин нээх':'Дуусгах / архивлах')+'</button></div>'+
+   (CH.board?(CH.board.length?'<table><thead><tr><th>#</th><th>Хэрэглэгч</th><th>Биелсэн өдөр</th><th>Нийт</th><th>Сүүлд</th><th></th></tr></thead><tbody>'+CH.board.map((u,k)=>'<tr><td>'+(k<3?['🥇','🥈','🥉'][k]:k+1)+'</td><td><b>'+esc(u.name||'')+'</b><br><span class="muted">'+esc(u.email)+'</span></td><td>'+u.days+'</td><td>'+fmt(u.total)+'</td><td>'+(u.last_d?d8(u.last_d):'—')+'</td><td><button class="btn pri" data-gift="'+u.user_id+'" data-em="'+esc(u.email)+'" data-sc="'+u.days+'" data-rk="'+(k+1)+'">🎁 Шагнал</button></td></tr>').join('')+'</tbody></table>':'<div class="empty">Одоогоор оролцогч алга</div>'):'<div class="empty">Ачаалж байна…</div>')+'</div>':'');
+ $('chF').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button[type=submit]');b.disabled=true;
+  try{await rpc('admin_gch_create',{p_title:$('cTt').value.trim(),p_days:+$('cDy').value||30,p_start:$('cSt').value,p_emoji:$('cE').value.trim()||'🏆',p_kind:CH.kind,p_unit:CH.kind==='count'?$('cU').value.trim():'',p_target:CH.kind==='count'?+$('cTg').value||0:0,p_goal:+$('cG').value||0,p_color:'coral'});
+   toast('Зарлагдлаа 🏆 Урамшуулал табаас бүх хэрэглэгчид мэдэгдэл илгээж болно');CH.list=null;dCh()}catch(err){b.disabled=false;toast(err.message)}}}
+document.addEventListener('click',async e=>{
+ const d=e.target.closest('[data-erd]');if(d){ER.days=+d.dataset.erd;ER.list=null;dErr();return}
+ const x=e.target.closest('[data-erx]');if(x){ER.openH=ER.openH===x.dataset.erx?null:x.dataset.erx;dErr();return}
+ const r=e.target.closest('[data-err]');if(r){try{await rpc('admin_error_resolve',{p_hash:r.dataset.err,p_done:r.dataset.done==='true'});ER.list=null;await erLoad();draw()}catch(err){toast(err.message)}return}
+ const k=e.target.closest('[data-ck]');if(k){const t=$('cTt').value,st=$('cSt').value,dy=$('cDy').value,em=$('cE').value;CH.kind=k.dataset.ck;dCh();$('cTt').value=t;$('cSt').value=st;$('cDy').value=dy;$('cE').value=em;return}
+ const b=e.target.closest('[data-chb]');if(b){CH.cur=b.dataset.chb;CH.board=null;dCh();try{CH.board=await rpc('admin_gch_board',{p_id:CH.cur})||[]}catch(err){CH.board=[];toast(err.message)}dCh();const el=$('chBd');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+ const a=e.target.closest('[data-charc]');if(a){const c=CH.list.find(x=>x.id===a.dataset.charc);if(!confirm(c&&c.archived?'Дахин нээх үү?':'Энэ challenge-ийг дуусгаж архивлах уу?'))return;try{await rpc('admin_gch_archive',{p_id:a.dataset.charc,p_archived:!(c&&c.archived)});CH.list=null;await chLoad();dCh()}catch(err){toast(err.message)}return}
+});
+erLoad().then(()=>{if(ER.open&&document.querySelector('.tabs'))draw()});
 boot().catch(e=>{app.innerHTML='<div class="empty">Алдаа: '+esc(e.message||e)+'</div>'});
 })();
+
 </script>
 </body>
 </html>

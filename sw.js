@@ -1,6 +1,5 @@
-// Network-first service worker: always tries the latest version online,
-// falls back to the saved copy when there is no internet.
-const CACHE = 'checklist-v56';
+// Zulo service worker: instant start from the saved app, background updates, offline fallback, push.
+const CACHE = 'checklist-v57';
 const CORE = ['./', 'index.html', 'config.js', 'vendor/supabase.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
@@ -14,13 +13,47 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
 });
 
+// App shell: answer from the saved copy instantly, refresh it in the background,
+// and tell the open app when a newer version has been saved (stale-while-revalidate).
+// Other same-origin files: network first, saved copy when offline.
+const SHELL = /\/(index\.html)?$/;
+function tagOf(r) { return r ? (r.headers.get('etag') || r.headers.get('last-modified') || r.headers.get('content-length') || '') : ''; }
+async function refresh(req, old) {
+  try {
+    const res = await fetch(req, { cache: 'no-cache' });
+    if (!res || !res.ok) return null;
+    const c = await caches.open(CACHE);
+    await c.put('index.html', res.clone());
+    if (old && tagOf(old) && tagOf(res) && tagOf(old) !== tagOf(res)) {
+      const list = await self.clients.matchAll({ type: 'window' });
+      list.forEach(w => w.postMessage({ type: 'update' }));
+    }
+    return res;
+  } catch (e) { return null; }
+}
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // Supabase, fonts etc. go straight to the network
+  const shell = req.mode === 'navigate' && SHELL.test(url.pathname.replace(/\/checklist\b/, ''));
+  if (shell) {
+    e.respondWith(caches.match('index.html').then(hit => {
+      const net = refresh(req, hit);
+      if (hit) { e.waitUntil(net); return hit; }
+      return net.then(r => r || caches.match('./') || Response.error());
+    }));
+    return;
+  }
+  // versioned assets (library, icons): saved copy first; the cache is renewed with every release
+  if (/\/(vendor|icons)\//.test(url.pathname)) {
+    e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(res => {
+      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      return res;
+    })));
+    return;
+  }
   e.respondWith(
-    // no-cache: always revalidate with GitHub Pages (ETag), so a new version shows right after it is published
     fetch(req, { cache: 'no-cache' }).then(res => {
       if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;

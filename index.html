@@ -16,6 +16,8 @@
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://ywiwvssodziuxmpssdnt.supabase.co" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Manrope:wght@800&display=swap">
 <style>
 /* VOICE everyday: a soft, friendly personal planner app
@@ -1534,6 +1536,33 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 
 .nmsheet{text-align:center}.nmsheet .nm-mz{display:flex;justify-content:center;margin:6px 0 8px}.nmsheet .nm-mz .mz{width:76px;height:76px}
 .nmsheet>b{display:block;font-size:21px;letter-spacing:-.01em}.nmsheet>p{color:var(--soft);font-size:13.5px;margin:6px 0 14px}.nmsheet .inp{text-align:center;font-size:17px;margin-bottom:10px}.nmsheet .inp:focus{outline:none;border-color:#FF8A1F;box-shadow:0 0 0 4px rgba(255,138,31,.18)}
+
+/* challenge v2 */
+.cgx{margin-top:10px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.6);display:grid;gap:10px}
+.cgx[hidden],.cgx-cnt[hidden]{display:none}.cgx .fl{margin:0}
+.cgx-r{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgx label small,.cgx-f small{display:block;font-size:12px;color:var(--soft);margin:0 2px 4px;font-weight:600}
+.cgx-u{display:flex;align-items:center;gap:8px}.cgx-u em{font-style:normal;color:var(--soft);font-size:13px;white-space:nowrap}
+.gsub{font-size:12.5px;color:var(--soft);margin-top:2px}
+.gstake{margin-top:8px;font-size:12.5px;padding:7px 11px;border-radius:12px;background:#FFF4E8;color:#a34800;box-shadow:inset 0 0 0 1px #FFD9B0;line-height:1.35}
+.gstake.big{margin:12px 0 0;font-size:13.5px}
+.ggoal{margin-top:10px}.ggl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);margin-bottom:5px}.ggl b{color:var(--ink)}
+.ggb{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.ggb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#FFC27A,#FF8A1F,#F56A00);transition:width .5s}
+.gsheet .ggoal{margin-top:14px}
+.cgrid button.pt{background:color-mix(in srgb,var(--c) 30%,#fff);color:var(--ink)}
+.gphc{display:block;width:100%;margin-top:10px;border:2px dashed #FFC27A;background:#FFF9F3;border-radius:14px;padding:9px;font:inherit;font-size:13px;font-weight:600;color:#a34800;cursor:pointer}
+.gphs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px}.gphs button{aspect-ratio:1;border:0;padding:0;border-radius:12px;overflow:hidden;background:var(--g3);cursor:pointer}.gphs img{width:100%;height:100%;object-fit:cover;display:block}
+.grow.me{background:#FFF8F1;border-radius:14px}
+#gLb{position:fixed;inset:0;z-index:80;background:rgba(10,6,3,.88);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}#gLb.on{display:flex}
+#gLb img{max-width:100%;max-height:80vh;border-radius:16px}#gLb p{color:#fff;font-size:14px;margin:12px 0 0}
+.gl-q{text-align:center;font-size:17px;font-weight:600;margin:4px 0 12px}
+.gl-n{display:flex;align-items:center;justify-content:center;gap:12px}.gl-n>button{width:52px;height:52px;border-radius:50%;border:0;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.08);font-size:26px;cursor:pointer;color:var(--ink)}
+.gl-v{display:flex;align-items:baseline;gap:6px}.gl-v input{width:130px;border:0;background:none;font:inherit;font-size:48px;font-weight:700;text-align:center;color:var(--ink);outline:none;-moz-appearance:textfield}.gl-v input::-webkit-inner-spin-button{-webkit-appearance:none}.gl-v em{font-style:normal;color:var(--soft);font-size:15px}
+.gl-c{display:flex;justify-content:center;gap:7px;margin-top:10px}.gl-c button{border:0;border-radius:999px;background:#FFF4E8;color:#a34800;font:inherit;font-size:13px;font-weight:600;padding:7px 14px;cursor:pointer;box-shadow:inset 0 0 0 1px #FFC27A}
+.gl-g{display:block;text-align:center;color:var(--soft);font-size:12.5px;margin-top:8px}
+.gl-ph{display:flex;flex-direction:column;align-items:center;gap:8px;margin:14px 0 10px;padding:12px;border-radius:18px;border:2px dashed var(--line);cursor:pointer;color:var(--soft);font-size:14px;font-weight:600}
+.gl-ph[hidden]{display:none}.gl-ph img{max-height:180px;max-width:100%;border-radius:12px}
+.gpub{box-shadow:0 10px 30px rgba(245,106,0,.18),inset 0 0 0 2px #FF8A1F;background:linear-gradient(135deg,#fff,#FFF1E0)}.gpub .gpk{display:block;font-size:11px!important;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#F56A00!important}
+.rbtns{display:flex;gap:6px}
 </style>
 </head>
 <body>
@@ -1950,6 +1979,28 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   <button class="ob-back" type="button" id="nmLater" style="width:100%">Дараа</button>
  </form>
 </div>
+<div class="veil" id="veilGl">
+ <form class="sheet gsheet" id="glF" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="glT">
+  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="glT">Өнөөдөр</b><span style="width:44px"></span></div>
+  <p class="gl-q" id="glQ"></p>
+  <div id="glNum"><div class="gl-n"><button type="button" data-gls="-1" aria-label="Хасах">−</button><span class="gl-v"><input id="glN" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Тоо"><em id="glU"></em></span><button type="button" data-gls="1" aria-label="Нэмэх">+</button></div>
+   <div class="gl-c" id="glC"></div><small class="gl-g" id="glGoal"></small></div>
+  <label class="gl-ph" id="glPh"><input type="file" accept="image/*" id="glFile" hidden><img id="glImg" alt="" hidden><span id="glPhP">📷 Нотлох зураг нэмэх</span></label>
+  <input class="inp" id="glNote" maxlength="200" placeholder="Тэмдэглэл (заавал биш)" aria-label="Тэмдэглэл">
+  <button class="big" type="submit" id="glSave">Хадгалах</button>
+  <button class="ob-back" type="button" id="glDel" style="width:100%">Тэмдэглэгээг устгах</button>
+ </form>
+</div>
+<div class="veil" id="veilCc">
+ <div class="sheet gsheet wksheet" role="dialog" aria-modal="true" aria-labelledby="ccT">
+  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="ccT">Баярын карт</b><span style="width:44px"></span></div>
+  <div class="wk-prev" id="ccPrev"><img id="ccImg" alt="Challenge-ийн баярын карт"></div>
+  <div class="wk-opt"><div class="wk-th"><button type="button" data-ccth="sun" aria-label="Улбар шар" style="--a:#FF8A1F;--b:#FFC27A"></button><button type="button" data-ccth="cream" aria-label="Цайвар" style="--a:#FFF6EE;--b:#FFD9B0"></button><button type="button" data-ccth="night" aria-label="Шөнө" style="--a:#17110d;--b:#FF8A1F"></button></div>
+   <div class="wk-seg sm"><button type="button" data-ccfmt="story">Story 9:16</button><button type="button" data-ccfmt="post">Пост 4:5</button></div></div>
+  <button type="button" class="big" id="ccShare">Хуваалцах</button>
+  <button type="button" class="ob-back" id="ccDl" style="width:100%">Зураг татах</button>
+ </div>
+</div>
 <div class="veil" id="veilMsg">
  <div class="sheet msgs" role="dialog" aria-modal="true" aria-labelledby="msgT">
   <div class="msg-art"><div class="mz" data-mz></div><span class="msg-gift" id="msgIc">🎁</span></div>
@@ -2064,6 +2115,16 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   <span class="fl">Өнгө</span>
   <div class="sw" id="cCol"></div>
   <label class="ptg-r cgrp" id="cGrpRow"><span><b>👥 Найзуудтайгаа хамт</b><small id="cGrpS">Урилгын холбоос үүсгээд найзуудаа урина</small></span><input type="checkbox" class="sw" id="cGrp"></label>
+  <div class="cgx" id="cGx" hidden>
+   <span class="fl">Хэрхэн тэмдэглэх вэ?</span>
+   <div class="wk-seg" id="cGk"><button type="button" data-gk="check">✓ Хийсэн эсэх</button><button type="button" data-gk="count">🔢 Тоогоор</button></div>
+   <div class="cgx-cnt" id="cGcnt" hidden>
+    <div class="cgx-r"><label><small>Нэгж</small><input class="inp" id="cGu" maxlength="20" placeholder="хуудас, км, алхам"></label><label><small>Өдрийн зорилго</small><input class="inp" id="cGt" type="number" inputmode="decimal" min="0" placeholder="20"></label></div>
+   </div>
+   <label class="cgx-f"><small>🎯 Хамтын зорилго (заавал биш)</small><span class="cgx-u"><input class="inp" id="cGg" type="number" inputmode="decimal" min="0" placeholder="Жишээ нь 1000"><em id="cGgu">удаа</em></span></label>
+   <label class="cgx-f"><small>🤝 Бооцоо (заавал биш)</small><input class="inp" id="cGs" maxlength="120" placeholder="Хамгийн бага хийсэн нь бусдаа кофе дайлна ☕"></label>
+   <label class="ptg-r"><span><b>📷 Нотлох зураг</b><small>Өдөр бүр зураг хавсаргаж болно</small></span><input type="checkbox" class="sw" id="cGp"></label>
+  </div>
   <button class="big" type="submit" id="cSave">Challenge эхлүүлэх</button>
   <button class="del" type="button" id="cArch" hidden style="color:var(--ink)">Архивлах</button>
   <button class="del" type="button" id="cDel" hidden>Устгах</button>
@@ -2215,6 +2276,18 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
 <script>
+/* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
+var APPV='57';
+(function(){var q=[],n=0,seen={};
+ function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
+ function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
+  var cl=window.__zcl||null;if(!cl){q.push([m,st]);delete seen[k(m,st)];return}n++;
+  try{cl.rpc('log_error',{p_msg:m,p_stack:String(st||'').slice(0,3000),p_url:location.pathname+'#'+((window.__app&&__app.ui&&__app.ui.view)||''),p_ver:APPV,p_ua:navigator.userAgent.slice(0,300)}).then(function(){},function(){})}catch(e){}}
+ window.addEventListener('error',function(e){if(!e||!e.message||/^Script error/i.test(e.message))return;if(e.filename&&e.filename.indexOf(location.origin)!==0)return;send(e.message,(e.error&&e.error.stack)||((e.filename||'')+':'+e.lineno+':'+e.colno))});
+ window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason,m=r&&(r.message||String(r));if(!m||/Failed to fetch|NetworkError|Load failed|AbortError|The user aborted|cancel/i.test(m))return;send('Unhandled: '+m,r&&r.stack)});
+ window.__zlog=send;window.__zflush=function(){var a=q.splice(0);a.forEach(function(x){send(x[0],x[1])})};
+})();
+
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2538,8 +2611,8 @@ function chHTML(c){
   '<div class="cgrid" style="grid-template-columns:repeat('+cols+',minmax(0,1fr))">'+cells+'</div>'+
   medalsHTML(longestRun([...c.checks,...(c.frz||[])]),c.days)+
   '<div class="row3"><span class="when">'+d+' / '+c.days+' · '+pct+'%</span>'+
-  (c.archived?'<button class="pill-btn" type="button" data-cact="restore">Сэргээх</button>':
-   todayIn?'<button class="pill-btn '+(doneToday?'lime':'dark')+'" type="button" data-cact="today">'+(doneToday?'Өнөөдөр хийсэн ✓':'Өнөөдөр хийлээ')+'</button>':'<button class="pill-btn" type="button" data-cedit="1">Засах</button>')+
+  (c.archived?'<span class="rbtns"><button class="pill-btn" type="button" data-ccard>🎉 Карт</button><button class="pill-btn" type="button" data-cact="restore">Сэргээх</button></span>':
+   t>e&&d?'<button class="pill-btn dark" type="button" data-ccard>🎉 Баярын карт</button>':todayIn?'<button class="pill-btn '+(doneToday?'lime':'dark')+'" type="button" data-cact="today">'+(doneToday?'Өнөөдөр хийсэн ✓':'Өнөөдөр хийлээ')+'</button>':'<button class="pill-btn" type="button" data-cedit="1">Засах</button>')+
   '</div></article>';
 }
 function renderCh(){
@@ -2673,7 +2746,7 @@ function openCh(c,o){
  $('cTplWrap').hidden=!!c;$('cArch').hidden=!c||c.archived;$('cDel').hidden=!c;
  $('cTpl').innerHTML=TPL.map((x,k)=>'<button type="button" data-k="'+k+'">'+esc(x[0])+'</button>').join('');
  $('cGrpRow').hidden=!!c||mode!=='cloud';$('cGrp').checked=!c&&!!o.grp&&!GCH.missing;$('cGrp').disabled=GCH.missing;$('cGrpS').textContent=GCH.missing?'Supabase дээр supabase-group-challenges.sql ажиллуулах шаардлагатай':'Урилгын холбоос үүсгээд найзуудаа урина';
- $('cSave').textContent=c?'Хадгалах':($('cGrp').checked?'Үүсгээд найзаа урих':'Challenge эхлүүлэх');
+ $('cGx').dataset.k='check';['cGu','cGt','cGg','cGs'].forEach(k=>$(k).value='');$('cGp').checked=false;$('cSave').textContent=c?'Хадгалах':($('cGrp').checked?'Үүсгээд найзаа урих':'Challenge эхлүүлэх');if(!c)cgxDraw();else $('cGx').hidden=true;
  $('cT').value=cd.title;$('cS').value=cd.start;drawCh();openVeil('veilC');if(!c)setTimeout(()=>$('cT').focus(),60);
 }
 function drawCh(){
@@ -2684,13 +2757,16 @@ function drawCh(){
 $('cTpl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=TPL[+b.dataset.k];cd.title=x[0];cd.days=x[1];cd.color=x[2];$('cT').value=x[0];drawCh()};
 $('cDays').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cd.days=+b.dataset.v;drawCh()}});
 $('cDays').addEventListener('input',e=>{if(e.target.id==='cDayN'){const n=Math.round(+e.target.value);if(n>=1&&n<=365){cd.days=n;$('cDays').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===n))}}});
-$('cGrp').onchange=()=>{$('cSave').textContent=$('cGrp').checked?'Үүсгээд найзаа урих':'Challenge эхлүүлэх'};
+function cgxDraw(){const on=$('cGrp').checked;$('cGx').hidden=!on;$('cSave').textContent=on?'Үүсгээд найзаа урих':'Challenge эхлүүлэх';const k=$('cGx').dataset.k||'check';
+ document.querySelectorAll('#cGk [data-gk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gk===k));$('cGcnt').hidden=k!=='count';$('cGgu').textContent=k==='count'?($('cGu').value.trim()||'нэгж'):'удаа'}
+$('cGrp').onchange=cgxDraw;$('cGk').onclick=e=>{const b=e.target.closest('[data-gk]');if(b){$('cGx').dataset.k=b.dataset.gk;cgxDraw()}};$('cGu').oninput=cgxDraw;
 $('cCol').onclick=e=>{const b=e.target.closest('button');if(b){cd.color=b.dataset.v;drawCh()}};
 $('cSheet').addEventListener('submit',e=>{
  e.preventDefault();
  const title=$('cT').value.trim();if(!title){$('cT').focus();return}
  Object.assign(cd,{title,start:$('cS').value||today()});
- if(!cd.id&&mode==='cloud'&&$('cGrp').checked){const c={...cd};closeAll();gCreate(c);return}
+ if(!cd.id&&mode==='cloud'&&$('cGrp').checked){const k=$('cGx').dataset.k||'check';if(k==='count'&&!$('cGu').value.trim()){toast('Нэгжээ бичнэ үү (хуудас, км…)');$('cGu').focus();return}
+  const c={...cd,gx:{kind:k,unit:$('cGu').value.trim(),target:+$('cGt').value||0,goal:+$('cGg').value||0,stake:$('cGs').value.trim(),photo:$('cGp').checked}};closeAll();gCreate(c);return}
  if(cd.id){const k=S.challenges.findIndex(x=>x.id===cd.id);if(k>-1){cd.sample=false;S.challenges[k]=cd}}
  else{cd.id=uid();cd.created=Date.now();cd.archived=false;cd.result='';cd.archivedAt='';S.challenges.push(cd);ui.cz='active'}
  closeAll();commit();
@@ -2707,7 +2783,7 @@ function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<to
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
+function closeAll(){['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
@@ -3471,6 +3547,7 @@ document.addEventListener('click',e=>{
   const cell=e.target.closest('[data-cd]'),a=e.target.closest('[data-cact]');
   const flip=ds=>{const k=c.checks.indexOf(ds);if(k>-1)c.checks.splice(k,1);else c.checks.push(ds);c.sample=false;commit();
    if(k<0&&ds===today()&&MEDALS.includes(cStreak(c))){toast('🏅 '+cStreak(c)+' хоног дараалан! Шинэ медаль авлаа');const el=document.querySelector('.chal[data-cid="'+CSS.escape(c.id)+'"]');if(el)cheer(el)}};
+  if(e.target.closest('[data-ccard]')){openCc({c});return}
   if(e.target.closest('[data-cfrz]')){c.frz=[...(c.frz||[]),addD(today(),-1)];commit();toast('❄️ Цуваа хамгаалагдлаа');return}
   if(cell&&!cell.disabled)flip(cell.dataset.cd);
   else if(a&&a.dataset.cact==='today')flip(today());
@@ -3777,6 +3854,7 @@ const CFG=window.APP_CONFIG||{};
 const cfgOk=!!(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&!/YOUR_|ЭНД_/i.test(CFG.SUPABASE_URL+CFG.SUPABASE_ANON_KEY));
 let sb=null,uidCur=null,emailCur='',mode=null,deferredPrompt=null,pendingImport=null;
 try{if(cfgOk&&window.supabase)sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){sb=null}
+try{window.__zcl=sb;window.__zflush&&__zflush()}catch(e){}
 const appUrl=location.origin+location.pathname;
 const lsKey=u=>'mn-checklist-v1:'+(u||'local');
 const timeNow=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
@@ -3836,8 +3914,8 @@ async function pull(){
  }catch(e){syncErr(e)}
 }
 function enter(){hideAuth();hideSplash();sweep();checkBadges();go('home');if(typeof navPending!=='undefined'&&navPending){const q=navPending;navPending='';setTimeout(()=>{navTo(q);try{history.replaceState(null,'',location.pathname)}catch(e){}},400)}}
-/* ---- group challenges: friends together, board, cheers, nudges, medals, streak freeze ---- */
-var GCH={list:[],mem:{},chk:{},inv:[],sent:{},ok:false,missing:false,busy:false,cur:null,inv0:null,ch:null,last:0};
+/* ---- group challenges: friends together, board, cheers, nudges, medals, streak freeze, counts, team goal, proof photos, stakes, public ---- */
+var GCH={list:[],mem:{},chk:{},inv:[],pub:[],sent:{},urls:{},ok:false,missing:false,v2:true,busy:false,cur:null,inv0:null,ch:null,last:0};
 var GJOIN=(function(){try{const m=/[?&]join=([a-z0-9]+)/i.exec(location.search);if(m)localStorage.setItem('zw-join',m[1].toLowerCase());return localStorage.getItem('zw-join')||''}catch(e){return''}})();
 const MEDALS=[7,21,30,66,100];
 function frzAllow(days){return Math.max(1,Math.floor(days/30))}
@@ -3847,49 +3925,71 @@ function medalsHTML(best,days){const av=MEDALS.filter(n=>n<=Math.max(days,7)),go
 function chEmoji(t){const m=/\p{Extended_Pictographic}/u.exec(t||'');if(m)return m[0];const s=(t||'').toLowerCase();
  return[[/ном|унш/,'📚'],[/алхам|алх|гүй/,'🚶'],[/ус\b|ус уу|2л/,'💧'],[/бос/,'🌅'],[/кофе/,'☕'],[/чихэр|амтат/,'🍬'],[/хуримтл|мөнгө|хэмн/,'💰'],[/дасгал|спорт|фитнес/,'🏋️'],[/бясал|иог/,'🧘'],[/сүлжээ|утас|фэйсбүүк/,'📵'],[/англи|хэл/,'🗣️']].find(([r])=>r.test(s))?.[1]||'🔥'}
 function gName(m){return m.user_id===uidCur?'Би':(m.name||'Найз')}
-function gAv(m,cls,size){const n=gName(m)==='Би'?(emailCur[0]||'Б'):gName(m);return'<span class="pav '+(cls||'')+'" style="--ac:'+avColor(m.user_id)+';--as:'+(size||30)+'px" title="'+esc(gName(m))+'">'+esc((n[0]||'?').toUpperCase())+'</span>'}
-function gStat(g,uid){const ck=(GCH.chk[g.id]||[]).filter(x=>x.user_id===uid),done=ck.filter(x=>x.kind==='done'),set=new Set(ck.map(x=>x.d));
- return{done:done.length,set,doneSet:new Set(done.map(x=>x.d)),fz:new Set(ck.filter(x=>x.kind==='freeze').map(x=>x.d)),streak:strk(set,g.start),best:longestRun([...set]),today:done.some(x=>x.d===today())}}
+function gAv(m,cls,size){const n=gName(m)==='Би'?avInit():gName(m);return'<span class="pav '+(cls||'')+'" style="--ac:'+avColor(m.user_id)+';--as:'+(size||30)+'px" title="'+esc(gName(m))+'">'+esc((n[0]||'?').toUpperCase())+'</span>'}
+const gIsCnt=g=>g.kind==='count';
+const gNum=n=>{n=+n||0;return(Math.round(n*10)/10).toLocaleString('en-US').replace(/,/g,' ')};
+function gMet(g,r){return r.kind==='done'&&(!gIsCnt(g)||(+g.daily_target>0?+r.amount>=+g.daily_target:+r.amount>0))}
+function gUnit(g){return gIsCnt(g)?(g.unit||''):'өдөр'}
+function gStat(g,uid){const ck=(GCH.chk[g.id]||[]).filter(x=>x.user_id===uid),met=ck.filter(x=>gMet(g,x)),fz=ck.filter(x=>x.kind==='freeze'),set=new Set([...met,...fz].map(x=>x.d)),t=today(),tr=ck.find(x=>x.d===t&&x.kind==='done');
+ return{done:met.length,set,doneSet:new Set(met.map(x=>x.d)),part:new Set(ck.filter(x=>x.kind==='done'&&!gMet(g,x)).map(x=>x.d)),fz:new Set(fz.map(x=>x.d)),streak:strk(set,g.start),best:longestRun([...set]),
+  today:met.some(x=>x.d===t),row:tr||null,rows:ck,total:ck.reduce((s,x)=>s+(+x.amount||0),0)}}
 function gEnd(g){return addD(g.start,g.days-1)}
-function gRank(g){return(GCH.mem[g.id]||[]).map(m=>({m,s:gStat(g,m.user_id)})).sort((a,b)=>b.s.done-a.s.done||b.s.streak-a.s.streak||(a.m.joined_at||'').localeCompare(b.m.joined_at||''))}
+function gRank(g){return(GCH.mem[g.id]||[]).map(m=>({m,s:gStat(g,m.user_id)})).sort((a,b)=>(gIsCnt(g)?b.s.total-a.s.total:0)||b.s.done-a.s.done||b.s.streak-a.s.streak||(a.m.joined_at||'').localeCompare(b.m.joined_at||''))}
+function gTeam(g){const rows=(GCH.chk[g.id]||[]).filter(x=>x.kind==='done');return gIsCnt(g)?rows.reduce((s,x)=>s+(+x.amount||0),0):rows.filter(x=>gMet(g,x)).length}
+function gGoalHTML(g){if(!(+g.team_goal>0))return'';const v=gTeam(g),p=Math.min(100,Math.round(v/g.team_goal*100));
+ return'<div class="ggoal"><div class="ggl"><span>🎯 Хамтын зорилго</span><b>'+gNum(v)+' / '+gNum(g.team_goal)+' '+esc(gIsCnt(g)?g.unit||'':'удаа')+'</b></div><div class="ggb"><i style="width:'+p+'%"></i></div></div>'}
 function gHTML(g){
- const t=today(),e=gEnd(g),me=gStat(g,uidCur),mem=GCH.mem[g.id]||[],rk=gRank(g),over=e<t,day=Math.min(g.days,Math.max(0,dDiff(g.start,t)+1)),pct=Math.round(me.done/g.days*100);
+ const t=today(),e=gEnd(g),me=gStat(g,uidCur),mem=GCH.mem[g.id]||[],rk=gRank(g),over=e<t,day=Math.min(g.days,Math.max(0,dDiff(g.start,t)+1)),pct=Math.round(me.done/g.days*100),cnt=gIsCnt(g),pub=!!g.is_public;
  const cols=g.days<=21?7:10;let cells='';
- for(let k=0;k<g.days;k++){const ds=addD(g.start,k),f=me.fz.has(ds);cells+='<button type="button" data-cd="'+ds+'" class="'+(me.doneSet.has(ds)?'on ':'')+(f?'fz ':'')+(ds===t?'td':'')+'"'+(ds>t||over||f?' disabled':'')+' aria-label="'+(k+1)+'-р өдөр">'+(f?'❄':k+1)+'</button>'}
+ for(let k=0;k<g.days;k++){const ds=addD(g.start,k),f=me.fz.has(ds);cells+='<button type="button" data-cd="'+ds+'" class="'+(me.doneSet.has(ds)?'on ':me.part.has(ds)?'pt ':'')+(f?'fz ':'')+(ds===t?'td':'')+'"'+(ds>t||over||f?' disabled':'')+' aria-label="'+(k+1)+'-р өдөр">'+(f?'❄':k+1)+'</button>'}
  const order=rk.slice().sort((a,b)=>(b.m.user_id===uidCur)-(a.m.user_id===uidCur)),shown=order.slice(0,5),more=order.length-shown.length,dn=rk.filter(x=>x.s.today).length;
- const lead=rk[0]&&rk.length>1&&rk[0].s.done>0?rk[0]:null,y=addD(t,-1);
+ const lead=rk[0]&&rk.length>1&&(cnt?rk[0].s.total:rk[0].s.done)>0?rk[0]:null,y=addD(t,-1);
  const canFz=!over&&y>=g.start&&y<=e&&!me.set.has(y)&&me.set.has(addD(y,-1))&&((mem.find(m=>m.user_id===uidCur)||{}).freezes_used||0)<frzAllow(g.days);
- const own=g.owner===uidCur,todayIn=t>=g.start&&t<=e;
- return'<article class="card chal gch" data-gid="'+esc(g.id)+'" style="--c:'+(PAL[g.color]||PAL.coral)+'">'+
-  '<div class="row1"><span class="badge cat"><span class="dot"></span>👥 '+mem.length+' хүн</span>'+(over?'<span class="badge">Дууссан</span>':t<g.start?'<span class="badge">'+dDiff(t,g.start)+' өдрийн дараа</span>':'<span class="badge">'+day+'-р өдөр</span>')+(me.streak&&!over?'<span class="streak"><svg class="i" style="width:16px;height:16px"><use href="#i-flame"/></svg>'+me.streak+'</span>':'')+
-  '<span class="ch-ic">'+(over?'':'<button type="button" data-ginv aria-label="Найз урих" title="Найз урих"><svg class="i" viewBox="0 0 24 24"><path d="M15 19a6 6 0 0 0-12 0M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6"/></svg></button>')+'<button type="button" class="del" data-gdel aria-label="'+(own?'Устгах':'Гарах')+'" title="'+(own?'Устгах':'Гарах')+'"><svg class="i" viewBox="0 0 24 24">'+(own?'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>':'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>')+'</svg></button></span></div>'+
+ const own=g.owner===uidCur&&!pub,todayIn=t>=g.start&&t<=e,needPh=g.photo&&me.row&&!me.row.photo&&todayIn;
+ const myRank=rk.findIndex(x=>x.m.user_id===uidCur)+1;
+ return'<article class="card chal gch'+(pub?' gpubc':'')+'" data-gid="'+esc(g.id)+'" style="--c:'+(PAL[g.color]||PAL.coral)+'">'+
+  '<div class="row1"><span class="badge cat"><span class="dot"></span>'+(pub?'🏆 ':'👥 ')+mem.length+' хүн</span>'+(over?'<span class="badge">Дууссан</span>':t<g.start?'<span class="badge">'+dDiff(t,g.start)+' өдрийн дараа</span>':'<span class="badge">'+day+'-р өдөр</span>')+(me.streak&&!over?'<span class="streak"><svg class="i" style="width:16px;height:16px"><use href="#i-flame"/></svg>'+me.streak+'</span>':'')+
+  '<span class="ch-ic">'+(over||pub?'':'<button type="button" data-ginv aria-label="Найз урих" title="Найз урих"><svg class="i" viewBox="0 0 24 24"><path d="M15 19a6 6 0 0 0-12 0M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6"/></svg></button>')+'<button type="button" class="del" data-gdel aria-label="'+(own?'Устгах':'Гарах')+'" title="'+(own?'Устгах':'Гарах')+'"><svg class="i" viewBox="0 0 24 24">'+(own?'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>':'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>')+'</svg></button></span></div>'+
   '<div class="tt" data-gboard style="cursor:pointer"><span class="ge">'+esc(g.emoji||'🔥')+'</span>'+esc(g.title)+'</div>'+
+  (cnt&&+g.daily_target>0?'<div class="gsub">Өдөрт '+gNum(g.daily_target)+' '+esc(g.unit||'')+'</div>':'')+
+  (g.stake?'<div class="gstake">🤝 '+esc(g.stake)+'</div>':'')+
   '<button type="button" class="gmem" data-gboard><span class="gav">'+shown.map((x,k)=>gAv(x.m,todayIn?(x.s.today?'ok':'no'):'').replace('style="','style="z-index:'+(9-k)+';')).join('')+(more>0?'<span class="pav more" style="--as:30px">+'+more+'</span>':'')+'</span>'+
-   '<span class="gs">'+(todayIn?'<b>'+dn+'/'+mem.length+'</b> өнөөдөр хийсэн':over?'Эцсийн дүн':'Удахгүй эхэлнэ')+(lead?'<br>Тэргүүлж буй: <b>'+esc(gName(lead.m))+'</b>':mem.length<2?'<br>Найзаа урьж эхлээрэй':'')+'</span><span class="go">Самбар ›</span></button>'+
+   '<span class="gs">'+(todayIn?'<b>'+dn+'/'+mem.length+'</b> өнөөдөр хийсэн':over?'Эцсийн дүн':'Удахгүй эхэлнэ')+(pub&&myRank?'<br>Таны байр: <b>'+myRank+'</b>':lead?'<br>Тэргүүлж буй: <b>'+esc(gName(lead.m))+'</b>':mem.length<2?'<br>Найзаа урьж эхлээрэй':'')+'</span><span class="go">Самбар ›</span></button>'+
+  gGoalHTML(g)+
   (canFz?'<div class="frz"><span>❄️ Өчигдөр тасарчээ. Цуваагаа хамгаалах уу?</span><button type="button" data-gfrz>Хамгаалах</button></div>':'')+
+  (needPh?'<button type="button" class="gphc" data-glog="'+t+'">📷 Өнөөдрийн нотлох зургаа нэмэх</button>':'')+
   '<div class="cgrid" style="grid-template-columns:repeat('+cols+',minmax(0,1fr))">'+cells+'</div>'+
   medalsHTML(me.best,g.days)+
-  '<div class="row3"><span class="when">'+me.done+' / '+g.days+' · '+pct+'%</span>'+
-  (todayIn?'<button class="pill-btn '+(me.today?'lime':'dark')+'" type="button" data-cact="today">'+(me.today?'Өнөөдөр хийсэн ✓':'Өнөөдөр хийлээ')+'</button>':'<button class="pill-btn" type="button" data-gboard>Самбар</button>')+
+  '<div class="row3"><span class="when">'+(cnt?gNum(me.total)+' '+esc(g.unit||'')+' · '+me.done+'/'+g.days+' өдөр':me.done+' / '+g.days+' · '+pct+'%')+'</span>'+
+  (todayIn?(cnt?'<button class="pill-btn '+(me.today?'lime':'dark')+'" type="button" data-glog="'+t+'">'+(me.row?'Өнөөдөр '+gNum(me.row.amount)+(me.today?' ✓':''):'+ Бүртгэх')+'</button>'
+   :'<button class="pill-btn '+(me.today?'lime':'dark')+'" type="button" data-cact="today">'+(me.today?'Өнөөдөр хийсэн ✓':'Өнөөдөр хийлээ')+'</button>')
+   :over?'<button class="pill-btn dark" type="button" data-gcard>🎉 Баярын карт</button>':'<button class="pill-btn" type="button" data-gboard>Самбар</button>')+
   '</div></article>';
 }
-function gInvHTML(){if(!GCH.inv.length)return'';return GCH.inv.map(i=>'<div class="ginv" data-iid="'+esc(i.id)+'"><span class="ge">'+esc(i.emoji||'🔥')+'</span><div><b>'+esc(i.title)+'</b><small>'+esc(i.inviter)+' таныг урьж байна · '+i.days+' өдөр · '+i.members+' хүн</small></div><span class="gb"><button type="button" class="pill-btn" data-gdec>Татгалзах</button><button type="button" class="pill-btn dark" data-gacc>Нэгдэх</button></span></div>').join('')}
+function gInvHTML(){
+ const pub=(GCH.pub||[]).filter(p=>!p.joined).map(p=>'<div class="ginv gpub" data-pid="'+esc(p.id)+'"><span class="ge">'+esc(p.emoji||'🏆')+'</span><div><small class="gpk">Сарын challenge</small><b>'+esc(p.title)+'</b><small>'+p.days+' өдөр'+(p.kind==='count'&&+p.daily_target>0?' · өдөрт '+gNum(p.daily_target)+' '+esc(p.unit||''):'')+' · '+p.members+' хүн оролцож байна</small></div><span class="gb"><button type="button" class="pill-btn dark" data-gpj>Нэгдэх</button></span></div>').join('');
+ return pub+(GCH.inv||[]).map(i=>'<div class="ginv" data-iid="'+esc(i.id)+'"><span class="ge">'+esc(i.emoji||'🔥')+'</span><div><b>'+esc(i.title)+'</b><small>'+esc(i.inviter)+' таныг урьж байна · '+i.days+' өдөр · '+i.members+' хүн</small></div><span class="gb"><button type="button" class="pill-btn" data-gdec>Татгалзах</button><button type="button" class="pill-btn dark" data-gacc>Нэгдэх</button></span></div>').join('')}
 function gLive(){const t=today();return GCH.list.filter(g=>!g.archived&&gEnd(g)>=t)}
-function gOver(){const t=today();return GCH.list.filter(g=>!g.archived&&gEnd(g)<t)}
+function gOver(){const t=today();return GCH.list.filter(g=>gEnd(g)<t||g.archived)}
 function gSoon(){clearTimeout(GCH.tm);GCH.tm=setTimeout(()=>gLoad(),700)}
 function gSub(){if(GCH.ch||!sb||!sb.channel||!uidCur)return;try{GCH.ch=sb.channel('gch-'+uidCur).on('postgres_changes',{event:'*',schema:'public',table:'gch_checks'},gSoon).on('postgres_changes',{event:'INSERT',schema:'public',table:'gch_cheers',filter:'to_user=eq.'+uidCur},gSoon).subscribe()}catch(e){}}
-function gReset(){try{if(GCH.ch&&sb&&sb.removeChannel)sb.removeChannel(GCH.ch)}catch(e){}GCH={list:[],mem:{},chk:{},inv:[],sent:{},ok:false,missing:false,busy:false,cur:null,inv0:null,ch:null,last:0}}
-const gMissingErr=e=>/42P01|PGRST20[02]|does not exist|schema cache|Could not find/i.test(((e&&e.code)||'')+' '+((e&&e.message)||''));
+function gReset(){try{if(GCH.ch&&sb&&sb.removeChannel)sb.removeChannel(GCH.ch)}catch(e){}GCH={list:[],mem:{},chk:{},inv:[],pub:[],sent:{},urls:{},ok:false,missing:false,v2:true,busy:false,cur:null,inv0:null,ch:null,last:0}}
+const gMissingErr=e=>/42P01|42703|PGRST20[02]|PGRST204|does not exist|schema cache|Could not find/i.test(((e&&e.code)||'')+' '+((e&&e.message)||''));
 async function gLoad(){
  if(mode!=='cloud'||!sb||GCH.busy)return;GCH.busy=true;GCH.last=Date.now();let inbox=[];
  try{
   const g=await sb.from('gch').select('*').order('created_at');
   if(g.error){if(gMissingErr(g.error))GCH.missing=true;throw g.error}
   GCH.missing=false;const list=g.data||[],ids=list.map(x=>x.id);let m={data:[]},k={data:[]};
-  if(ids.length){[m,k]=await Promise.all([sb.from('gch_members').select('*').in('gch_id',ids),sb.from('gch_checks').select('gch_id,user_id,d,kind').in('gch_id',ids)]);if(m.error)throw m.error;if(k.error)throw k.error}
-  const[iv,ib,sn]=await Promise.all([sb.rpc('gch_my_invites'),sb.from('gch_cheers').select('*').eq('to_user',uidCur).eq('seen',false),sb.from('gch_cheers').select('gch_id,to_user,kind').eq('from_user',uidCur).eq('d',today())]);
+  if(ids.length){
+   [m,k]=await Promise.all([sb.from('gch_members').select('*').in('gch_id',ids),sb.from('gch_checks').select('gch_id,user_id,d,kind,amount,photo,note').in('gch_id',ids)]);
+   if(k.error&&gMissingErr(k.error)){GCH.v2=false;k=await sb.from('gch_checks').select('gch_id,user_id,d,kind').in('gch_id',ids)}else if(!k.error)GCH.v2=true;
+   if(m.error)throw m.error;if(k.error)throw k.error}
+  else GCH.v2=list.length?('kind' in list[0]):GCH.v2;
+  const[iv,ib,sn,pb]=await Promise.all([sb.rpc('gch_my_invites'),sb.from('gch_cheers').select('*').eq('to_user',uidCur).eq('seen',false),sb.from('gch_cheers').select('gch_id,to_user,kind').eq('from_user',uidCur).eq('d',today()),sb.rpc('gch_public_list')]);
   const grp=(a,key)=>{const o={};(a||[]).forEach(x=>{(o[x[key]]=o[x[key]]||[]).push(x)});return o};
-  GCH.list=list;GCH.mem=grp(m.data,'gch_id');GCH.chk=grp(k.data,'gch_id');GCH.inv=iv.data||[];GCH.sent={};(sn.data||[]).forEach(x=>GCH.sent[x.gch_id+'|'+x.to_user+'|'+x.kind]=1);
+  GCH.list=list;GCH.mem=grp(m.data,'gch_id');GCH.chk=grp(k.data,'gch_id');GCH.inv=iv.data||[];GCH.pub=(pb&&!pb.error&&pb.data)||[];if(pb&&pb.error&&gMissingErr(pb.error))GCH.v2=false;
+  GCH.sent={};(sn.data||[]).forEach(x=>GCH.sent[x.gch_id+'|'+x.to_user+'|'+x.kind]=1);
   inbox=ib.data||[];GCH.ok=true;gSub();
  }catch(e){}finally{GCH.busy=false}
  if(ui.view==='ch')renderCh();if(GCH.cur&&$('veilG').classList.contains('on'))gBoard(GCH.cur);
@@ -3909,7 +4009,9 @@ async function gJoinCheck(){
  ui.cz='active';go('ch');await gLoad();toast('🎉 Challenge-д нэгдлээ!');const el=document.querySelector('.chal[data-gid="'+CSS.escape(p.id)+'"]');if(el)cheer(el);
 }
 async function gCreate(c){
- const r=await sb.rpc('gch_create',{p_title:c.title,p_days:c.days,p_start:c.start,p_color:c.color,p_emoji:chEmoji(c.title)});
+ const base={p_title:c.title,p_days:c.days,p_start:c.start,p_color:c.color,p_emoji:chEmoji(c.title)},x=c.gx||{},adv=x.kind==='count'||x.photo||x.stake||+x.goal>0;
+ let r=await sb.rpc('gch_create',adv?{...base,p_kind:x.kind||'check',p_unit:x.unit||'',p_target:+x.target||0,p_goal:+x.goal||0,p_stake:x.stake||'',p_photo:!!x.photo}:base);
+ if(r.error&&adv&&gMissingErr(r.error)){r=await sb.rpc('gch_create',base);if(!r.error)toast('Нэмэлт сонголтууд (тоо, зураг, бооцоо)-д supabase-challenges-v2.sql ажиллуулах шаардлагатай')}
  if(r.error){toast(gMissingErr(r.error)?'Найзтай challenge-д supabase-group-challenges.sql ажиллуулах шаардлагатай':'Үүсгэж чадсангүй: '+r.error.message);return}
  const g=Array.isArray(r.data)?r.data[0]:r.data;ui.cz='active';await gLoad();go('ch');if(g)gInvite(g.id);
 }
@@ -3921,57 +4023,161 @@ $('giShare').onclick=async()=>{const g=GCH.list.find(x=>x.id===GCH.inv0);if(!g)r
  if(navigator.share){try{await navigator.share({title:'Zulo challenge',text,url:gLink(g)});return}catch(e){if(e&&e.name==='AbortError')return}}$('giCopy').click();toast('Холбоосыг хуулсан. Найздаа илгээгээрэй')};
 $('giF').addEventListener('submit',async e=>{e.preventDefault();const em=$('giEm').value.trim();if(!em){$('giEm').focus();return}
  const r=await sb.rpc('gch_invite_email',{p_gch:GCH.inv0,p_email:em});if(r.error){toast(r.error.message);return}$('giEm').value='';toast('✉️ '+em+' урилга илгээлээ')});
+async function gPhotoUrl(p){const c=GCH.urls[p];if(c&&c.exp>Date.now())return c.url;try{const{data,error}=await sb.storage.from('proofs').createSignedUrl(p,3600);if(error)return'';GCH.urls[p]={url:data.signedUrl,exp:Date.now()+3e6};return data.signedUrl}catch(e){return''}}
 function gBoard(id){
  const g=GCH.list.find(x=>x.id===id);if(!g){closeAll();return}GCH.cur=id;
- const t=today(),rk=gRank(g),mem=rk.length,e=gEnd(g),el=Math.max(0,Math.min(g.days,dDiff(g.start,t>e?e:t)+1)),tot=rk.reduce((s,x)=>s+x.s.done,0),gp=mem&&el?Math.round(tot/(mem*el)*100):0,todayIn=t>=g.start&&t<=e,dn=rk.filter(x=>x.s.today).length;
- $('gT').textContent='Самбар';
- const R=['🥇','🥈','🥉'];
- $('gBody').innerHTML='<div class="gtop"><span class="ge">'+esc(g.emoji||'🔥')+'</span><div><b>'+esc(g.title)+'</b><small>'+mem+' хүн · '+(e<t?'Дууссан':t<g.start?dDiff(t,g.start)+' өдрийн дараа эхэлнэ':el+'-р өдөр / '+g.days)+'</small></div><span class="gp">'+gp+'%<small>багийн биелэлт</small></span></div>'+
-  (todayIn?'<div class="gday">'+rk.map(x=>'<i class="'+(x.s.today?'on':'')+'"></i>').join('')+'</div><div class="gdl">'+(dn===mem&&mem>1?'🎉 Өнөөдөр бүгд хийлээ!':'Өнөөдөр '+dn+'/'+mem+' хүн хийсэн')+'</div>':'<div style="height:8px"></div>')+
-  rk.map((x,k)=>{const mine=x.m.user_id===uidCur,key=g.id+'|'+x.m.user_id+'|',b=(kind,ic,lb)=>'<button type="button" data-gch="'+kind+'" data-to="'+esc(x.m.user_id)+'" aria-label="'+lb+'" title="'+lb+'"'+(GCH.sent[key+kind]?' disabled':'')+'>'+ic+'</button>';
-   return'<div class="grow"><span class="rk">'+(x.s.done&&k<3?R[k]:k+1)+'</span>'+gAv(x.m,'',38)+'<div class="gn"><b>'+esc(gName(x.m))+'</b><small>'+x.s.done+' өдөр'+(x.s.streak?' · 🔥 '+x.s.streak:'')+(x.s.best>=7?' · ★ '+x.s.best:'')+'</small></div>'+
-    (todayIn?'<span class="st '+(x.s.today?'ok':'no')+'">'+(x.s.today?'✓ Хийсэн':'Хүлээгдэж буй')+'</span>':'')+
+ const t=today(),rk=gRank(g),mem=rk.length,e=gEnd(g),el=Math.max(0,Math.min(g.days,dDiff(g.start,t>e?e:t)+1)),tot=rk.reduce((s,x)=>s+x.s.done,0),gp=mem&&el?Math.round(tot/(mem*el)*100):0,todayIn=t>=g.start&&t<=e,dn=rk.filter(x=>x.s.today).length,over=e<t||g.archived,cnt=gIsCnt(g),pub=!!g.is_public;
+ $('gT').textContent=pub?'Сарын challenge':'Самбар';
+ const R=['🥇','🥈','🥉'],meI=rk.findIndex(x=>x.m.user_id===uidCur),lim=pub?20:999,show=rk.slice(0,lim);if(meI>=lim)show.push(rk[meI]);
+ const photos=(GCH.chk[g.id]||[]).filter(x=>x.photo).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,12);
+ const loser=over&&g.stake&&mem>1?rk[mem-1]:null;
+ $('gBody').innerHTML='<div class="gtop"><span class="ge">'+esc(g.emoji||'🔥')+'</span><div><b>'+esc(g.title)+'</b><small>'+mem+' хүн · '+(over?'Дууссан':t<g.start?dDiff(t,g.start)+' өдрийн дараа эхэлнэ':el+'-р өдөр / '+g.days)+(cnt&&+g.daily_target>0?' · өдөрт '+gNum(g.daily_target)+' '+esc(g.unit||''):'')+'</small></div><span class="gp">'+gp+'%<small>багийн биелэлт</small></span></div>'+
+  gGoalHTML(g)+
+  (g.stake?'<div class="gstake big">🤝 Бооцоо: '+esc(g.stake)+(loser?'<br><b>'+esc(gName(loser.m))+(loser.m.user_id===uidCur?' (та)':'')+'</b> биелүүлэх ээлжтэй 😄':'')+'</div>':'')+
+  (todayIn&&mem<=30?'<div class="gday">'+rk.map(x=>'<i class="'+(x.s.today?'on':'')+'"></i>').join('')+'</div><div class="gdl">'+(dn===mem&&mem>1?'🎉 Өнөөдөр бүгд хийлээ!':'Өнөөдөр '+dn+'/'+mem+' хүн хийсэн')+'</div>':todayIn?'<div class="gdl" style="margin-top:12px">Өнөөдөр '+dn+'/'+mem+' хүн хийсэн</div>':'<div style="height:8px"></div>')+
+  (photos.length?'<div class="gphs">'+photos.map(x=>'<button type="button" data-gpv="'+esc(x.photo)+'" data-pn="'+esc(gName((GCH.mem[g.id]||[]).find(m=>m.user_id===x.user_id)||{user_id:x.user_id}))+' · '+esc(dotDate(x.d))+'"><img alt="" data-gpi="'+esc(x.photo)+'"></button>').join('')+'</div>':'')+
+  show.map(x=>{const k=rk.indexOf(x),mine=x.m.user_id===uidCur,key=g.id+'|'+x.m.user_id+'|',b=(kind,ic,lb)=>'<button type="button" data-gch="'+kind+'" data-to="'+esc(x.m.user_id)+'" aria-label="'+lb+'" title="'+lb+'"'+(GCH.sent[key+kind]?' disabled':'')+'>'+ic+'</button>',sc=cnt?x.s.total:x.s.done;
+   return'<div class="grow'+(mine?' me':'')+'"><span class="rk">'+(sc&&k<3?R[k]:k+1)+'</span>'+gAv(x.m,'',38)+'<div class="gn"><b>'+esc(gName(x.m))+'</b><small>'+(cnt?gNum(x.s.total)+' '+esc(g.unit||'')+' · ':'')+x.s.done+' өдөр'+(x.s.streak?' · 🔥 '+x.s.streak:'')+(x.s.best>=7?' · ★ '+x.s.best:'')+'</small></div>'+
+    (todayIn?'<span class="st '+(x.s.today?'ok':'no')+'">'+(x.s.today?'✓ '+(cnt&&x.s.row?gNum(x.s.row.amount):'Хийсэн'):'Хүлээгдэж буй')+'</span>':'')+
     (!mine&&todayIn?'<span class="gcb">'+(x.s.today?b('clap','👏','Алга ташах')+b('fire','🔥','Урам өгөх'):b('nudge','🔔','Сануулах'))+'</span>':'')+'</div>'}).join('')+
-  (mem<2?'<p class="gi-note" style="text-align:center">Одоогоор зөвхөн та байна. Найзаа урьж хамтдаа хийгээрэй!</p>':'')+
-  '<div class="gfoot">'+(e>=t?'<button type="button" class="big" data-ginv>Найз урих</button>':'')+'</div>';
+  (mem<2&&!pub?'<p class="gi-note" style="text-align:center">Одоогоор зөвхөн та байна. Найзаа урьж хамтдаа хийгээрэй!</p>':'')+
+  '<div class="gfoot">'+(over?'<button type="button" class="big" data-gcard>🎉 Баярын карт</button>':!pub?'<button type="button" class="big" data-ginv>Найз урих</button>':'')+'</div>';
  openVeil('veilG');
+ $('gBody').querySelectorAll('[data-gpi]').forEach(async im=>{const u=await gPhotoUrl(im.dataset.gpi);if(u)im.src=u});
 }
+/* log sheet: amount + proof photo + note */
+var GL=null;
+function openGl(g,ds){const me=gStat(g,uidCur),row=(GCH.chk[g.id]||[]).find(x=>x.user_id===uidCur&&x.d===ds&&x.kind==='done'),cnt=gIsCnt(g);
+ GL={g,ds,row,file:null,photo:row&&row.photo||''};
+ $('glT').textContent=(g.emoji||'🔥')+' '+(ds===today()?'Өнөөдөр':dotDate(ds));
+ $('glNum').hidden=!cnt;$('glQ').textContent=cnt?'Хэдэн '+(g.unit||'')+'?':'Өнөөдөр хийсэн үү?';
+ $('glN').value=row&&+row.amount?row.amount:'';$('glU').textContent=g.unit||'';
+ const tg=+g.daily_target||0;$('glGoal').textContent=cnt&&tg?'Өдрийн зорилго: '+gNum(tg)+' '+(g.unit||''):'';
+ $('glC').innerHTML=cnt?[tg,tg*1.5,tg*2].filter((v,i,a)=>v>0&&a.indexOf(v)===i).map(v=>'<button type="button" data-glq="'+v+'">'+gNum(v)+'</button>').join(''):'';
+ $('glPh').hidden=!g.photo;$('glImg').hidden=true;$('glPhP').textContent=GL.photo?'📷 Зураг солих':'📷 Нотлох зураг нэмэх';
+ if(GL.photo)gPhotoUrl(GL.photo).then(u=>{if(u&&GL&&GL.photo){$('glImg').src=u;$('glImg').hidden=false}});
+ $('glNote').value=row&&row.note||'';$('glDel').hidden=!row;$('glSave').textContent=row?'Хадгалах':cnt?'Бүртгэх':'Хийлээ ✓';
+ $('veilG').classList.remove('on');openVeil('veilGl');if(cnt)setTimeout(()=>$('glN').focus(),250)}
+$('glC').onclick=e=>{const b=e.target.closest('[data-glq]');if(b)$('glN').value=b.dataset.glq};
+$('glNum').onclick=e=>{const b=e.target.closest('[data-gls]');if(!b)return;const st=+GL.g.daily_target>=50?Math.round(GL.g.daily_target/10):1;$('glN').value=Math.max(0,(+$('glN').value||0)+(+b.dataset.gls)*st)};
+$('glFile').onchange=()=>{const f=$('glFile').files&&$('glFile').files[0];if(!f||!GL)return;GL.file=f;$('glImg').src=URL.createObjectURL(f);$('glImg').hidden=false;$('glPhP').textContent='📷 Зураг солих'};
+function gShrink(file,max){return new Promise(res=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||file),'image/jpeg',.82)};im.onerror=()=>res(file);im.src=u})}
+$('glF').addEventListener('submit',async e=>{e.preventDefault();if(!GL)return;const{g,ds,row}=GL,cnt=gIsCnt(g),amt=cnt?Math.max(0,+$('glN').value||0):0;
+ if(cnt&&!amt&&!row){toast('Тоогоо оруулна уу');$('glN').focus();return}
+ const btn=$('glSave');btn.disabled=true;let photo=GL.photo||null;
+ try{
+  if(GL.file){const blob=await gShrink(GL.file,1280),path=g.id+'/'+uidCur+'/'+ds+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+   const up=await sb.storage.from('proofs').upload(path,blob,{contentType:'image/jpeg',upsert:false});if(up.error)throw new Error(gMissingErr(up.error)||/bucket/i.test(up.error.message)?'Зураг хадгалахад supabase-challenges-v2.sql ажиллуулах шаардлагатай':up.error.message);photo=path}
+  const wasMet=row&&gMet(g,row),data=GCH.v2?{amount:amt,photo,note:$('glNote').value.trim().slice(0,200)}:{};
+  const r=row?await sb.from('gch_checks').update(data).eq('gch_id',g.id).eq('user_id',uidCur).eq('d',ds):await sb.from('gch_checks').insert({gch_id:g.id,user_id:uidCur,d:ds,kind:'done',...data});
+  if(r.error)throw new Error(gMissingErr(r.error)?'Тоогоор бүртгэхэд supabase-challenges-v2.sql ажиллуулах шаардлагатай':r.error.message);
+  const arr=GCH.chk[g.id]=GCH.chk[g.id]||[],nr={gch_id:g.id,user_id:uidCur,d:ds,kind:'done',...data};const i=arr.findIndex(x=>x.user_id===uidCur&&x.d===ds&&x.kind==='done');if(i>-1)arr[i]=nr;else arr.push(nr);
+  closeAll();renderCh();if(!wasMet&&gMet(g,nr)&&ds===today())gCelebrate(g);else toast('Хадгалагдлаа')
+ }catch(err){toast(err.message||'Алдаа гарлаа')}finally{btn.disabled=false}});
+$('glDel').onclick=async()=>{if(!GL||!GL.row)return;const{g,ds}=GL;const r=await sb.from('gch_checks').delete().eq('gch_id',g.id).eq('user_id',uidCur).eq('d',ds);if(r.error){toast(r.error.message);return}
+ if(GL.row.photo)sb.storage.from('proofs').remove([GL.row.photo]).then(()=>{},()=>{});GCH.chk[g.id]=(GCH.chk[g.id]||[]).filter(x=>!(x.user_id===uidCur&&x.d===ds&&x.kind==='done'));closeAll();renderCh();toast('Устгагдлаа')};
+function gCelebrate(g,el){const card=document.querySelector('.chal[data-gid="'+CSS.escape(g.id)+'"]')||el,s=gStat(g,uidCur),rk=gRank(g);
+ if(MEDALS.includes(s.streak)){toast('🏅 '+s.streak+' хоног дараалан! Шинэ медаль авлаа');if(card)cheer(card)}
+ else if(+g.team_goal>0&&gTeam(g)>=+g.team_goal&&!GCH['gl'+g.id]){GCH['gl'+g.id]=1;toast('🎯 Хамтын зорилгодоо хүрлээ!');if(card)cheer(card)}
+ else if(rk.length>1&&rk.length<=30&&rk.every(x=>x.s.today)){toast('🎉 Өнөөдөр бүгд хийлээ! Гайхалтай баг');if(card)cheer(card)}
+ else if(card){const b=card.querySelector('[data-cact=today],[data-glog]');if(b){const q=b.getBoundingClientRect();burst(q.left+q.width/2,q.top+q.height/2)}}}
 async function gFlip(g,ds,el){
+ if(gIsCnt(g)){openGl(g,ds);return}
  const me=gStat(g,uidCur),has=me.doneSet.has(ds),arr=GCH.chk[g.id]=GCH.chk[g.id]||[];
- if(has){const i=arr.findIndex(x=>x.user_id===uidCur&&x.d===ds&&x.kind==='done');if(i>-1)arr.splice(i,1)}else arr.push({gch_id:g.id,user_id:uidCur,d:ds,kind:'done'});
+ const row=arr.find(x=>x.user_id===uidCur&&x.d===ds&&x.kind==='done');
+ if(has&&row&&row.photo&&g.photo){openGl(g,ds);return}
+ if(has){const i=arr.indexOf(row);if(i>-1)arr.splice(i,1)}else arr.push({gch_id:g.id,user_id:uidCur,d:ds,kind:'done',amount:0,photo:null,note:''});
  renderCh();
  const r=has?await sb.from('gch_checks').delete().eq('gch_id',g.id).eq('user_id',uidCur).eq('d',ds):await sb.from('gch_checks').insert({gch_id:g.id,user_id:uidCur,d:ds,kind:'done'});
  if(r.error){toast('Хадгалж чадсангүй: '+r.error.message);gLoad();return}
- if(!has&&ds===today()){const card=document.querySelector('.chal[data-gid="'+CSS.escape(g.id)+'"]')||el,s=gStat(g,uidCur),rk=gRank(g);
-  if(MEDALS.includes(s.streak)){toast('🏅 '+s.streak+' хоног дараалан! Шинэ медаль авлаа');if(card)cheer(card)}
-  else if(rk.length>1&&rk.every(x=>x.s.today)){toast('🎉 Өнөөдөр бүгд хийлээ! Гайхалтай баг');if(card)cheer(card)}
-  else if(card){const b=card.querySelector('[data-cact=today]');if(b){const q=b.getBoundingClientRect();burst(q.left+q.width/2,q.top+q.height/2)}}}
+ if(!has&&ds===today())gCelebrate(g,el);
 }
+function gLightbox(url,cap){let lb=$('gLb');if(!lb){lb=document.createElement('div');lb.id='gLb';lb.innerHTML='<img alt=""><p></p>';lb.onclick=()=>lb.classList.remove('on');document.body.appendChild(lb)}lb.querySelector('img').src=url;lb.querySelector('p').textContent=cap||'';lb.classList.add('on')}
 async function gAct(e){
+ const pj=e.target.closest('.gpub [data-gpj]');
+ if(pj){const id=pj.closest('[data-pid]').dataset.pid;pj.disabled=true;const r=await sb.rpc('gch_join_public',{p_id:id});if(r.error){pj.disabled=false;toast(r.error.message);return true}
+  ui.cz='active';await gLoad();toast('🏆 Сарын challenge-д нэгдлээ!');const el=document.querySelector('.chal[data-gid="'+CSS.escape(id)+'"]');if(el){el.scrollIntoView({block:'center',behavior:'smooth'});cheer(el)}return true}
  const inv=e.target.closest('.ginv[data-iid]');
  if(inv){const acc=e.target.closest('[data-gacc]'),dec=e.target.closest('[data-gdec]');if(!acc&&!dec)return true;
   const r=await sb.rpc('gch_respond',{p_invite:inv.dataset.iid,p_accept:!!acc});if(r.error){toast(r.error.message);return true}
   await gLoad();if(acc){toast('🎉 Challenge-д нэгдлээ!');const el=document.querySelector('.chal.gch');if(el)cheer(el)}return true}
  if(e.target.closest('[data-gcta]')){openCh(null,{grp:true});return true}
+ const pv=e.target.closest('[data-gpv]');if(pv){const u=await gPhotoUrl(pv.dataset.gpv);if(u)gLightbox(u,pv.dataset.pn);return true}
  const cb=e.target.closest('[data-gch]');
  if(cb&&GCH.cur){const g=GCH.cur,to=cb.dataset.to,kind=cb.dataset.gch;cb.disabled=true;
   const r=await sb.rpc('gch_cheer',{p_gch:g,p_to:to,p_kind:kind});if(r.error){cb.disabled=false;toast(r.error.message);return true}
   GCH.sent[g+'|'+to+'|'+kind]=1;toast(kind==='nudge'?'🔔 Сануулга илгээлээ':'Урам илгээлээ '+(kind==='fire'?'🔥':'👏'));if(kind!=='nudge')cheer(cb);return true}
  if(e.target.closest('#veilG [data-ginv]')){if(GCH.cur)gInvite(GCH.cur);return true}
+ if(e.target.closest('#veilG [data-gcard]')){const g=GCH.list.find(x=>x.id===GCH.cur);if(g)openCc({g});return true}
  const card=e.target.closest('.chal[data-gid]');if(!card)return false;
  const g=GCH.list.find(x=>x.id===card.dataset.gid);if(!g)return true;
- const cell=e.target.closest('[data-cd]'),a=e.target.closest('[data-cact]');
- if(cell&&!cell.disabled)gFlip(g,cell.dataset.cd,cell);
+ const cell=e.target.closest('[data-cd]'),a=e.target.closest('[data-cact]'),lg=e.target.closest('[data-glog]');
+ if(lg)openGl(g,lg.dataset.glog);
+ else if(cell&&!cell.disabled)gFlip(g,cell.dataset.cd,cell);
  else if(a&&a.dataset.cact==='today')gFlip(g,today(),a);
+ else if(e.target.closest('[data-gcard]'))openCc({g});
  else if(e.target.closest('[data-ginv]'))gInvite(g.id);
  else if(e.target.closest('[data-gfrz]')){const r=await sb.rpc('gch_freeze',{p_gch:g.id});if(r.error)toast(r.error.message);else{toast('❄️ Цуваа хамгаалагдлаа');await gLoad()}}
- else if(e.target.closest('[data-gdel]')){const own=g.owner===uidCur;
+ else if(e.target.closest('[data-gdel]')){const own=g.owner===uidCur&&!g.is_public;
   const ok=await askConfirm(own?{title:'Challenge устгах уу?',text:'«'+g.title+'» бүх оролцогчоос устна.',ok:'Устгах',danger:true}:{title:'Challenge-ээс гарах уу?',text:'«'+g.title+'» таны тэмдэглэгээ самбараас хасагдана.',ok:'Гарах',danger:true});
   if(ok!=='ok')return true;const r=own?await sb.from('gch').delete().eq('id',g.id):await sb.from('gch_members').delete().eq('gch_id',g.id).eq('user_id',uidCur);if(r.error){toast(r.error.message);return true}
   GCH.list=GCH.list.filter(x=>x.id!==g.id);renderCh();toast(own?'Устгагдлаа':'Challenge-ээс гарлаа')}
  else if(e.target.closest('[data-gboard]'))gBoard(g.id);
  return true}
-document.addEventListener('click',e=>{if(e.target.closest('.ginv,[data-gcta],[data-gch],#veilG [data-ginv],.chal[data-gid]'))gAct(e)},true);
+document.addEventListener('click',e=>{if(e.target.closest('.ginv,[data-gcta],[data-gch],[data-gpv],#veilG [data-ginv],#veilG [data-gcard],.chal[data-gid]'))gAct(e)},true);
+/* ---- challenge celebration card (finished personal or group challenge) ---- */
+var CC={src:null,theme:'sun',fmt:'story',blob:null,url:''};
+function ccInfo(src){
+ if(src.g){const g=src.g,s=gStat(g,uidCur),rk=gRank(g),pos=rk.findIndex(x=>x.m.user_id===uidCur)+1,cnt=gIsCnt(g);
+  return{title:g.title,emoji:g.emoji||'🔥',days:g.days,done:s.done,best:s.best,pct:Math.round(s.done/g.days*100),members:rk.length,pos,total:cnt?s.total:0,unit:cnt?g.unit||'':'',team:+g.team_goal>0?{v:gTeam(g),goal:+g.team_goal,unit:cnt?g.unit||'':'удаа'}:null,pub:!!g.is_public}}
+ const c=src.c,set=new Set([...c.checks,...(c.frz||[])]);return{title:c.title,emoji:chEmoji(c.title),days:c.days,done:c.checks.length,best:longestRun([...set]),pct:Math.round(c.checks.length/c.days*100),members:1,pos:0,total:0,unit:'',team:null}
+}
+async function ccDraw(){
+ const I=ccInfo(CC.src),T=WKT[CC.theme],post=CC.fmt==='post',W=1080,H=post?1350:1920,F='"Onest",system-ui,sans-serif';
+ try{await Promise.all(['700 80px Onest','500 40px Onest','800 60px Manrope'].map(f=>document.fonts.load(f)))}catch(e){}
+ const mz=await wkMascot(),cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ if(CC.theme==='sun'){const g=c.createRadialGradient(W,0,0,W,0,H*1.15);g.addColorStop(0,T.bg[0]);g.addColorStop(.45,T.bg[1]);g.addColorStop(1,T.bg[2]);c.fillStyle=g}else{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,T.bg[0]);g.addColorStop(.5,T.bg[1]);g.addColorStop(1,T.bg[2]);c.fillStyle=g}
+ c.fillRect(0,0,W,H);
+ // confetti
+ const rnd=(()=>{let x=I.title.length*97+I.done*13+7;return()=>{x=(x*16807)%2147483647;return x/2147483647}})(),cols=CC.theme==='cream'?['#FF8A1F','#FFC27A','#F56A00','#3fb26b','#5b8def']:['#fff','#FFE1B8','#FFD166','#9BE7C4','#B8D4FF'];
+ for(let k=0;k<70;k++){const x=rnd()*W,y=rnd()*H*.42,s=8+rnd()*16;c.save();c.translate(x,y);c.rotate(rnd()*6.28);c.globalAlpha=.55+rnd()*.4;c.fillStyle=cols[k%cols.length];if(k%3)c.fillRect(-s/2,-s/4,s,s/2);else{c.beginPath();c.arc(0,0,s/3,0,6.28);c.fill()}c.restore()}
+ const P=80,CW=W-2*P;
+ const hy=post?70:100;if(mz)c.drawImage(mz,P,hy,104,104);c.fillStyle=T.ink;c.font='800 66px Manrope,'+F;c.fillText('zulo',P+124,hy+74);
+ c.textAlign='right';c.fillStyle=T.sub;c.font='700 26px '+F;c.fillText(I.pub?'САРЫН CHALLENGE':'CHALLENGE',W-P,hy+40);c.fillStyle=T.ink;c.font='600 34px '+F;c.fillText(I.days+' хоног',W-P,hy+86);c.textAlign='left';
+ // headline
+ const head=I.pct>=100?'Төгс дуусгалаа! 🏆':I.pct>=80?'Амжилттай дуусгалаа! 🎉':I.pct>=50?'Challenge дууслаа! 💪':'Оролдлого бүр ахиц! 🌱';
+ let y=post?250:460;c.textAlign='center';c.fillStyle=T.ink;let hs=post?70:88;do{c.font='700 '+hs+'px '+F;hs-=4}while(c.measureText(head).width>CW&&hs>40);c.fillText(head,W/2,y);
+ // emoji + title
+ y+=post?110:190;c.fillStyle='#000';c.font=(post?96:150)+'px '+F;c.fillText(I.emoji,W/2,y);
+ y+=post?78:120;c.fillStyle=T.ink;c.font='700 '+(post?46:60)+'px '+F;const tl=wrapT(c,I.title,CW-40).slice(0,2);tl.forEach((l,k)=>c.fillText(l,W/2,y+k*(post?56:72)));y+=(tl.length-1)*(post?56:72);
+ // ring
+ y+=post?60:100;const rad=post?150:230,ry=y+rad;c.lineCap='round';c.lineWidth=post?30:36;c.strokeStyle=T.bar0;c.beginPath();c.arc(W/2,ry,rad,0,Math.PI*2);c.stroke();
+ if(I.pct){c.strokeStyle=T.bar;c.beginPath();c.arc(W/2,ry,rad,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,I.pct/100));c.stroke()}
+ c.fillStyle=T.ink;c.font='700 '+(post?96:120)+'px '+F;c.fillText(I.pct+'%',W/2,ry+(post?20:26));c.fillStyle=T.sub;c.font='600 '+(post?28:32)+'px '+F;c.fillText(I.done+' / '+I.days+' өдөр',W/2,ry+(post?66:82));
+ y=ry+rad+(post?50:100);c.textAlign='left';
+ // tiles
+ const tiles=[['🔥',I.best+' өдөр','Урт цуваа']];
+ if(I.members>1)tiles.push([I.pos===1?'🥇':I.pos===2?'🥈':I.pos===3?'🥉':'🏅',I.pos+'-р байр',I.members+' хүнээс']);
+ if(I.total)tiles.push(['📈',gNum(I.total)+' '+I.unit,'Нийт']);
+ if(I.team)tiles.push(['🎯',gNum(I.team.v)+'/'+gNum(I.team.goal),'Хамтын зорилго']);
+ const got=MEDALS.filter(n=>I.best>=n);if(got.length&&tiles.length<4)tiles.push(['★',got[got.length-1]+' хоног','Медаль']);
+ if(tiles.length<2)tiles.push(['✅',I.done+' удаа','Тэмдэглэсэн']);
+ const n=tiles.length,gap=20,tw=(CW-gap*(n-1))/n,th=post?150:200;
+ tiles.forEach((tl,k)=>{const x=P+k*(tw+gap);rr(c,x,y,tw,th,36);c.fillStyle=T.card;c.fill();c.textAlign='center';
+  c.fillStyle=tl[0]==='★'?'#FFC233':'#000';c.font=(post?40:48)+'px '+F;c.fillText(tl[0],x+tw/2,y+(post?52:62));
+  c.fillStyle=T.ink;c.font='700 '+(n>3?(post?28:32):(post?34:40))+'px '+F;c.fillText(wrapT(c,tl[1],tw-20)[0],x+tw/2,y+(post?100:120));
+  c.fillStyle=T.sub;c.font='600 '+(post?20:24)+'px '+F;c.fillText(tl[2],x+tw/2,y+(post?132:158));c.textAlign='left'});
+ if(!post){c.textAlign='center';c.fillStyle=T.sub;c.font='600 28px '+F;c.fillText('Өдрөө төлөвлө, амжилтаа бүтээ · zulo',W/2,H-62);c.textAlign='left'}
+ return new Promise(res=>cv.toBlob(b=>res(b),'image/png'))
+}
+async function ccRender(){$('ccPrev').classList.add('ld');const b=await ccDraw();CC.blob=b;if(CC.url)URL.revokeObjectURL(CC.url);CC.url=URL.createObjectURL(b);$('ccImg').src=CC.url;$('ccImg').style.aspectRatio=CC.fmt==='post'?'4/5':'9/16';$('ccPrev').classList.remove('ld');
+ document.querySelectorAll('[data-ccth]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ccth===CC.theme));document.querySelectorAll('[data-ccfmt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ccfmt===CC.fmt))}
+function openCc(src){CC.src=src;closeAll();openVeil('veilCc');ccRender()}
+document.addEventListener('click',e=>{const a=e.target.closest('#veilCc [data-ccth],#veilCc [data-ccfmt]');if(!a)return;if(a.dataset.ccth)CC.theme=a.dataset.ccth;if(a.dataset.ccfmt)CC.fmt=a.dataset.ccfmt;ccRender()});
+$('ccShare').onclick=async()=>{if(!CC.blob)return;const I=ccInfo(CC.src),f=new File([CC.blob],'zulo-challenge.png',{type:'image/png'}),text=I.emoji+' «'+I.title+'» challenge-ээ '+I.pct+'% биелүүллээ! Zulo-д 🧡'+(REF.code?' '+refLink():'');
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Zulo challenge',text});return}catch(e){if(e&&e.name==='AbortError')return}}ccSave();toast('Зураг татагдлаа. Story-доо оруулаарай')};
+function ccSave(){if(!CC.url)return;const a=document.createElement('a');a.href=CC.url;a.download='zulo-challenge.png';document.body.appendChild(a);a.click();a.remove()}
+$('ccDl').onclick=ccSave;
 /* ---- referrals: invite a friend, both get +1 month when they pay ---- */
 var REF={code:'',invited:0,paid:0,referred:false,pending:false,ok:false,missing:false};
 var REFIN=(function(){try{const m=/[?&]ref=([a-z0-9]+)/i.exec(location.search);if(m)localStorage.setItem('zw-ref',m[1].toLowerCase());return localStorage.getItem('zw-ref')||''}catch(e){return''}})();
@@ -4414,6 +4620,10 @@ function navTo(q){const m=/[?&]n=([^&]+)/.exec(q||'');if(!m)return false;const v
  else if(k==='day'){go('home');openDay()}else if(['ch','cal','home','fin','plans'].includes(k))go(k);else return false;return true}
 var navPending=location.search;
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='nav'&&mode)navTo(e.data.url)});
+var T0=Date.now(),TOUCHED=false;['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{TOUCHED=true},{once:true,capture:true}));
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(!e.data||e.data.type!=='update')return;
+ if(!TOUCHED&&Date.now()-T0<5000&&!document.querySelector('.veil.on')){location.reload();return}
+ toast('Zulo-гийн шинэ хувилбар бэлэн',()=>location.reload(),'Шинэчлэх')});
 
 /* ===== team projects ===== */
 let PJ={list:[],members:{},tasks:{},invites:{},loaded:false,err:'',accepted:false};
