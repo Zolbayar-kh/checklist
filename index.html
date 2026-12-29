@@ -1120,6 +1120,9 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 /* ---- header brand + profile ---- */
 .tbrand{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
 .tbrand .zw{font-size:28px;line-height:1}
+.thi-t{display:flex;flex-direction:column;min-width:0;line-height:1.15}.thi-t small{font-size:13.5px;color:var(--soft);font-weight:500}
+.thi-t b{font-size:22px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.hiline .hg{display:none}@media(min-width:1040px){.hiline .hg{display:inline}}
 .mz-hd{width:42px;height:42px;filter:drop-shadow(0 6px 12px rgba(245,106,0,.3));cursor:pointer}
 .hiline{margin:-6px 0 4px;color:var(--soft);font-size:14px}.hiline b{color:var(--ink);font-weight:600}
 @media(min-width:1040px){.tbrand{visibility:hidden}}
@@ -1568,12 +1571,12 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
  <!-- HOME -->
  <section id="v-home">
   <div class="top">
-   <div class="tbrand"><div class="mz mz-hd" data-mz></div><b class="zw">zulo</b></div>
+   <div class="tbrand thi"><div class="mz mz-hd" data-mz></div><span class="thi-t"><small id="hiGreet">Сайн байна уу</small><b id="hiName"></b></span></div>
    <div class="tact"><button class="circle nbell" type="button" data-ntf aria-label="Мэдэгдэл"><svg class="i"><use href="#i-bell"/></svg><i class="nb-n" hidden></i></button><button class="meav mring js-av" id="meBtn" type="button" data-go="me" aria-label="Профайл">·</button></div>
    <button class="circle dark" type="button" data-add aria-label="Шинэ ажил нэмэх"><svg class="i"><use href="#i-plus"/></svg></button>
   </div>
   <div class="cols"><div class="col-a">
-  <p class="hiline"><b id="greet">Сайн байна уу</b> · <span id="todayTxt"></span></p>
+  <p class="hiline"><span class="hg"><b id="greet">Сайн байна уу</b> · </span><span id="todayTxt"></span></p>
   <h1>Өнөөдрийг<strong>бүтээлтэй өнгөрүүлье</strong></h1>
   <div class="prog">
    <h3>Нийт ахиц</h3>
@@ -1755,6 +1758,8 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
   <h4 class="mgh">Бүртгэл</h4>
   <div class="mlist">
    <button class="mr" type="button" id="meSyncNow"><span class="mr-i t-or"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></span><span class="mr-t"><b>Одоо синк хийх</b><small>Бүх төхөөрөмжөө шинэчлэх</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></button>
+   <details class="mdet" id="nmBox"><summary class="mr"><span class="mr-i t-or"><svg class="i" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10"/></svg></span><span class="mr-t"><b>Нэрээ өөрчлөх</b><small id="nmSub"></small></span><svg class="i mr-c"><use href="#i-chev"/></svg></summary><div class="mdb">
+   <input class="inp" id="meNm" maxlength="40" autocomplete="given-name" placeholder="Таны нэр" aria-label="Таны нэр"><button class="big" type="button" id="meNmSave">Хадгалах</button></div></details>
    <details class="mdet" id="pwBox"><summary class="mr"><span class="mr-i t-li"><svg class="i" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13zM12 15v2"/></svg></span><span class="mr-t"><b>Нууц үг солих</b></span><svg class="i mr-c"><use href="#i-chev"/></svg></summary><div class="mdb">
    <div class="pwrap"><input class="inp" id="meCur" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Одоогийн нууц үг (мэдэхгүй бол хоосон орхино)" aria-label="Одоогийн нууц үг"><button type="button" class="peye" data-eye="meCur" aria-label="Нууц үгийг харуулах" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
    <div class="pwrap"><input class="inp" id="meNew" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Шинэ нууц үг (6+ тэмдэгт)" aria-label="Шинэ нууц үг (6+ тэмдэгт)"><button type="button" class="peye" data-eye="meNew" aria-label="Нууц үгийг харуулах" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
@@ -2391,9 +2396,9 @@ function homeGroups(l){
 }
 function renderHome(){renderDayCard();$('accBan').innerHTML=accBanner();
  const h=new Date().getHours();
- $('greet').textContent=h<11?'Өглөөний мэнд':h<18?'Өдрийн мэнд':'Оройн мэнд';
+ $('greet').textContent=h<11?'Өглөөний мэнд':h<18?'Өдрийн мэнд':'Оройн мэнд';$('hiGreet').textContent=h<5?'Шөнийн мэнд 🌙':h<11?'Өглөөний мэнд ☀️':h<18?'Өдрийн мэнд 👋':'Оройн мэнд 🌙';hiDraw();
  $('todayTxt').textContent=longDate(today());
- document.querySelectorAll('.js-av').forEach(b=>b.textContent=mode==='cloud'?(emailCur[0]||'?').toUpperCase():'·');
+ document.querySelectorAll('.js-av').forEach(b=>b.textContent=mode==='cloud'?avInit():'·');
  const s=stats(S.items);
  $('pct').textContent=s.pct;$('sAll').textContent=s.n;$('sDone').textContent=s.d;$('sOpen').textContent=s.n-s.d;
  $('ringArc').style.strokeDashoffset=301.6*(1-s.pct/100);
@@ -2537,7 +2542,7 @@ function renderCh(){
 function render(){
  ['home','cal','plans','ch','fin','stats','me','cats','proj','pd'].forEach(v=>$('v-'+v).hidden=ui.view!==v);
  document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.go===ui.view||(['proj','pd'].includes(ui.view)&&b.dataset.go==='plans'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- {const cl=typeof mode!=='undefined'&&mode==='cloud';$('navAv').textContent=cl?(emailCur[0]||'?').toUpperCase():'·';$('navName').textContent=cl?emailCur:'Бүртгэлгүй горим';$('navSync').textContent=$('status').textContent;document.querySelectorAll('.js-av').forEach(b=>b.textContent=cl?(emailCur[0]||'?').toUpperCase():'·')}
+ {const cl=typeof mode!=='undefined'&&mode==='cloud';$('navAv').textContent=cl?avInit():'·';$('navName').textContent=cl?emailCur:'Бүртгэлгүй горим';$('navSync').textContent=$('status').textContent;document.querySelectorAll('.js-av').forEach(b=>b.textContent=cl?avInit():'·')}
  if(typeof ntfBadge==='function')ntfBadge();
  ({home:()=>{renderHome();renderHomeLinks()},cal:renderCal,plans:renderPlans,ch:renderCh,fin:renderFin,stats:renderStats,me:renderMe,cats:renderCats,proj:renderProj,pd:renderPd})[ui.view]();
 }
@@ -4120,9 +4125,24 @@ function wkBanDraw(){const el=$('wkBan');if(!el)return;const t=today(),dw=parse(
  try{if(localStorage.getItem('zw-wkx:'+wkStart(t)))hide=true}catch(e){}
  if(!hide){const D=wkData(wkDefaultOff());if(!D.done&&!D.chk)hide=true;else{$('wkBanS').textContent=D.done+' ажил · '+D.active+'/7 идэвхтэй өдөр · Story-д хуваалцах'}}
  el.hidden=hide}
+/* ---- display name: greeting in the header ---- */
+var MYNAME='';
+function nameGuess(u){const m=(u&&u.user_metadata)||{},n=(m.full_name||m.name||'').trim();if(n)return n.split(/\s+/)[0];
+ const e=(emailCur||'').split('@')[0].replace(/[._\-\d]+/g,' ').trim().split(' ')[0]||'';return e?e[0].toUpperCase()+e.slice(1):''}
+function avInit(){const n=(typeof MYNAME==='string'&&MYNAME)||emailCur||'?';return(n[0]||'?').toUpperCase()}
+function hiDraw(){document.querySelectorAll('.js-av').forEach(b=>{if(mode==='cloud')b.textContent=avInit()});const el=$('hiName');if(el)el.textContent=mode==='cloud'?(MYNAME||'Тавтай морил'):'Зочин'}
+async function nameLoad(u){
+ try{MYNAME=localStorage.getItem('zw-name:'+uidCur)||''}catch(e){}if(!MYNAME)MYNAME=nameGuess(u);hiDraw();
+ try{const r=await sb.from('profiles').select('display_name').eq('id',uidCur).maybeSingle();const dn=r&&r.data&&(r.data.display_name||'').trim();
+  if(dn){MYNAME=dn;try{localStorage.setItem('zw-name:'+uidCur,dn)}catch(e){}hiDraw();if(ui.view==='me')renderMe()}}catch(e){}
+}
+$('nmBox').addEventListener('toggle',()=>{if($('nmBox').open){$('meNm').value=MYNAME;setTimeout(()=>$('meNm').focus(),50)}});
+$('meNmSave').onclick=async()=>{const v=$('meNm').value.trim().replace(/\s+/g,' ').slice(0,40);if(!v){$('meNm').focus();return}
+ MYNAME=v;try{localStorage.setItem('zw-name:'+uidCur,v)}catch(e){}hiDraw();renderMe();$('nmBox').open=false;
+ if(mode==='cloud'&&sb){const r=await sb.from('profiles').update({display_name:v}).eq('id',uidCur);toast(r&&r.error?'Энэ төхөөрөмж дээр хадгаллаа (сервер: '+r.error.message+')':'Нэр хадгалагдлаа')}};
 function startSession(user){
  if(mode==='cloud'&&uidCur===user.id){hideAuth();return}
- mode='cloud';uidCur=user.id;emailCur=user.email||'';LS=lsKey(uidCur);ref=true;
+ mode='cloud';uidCur=user.id;emailCur=user.email||'';LS=lsKey(uidCur);ref=true;MYNAME='';setTimeout(()=>nameLoad(user),0);
  let v=loadLocal(LS),moved=false;
  if(!v){try{localStorage.removeItem(baseKey())}catch(e){}} // no local copy = fresh device: always take the server copy
  const prev=(()=>{try{return localStorage.getItem('mn-mode')}catch(e){return null}})();
@@ -4262,9 +4282,10 @@ $('aReset').addEventListener('submit',async e=>{e.preventDefault();const p=$('aN
 function renderMe(){
  const cloud=mode==='cloud';
  if(typeof REF!=='undefined'){$('meRef').hidden=!cloud||REF.missing;$('meRefS').textContent=REF.invited?REF.invited+' найз урьсан · '+REF.paid+' нь эрх авсан · +'+Math.min(12,REF.paid)+' сар бэлэг':'Найз тань эрх авахад хоёулаа +1 сар'}
- $('meAv').textContent=cloud?(emailCur[0]||'?').toUpperCase():'·';
+ $('meAv').textContent=cloud?avInit():'·';
  $('meName').textContent=cloud?emailCur:'Бүртгэлгүй горим';
  $('meSub').textContent=cloud?'Бүх төхөөрөмж дээр синк хийгдэнэ':'Өгөгдөл зөвхөн энэ төхөөрөмжид хадгалагдаж байна';
+ if(cloud&&MYNAME){$('meName').textContent=MYNAME;$('meSub').textContent=emailCur}if($('nmSub'))$('nmSub').textContent=MYNAME||'';
  $('meSync').textContent=$('status').textContent;
  $('meVer').textContent='Хувилбар '+APP_VERSION;
  $('meAcc').hidden=!(cloud&&ACC.state!=='off');if(!$('meAcc').hidden){const a=ACC,tot=a.state==='paid'?365:14,left=Math.max(0,a.left||0),pct=a.state==='expired'?0:Math.max(3,Math.min(97,left/tot*100)),
