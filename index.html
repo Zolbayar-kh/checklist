@@ -1527,6 +1527,10 @@ input.inp[type=date]::-webkit-calendar-picker-indicator,input.inp[type=time]::-w
 .wk-opt{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .wk-th{display:flex;gap:8px}.wk-th button{width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line);padding:0}
 .wk-th button[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4.5px #FF8A1F}
+
+/* empty-state action buttons: dashed outline like the "new jar" tile */
+.empty .chip.plain{background:transparent!important;border:2px dashed var(--line)!important;box-shadow:none!important;color:var(--soft);padding:10px 18px;margin-top:10px;transition:border-color .15s,color .15s}
+.empty .chip.plain:hover,.empty .chip.plain:active{border-color:#FFC27A!important;color:var(--ink)}
 </style>
 </head>
 <body>
