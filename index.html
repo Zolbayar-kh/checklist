@@ -3040,7 +3040,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='143';
+var APPV='144';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3834,7 +3834,7 @@ function mmPhDraw(){mmAuDraw();mmFlDraw();const vt=MM.vd.map((v,i)=>'<div class=
  $('mmPh').innerHTML=vt+l0;$('mmTools').classList.toggle('off',mode!=='cloud');if(mode==='cloud')vdThumbs($('mmPh'))}
 const MMSAY={1:['Хэцүү өдөр байжээ 🤍','Бичээд гаргачихвал сэтгэл хөнгөрнө. Юу болсон бэ?'],2:['Тийм өдөр ч байдаг','Юу таны сэтгэлийг зовоов? Энд үлдээгээрэй.'],3:['Ердийн нэг өдөр','Гэхдээ жижигхэн ч гэсэн сайхан мөч байсан уу?'],4:['Сайхан өдөр байжээ 🙂','Юу таныг баярлуулав? Тэр мөчөө хадгалъя.'],5:['Гайхалтай өдөр! ✨','Энэ мөчийг мартахгүйн тулд хадгалъя. Юу болов?']};
 function mmMoodDraw(){const v=MM.mood,sy=MMSAY[v];
- $('mmMc').innerHTML=MM.letter&&!v?'<div class="mm-mct"><span class="mm-mcs mm-lt">💌</span><span><b>Ирээдүйн өөртөө захидал</b><small>Нэг жилийн дараах өөртөө юу хэлмээр байна? Одоо юу мэдэрч, юу мөрөөдөж байна вэ?</small></span></div>':(v?'<div class="mm-mct"><span class="mm-mcs">'+moodSVG(v)+'</span><span><b>'+sy[0]+'</b><small>'+sy[1]+'</small></span></div>':'<div class="mm-mct"><span><b>Өдөр ямар байсан бэ?</b></span></div>')+
+ $('mmMc').innerHTML=MM.letter&&!v?'<div class="mm-mct"><span class="mm-mcs mm-lt">💌</span><span><b>Ирээдүйн өөртөө захидал</b><small>Одоо юу мэдэрч, юу мөрөөдөж байгаагаа ирээдүйн өөртөө үлдээ</small></span></div>':(v?'<div class="mm-mct"><span class="mm-mcs">'+moodSVG(v)+'</span><span><b>'+sy[0]+'</b><small>'+sy[1]+'</small></span></div>':'<div class="mm-mct"><span><b>Өдөр ямар байсан бэ?</b></span></div>')+
   '<div class="mm-mood">'+MOODS.map(([k,e,n])=>'<button type="button" data-mmmood="'+k+'" aria-pressed="'+(v===k)+'" aria-label="'+n+'">'+moodSVG(k)+'</button>').join('')+'</div>';
  if(v)$('mmX').placeholder=sy[1];else if(MM.letter)$('mmX').placeholder='Хайрт ирээдүйн би минь…';
  $('mmIMood').innerHTML=MOODS.map(([k,e,n])=>'<button type="button" data-mmim="'+k+'"><span>'+moodSVG(k)+'</span><small>'+n+'</small></button>').join('')}
