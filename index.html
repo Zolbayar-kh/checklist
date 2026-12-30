@@ -3034,7 +3034,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='139';
+var APPV='140';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3068,7 +3068,7 @@ const money=n=>HIDEM?'•••••₮':Math.round(n).toString().replace(/\B(?
 const longDate=s=>{const d=parse(s);return (d.getMonth()+1)+'-р сарын '+d.getDate()+', '+WDL[d.getDay()]};
 const shortDate=s=>{const d=parse(s),t=today();if(s===t)return'Өнөөдөр';if(s===addD(t,1))return'Маргааш';if(s===addD(t,-1))return'Өчигдөр';return (d.getMonth()+1)+'-р сарын '+d.getDate()+(s.slice(0,4)!==t.slice(0,4)?', '+s.slice(0,4):'')};
 
-function sample(){
+function sample(){return[];
  const t=today(),o=n=>addD(t,n),st=(arr,k)=>arr.map((x,i)=>({id:uid(),t:x,done:i<k}));
  return[
   {title:'Цалингаас 20%-ийг хадгаламжид хийх',cat:'fin',due:o(2),time:'10:00',amount:600000,prio:'high',status:'todo',repeat:'monthly',desc:'Хүүтэй хадгаламжийн данс руу автоматаар шилжүүлэх.'},
@@ -3096,10 +3096,10 @@ function norm(s){
   color:PAL[c.color]?c.color:'coral',archived:!!c.archived,result:c.result||'',archivedAt:c.archivedAt||'',created:c.created||Date.now(),sample:!!c.sample,mt:+c.mt||0})):sampleCh();
  const seedFin=!s.fv;
  const tx=seedFin?sampleTx():(Array.isArray(s.tx)?s.tx:[]).map(x=>({id:x.id||uid(),type:x.type==='inc'?'inc':'exp',amount:Math.max(0,+x.amount||0),cat:String(x.cat||'other'),date:x.date||today(),note:String(x.note||''),sample:!!x.sample,mt:+x.mt||0}));
- const budgets=seedFin?{food:600000,home:900000,trans:150000,bills:1250000,fun:200000}:(s.budgets&&typeof s.budgets==='object'?Object.fromEntries(Object.entries(s.budgets).filter(([k,v])=>+v>0).map(([k,v])=>[k,+v])):{});
+ const budgets=seedFin?{}:(s.budgets&&typeof s.budgets==='object'?Object.fromEntries(Object.entries(s.budgets).filter(([k,v])=>+v>0).map(([k,v])=>[k,+v])):{});
  const jars=seedFin?sampleJars():(Array.isArray(s.jars)?s.jars:[]).map(j=>({id:j.id||uid(),name:String(j.name||''),target:Math.max(0,+j.target||0),saved:Math.max(0,+j.saved||0),due:j.due||'',color:PAL[j.color]?j.color:'teal',sample:!!j.sample,mt:+j.mt||0}));
  const fc=s.fcats&&typeof s.fcats==='object'?s.fcats:{},fcl=a=>(Array.isArray(a)?a:[]).filter(c=>c&&c.id&&c.name).map(c=>({id:String(c.id),name:String(c.name).slice(0,30),color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#8d8794'}));
- return{cats,items,horizons,plans,challenges,tx,budgets,jars,fcats:{exp:fcl(fc.exp),inc:fcl(fc.inc)},fnames:objOf(s.fnames,v=>typeof v==='string'&&v.trim()?v.slice(0,30):null),fcolors:objOf(s.fcolors,v=>/^#[0-9a-f]{6}$/i.test(v)?v:null),fhidden:Array.isArray(s.fhidden)?s.fhidden.filter(x=>typeof x==='string'):[],earned:Array.isArray(s.earned)?s.earned:null,sb:seedFin?true:!!s.sb,fv:1,wgoals:Array.isArray(s.wgoals)?s.wgoals.filter(g=>g&&g.id&&g.t&&/^\d{4}-\d\d-\d\d$/.test(g.wk)).map(g=>({id:String(g.id),wk:g.wk,t:String(g.t).slice(0,140),pid:String(g.pid||''),done:!!g.done,carried:!!g.carried,ts:+g.ts||0,mt:+g.mt||0})):[],mems:Array.isArray(s.mems)?s.mems.filter(m=>m&&m.id).map(m=>({id:String(m.id),d:/^\d{4}-\d\d-\d\d$/.test(m.d)?m.d:today(),t:String(m.t||'').slice(0,120),x:String(m.x||'').slice(0,20000),mood:Math.max(0,Math.min(5,+m.mood||0)),ph:Array.isArray(m.ph)?m.ph.filter(p=>typeof p==='string').slice(0,8):[],vd:Array.isArray(m.vd)?m.vd.filter(v=>v&&typeof v.p==='string').slice(0,4).map(v=>({p:v.p,th:String(v.th||''),dur:+v.dur||0})):[],au:Array.isArray(m.au)?m.au.filter(v=>v&&typeof v.p==='string').slice(0,6).map(v=>({p:v.p,dur:+v.dur||0})):[],fl:Array.isArray(m.fl)?m.fl.filter(v=>v&&typeof v.p==='string').slice(0,20).map(v=>({p:v.p,n:String(v.n||'файл').slice(0,120),sz:+v.sz||0})):[],fav:!!m.fav,lg:m.lg?1:0,lock:/^\d{4}-\d\d-\d\d$/.test(m.lock)?m.lock:'',op:+m.op||0,ts:+m.ts||0,mt:+m.mt||0})):[],mpin:s.mpin&&typeof s.mpin.h==='string'&&typeof s.mpin.s==='string'?{h:s.mpin.h,s:s.mpin.s,ts:+s.mpin.ts||0}:null,mpinx:+s.mpinx||0,lgAll:s.lgAll?1:0,days:objOf(s.days,v=>v&&typeof v==='object'&&/./.test(JSON.stringify(v))?{mood:Math.max(0,Math.min(5,+v.mood||0)),note:String(v.note||'').slice(0,4000),top:String(v.top||'').slice(0,200),ts:+v.ts||0,media:Array.isArray(v.media)?v.media.filter(m=>m&&m.id&&m.path).slice(0,50).map(m=>({id:String(m.id),path:String(m.path),thumb:String(m.thumb||''),type:m.type==='image'?'image':'video',dur:+m.dur||0,ts:+m.ts||0})):[]}:null),del,push:objOf(s.push,v=>typeof v==='boolean'?v:null),updated:s.updated||0};
+ return{cats,items,horizons,plans,challenges,tx,budgets,jars,fcats:{exp:fcl(fc.exp),inc:fcl(fc.inc)},fnames:objOf(s.fnames,v=>typeof v==='string'&&v.trim()?v.slice(0,30):null),fcolors:objOf(s.fcolors,v=>/^#[0-9a-f]{6}$/i.test(v)?v:null),fhidden:Array.isArray(s.fhidden)?s.fhidden.filter(x=>typeof x==='string'):[],earned:Array.isArray(s.earned)?s.earned:null,sb:seedFin?false:!!s.sb,fv:1,wgoals:Array.isArray(s.wgoals)?s.wgoals.filter(g=>g&&g.id&&g.t&&/^\d{4}-\d\d-\d\d$/.test(g.wk)).map(g=>({id:String(g.id),wk:g.wk,t:String(g.t).slice(0,140),pid:String(g.pid||''),done:!!g.done,carried:!!g.carried,ts:+g.ts||0,mt:+g.mt||0})):[],mems:Array.isArray(s.mems)?s.mems.filter(m=>m&&m.id).map(m=>({id:String(m.id),d:/^\d{4}-\d\d-\d\d$/.test(m.d)?m.d:today(),t:String(m.t||'').slice(0,120),x:String(m.x||'').slice(0,20000),mood:Math.max(0,Math.min(5,+m.mood||0)),ph:Array.isArray(m.ph)?m.ph.filter(p=>typeof p==='string').slice(0,8):[],vd:Array.isArray(m.vd)?m.vd.filter(v=>v&&typeof v.p==='string').slice(0,4).map(v=>({p:v.p,th:String(v.th||''),dur:+v.dur||0})):[],au:Array.isArray(m.au)?m.au.filter(v=>v&&typeof v.p==='string').slice(0,6).map(v=>({p:v.p,dur:+v.dur||0})):[],fl:Array.isArray(m.fl)?m.fl.filter(v=>v&&typeof v.p==='string').slice(0,20).map(v=>({p:v.p,n:String(v.n||'файл').slice(0,120),sz:+v.sz||0})):[],fav:!!m.fav,lg:m.lg?1:0,lock:/^\d{4}-\d\d-\d\d$/.test(m.lock)?m.lock:'',op:+m.op||0,ts:+m.ts||0,mt:+m.mt||0})):[],mpin:s.mpin&&typeof s.mpin.h==='string'&&typeof s.mpin.s==='string'?{h:s.mpin.h,s:s.mpin.s,ts:+s.mpin.ts||0}:null,mpinx:+s.mpinx||0,lgAll:s.lgAll?1:0,days:objOf(s.days,v=>v&&typeof v==='object'&&/./.test(JSON.stringify(v))?{mood:Math.max(0,Math.min(5,+v.mood||0)),note:String(v.note||'').slice(0,4000),top:String(v.top||'').slice(0,200),ts:+v.ts||0,media:Array.isArray(v.media)?v.media.filter(m=>m&&m.id&&m.path).slice(0,50).map(m=>({id:String(m.id),path:String(m.path),thumb:String(m.thumb||''),type:m.type==='image'?'image':'video',dur:+m.dur||0,ts:+m.ts||0})):[]}:null),del,push:objOf(s.push,v=>typeof v==='boolean'?v:null),updated:s.updated||0};
 }
 const REP={daily:'Өдөр бүр',weekly:'7 хоног бүр',monthly:'Сар бүр'};
 const EXP=[['food','Хоол хүнс','#f0844f'],['home','Орон байр','#9b6cf0'],['trans','Тээвэр','#4e9be8'],['bills','Төлбөр, зээл','#e866a0'],['health','Эрүүл мэнд','#2fb3a0'],['fun','Зугаа цэнгэл','#8fb83a'],['shop','Хувцас, бараа','#d9a21b'],['edu','Боловсрол','#5b6ee8'],['other','Бусад','#8d8794']];
@@ -3111,19 +3111,19 @@ const finList=(type,all)=>{const st=typeof S!=='undefined'?S:null,base=type==='i
  const l=base.slice(0,-1).map(ov).concat(cu,[ov(base[base.length-1])]);return all?l:l.filter(c=>!hid.includes(c[0]))};
 const FALL=['#f0844f','#9b6cf0','#4e9be8','#e866a0','#2fb3a0','#8fb83a','#d9a21b','#5b6ee8','#e0607e','#3aa6b9','#c98a2b','#4fa36b','#d36bd0','#8d8794'];
 const txCat=(type,id)=>{const l=finList(type,true);const f=l.find(c=>c[0]===id)||l[l.length-1];return{id:f[0],name:f[1],color:f[2]}};
-function sampleTx(){
+function sampleTx(){return[];
  const t=today(),m=t.slice(0,8),d=n=>m+pad(Math.max(1,Math.min(+t.slice(8),n)));
  return[['inc',2800000,'salary',d(5),'11-р сарын цалин'],['inc',450000,'side',d(18),'Орчуулгын ажил'],['exp',900000,'home',d(5),'Түрээс'],['exp',1250000,'bills',d(10),'Орон сууцны зээл'],
   ['exp',86000,'food',d(3),'Номин супермаркет'],['exp',124500,'food',d(9),'Долоо хоногийн хүнс'],['exp',97000,'food',d(16),'Хүнс'],['exp',143000,'food',d(23),'Хүнс, гэр ахуй'],['exp',45000,'trans',d(7),'Карт цэнэглэх'],['exp',38000,'trans',d(20),'Такси'],
   ['exp',120000,'fun',d(14),'Кино, оройн хоол'],['exp',110000,'fun',d(22),'Найзын төрсөн өдөр'],['exp',189000,'shop',d(12),'Өвлийн малгай, бээлий'],['exp',35000,'health',d(19),'Эмийн сан']]
   .map(([type,amount,cat,date,note])=>({id:uid(),type,amount,cat,date,note,sample:true}));
 }
-function sampleJars(){return[{id:uid(),name:'Аяллын сан',target:3000000,saved:1150000,due:addM(today(),6),color:'sky',sample:true},{id:uid(),name:'Яаралтай тусламжийн сан',target:5000000,saved:2400000,due:'',color:'teal',sample:true}]}
+function sampleJars(){return[];return[{id:uid(),name:'Аяллын сан',target:3000000,saved:1150000,due:addM(today(),6),color:'sky',sample:true},{id:uid(),name:'Яаралтай тусламжийн сан',target:5000000,saved:2400000,due:'',color:'teal',sample:true}]}
 const HZ_DEF=[{id:'short',name:'Богино',months:3,color:'coral'},{id:'mid',name:'Дунд',months:12,color:'lav'},{id:'long',name:'Урт',months:36,color:'sky'}];
 const addM=(s,m)=>{const d=parse(s);d.setMonth(d.getMonth()+m);return ymd(d)};
 const dDiff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 const dotDate=s=>s?s.replace(/-/g,'.'):'';
-function samplePlans(){
+function samplePlans(){return[];
  const t=today(),ms=(arr,k)=>arr.map((x,i)=>({id:uid(),t:x,done:i<k}));
  return[
   {title:'Шинэ жилээс өмнө 1 сая ₮ хуримтлуулах',hz:'short',start:addD(t,-20),end:addD(t,34),cat:'fin',desc:'Сар бүр 500,000₮ тусгай дансанд хийнэ.',ms:ms(['Данс нээх','250,000₮','500,000₮','750,000₮','1,000,000₮'],2)},
@@ -3132,7 +3132,7 @@ function samplePlans(){
   {title:'Намрын улирлын төсвийн төлөвлөгөө',hz:'short',start:addD(t,-90),end:addD(t,-3),cat:'fin',ms:ms(['9-р сар','10-р сар','11-р сар'],3),archived:true,result:'done',archivedAt:addD(t,-3)}
  ].map(p=>({id:uid(),desc:'',created:Date.now(),archived:false,result:'',archivedAt:'',sample:true,...p}));
 }
-function sampleCh(){
+function sampleCh(){return[];
  const t=today(),pick=(start,ks)=>ks.map(k=>addD(start,k));
  const s1=addD(t,-11),s2=addD(t,-5);
  return[
@@ -3255,7 +3255,7 @@ function renderHome(){renderDayCard();$('accBan').innerHTML=accBanner();
  $('stChips').innerHTML=['active',...Object.keys(ST)].map(k=>'<button type="button" class="chip st" data-st="'+k+'" aria-pressed="'+(ui.hst===k)+'"><span class="num">'+stN(k)+'</span>'+(k==='active'?'Идэвхтэй':ST[k])+'</button>').join('');
  const inT=i=>i.status===ui.hst||(ui.hst==='active'&&i.status!=='done')||(ui.hst==='todo'&&i.status==='doing'&&HOLD&&HOLD.has(i.id));
  const l=S.items.filter(inT).concat(myPjItems().filter(inT)).sort(sortT);
- $('homeList').innerHTML=l.length?homeGroups(l):emptyHTML(ui.hst==='done'?'Дууссан ажил одоогоор алга.':ui.hst==='doing'?'Хийгдэж буй ажил алга.':'Хийх ажил алга. Сайн байна!');
+ $('homeList').innerHTML=l.length?homeGroups(l):emptyHTML(ui.hst==='done'?'Дууссан ажил одоогоор алга.':ui.hst==='doing'?'Хийгдэж буй ажил алга.':(S.items.length?'Хийх ажил алга. Сайн байна!':'Анхны ажлаа дээрх талбарт бичээд эхлээрэй ✨'));
  $('sample').hidden=!([...S.items,...S.plans,...S.challenges,...S.tx,...S.jars].some(i=>i.sample)||S.sb);
 }
 const serOf=i=>i.series||i.id;
