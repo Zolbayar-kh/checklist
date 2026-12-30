@@ -3,6 +3,8 @@
 --   1) өвлөгч «нээлгэх хүсэлт» гаргаад, эзэн нь өөрөө тогтоосон хоногийн дотор апп руу ороогүй бол;
 --   2) эзэн нь өөрөө тогтоосон хугацаанд (жишээ нь 12 сар) апп руу огт ороогүй бол.
 -- Эзэн апп руу орох бүрд (legacy_ping) хүлээгдэж буй хүсэлтүүд цуцлагдаж, дахин түгжигдэнэ.
+-- Нууцлал: өвлөгч нээгдэхээс өмнө өв байгаа эсэхийг огт мэдэхгүй. «Өв нээлгэх» хүсэлтийг эзний имэйлээр гаргах бөгөөд
+--   хариу нь өв байсан ч, байгаагүй ч ижилхэн (legacy_request).
 -- Тохируулах нь зөвхөн жилийн эрхтэй хэрэглэгчдэд. Харин эрх нь дууссан ч өмнө нь тохируулсан өв хэвээр ажиллана.
 -- Supabase → SQL Editor дээр нэг удаа ажиллуулна. Дахин ажиллуулахад аюулгүй.
 -- Шаардлага: supabase-billing.sql, supabase-memories.sql, supabase-gifts.sql (my_email функц) өмнө нь ажилласан байх.
@@ -18,6 +20,16 @@ create table if not exists public.legacy_cfg (
   released_mail_at timestamptz,
   updated_at   timestamptz not null default now()
 );
+alter table public.legacy_cfg add column if not exists note_media jsonb not null default '[]'::jsonb;
+alter table public.legacy_cfg add column if not exists note_paths jsonb not null default '[]'::jsonb;
+
+create table if not exists public.legacy_reqlog (
+  id   bigserial primary key,
+  heir uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  at   timestamptz not null default now()
+);
+alter table public.legacy_reqlog enable row level security;
+revoke all on public.legacy_reqlog from anon, authenticated;
 
 create table if not exists public.legacy_heirs (
   id         uuid primary key default gen_random_uuid(),
@@ -104,6 +116,8 @@ create or replace function public.legacy_can_read(p_name text) returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from legacy_items li
     where li.owner::text = split_part(p_name, '/', 1) and li.paths ? p_name and public.legacy_open(li.owner))
+  or exists (select 1 from legacy_cfg c
+    where c.owner::text = split_part(p_name, '/', 1) and c.note_paths ? p_name and public.legacy_open(c.owner))
 $$;
 
 -- RLS
@@ -161,16 +175,17 @@ begin
 end $$;
 
 -- Өвлөгчийн харах жагсаалт: намайг өвлөгчөөр нэрлэсэн хүмүүс
+drop function if exists public.legacy_status();
 create or replace function public.legacy_status()
-returns table (owner uuid, owner_name text, wait_days int, released boolean, claim_at timestamptz, release_at timestamptz, my_claim boolean, items int, note text)
+returns table (owner uuid, owner_name text, released boolean, items int, note text, note_media jsonb)
 language sql stable security definer set search_path = public as $$
-  select c.owner, c.owner_name, c.wait_days, public.legacy_released(c.owner),
-         k.created_at, k.release_at, coalesce(k.heir = auth.uid(), false),
+  -- зөвхөн нээгдсэн өвүүд: түүнээс өмнө өвлөгч юу ч харахгүй
+  select c.owner, c.owner_name, true,
          (select count(*)::int from legacy_items li where li.owner = c.owner),
-         case when public.legacy_released(c.owner) then c.note else '' end
+         c.note, c.note_media
   from legacy_cfg c
-  left join lateral (select * from legacy_claims k where k.owner = c.owner and k.cancelled_at is null order by k.created_at limit 1) k on true
-  where public.legacy_is_heir(c.owner) and exists (select 1 from legacy_items li where li.owner = c.owner)
+  where public.legacy_is_heir(c.owner) and public.legacy_released(c.owner)
+    and (exists (select 1 from legacy_items li where li.owner = c.owner) or c.note <> '' or jsonb_array_length(c.note_media) > 0)
   order by c.owner_name
 $$;
 
@@ -216,6 +231,25 @@ begin
   return r;
 end $$;
 
+-- «Өв нээлгэх» хүсэлт: эзний имэйлээр. Өв байгаа эсэхийг илчлэхгүйн тулд үр дүн үргэлж ижил (void).
+create or replace function public.legacy_request(p_email text, p_name text default '') returns void
+language plpgsql security definer set search_path = public as $$
+declare o uuid;
+begin
+  if auth.uid() is null then raise exception 'sign in'; end if;
+  if (select count(*) from legacy_reqlog where heir = auth.uid() and at > now() - interval '24 hours') >= 3 then
+    raise exception 'rate limit';
+  end if;
+  insert into legacy_reqlog (heir) values (auth.uid());
+  select id into o from auth.users where lower(email) = lower(trim(p_email)) limit 1;
+  if o is null or o = auth.uid() or not public.legacy_is_heir(o) then return; end if;
+  if not exists (select 1 from legacy_cfg where owner = o) then return; end if;
+  if exists (select 1 from legacy_claims where owner = o and cancelled_at is null) then return; end if;
+  perform public.legacy_claim(o, p_name);
+exception when others then
+  if sqlerrm in ('rate limit', 'sign in') then raise; end if;
+end $$;
+
 -- Өвлөгч өөрийн хүсэлтээ цуцлах
 create or replace function public.legacy_cancel(p_owner uuid) returns void
 language sql security definer set search_path = public as $$
@@ -223,9 +257,12 @@ language sql security definer set search_path = public as $$
   where owner = p_owner and heir = auth.uid() and cancelled_at is null and release_at > now()
 $$;
 
+revoke execute on function public.legacy_request(text, text) from anon;
+grant execute on function public.legacy_request(text, text) to authenticated;
 revoke execute on function public.legacy_ping(), public.legacy_status(), public.legacy_claim(uuid, text), public.legacy_cancel(uuid),
   public.legacy_open(uuid), public.legacy_released(uuid), public.legacy_is_heir(uuid), public.legacy_can_read(text), public.is_paid(uuid) from anon;
-grant execute on function public.legacy_ping(), public.legacy_status(), public.legacy_claim(uuid, text), public.legacy_cancel(uuid),
+revoke execute on function public.legacy_claim(uuid, text) from public, anon, authenticated;
+grant execute on function public.legacy_ping(), public.legacy_status(), public.legacy_cancel(uuid),
   public.legacy_open(uuid), public.legacy_released(uuid), public.legacy_is_heir(uuid), public.legacy_can_read(text), public.is_paid(uuid) to authenticated;
 
 -- Файлууд: нээгдсэн бол өвлөгч тухайн дурсамжийн файлуудыг уншиж болно
