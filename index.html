@@ -1062,6 +1062,62 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .lg-note{background:linear-gradient(135deg,#EEF7EE,#E3F1E6);border-radius:20px;padding:16px;font-family:Georgia,serif;font-style:italic;font-size:16px;line-height:1.6;margin-bottom:12px;color:#22402b;white-space:pre-wrap}
 .lv-it{display:flex;gap:12px;width:100%;border:0;background:var(--card);border-radius:18px;padding:12px;margin-bottom:8px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);align-items:center}.lv-it>span:first-child{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:22px}.lv-it>span:first-child svg{width:36px;height:36px}.lv-it>span:nth-child(2){flex:1;display:grid;min-width:0}.lv-it small{font-size:12px;color:var(--soft)}.lv-it b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mmc-t em.lg{color:#2F7A45}
+/* ---- дурсамжийн ертөнц ---- */
+body.memw{background:linear-gradient(180deg,#FBF1E4 0%,#F7E9DA 55%,#F3E2D1 100%) fixed}
+body.memw .nav{display:none!important}
+body.memw .top .hi b{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.2px}
+body.memw .mm-sh{font-family:Georgia,serif;font-size:15px;color:#7a5a43}
+body.memw #v-mem .top .circle.dark,body.memw #v-mbox .top .circle.dark,body.memw #v-famh .top .circle.dark{display:none!important}
+.mnav{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(488px,calc(100% - 24px));background:#2b1d14;border-radius:999px;padding:6px;display:grid;grid-template-columns:1fr 1fr auto 1fr 1fr;gap:2px;align-items:center;box-shadow:0 14px 34px rgba(60,30,10,.35);z-index:6}
+.mnav button{position:relative;border:0;background:none;border-radius:999px;min-height:54px;display:grid;justify-items:center;align-content:center;gap:1px;font:inherit;font-size:11.5px;font-weight:600;color:#cdb8a6;cursor:pointer;padding:0 4px}
+.mnav button span{font-size:20px;line-height:1.1;filter:saturate(.6);opacity:.85}
+.mnav button[aria-current=page]{background:rgba(255,194,122,.16);color:#FFC27A}.mnav button[aria-current=page] span{filter:none;opacity:1}
+.mnav .mnav-add{width:56px;height:56px;min-height:0;border-radius:50%;background:linear-gradient(135deg,#FFC27A,#F56A00);color:#fff;box-shadow:0 8px 20px rgba(245,106,0,.45);margin:0 4px}.mnav .mnav-add .i{width:26px;height:26px}
+.mnav i{position:absolute;top:6px;right:calc(50% - 20px);min-width:17px;height:17px;border-radius:9px;background:#FF453A;color:#fff;font-style:normal;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+@media (min-width:900px){.mnav{left:auto;right:auto;transform:none;bottom:20px;margin-left:calc(50% - 244px)}}
+.mm-arr{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:20px;padding:12px 14px;margin-bottom:10px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);background:linear-gradient(135deg,#FFF1E6,#FFE0EA);animation:pop .5s ease}.mm-arr.lg{background:linear-gradient(135deg,#E9F5EA,#D9EEDD)}
+.mm-arr>span:first-child{font-size:28px}.mm-arr>span:nth-child(2){flex:1;display:grid}.mm-arr b{font-size:14.5px}.mm-arr small{font-size:12px;color:var(--soft)}.mm-arr em{font-style:normal;font-weight:700;font-size:13px;background:#2b1d14;color:#fff;border-radius:999px;padding:7px 14px}
+.mw-hero{text-align:center;border-radius:28px;padding:28px 20px;margin:4px 0 14px;background:linear-gradient(160deg,#fff,#FFF4E8)}.mw-hero>div{font-size:52px}.mw-hero b{display:block;font-family:Georgia,serif;font-size:19px;margin:8px 0 6px}.mw-hero p{margin:0;color:var(--soft);font-size:14px;line-height:1.55}
+.mw-hero.lg{background:linear-gradient(160deg,#1f3a2a,#2f5a3c);color:#EAF6EC}.mw-hero.lg p{color:#BFE0C5}.mw-hero.fam{background:linear-gradient(160deg,#fff,#FFEFF3)}
+.lg-tree{animation:floaty 3.2s ease-in-out infinite;display:inline-block;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+.mw-sec{margin-bottom:18px}.empty.sm{padding:16px;font-size:13.5px}
+.fm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fm-grid .fm-al{width:auto;min-height:130px}
+.lg-tabs{display:grid;grid-template-columns:1fr 1fr;background:rgba(43,29,20,.08);border-radius:999px;padding:4px;margin:2px 0 14px}.lg-tabs button{position:relative;border:0;background:none;border-radius:999px;padding:11px 6px;font:inherit;font-weight:700;font-size:14px;color:var(--soft);cursor:pointer}.lg-tabs button[aria-pressed=true]{background:#1f3a2a;color:#fff;box-shadow:0 6px 14px rgba(31,58,42,.3)}
+.lg-tabs i{font-style:normal;background:#FF453A;color:#fff;border-radius:9px;font-size:11px;padding:1px 6px;margin-left:6px}
+.lg-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.lg-steps>div{background:var(--card);border-radius:18px;padding:12px 10px;display:grid;gap:3px;text-align:center}.lg-steps span{width:28px;height:28px;border-radius:50%;background:#1f3a2a;color:#fff;display:grid;place-items:center;font-weight:800;margin:0 auto 4px}.lg-steps b{font-size:13px}.lg-steps small{font-size:11.5px;color:var(--soft)}
+.big.lg-go{background:linear-gradient(135deg,#1f3a2a,#3d6b47)}
+.lg-stat{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#1f3a2a,#2f5a3c);color:#EAF6EC;border-radius:22px;padding:16px;margin-bottom:10px}.lg-sh{font-size:30px}.lg-stat b{display:block;font-size:16px}.lg-stat small{font-size:12.5px;color:#BFE0C5;line-height:1.45}
+.lg-card{background:var(--card);border-radius:20px;padding:14px;margin-bottom:10px}.lg-ch{display:flex;justify-content:space-between;align-items:center}.lg-ch b{font-size:14.5px}
+.lg-heirs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.lg-heirs>span{display:flex;align-items:center;gap:6px;background:#F3F8F3;border-radius:999px;padding:4px 12px 4px 4px}.lg-heirs b{font-size:13px}
+.lg-nq{margin:8px 0 0;font-family:Georgia,serif;font-style:italic;color:#22402b;line-height:1.5}
+.lg-got{display:flex;align-items:center;gap:12px;width:100%;border:0;background:linear-gradient(135deg,#fff,#F1F8F2);border-radius:22px;padding:14px;margin-bottom:10px;font:inherit;text-align:left;cursor:pointer;color:var(--ink);box-shadow:0 10px 24px -18px rgba(31,58,42,.5)}.lg-got>span:nth-child(2){flex:1;display:grid}.lg-got b{font-family:Georgia,serif;font-size:17px}.lg-got small{font-size:12.5px;color:var(--soft)}.lg-got em{font-style:normal;font-size:12.5px;font-weight:700;background:#1f3a2a;color:#fff;border-radius:999px;padding:6px 12px}.lg-got em.ok{background:var(--g3);color:var(--soft)}
+.lg-pick{display:grid;gap:6px}.lg-pi{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 12px;cursor:pointer}.lg-pi input{width:20px;height:20px;accent-color:#2F7A45;flex:none}.lg-pi>span:nth-child(2){width:26px;flex:none;display:grid;place-items:center}.lg-pi>span:nth-child(2) svg{width:24px;height:24px}.lg-pi>span:nth-child(3){display:grid;min-width:0}.lg-pi b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lg-pi small{font-size:12px;color:var(--soft)}
+/* нээх ёслол */
+.cerveil{background:rgba(10,20,14,.6)}
+.cer{position:absolute;inset:0;overflow-y:auto;background:radial-gradient(120% 80% at 50% 0%,#2f5a3c 0%,#183022 55%,#0f1f16 100%);color:#F3EBDD;padding:max(20px,env(safe-area-inset-top)) 20px 40px;-webkit-overflow-scrolling:touch}
+.cer-x{position:sticky;top:0;margin-left:auto;display:grid;background:rgba(255,255,255,.12)!important;color:#fff!important;z-index:2}
+#cerBody{max-width:560px;margin:0 auto}
+.cer-cover{text-align:center;padding:6vh 6px 20px;position:relative}.cer-glow{position:absolute;left:50%;top:4vh;width:240px;height:240px;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,214,140,.35),transparent 65%);filter:blur(6px);animation:pulse 4s ease-in-out infinite}
+.cer-tree{font-size:96px;position:relative;animation:floaty 3.6s ease-in-out infinite;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
+.cer-k{margin:18px 0 4px;letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:#BFE0C5}
+.cer h2{font-family:Georgia,serif;font-weight:700;font-size:30px;margin:4px 0;color:#FFF6E8}
+.cer-s{margin:0;color:#FFC27A;font-weight:600}.cer-q{color:#CFE3D3;line-height:1.6;margin:18px 0 26px}
+.cer-btn{display:block;width:100%;max-width:340px;margin:12px auto 0;border:0;border-radius:999px;padding:16px;font:inherit;font-weight:800;font-size:17px;color:#2b1d14;background:linear-gradient(135deg,#FFE0B0,#FFC27A);box-shadow:0 12px 30px rgba(255,194,122,.3);cursor:pointer}.cer-btn:disabled{opacity:.55}
+.cer-letter{padding-top:10px}.cer-letter .cer-k{text-align:center}
+.cer-note{background:#FFF8EC;color:#3a2a1c;border-radius:8px 24px 24px 24px;padding:22px 20px;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:18px;line-height:1.75;white-space:pre-wrap;margin:14px 0 16px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.cer-ph{display:grid;gap:10px;margin:10px 0}.cer-ph>div,.cer-vd,.cer-au{position:relative}.cer-ph img{width:100%;border-radius:18px;display:block;background:rgba(255,255,255,.08);min-height:120px;object-fit:cover}
+.cer-vd{margin:10px 0}.cer-vd .mv-v{width:100%;aspect-ratio:16/10;border-radius:18px}.cer-vd video,.cer .mv-video{width:100%;border-radius:18px}
+.cer-au{margin:10px 0}.cer-au .mv-a{width:100%;background:rgba(255,255,255,.1);color:#fff}.cer audio{width:100%}
+.cer-dl{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer}.cer-au .cer-dl{top:50%;transform:translateY(-50%)}
+.cer-bars{display:flex;gap:4px;margin:4px 0 16px}.cer-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.2)}.cer-bars i.d{background:#FFC27A}.cer-bars i.on{background:#fff}
+.cer-sh{display:flex;gap:12px;align-items:center;margin-bottom:12px}.cer-m svg{width:40px;height:40px}.cer-sh>span:last-child{display:grid}.cer-sh small{color:#BFE0C5;font-size:13px}.cer-sh b{font-family:Georgia,serif;font-size:22px;color:#FFF6E8}
+.cer-tx{font-size:16.5px;line-height:1.7;color:#F3EBDD;margin:12px 0;white-space:normal}
+.cer-save{display:block;width:100%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:12px;font:inherit;font-weight:700;margin:16px 0 8px;cursor:pointer}.cer-save.ok{border-color:#7FD08F;color:#9FE0AA}
+.cer-nav{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.cer-nav button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}.cer-nav button:disabled{opacity:.3}.cer-nav span{color:#BFE0C5;font-size:13px}
+.cer-end h2{font-size:24px}.cer-list{display:grid;gap:6px;margin:20px 0 10px;text-align:left}.cer-list button{text-align:left;display:flex;align-items:center;gap:10px;border:0;background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer}.cer-list button>span:first-child{width:30px;display:grid;place-items:center}.cer-list svg{width:26px;height:26px}.cer-list button>span:nth-child(2){flex:1;display:grid}.cer-list small{color:#BFE0C5;font-size:12px}.cer-list em{font-style:normal;color:#9FE0AA}
+.cer-link{border:0;background:none;color:#FFC27A;font:inherit;font-weight:600;margin-top:10px;cursor:pointer}
+@keyframes pop{0%{transform:scale(.96);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{opacity:.6;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.08)}}
 .mm-set{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:12px 14px;margin-top:18px}.mm-set>span:first-child{font-size:22px}.mm-set>span:nth-child(2){flex:1;display:grid}.mm-set b{font-size:14.5px}.mm-set small{font-size:12px;color:var(--soft)}
 .mm-lockv{text-align:center;background:var(--card);border-radius:26px;padding:36px 20px;margin-top:10px}.mm-lockv div{font-size:54px}.mm-lockv b{display:block;font-size:18px;margin:8px 0 4px}.mm-lockv p{color:var(--soft);margin:0 0 16px}
 .pinsheet{text-align:center}.pin-ic{font-size:40px;margin-top:-6px}.pinsheet>b{display:block;font-size:19px;margin-top:6px}.pinsheet>p{margin:4px 0 0;color:var(--soft);font-size:14px;min-height:20px}
@@ -2310,16 +2366,40 @@ h1.pgt strong{display:inline;font-weight:700}
  <!-- MEMORIES -->
  <section id="v-mem" hidden>
   <div class="top">
-   <button class="circle" type="button" data-go="me" aria-label="Буцах"><svg class="i"><use href="#i-l"/></svg></button>
+   <button class="circle" type="button" data-go="home" aria-label="Oddo руу буцах"><svg class="i"><use href="#i-home"/></svg></button>
    <div class="hi"><b>Миний дурсамж</b><span id="memSub"></span></div>
    <button class="circle dark" type="button" data-mmnew aria-label="Дурсамж бичих"><svg class="i"><use href="#i-plus"/></svg></button>
   </div>
   <div id="memBody"></div>
  </section>
  <!-- FAMILY ALBUM -->
+ <section id="v-famh" hidden>
+  <div class="top">
+   <button class="circle" type="button" data-go="home" aria-label="Oddo руу буцах"><svg class="i"><use href="#i-home"/></svg></button>
+   <div class="hi"><b>Гэр бүлийн цомог</b><span>Гэр бүлээрээ хамт хөтлөх дурсамж</span></div>
+   <button class="circle dark" type="button" data-fmnew aria-label="Цомог үүсгэх"><svg class="i"><use href="#i-plus"/></svg></button>
+  </div>
+  <div id="famhBody"></div>
+ </section>
+ <section id="v-mbox" hidden>
+  <div class="top">
+   <button class="circle" type="button" data-go="home" aria-label="Oddo руу буцах"><svg class="i"><use href="#i-home"/></svg></button>
+   <div class="hi"><b>Захидал</b><span id="mboxSub">Ирсэн, илгээсэн, ирээдүйд нээгдэх</span></div>
+   <button class="circle dark" type="button" data-mmfut aria-label="Ирээдүйн өөртөө захидал"><svg class="i"><use href="#i-plus"/></svg></button>
+  </div>
+  <div id="mboxBody"></div>
+ </section>
+ <section id="v-lg" hidden>
+  <div class="top">
+   <button class="circle" type="button" data-go="home" aria-label="Oddo руу буцах"><svg class="i"><use href="#i-home"/></svg></button>
+   <div class="hi"><b>Дурсамжийн өв</b><span>Таны түүх хайртай хүмүүст тань үлдэнэ</span></div>
+   <span style="width:44px"></span>
+  </div>
+  <div id="lgvBody"></div>
+ </section>
  <section id="v-fam" hidden>
   <div class="top">
-   <button class="circle" type="button" data-go="mem" aria-label="Буцах"><svg class="i"><use href="#i-l"/></svg></button>
+   <button class="circle" type="button" data-go="famh" aria-label="Буцах"><svg class="i"><use href="#i-l"/></svg></button>
    <div class="hi"><b class="fam-tb"><span id="famT">Гэр бүлийн цомог</span></b><span id="famSub"></span></div>
    <button class="circle" type="button" id="famEd" data-fmedit aria-label="Цомог засах" hidden><svg class="i"><use href="#i-edit"/></svg></button>
    <button class="circle dark" type="button" data-fminv aria-label="Урих"><svg class="i"><use href="#i-team"/></svg></button>
@@ -2342,6 +2422,13 @@ h1.pgt strong{display:inline;font-weight:700}
  <div class="status" id="status">Ачаалж байна…</div>
 </main>
 
+<nav class="mnav" id="mnav" aria-label="Дурсамжийн цэс" hidden>
+ <button type="button" data-go="mem"><span>📔</span>Дурсамж</button>
+ <button type="button" data-go="famh"><span>👨‍👩‍👧</span>Гэр бүл</button>
+ <button type="button" class="mnav-add" data-mmnew aria-label="Шинэ дурсамж"><svg class="i"><use href="#i-plus"/></svg></button>
+ <button type="button" data-go="mbox"><span>💌</span>Захидал<i id="mnBox" hidden></i></button>
+ <button type="button" data-go="lg"><span>🌳</span>Өв<i id="mnLg" hidden></i></button>
+</nav>
 <nav class="nav" aria-label="Цэс">
  <div class="nav-brand"><div class="mz mz-sm" data-mz></div><b class="zw">oddo</b></div>
  <button type="button" data-go="home" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Нүүр</button>
@@ -2578,6 +2665,12 @@ h1.pgt strong{display:inline;font-weight:700}
  <div class="sheet lgsheet" role="dialog" aria-modal="true" aria-labelledby="lvT">
   <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="lvT">🌳 Өвлүүлсэн дурсамж</b><span style="width:44px"></span></div>
   <div id="lvBody"></div>
+ </div>
+</div>
+<div class="veil cerveil" id="veilCer">
+ <div class="cer" role="dialog" aria-modal="true" aria-label="Өвлүүлсэн дурсамж">
+  <button class="circle cer-x" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button>
+  <div id="cerBody"></div>
  </div>
 </div>
 <div class="veil pinveil" id="veilPin">
@@ -2932,7 +3025,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='111';
+var APPV='112';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3288,13 +3381,15 @@ function renderCh(){
  $('chList').innerHTML=(l.length||gh)?gh+l.map(chHTML).join('')+(ui.cz==='active'&&cl&&!gl.length&&!GCH.missing&&GCH.ok?gcta:''):(ui.cz==='arch'?'<div class="empty">Архив хоосон. Хугацаа нь дууссан challenge энд автоматаар орно.</div>':'<div class="empty">Идэвхтэй challenge алга.<br><button class="chip plain" type="button" data-cadd><svg class="i"><use href="#i-plus"/></svg>Challenge эхлүүлэх</button></div>');
 }
 function render(){
- ['home','cal','plans','ch','fin','stats','me','cats','proj','pd','mem','fam'].forEach(v=>$('v-'+v).hidden=ui.view!==v);
+ ['home','cal','plans','ch','fin','stats','me','cats','proj','pd','mem','fam','famh','mbox','lg'].forEach(v=>$('v-'+v).hidden=ui.view!==v);
+ {const mw=MEMV.includes(ui.view);document.body.classList.toggle('memw',mw);$('mnav').hidden=!mw;document.querySelectorAll('#mnav [data-go]').forEach(b=>{if(b.dataset.go===ui.view||(ui.view==='fam'&&b.dataset.go==='famh'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(mw&&typeof mnBadges==='function')mnBadges()}
  document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.go===ui.view||(['proj','pd'].includes(ui.view)&&b.dataset.go==='plans'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  {const cl=typeof mode!=='undefined'&&mode==='cloud';$('navAv').textContent=cl?avInit():'·';$('navName').textContent=cl?emailCur:'Бүртгэлгүй горим';$('navSync').textContent=$('status').textContent;document.querySelectorAll('.js-av').forEach(b=>b.textContent=cl?avInit():'·')}
  if(typeof ntfBadge==='function')ntfBadge();
- ({home:()=>{renderHome();renderHomeLinks()},cal:renderCal,plans:renderPlans,ch:renderCh,fin:renderFin,stats:renderStats,me:renderMe,cats:renderCats,proj:renderProj,pd:renderPd,mem:renderMem,fam:renderFam})[ui.view]();
+ ({home:()=>{renderHome();renderHomeLinks()},cal:renderCal,plans:renderPlans,ch:renderCh,fin:renderFin,stats:renderStats,me:renderMe,cats:renderCats,proj:renderProj,pd:renderPd,mem:renderMem,fam:renderFam,famh:renderFamh,mbox:renderMbox,lg:renderLgv})[ui.view]();
 }
 var HOLD=new Set();
+const MEMV=['mem','fam','famh','mbox','lg'];
 function go(v){if(v!==ui.view&&HOLD)HOLD.clear();ui.view=v;if(v==='ch'&&mode==='cloud'&&typeof GCH!=='undefined'&&Date.now()-GCH.last>20000)gLoad();render();window.scrollTo({top:0});enterFx($('v-'+v))}
 const reduceMo=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function enterFx(sec){if(!sec||reduceMo())return;sec.classList.remove('enter');void sec.offsetWidth;sec.classList.add('enter');clearTimeout(sec._et);sec._et=setTimeout(()=>sec.classList.remove('enter'),1100);
@@ -3478,7 +3573,7 @@ function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<to
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){if(typeof MMR!=='undefined'&&MMR)mmRecStop(true);if(typeof REC!=='undefined'&&REC)recStop(true);['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv','veilMkh','veilMkr','veilPf','veilMm','veilMv','veilPin','veilGf','veilGv','veilFn','veilFi','veilSt','veilSto','veilLg','veilLv'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
+function closeAll(){if(typeof MMR!=='undefined'&&MMR)mmRecStop(true);if(typeof REC!=='undefined'&&REC)recStop(true);['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv','veilMkh','veilMkr','veilPf','veilMm','veilMv','veilPin','veilGf','veilGv','veilFn','veilFi','veilSt','veilSto','veilLg','veilLv','veilCer'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
@@ -3642,10 +3737,10 @@ function mmCapCard(m){const n=mmLeft(m),tot=Math.max(1,dDiff(m.d,m.lock)),pr=Mat
  return'<button type="button" class="mmc cap" data-mmv="'+esc(m.id)+'"><div class="mmc-d"><b>'+parse(m.d).getDate()+'</b><small>'+WD[parse(m.d).getDay()]+'</small></div><div class="mmc-b"><div class="cap-b"><span class="cap-ic">💌</span><span><b>'+esc(m.t||'Цагийн капсул')+'</b><small>'+longDate(m.lock)+'-нд нээгдэнэ</small></span><em>'+n+'<small>хоног</small></em></div><i class="cap-pr"><s style="width:'+pr+'%"></s></i></div></button>'}
 function mmCard(m){if(mmLocked(m))return mmCapCard(m);const dt=parse(m.d),cov=m.ph[0]||(m.vd.find(v=>v.th)||{}).th||(mmVids(m.d).find(v=>v.thumb)||{}).thumb||'',v=mmVids(m.d).length+m.vd.length,np=m.ph.length;
  const ttl=m.t||(m.x.split('\n')[0]||'').slice(0,80)||'Дурсамж',sn=(m.t?m.x:m.x.split('\n').slice(1).join(' ')).replace(/\s+/g,' ').slice(0,140);
- const bd=[np?'📷 '+np:'',v?'▶ '+v:'',m.au.length?'🎙 '+m.au.length:''].filter(Boolean);
+ const bd=[np?'📷 '+np:'',v?'▶ '+v:'',m.au.length?'🎙 '+m.au.length:''].filter(Boolean);m.fr=m.fr||'';
  return'<button type="button" class="mmc" data-mmv="'+esc(m.id)+'"><div class="mmc-d"><b>'+dt.getDate()+'</b><small>'+WD[dt.getDay()]+'</small></div><div class="mmc-b">'+
   '<div class="mmc-t">'+(m.mood?'<span class="mmc-m">'+moodSVG(m.mood)+'</span>':'')+'<b>'+esc(ttl)+'</b></div>'+
-  (sn?'<p>'+esc(sn)+'</p>':'')+((bd.length||m.fav||m.lg)?'<div class="mmc-f">'+bd.map(x=>'<i>'+x+'</i>').join('')+(m.fav?'<i class="fv">♥</i>':'')+(m.lg?'<i class="lg">🌳</i>':'')+'</div>':'')+'</div>'+
+  (sn?'<p>'+esc(sn)+'</p>':'')+((bd.length||m.fav||m.lg||m.fr)?'<div class="mmc-f">'+bd.map(x=>'<i>'+x+'</i>').join('')+(m.fav?'<i class="fv">♥</i>':'')+(m.lg?'<i class="lg">🌳</i>':'')+(m.fr?'<i class="lg">🌳 '+esc(m.fr)+'</i>':'')+'</div>':'')+'</div>'+
   (cov?'<div class="mmc-th">'+mmImg(cov)+(v&&!np?'<span>▶</span>':'')+'</div>':'')+'</button>'}
 function mmFilter(all){const q=(MM.q||'').trim().toLowerCase();
  return all.filter(m=>MM.f==='fav'?m.fav:MM.f==='ph'?(!mmLocked(m)&&(m.ph.length||m.vd.length||mmVids(m.d).length)):MM.f==='au'?(!mmLocked(m)&&m.au.length):MM.f==='cap'?!!m.lock:MM.f==='lg'?!!m.lg:true)
@@ -3666,13 +3761,13 @@ function renderMem(){if(!memOpen()){$('memSub').textContent='Түгжээтэй'
  const tm=all.filter(m=>m.d===td),md=td.slice(5);
  const otd=all.filter(m=>!mmLocked(m)&&m.d!==td&&(m.d.slice(5)===md||m.d===addM(td,-1)||m.d===addD(td,-7)));
  let h='<button type="button" class="mm-hero" data-mmnew="'+td+'"><span class="mm-hq">“'+esc(mmQ(td))+'”</span><b>'+(tm.length?'Өнөөдрийн дурсамжаа нэмэх':'Өнөөдрийн дурсамжаа бичих')+'</b><small>'+esc(longDate(td))+(mode==='cloud'?' · бичгээр, дуугаар, бичлэгээр':'')+'</small><span class="mm-hp"><svg class="i"><use href="#i-plus"/></svg></span></button>';
- h+=giftHTML()+lgHeirHTML()+famSecHTML();if(mode==='cloud'){giftLoad();famLoad();lgLoad()}const caps=all.filter(mmLocked);h+='<button type="button" class="mm-fut" data-mmfut><span>💌</span><span><b>Ирээдүйн өөртөө захидал</b><small>'+(caps.length?caps.length+' капсул хүлээгдэж байна · хамгийн ойрх нь '+Math.min(...caps.map(mmLeft))+' хоногийн дараа':'Бичээд түгжчих, сонгосон өдөр нээгдэнэ')+'</small></span><svg class="i"><use href="#i-chev"/></svg></button>'+lgEntryHTML(all);
+ h+=mmArrivals();if(mode==='cloud'){giftLoad();lgLoad()}const caps=all.filter(mmLocked);if(0)h+='<button type="button" class="mm-fut" data-mmfut><span>💌</span><span><b>Ирээдүйн өөртөө захидал</b><small>'+(caps.length?caps.length+' капсул хүлээгдэж байна · хамгийн ойрх нь '+Math.min(...caps.map(mmLeft))+' хоногийн дараа':'Бичээд түгжчих, сонгосон өдөр нээгдэнэ')+'</small></span><svg class="i"><use href="#i-chev"/></svg></button>';
  if(otd.length)h+='<div class="mm-otd"><div class="mm-sh">✨ Энэ өдөр өмнө нь</div>'+otd.slice(0,3).map(m=>{const k=m.d.slice(5)===md?(+td.slice(0,4)-(+m.d.slice(0,4)))+' жилийн өмнө':m.d===addM(td,-1)?'1 сарын өмнө':'7 хоногийн өмнө';return'<button type="button" class="mm-ot" data-mmv="'+esc(m.id)+'">'+(m.ph[0]?mmImg(m.ph[0]):'<span class="mm-ote">'+(m.mood?moodSVG(m.mood):'📔')+'</span>')+'<span><small>'+k+'</small><b>'+esc(m.t||m.x.slice(0,50)||'Дурсамж')+'</b></span></button>'}).join('')+'</div>';
- if(all.length)h+='<div class="mm-fl">'+[['all','Бүгд'],['fav','♥ Дуртай'],['ph','Зураг, бичлэг'],['au','🎙 Дуу'],['cap','⏳ Капсул']].concat(all.some(m=>m.lg)?[['lg','🌳 Өв']]:[]).concat(mode==='cloud'?[['sent','📤 Илгээсэн']]:[]).map(([k,v])=>'<button type="button" data-mmf="'+k+'" aria-pressed="'+(MM.f===k)+'">'+v+'</button>').join('')+'</div>';
+ if(all.length)h+='<div class="mm-fl">'+[['all','Бүгд'],['fav','♥ Дуртай'],['ph','Зураг, бичлэг'],['au','🎙 Дуу'],['cap','⏳ Капсул']].concat(all.some(m=>m.lg)?[['lg','🌳 Өв']]:[]).map(([k,v])=>'<button type="button" data-mmf="'+k+'" aria-pressed="'+(MM.f===k)+'">'+v+'</button>').join('')+'</div>';
  if(!all.length)h+='<div class="mm-empty"><div>📔</div><b>Энд таны дурсамжууд хадгалагдана</b><p>Өдөр бүрийн онцгой мөч, зураг, мэдрэмжээ бичээрэй. Жилийн дараа эргэж харахад хамгийн үнэ цэнэтэй зүйл болно. Зөвхөн та харна.</p></div>';
  else if(MM.f==='sent')h+=sentHTML();
  else{if(all.length>6)h+='<label class="mm-srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="mmQ2" type="search" placeholder="Дурсамжаас хайх" value="'+esc(MM.q||'')+'" autocomplete="off"><button type="button" data-mmqx'+(MM.q?'':' hidden')+' aria-label="Цэвэрлэх">×</button></label>';h+='<div id="mmList">'+mmListHTML(L)+'</div>'}
- h+=stoCard();if(mode==='cloud')stoLoad();h+='<div class="mm-opts">'+lgReqHTML();
+ h+=stoCard();if(mode==='cloud')stoLoad();h+='<div class="mm-opts">';
  h+='<div class="mm-set"><span>🔒</span><span><b>PIN түгжээ</b><small>'+(S.mpin?'Идэвхтэй · 10 минут идэвхгүй бол дахин түгжинэ':'Утсаа бусдад өгөхөд дурсамжаа хамгаална')+'</small></span><button type="button" class="pill-btn'+(S.mpin?'':' dark')+'" data-mmpin>'+(S.mpin?'Унтраах':'Асаах')+'</button></div></div>';
  $('memBody').innerHTML=h;if(mode==='cloud')vdThumbs($('memBody'))}
 function mmAuDraw(){$('mmAu').innerHTML=MM.au.map((a,i)=>'<div class="mm-ai"><button type="button" class="mm-ap" data-mmap="'+esc(a.p)+'">▶</button><span>🎙 Дуу хоолой · '+fmtDur(a.dur||0)+'</span><button type="button" class="x" data-mmrmau="'+i+'" aria-label="Хасах">×</button></div>').join('')+MM.addA.map((a,i)=>'<div class="mm-ai new"><audio src="'+a.u+'" controls preload="metadata"></audio><button type="button" class="x" data-mmrmaa="'+i+'" aria-label="Хасах">×</button></div>').join('')}
@@ -3740,7 +3835,7 @@ async function giftLoad(force){if(mode!=='cloud'||(!force&&Date.now()-GF.at<2000
  const r=await sb.from('mem_gifts').select('*').order('created_at',{ascending:false});if(r.error){GF.missing=gMissingErr(r.error)||/mem_gifts/.test(r.error.message);return}
  const me=(emailCur||'').toLowerCase(),L=r.data||[];GF.sent=L.filter(g=>g.sender===uidCur);GF.inbox=L.filter(g=>(g.to_email||'').toLowerCase()===me&&gDue(g));
  try{const u=await sb.rpc('gift_upcoming');GF.up=u.error?[]:(u.data||[])}catch(e){GF.up=[]}
- if(ui.view==='mem')renderMem();const nw=GF.inbox.find(g=>!g.opened_at);if(nw&&!document.querySelector('.veil.on')&&!GF.told){GF.told=1;toast('💌 '+(nw.sender_name||'Нэгэн хүн')+'-аас танд дурсамж ирлээ',()=>openGv(nw.id),'Нээх',true)}}
+ if(ui.view==='mem'||ui.view==='mbox')render();else if(MEMV.includes(ui.view))mnBadges();const nw=GF.inbox.find(g=>!g.opened_at);if(nw&&!document.querySelector('.veil.on')&&!GF.told){GF.told=1;toast('💌 '+(nw.sender_name||'Нэгэн хүн')+'-аас танд дурсамж ирлээ',()=>openGv(nw.id),'Нээх',true)}}
 function giftHTML(){let h='';
  if(GF.inbox.length||GF.up.length)h+='<div class="gf-in"><div class="mm-sh">📬 Танд ирсэн</div>'+GF.inbox.map(g=>'<button type="button" class="gf-it'+(g.opened_at?'':' new')+'" data-gv="'+g.id+'"><span class="gf-ic">'+(g.opened_at?'💌':'🎁')+'</span><span><b>'+esc(g.sender_name||'Нэгэн хүн')+'</b><small>'+(g.opened_at?'Нээсэн · ':'Шинэ · ')+(g.deliver_on?shortDate(g.deliver_on):shortDate(g.created_at.slice(0,10)))+(g.enc?' · 🔑':'')+'</small></span>'+(g.opened_at?'':'<em>Нээх</em>')+'</button>').join('')+
   GF.up.map(g=>'<div class="gf-it wait"><span class="gf-ic">⏳</span><span><b>'+esc(g.sender_name||'Нэгэн хүн')+'-аас дурсамж ирэх гэж байна</b><small>'+longDate(g.deliver_on)+'-нд нээгдэнэ · '+dDiff(today(),g.deliver_on)+' хоног</small></span></div>').join('')+'</div>';
@@ -3813,8 +3908,8 @@ async function lgLoad(force){if(mode!=='cloud'||(!force&&Date.now()-LG.at<20000)
  try{const[c,h,st]=await Promise.all([sb.from('legacy_cfg').select('*').eq('owner',uidCur).maybeSingle(),sb.from('legacy_heirs').select('*').eq('owner',uidCur).order('created_at'),sb.rpc('legacy_status')]);
   if(c.error&&lgMissing(c.error)){LG.missing=true;return}LG.missing=false;LG.cfg=c.data||null;LG.heirs=h.data||[];LG.st=st.error?[]:(st.data||[])}catch(e){return}
  if(!LG.pinged){LG.pinged=true;try{const r=await sb.rpc('legacy_ping');const nm=[...new Set((r.data||[]).map(x=>x.heir_name).filter(Boolean))];if(nm.length)toast('🌳 '+nm.join(', ')+' таны өвийг нээлгэх хүсэлт гаргасан байсныг цуцаллаа — та энд байна 🤍',null,null,true)}catch(e){}}
- lgSyncSoon();if(ui.view==='mem'&&memOpen())renderMemSoft()}
-let lgRT=0;function renderMemSoft(){clearTimeout(lgRT);lgRT=setTimeout(()=>{if(ui.view==='mem'&&!document.querySelector('.veil.on'))renderMem()},60)}
+ lgSyncSoon();lgNewToast();if(MEMV.includes(ui.view))renderMemSoft()}
+let lgRT=0;function renderMemSoft(){clearTimeout(lgRT);lgRT=setTimeout(()=>{if(MEMV.includes(ui.view)&&!document.querySelector('.veil.on'))render()},60)}
 function lgEntryHTML(all){if(mode!=='cloud')return'';const n=all.filter(m=>m.lg).length,c=LG.cfg,h=LG.heirs.length;
  const sub=c&&h?h+' өвлөгч · '+n+' дурсамж · хүсэлтээс '+c.wait_days+' хоног, '+lgIdleTxt(c.idle_days)+' ороогүй бол':'Итгэдэг хүндээ дурсамжаа үлдээх'+(lgPaid()?'':' · жилийн эрхтэй');
  return'<button type="button" class="mm-fut lg" data-lgopen><span>🌳</span><span><b>Дурсамжаа өвлүүлэх</b><small>'+esc(sub)+'</small></span><svg class="i"><use href="#i-chev"/></svg></button>'}
@@ -3873,17 +3968,17 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('#lgRec [data-recs]')){recStop();return}if(e.target.closest('#lgRec [data-recx]')){recStop(true);return}
  const mr=e.target.closest('[data-lgmrm]');if(mr&&LG.edit){const m=LG.edit.media.splice(+mr.dataset.lgmrm,1)[0];if(m){LG.edit.rm.push(m.p);if(m.th)LG.edit.rm.push(m.th)}lgMdDraw();return}
  const ar=e.target.closest('[data-lgarm]');if(ar&&LG.edit){LG.edit.add.splice(+ar.dataset.lgarm,1);lgMdDraw();return}
- if(e.target.closest('[data-lgreq]')){openLr();return}
+ if(e.target.closest('[data-lgreq]')){LGV.tab='got';go('lg');return}
  const ro=e.target.closest('[data-lgreqo]');if(ro){const x=(LG.chk||[]).find(y=>y.owner===ro.dataset.lgreqo);if(!x)return;
   const ok=await askConfirm({title:'Нээлгэх хүсэлт гаргах уу?',text:(x.owner_name||'Тэр хүн')+'-д имэйл, мэдэгдэл очно. Тэр '+x.wait_days+' хоногийн дотор апп-аа нээхгүй бол дурсамжууд танд нээгдэнэ.',ok:'Хүсэлт гаргах',emoji:'🌳'});if(ok!=='ok')return;
   const{data,error}=await sb.rpc('legacy_request_owner',{p_owner:x.owner,p_name:MYNAME||''});if(error){toast(/too many/i.test(error.message)?'Өнөөдөр хүсэлт гаргасан байна. Маргааш дахин оролдоно уу.':error.message);return}
-  toast('🌳 Хүсэлт илгээгдлээ. '+(data?shortDate(String(data).slice(0,10))+'-нд нээгдэнэ.':''));openLr();return}
+  toast('🌳 Хүсэлт илгээгдлээ. '+(data?shortDate(String(data).slice(0,10))+'-нд нээгдэнэ.':''));LGV.chkAt=0;renderLgv();return}
  if(e.target.closest('#lrGo')){const em=($('lrMail').value||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast('Имэйл хаягаа зөв бичнэ үү');$('lrMail').focus();return}
   if(em===(emailCur||'').toLowerCase()){toast('Өөрийн имэйлээ биш, тэр хүний имэйлийг бичнэ үү');return}
   const ok=await askConfirm({title:'Хүсэлт илгээх үү?',text:'Хэрэв тэр хүн таныг өвлөгчөөр сонгосон бол түүнд мэдэгдэл очно. Тэр хариу өгөхгүй бол тогтоосон хугацааны дараа дурсамжууд танд нээгдэж, имэйлээр мэдэгдэнэ.',ok:'Илгээх',emoji:'🌳'});if(ok!=='ok')return;
   const b=$('lrGo');b.disabled=true;const{error}=await sb.rpc('legacy_request',{p_email:em,p_name:MYNAME||''});b.disabled=false;
   if(error){toast(/rate limit/i.test(error.message)?'Өнөөдөр олон хүсэлт гаргасан байна. Маргааш дахин оролдоно уу.':lgMissing(error)?'Энэ боломж хараахан идэвхжээгүй байна':error.message);return}
-  closeAll();toast('🌳 Хүсэлтийг хүлээн авлаа. Хэрэв таныг өвлөгчөөр сонгосон бол хугацаа нь болоход имэйлээр мэдэгдэнэ.',null,null,true);return}
+  closeAll();if(ui.view==='lg')renderLgv();toast('🌳 Хүсэлтийг хүлээн авлаа. Хэрэв таныг өвлөгчөөр сонгосон бол хугацаа нь болоход имэйлээр мэдэгдэнэ.',null,null,true);return}
  const w=e.target.closest('[data-lgw]');if(w){lgRead();LG.edit.wait=+w.dataset.lgw;lgDraw();return}
  const iv=e.target.closest('[data-lgi]');if(iv){lgRead();LG.edit.idle=lgMonDays(+iv.dataset.lgi);lgDraw();return}
  const st=e.target.closest('[data-lgst]');if(st){lgRead();const E=LG.edit,dir=+st.dataset.dir;if(st.dataset.lgst==='w')E.wait=lgStep(LGW,E.wait,dir);else E.idle=lgMonDays(lgStep(LGM,lgMon(E.idle),dir));const y=$('lgBody').parentNode.scrollTop;lgDraw();$('lgBody').parentNode.scrollTop=y;return}
@@ -3896,13 +3991,13 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('[data-lgall]')){if(!lgPaid())return;lgRead();(S.mems||[]).forEach(m=>m.lg=1);commit();lgDraw();toast('Бүх дурсамж өвлүүлэхээр тэмдэглэгдлээ');return}
  if(e.target.closest('#lgSave')){lgRead();lgSave();return}
  if(e.target.closest('[data-lgoff]')){const ok=await askConfirm({title:'Өвлүүлэхийг унтраах уу?',text:'Өвлөгчдийн жагсаалт болон серверт хадгалсан хуулбар устгагдана. Таны дурсамжууд өөрөө хэвээр үлдэнэ.',ok:'Унтраах',danger:true});if(ok!=='ok')return;
-  try{const fl=(LG.cfg&&LG.cfg.note_paths)||[];if(fl.length)sb.storage.from('memories').remove(fl).then(()=>{},()=>{});await sb.from('legacy_items').delete().eq('owner',uidCur);await sb.from('legacy_heirs').delete().eq('owner',uidCur);await sb.from('legacy_cfg').delete().eq('owner',uidCur);LG.cfg=null;LG.heirs=[];try{localStorage.removeItem('zw-lgh-'+uidCur)}catch(x){}closeAll();renderMem();toast('Өвлүүлэх унтарлаа')}catch(err){toast(err.message||String(err))}return}
+  try{const fl=(LG.cfg&&LG.cfg.note_paths)||[];if(fl.length)sb.storage.from('memories').remove(fl).then(()=>{},()=>{});await sb.from('legacy_items').delete().eq('owner',uidCur);await sb.from('legacy_heirs').delete().eq('owner',uidCur);await sb.from('legacy_cfg').delete().eq('owner',uidCur);LG.cfg=null;LG.heirs=[];try{localStorage.removeItem('zw-lgh-'+uidCur)}catch(x){}closeAll();render();toast('Өвлүүлэх унтарлаа')}catch(err){toast(err.message||String(err))}return}
  const cl=e.target.closest('[data-lgclaim]');if(cl){const x=LG.st.find(y=>y.owner===cl.dataset.lgclaim);if(!x)return;
   const ok=await askConfirm({title:'Нээлгэх хүсэлт гаргах уу?',text:(x.owner_name||'Тэр хүн')+'-д имэйл, мэдэгдэл очно. Тэр '+x.wait_days+' хоногийн дотор апп руу орохгүй бол дурсамжууд танд нээгдэнэ. Энэ хүсэлтийг зөвхөн үнэхээр шаардлагатай үед гаргаарай.',ok:'Хүсэлт гаргах',emoji:'🌳'});if(ok!=='ok')return;
   const{data,error}=await sb.rpc('legacy_claim',{p_owner:x.owner,p_name:MYNAME||''});if(error){toast(/too many/i.test(error.message)?'Өнөөдөр хүсэлт гаргасан байна. Маргааш дахин оролдоно уу.':error.message);return}
   LG.at=0;await lgLoad(true);renderMem();toast('Хүсэлт илгээгдлээ. '+(data?shortDate(String(data).slice(0,10))+'-нд нээгдэнэ.':''));return}
  const cc=e.target.closest('[data-lgcancel]');if(cc){const{error}=await sb.rpc('legacy_cancel',{p_owner:cc.dataset.lgcancel});if(error){toast(error.message);return}LG.at=0;await lgLoad(true);renderMem();toast('Хүсэлт цуцлагдлаа');return}
- const vw=e.target.closest('[data-lgview]');if(vw){openLv(vw.dataset.lgview);return}
+ const vw=e.target.closest('[data-lgview]');if(vw){openCer(vw.dataset.lgview);return}
  const it=e.target.closest('[data-lvit]');if(it){const L=LG.items[it.dataset.lvo]||[],r=L.find(y=>y.mid===it.dataset.lvit);if(!r)return;const x=LG.st.find(y=>y.owner===r.owner)||{},d=r.data||{};
   const g={id:'lg-'+r.mid,lg:1,bk:'memories',sender_name:x.owner_name,mem_date:d.d,mood:d.mood||0,opened_at:'1',body:JSON.stringify({t:d.t||'',x:d.x||''}),media:[...(d.ph||[]).map(p=>({k:'ph',p})),...(d.vd||[]).map(v=>({k:'vd',p:v.p,th:v.th,dur:v.dur})),...(d.au||[]).map(a=>({k:'au',p:a.p,dur:a.dur}))]};
   $('gvT').textContent='🌳 Өвлүүлсэн дурсамж';closeAll();openVeil('veilGv');await gvShow(g,null);LG.back=r.owner;return}
@@ -3922,7 +4017,7 @@ async function lgSave(){const E=LG.edit,b=$('lgSave');if(!lgPaid()){openPay();re
   const keep=E.heirs.filter(x=>x.id).map(x=>x.id),del=LG.heirs.filter(x=>!keep.includes(x.id)).map(x=>x.id);
   if(del.length){const r=await sb.from('legacy_heirs').delete().in('id',del);if(r.error)throw r.error}
   for(const x of E.heirs){if(x.id){const o=LG.heirs.find(y=>y.id===x.id);if(o&&o.name!==x.name)await sb.from('legacy_heirs').update({name:x.name}).eq('id',x.id)}else{const r=await sb.from('legacy_heirs').insert({owner:uidCur,email:x.email,name:x.name||''});if(r.error)throw r.error}}
-  if(E.rm.length){sb.storage.from('memories').remove(E.rm).then(()=>{},()=>{});E.rm=[]}LG.at=0;await lgLoad(true);try{localStorage.removeItem('zw-lgh-'+uidCur)}catch(x){}await lgSync();closeAll();renderMem();
+  if(E.rm.length){sb.storage.from('memories').remove(E.rm).then(()=>{},()=>{});E.rm=[]}LG.at=0;await lgLoad(true);try{localStorage.removeItem('zw-lgh-'+uidCur)}catch(x){}await lgSync();closeAll();render();
   const n=(S.mems||[]).filter(m=>m.lg).length;toast(n?'🌳 Хадгалагдлаа. '+n+' дурсамж өвлүүлэхээр бэлэн':'🌳 Хадгалагдлаа. Одоо дурсамжаа «🌳 Өвлүүлэх» гэж тэмдэглээрэй')}
  catch(err){toast(lgMissing(err)?'Supabase дээр supabase-legacy.sql-ийг ажиллуулна уу':/row-level|policy/i.test(err.message||'')?'Жилийн эрх идэвхтэй байх шаардлагатай':(err.message||String(err)))}
  finally{if(document.body.contains(b)){b.disabled=false;b.textContent='Хадгалах'}}}
@@ -3961,6 +4056,111 @@ async function openLv(owner){const x=LG.st.find(y=>y.owner===owner)||{};$('lvT')
 document.addEventListener('click',async e=>{const v=e.target.closest('[data-lvplay]');if(v){try{const u=await vdUrl(v.dataset.lvplay);v.outerHTML='<video src="'+u+'" controls autoplay playsinline class="mv-video"></video>'}catch(err){toast('Тоглуулж чадсангүй')}return}
  const a=e.target.closest('[data-lvau]');if(a){try{const u=await vdUrl(a.dataset.lvau);a.outerHTML='<audio src="'+u+'" controls autoplay class="mv-audio"></audio>'}catch(err){toast('Тоглуулж чадсангүй')}}});
 
+/* ---- 📔 дурсамжийн ертөнц: тусдаа цэс, хуудсууд ---- */
+function memLockHTML(){return'<div class="mm-lockv"><div>🔒</div><b>Дурсамж түгжээтэй</b><p>Зөвхөн та нээнэ.</p><button type="button" class="big" data-memunl>PIN оруулж нээх</button></div>'}
+const lgSeen=()=>{try{return JSON.parse(localStorage.getItem('zw-lgseen-'+uidCur)||'{}')}catch(e){return{}}};
+function lgSeenSet(o,f){const x=lgSeen();x[o]=Object.assign(x[o]||{},f);try{localStorage.setItem('zw-lgseen-'+uidCur,JSON.stringify(x))}catch(e){}}
+const lgNew=()=>LG.st.filter(x=>!(lgSeen()[x.owner]||{}).op);
+function mnBadges(){const b=GF.inbox.filter(g=>!g.opened_at).length,l=lgNew().length;const x=$('mnBox'),y=$('mnLg');if(x){x.hidden=!b;x.textContent=b}if(y){y.hidden=!l;y.textContent=l}}
+let lgTold=false;function lgNewToast(){mnBadges();const n=lgNew()[0];if(!n||lgTold||document.querySelector('.veil.on'))return;lgTold=true;toast('🌳 '+(n.owner_name||'Хайртай хүн')+' танд дурсамжаа үлдээжээ',()=>openCer(n.owner),'Нээх',true)}
+function mmArrivals(){if(mode!=='cloud')return'';const g=GF.inbox.filter(x=>!x.opened_at),l=lgNew();let h='';
+ if(l.length)h+='<button type="button" class="mm-arr lg" data-lgview="'+l[0].owner+'"><span>🌳</span><span><b>'+esc(l[0].owner_name||'Хайртай хүн')+' танд дурсамжаа үлдээжээ</b><small>Бэлэн болсон үедээ нээгээрэй</small></span><em>Нээх</em></button>';
+ if(g.length)h+='<button type="button" class="mm-arr" data-gv="'+g[0].id+'"><span>🎁</span><span><b>'+esc(g[0].sender_name||'Нэгэн хүн')+'-аас дурсамж ирлээ</b><small>'+(g.length>1?g.length+' шинэ захидал':'Шинэ захидал')+'</small></span><em>Нээх</em></button>';return h}
+function renderFamh(){if(mode!=='cloud'){$('famhBody').innerHTML='<div class="empty">Гэр бүлийн цомог ашиглахын тулд бүртгэлээрээ нэвтэрнэ үү.</div>';return}famLoad();
+ if(FAM.missing){$('famhBody').innerHTML='<div class="empty">Supabase дээр supabase-family.sql-ийг нэг удаа ажиллуулна уу.</div>';return}
+ $('famhBody').innerHTML=(FAM.list.length?'':'<div class="mw-hero fam"><div>👨‍👩‍👧</div><b>Гэр бүлийн түүхээ хамтдаа хөтөл</b><p>Аав ээж, ах дүү, үр хүүхдээ урьж зураг, бичлэг, дуу хоолойгоо нэг цомогт хуваалц. Ахмадуудын түүхийг асуулт асууж бичүүлээрэй.</p></div>')+
+  '<div class="fm-grid">'+FAM.list.map(a=>{const mm=FAM.mem[a.id]||[];return'<button type="button" class="fm-al" data-fmopen="'+a.id+'"><span class="fm-e">'+esc(a.emoji||'👨‍👩‍👧')+'</span><b>'+esc(a.name)+'</b><small>'+mm.length+' гишүүн</small></button>'}).join('')+
+  '<button type="button" class="fm-al add" data-fmnew><span class="fm-e">＋</span><b>Цомог үүсгэх</b><small>Гэр бүлээрээ хамт</small></button></div>'}
+function renderMbox(){if(!memOpen()){$('mboxBody').innerHTML=memLockHTML();return}if(mode==='cloud')giftLoad();
+ const all=memList(),caps=all.filter(mmLocked),opened=all.filter(m=>m.lock&&!mmLocked(m));let h='';
+ h+='<div class="mw-sec"><div class="mm-sh">📬 Танд ирсэн</div>'+(mode!=='cloud'?'<div class="empty">Бүртгэлээрээ нэвтэрвэл хайртай хүмүүсээсээ дурсамж хүлээн авна.</div>':(GF.inbox.length||GF.up.length)?giftHTML():'<div class="empty sm">Одоогоор ирсэн захидал алга. Хэн нэгэн танд дурсамж илгээхэд энд гарч ирнэ.</div>')+'</div>';
+ h+='<div class="mw-sec"><div class="mm-sh">⏳ Ирээдүйн өөртөө</div><button type="button" class="mm-fut" data-mmfut><span>💌</span><span><b>Ирээдүйн өөртөө захидал бичих</b><small>Бичээд түгжчих, сонгосон өдөр нээгдэнэ</small></span><svg class="i"><use href="#i-chev"/></svg></button>'+
+  (caps.length?'<div class="mm-tl">'+caps.sort((a,b)=>a.lock.localeCompare(b.lock)).map(mmCard).join('')+'</div>':'')+
+  (opened.length?'<div class="mm-sh" style="margin-top:12px">Нээгдсэн капсулууд<em>· '+opened.length+'</em></div><div class="mm-tl">'+opened.map(mmCard).join('')+'</div>':'')+'</div>';
+ if(mode==='cloud')h+='<div class="mw-sec"><div class="mm-sh">📤 Илгээсэн</div>'+sentHTML()+'</div>';
+ $('mboxBody').innerHTML=h;$('mboxSub').textContent=caps.length?caps.length+' капсул хүлээгдэж байна':'Ирсэн, илгээсэн, ирээдүйд нээгдэх';if(mode==='cloud')vdThumbs($('mboxBody'));mnBadges()}
+/* 🌳 өвийн хуудас */
+var LGV={tab:'mine',chk:[],chkAt:0};
+async function lgChk(){if(mode!=='cloud'||Date.now()-LGV.chkAt<20000)return;LGV.chkAt=Date.now();try{const r=await sb.rpc('legacy_check');LGV.chk=r.error?[]:(r.data||[])}catch(e){}LG.chk=LGV.chk;if(ui.view==='lg'&&LGV.tab==='got')renderLgv()}
+function renderLgv(){const b=$('lgvBody');if(mode!=='cloud'){b.innerHTML='<div class="mw-hero lg"><div>🌳</div><b>Дурсамжийн өв</b><p>Энэ боломжийг ашиглахын тулд бүртгэлээрээ нэвтэрнэ үү.</p></div>';return}
+ lgLoad();const nw=lgNew().length;
+ let h='<div class="lg-tabs"><button type="button" data-lgtab="mine" aria-pressed="'+(LGV.tab==='mine')+'">Миний өв</button><button type="button" data-lgtab="got" aria-pressed="'+(LGV.tab==='got')+'">Надад үлдээсэн'+(nw?'<i>'+nw+'</i>':'')+'</button></div>';
+ if(LGV.tab==='got'){lgChk();h+=lgGotHTML()}else h+=memOpen()?lgMineHTML():memLockHTML();
+ b.innerHTML=h;vdThumbs(b);mnBadges()}
+function lgMineHTML(){if(LG.missing)return'<div class="empty">Supabase дээр supabase-legacy.sql-ийг нэг удаа ажиллуулна уу.</div>';
+ const c=LG.cfg,mk=(S.mems||[]).filter(m=>m.lg),paid=lgPaid();
+ if(!c)return'<div class="mw-hero lg"><div class="lg-tree">🌳</div><b>Таны түүх хайртай хүмүүст тань үлдэнэ</b><p>Хэзээ нэгэн цагт та байхгүй болоход сонгосон дурсамжууд тань итгэдэг хүмүүст тань нээгдэнэ. Тэр болтол хэн ч, юу ч харахгүй.</p></div>'+
+  '<div class="lg-steps"><div><span>1</span><b>Өвлөгчөө сонгох</b><small>Итгэдэг 1–5 хүн</small></div><div><span>2</span><b>Дурсамж тэмдэглэх</b><small>Зөвхөн сонгосон нь</small></div><div><span>3</span><b>Захидал үлдээх</b><small>Бичиг, бичлэг, дуу</small></div></div>'+
+  (paid?'<button type="button" class="big lg-go" data-lgopen>🌳 Өвөө бэлдэж эхлэх</button>':'<div class="lg-lock"><div>🔑</div><b>Жилийн эрхтэй хэрэглэгчдэд</b><p>Эрх авснаар дурсамжаа өвлүүлэх боломж нээгдэнэ.</p><button type="button" class="big" data-pay>Жилийн эрх авах</button></div>')+
+  '<p class="dhint" style="text-align:center;margin-top:14px">Таныг 30+ хоног ороогүй үед л өвлөгчид тань «Надад үлдээсэн» хэсгээс таны нэрийг харж, хүсэлт гаргах боломжтой.</p>';
+ const H=LG.heirs,NM=Array.isArray(c.note_media)?c.note_media:[];
+ return'<div class="lg-stat"><div class="lg-sh">🛡️</div><div><b>Өв хамгаалагдсан</b><small>Та апп-аа нээх бүрд түгжээ шинэчлэгдэнэ. Хүсэлтээс '+c.wait_days+' хоног, эсвэл '+lgIdleTxt(c.idle_days)+' ороогүй бол нээгдэнэ.</small></div></div>'+
+  '<div class="lg-card"><div class="lg-ch"><b>👥 Өвлөгчид</b><button type="button" class="alink" data-lgopen>Засах</button></div><div class="lg-heirs">'+H.map(x=>'<span>'+famAv(x.name||x.email,28)+'<b>'+esc(x.name||x.email.split('@')[0])+'</b></span>').join('')+'</div></div>'+
+  '<div class="lg-card"><div class="lg-ch"><b>✉️ Захидал</b><button type="button" class="alink" data-lgopen>Засах</button></div>'+(c.note?'<p class="lg-nq">“'+esc(c.note.slice(0,160))+(c.note.length>160?'…':'')+'”</p>':'<p class="dhint" style="margin:4px 0 0">Хараахан бичээгүй байна.</p>')+(NM.length?'<div class="mmc-f" style="margin-top:6px">'+['ph','vd','au'].map(k=>{const n=NM.filter(m=>m.k===k).length;return n?'<i>'+({ph:'📷',vd:'▶',au:'🎙'})[k]+' '+n+'</i>':''}).join('')+'</div>':'')+'</div>'+
+  '<div class="lg-card"><div class="lg-ch"><b>🌳 Өвлүүлэх дурсамжууд · '+mk.length+'</b><button type="button" class="alink" data-lgpick>Сонгох</button></div>'+(mk.length?'<div class="mm-tl" style="margin-top:8px">'+mk.slice().sort((a,b)=>b.d.localeCompare(a.d)).slice(0,20).map(mmCard).join('')+'</div>'+(mk.length>20?'<p class="dhint">+'+(mk.length-20)+' дурсамж</p>':''):'<p class="dhint" style="margin:4px 0 0">«Сонгох» дарж аль дурсамжаа үлдээхээ тэмдэглээрэй.</p>')+'</div>'+
+  '<button type="button" class="ghostbtn" data-lgopen style="margin-top:10px">⚙️ Тохиргоо</button>'}
+function lgGotHTML(){const R=LG.st,C=LGV.chk;let h='';const sn=lgSeen();
+ if(R.length)h+='<div class="mm-sh">Танд нээгдсэн</div>'+R.map(x=>'<button type="button" class="lg-got" data-lgview="'+x.owner+'">'+famAv(x.owner_name,48)+'<span><b>'+esc(x.owner_name||'Хайртай хүн')+'</b><small>'+(x.items?x.items+' дурсамж':'')+(x.note||(x.note_media||[]).length?(x.items?' · ':'')+'захидал':'')+'</small></span>'+((sn[x.owner]||{}).op?'<em class="ok">Үзсэн</em>':'<em>Шинэ</em>')+'</button>').join('');
+ if(C.length)h+='<div class="mm-sh">Таныг өвлөгчөөр сонгосон</div><div class="lg-in">'+C.map(x=>{const nm=esc(x.owner_name||'Нэгэн хүн');
+   return x.release_at?'<div class="lg-it"><span>⏳</span><span><b>'+nm+'</b><small>Хүсэлт гаргасан · '+shortDate(x.release_at.slice(0,10))+'-нд нээгдэнэ</small></span></div>'
+    :'<div class="lg-it"><span>🔒</span><span><b>'+nm+'</b><small>30+ хоног апп-аа нээгээгүй · хүсэлтээс '+x.wait_days+' хоногийн дараа нээгдэнэ</small></span><button type="button" class="pill-btn" data-lgreqo="'+x.owner+'">Нээлгэх</button></div>'}).join('')+'</div>';
+ if(!R.length&&!C.length)h+='<div class="mw-hero lg"><div>🕊</div><b>Одоогоор харагдах өв алга</b><p>Хэн нэгэн таныг өвлөгчөөр сонгосон бол тэр хүн 30-аас дээш хоног апп-аа нээгээгүй үед л энд харагдана. Өв нээгдэхэд танд имэйлээр мэдэгдэнэ.</p></div>';
+ h+='<details class="lg-det"><summary>Тэр хүний имэйлийг мэдэх бол хүсэлт гаргах</summary><p class="dhint">Хэрэв тэр хүн таныг өвлөгчөөр сонгосон бол түүнд мэдэгдэл очно. Өв байгаа эсэхийг нууцлалын үүднээс харуулахгүй.</p><input class="inp" id="lrMail" type="email" inputmode="email" autocapitalize="off" placeholder="Тэр хүний Oddo имэйл"><button type="button" class="big" id="lrGo">Хүсэлт илгээх</button></details>';
+ return h}
+/* дурсамж сонгох */
+function openLgPick(){const all=memList().filter(m=>!mmLocked(m));$('lvT').textContent='🌳 Өвлүүлэх дурсамжууд';
+ $('lvBody').innerHTML='<p class="dhint" style="margin:0 0 10px">Чагталсан дурсамжууд л өвлөгчдөд тань нээгдэнэ.</p>'+(all.length?'<div class="lg-pick">'+all.map(m=>'<label class="lg-pi"><input type="checkbox" data-lgpk="'+esc(m.id)+'"'+(m.lg?' checked':'')+'><span>'+(m.mood?moodSVG(m.mood):'📔')+'</span><span><b>'+esc(m.t||(m.x||'').split('\n')[0].slice(0,60)||'Дурсамж')+'</b><small>'+longDate(m.d)+'</small></span></label>').join('')+'</div><button type="button" class="big" data-lgpkok style="margin-top:12px">Хадгалах</button>':'<div class="empty">Эхлээд дурсамж бичээрэй.</div>');
+ closeAll();openVeil('veilLv')}
+/* 🎁 нээх ёслол */
+var CER=null;
+async function openCer(owner){const x=LG.st.find(y=>y.owner===owner);if(!x)return;if(TSTK&&/танд дурсамжаа үлдээжээ/.test(TSTK[0])){TSTK=null;$('toast').classList.remove('on','sticky')}CER={x,items:null,i:-1,step:'cover'};cerDraw();closeAll();openVeil('veilCer');
+ const{data}=await sb.from('legacy_items').select('*').eq('owner',owner);CER.items=(data||[]).sort((a,b)=>String((a.data||{}).d).localeCompare(String((b.data||{}).d)));if(CER.step==='cover')cerDraw()}
+const cerName=()=>esc(CER.x.owner_name||'Хайртай хүн');
+function cerMedia(M,own){const ph=M.filter(m=>m.k==='ph'),vd=M.filter(m=>m.k==='vd'),au=M.filter(m=>m.k==='au');
+ return(ph.length?'<div class="cer-ph">'+ph.map(m=>'<div>'+mmImg(m.p)+'<button type="button" class="cer-dl" data-cerdl="'+esc(m.p)+'" aria-label="Татах">⬇</button></div>').join('')+'</div>':'')+
+  vd.map(m=>'<div class="cer-vd"><button type="button" class="mv-v" data-lvplay="'+esc(m.p)+'">'+(m.th?mmImg(m.th):'')+'<span>▶</span></button><button type="button" class="cer-dl" data-cerdl="'+esc(m.p)+'" aria-label="Татах">⬇</button></div>').join('')+
+  au.map(m=>'<div class="cer-au"><button type="button" class="mv-a" data-lvau="'+esc(m.p)+'"><span>▶</span><b>'+(own?esc(own)+'-ийн дуу хоолой':'Дуу хоолой')+'</b><small>'+fmtDur(m.dur||0)+'</small></button><button type="button" class="cer-dl" data-cerdl="'+esc(m.p)+'" aria-label="Татах">⬇</button></div>').join('')}
+const itMedia=d=>[...(d.ph||[]).map(p=>({k:'ph',p})),...(d.vd||[]).map(v=>({k:'vd',p:v.p,th:v.th,dur:v.dur})),...(d.au||[]).map(a=>({k:'au',p:a.p,dur:a.dur}))];
+function cerDraw(){const C=CER,x=C.x,b=$('cerBody'),n=C.items?C.items.length:null,NM=Array.isArray(x.note_media)?x.note_media:[],hasL=!!(x.note||NM.length);let h='';
+ if(C.step==='cover')h='<div class="cer-cover"><div class="cer-glow"></div><div class="cer-tree">🌳</div><p class="cer-k">Танд үлдээсэн өв</p><h2>'+cerName()+'</h2><p class="cer-s">'+(n==null?'Бэлдэж байна…':(hasL?'Захидал'+(n?' · ':''):'')+(n?n+' дурсамж':''))+'</p><p class="cer-q">Тэр таныг итгэлтэй хүнээ гэж сонгожээ.<br>Бэлэн болсон үедээ нээгээрэй.</p><button type="button" class="cer-btn" data-cer="open"'+(n==null?' disabled':'')+'>Нээх</button></div>';
+ else if(C.step==='letter')h='<div class="cer-letter"><p class="cer-k">'+cerName()+'-ээс танд</p>'+(x.note?'<div class="cer-note">'+esc(x.note)+'</div>':'')+cerMedia(NM,x.owner_name)+(n?'<button type="button" class="cer-btn" data-cer="story">Дурсамжууд руу ›</button>':'<button type="button" class="cer-btn" data-cer="end">Дуусгах</button>')+'</div>';
+ else if(C.step==='story'){const r=C.items[C.i],d=r.data||{},sv=(lgSeen()[x.owner]||{}).sv||[];lgSeenSet(x.owner,{seen:[...new Set([...(lgSeen()[x.owner]||{}).seen||[],r.mid])]});
+  h='<div class="cer-story"><div class="cer-bars">'+C.items.map((_,k)=>'<i class="'+(k<C.i?'d':k===C.i?'on':'')+'"></i>').join('')+'</div>'+
+   '<div class="cer-sh">'+(d.mood?'<span class="cer-m">'+moodSVG(d.mood)+'</span>':'')+'<span><small>'+(d.d?longDate(d.d):'')+'</small>'+(d.t?'<b>'+esc(d.t)+'</b>':'')+'</span></div>'+
+   cerMedia(itMedia(d))+(d.x?'<div class="cer-tx">'+esc(d.x).replace(/\n/g,'<br>')+'</div>':'')+
+   '<button type="button" class="cer-save'+(sv.includes(r.mid)?' ok':'')+'" data-cersave="'+esc(r.mid)+'">'+(sv.includes(r.mid)?'✓ Миний дурсамжид хадгалсан':'📥 Миний дурсамжид хадгалах')+'</button>'+
+   '<div class="cer-nav"><button type="button" data-cer="prev"'+(C.i?'':' disabled')+'>‹ Өмнөх</button><span>'+(C.i+1)+' / '+n+'</span><button type="button" data-cer="next">'+(C.i<n-1?'Дараах ›':'Дуусгах')+'</button></div></div>'}
+ else{const sv=(lgSeen()[x.owner]||{}).sv||[];h='<div class="cer-cover cer-end"><div class="cer-tree">🤍</div><h2>'+cerName()+' танд хайраа үлдээжээ</h2><p class="cer-q">Эдгээр дурсамж одоо таных. Хүссэн үедээ эргэж үзэх боломжтой.</p>'+
+  (n?'<button type="button" class="cer-btn" data-cer="saveall"'+(sv.length>=n?' disabled':'')+'>'+(sv.length>=n?'✓ Бүгдийг хадгалсан':'📥 Бүгдийг миний дурсамжид хадгалах')+'</button>':'')+
+  (n?'<div class="cer-list">'+C.items.map((r,k)=>{const d=r.data||{};return'<button type="button" data-cerjump="'+k+'"><span>'+(d.mood?moodSVG(d.mood):'📔')+'</span><span><b>'+esc(d.t||(d.x||'').split('\n')[0].slice(0,50)||'Дурсамж')+'</b><small>'+(d.d?longDate(d.d):'')+'</small></span>'+(sv.includes(r.mid)?'<em>✓</em>':'')+'</button>'}).join('')+'</div>':'')+
+  (hasL?'<button type="button" class="cer-link" data-cer="letter">✉️ Захидлыг дахин унших</button>':'')+'</div>'}
+ b.innerHTML=h;b.parentNode.scrollTop=0;vdThumbs(b)}
+async function cerSave(mids){const C=CER;if(!C||!C.items)return;const L=C.items.filter(r=>mids.includes(r.mid));if(!L.length)return;
+ const sv0=(lgSeen()[C.x.owner]||{}).sv||[];let done=0;toast('Хадгалж байна…');
+ for(const r of L){if(sv0.includes(r.mid))continue;const d=r.data||{},id=uid(),rnd=()=>Math.random().toString(36).slice(2,8),cp=async(p)=>{if(!p)return'';const u=await vdUrl(p),res=await fetch(u);if(!res.ok)throw new Error('Файл уншиж чадсангүй');const bl=await res.blob();if(!stoNeed(bl.size))throw new Error('Хадгалалт хүрэлцэхгүй');const ext=(p.split('.').pop()||'bin').slice(0,5),dst=uidCur+'/mem/'+id+'-'+rnd()+'.'+ext;const up=await sb.storage.from('memories').upload(dst,bl,{contentType:bl.type||undefined,upsert:false});if(up.error)throw up.error;stoAdd(bl.size);return dst};
+  try{const ph=[];for(const p of d.ph||[])ph.push(await cp(p));const vd=[];for(const v of d.vd||[])vd.push({p:await cp(v.p),th:v.th?await cp(v.th):'',dur:v.dur||0});const au=[];for(const a of d.au||[])au.push({p:await cp(a.p),dur:a.dur||0});
+   S.mems=S.mems||[];S.mems.push({id,d:d.d||today(),t:d.t||'',x:d.x||'',mood:d.mood||0,ph,vd,au,lock:'',op:0,fav:false,fr:C.x.owner_name||'Хайртай хүн',ts:Date.now()});
+   lgSeenSet(C.x.owner,{sv:[...new Set([...((lgSeen()[C.x.owner]||{}).sv||[]),r.mid])]});done++}catch(err){toast(err.message||String(err));break}}
+ if(done){commit();toast('📥 '+done+' дурсамж таны дурсамжид хадгалагдлаа')}cerDraw()}
+async function cerDl(p){try{const u=await vdUrl(p),res=await fetch(u),bl=await res.blob(),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='oddo-'+(p.split('/').pop()||'file');document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}catch(e){toast('Татаж чадсангүй')}}
+document.addEventListener('click',async e=>{
+ const t=e.target.closest('[data-lgtab]');if(t){LGV.tab=t.dataset.lgtab;renderLgv();return}
+ if(e.target.closest('[data-lgpick]')){openLgPick();return}
+ if(e.target.closest('[data-lgpkok]')){if(!lgPaid()){toast('🌳 Жилийн эрхтэй хэрэглэгчдэд',()=>openPay(),'Эрх авах');return}const on=new Set([...document.querySelectorAll('[data-lgpk]')].filter(c=>c.checked).map(c=>c.dataset.lgpk));(S.mems||[]).forEach(m=>{if(!mmLocked(m))m.lg=on.has(m.id)?1:0});commit();lgSyncSoon();closeAll();render();toast('🌳 '+on.size+' дурсамж өвлүүлэхээр тэмдэглэгдлээ');return}
+ const cv=e.target.closest('[data-cer]');if(cv&&CER){const a=cv.dataset.cer,C=CER,NM=Array.isArray(C.x.note_media)?C.x.note_media:[],hasL=!!(C.x.note||NM.length);
+  if(a==='open'){lgSeenSet(C.x.owner,{op:1});mnBadges();burst(innerWidth/2,innerHeight*.4,40);C.step=hasL?'letter':(C.items.length?'story':'end');C.i=0;cerDraw();return}
+  if(a==='letter'){C.step='letter';cerDraw();return}
+  if(a==='story'){C.step='story';C.i=0;cerDraw();return}
+  if(a==='prev'){C.i=Math.max(0,C.i-1);cerDraw();return}
+  if(a==='next'){if(C.i<C.items.length-1){C.i++;cerDraw()}else{C.step='end';cerDraw()}return}
+  if(a==='end'){C.step='end';cerDraw();return}
+  if(a==='saveall'){cv.disabled=true;await cerSave(C.items.map(r=>r.mid));return}}
+ const cj=e.target.closest('[data-cerjump]');if(cj&&CER){CER.step='story';CER.i=+cj.dataset.cerjump;cerDraw();return}
+ const cs=e.target.closest('[data-cersave]');if(cs&&CER){if(cs.classList.contains('ok'))return;cs.disabled=true;cs.textContent='Хадгалж байна…';await cerSave([cs.dataset.cersave]);return}
+ const dl=e.target.closest('[data-cerdl]');if(dl){cerDl(dl.dataset.cerdl);return}
+});
+document.addEventListener('keydown',e=>{if(!CER||CER.step!=='story'||!$('veilCer').classList.contains('on'))return;if(e.key==='ArrowRight')document.querySelector('[data-cer=next]')?.click();if(e.key==='ArrowLeft')document.querySelector('[data-cer=prev]')?.click()});
+
 /* ---- 👨‍👩‍👧 гэр бүлийн цомог, 🎙 ахмадын түүх ---- */
 var FAM={list:[],mem:{},items:{},cur:null,tab:'mem',urls:{},missing:false,at:0},FI=null,SQ=null,REC=null;
 var FJOIN=(function(){try{const m=/[?&]fam=([a-z0-9]+)/i.exec(location.search);if(m)localStorage.setItem('zw-fam',m[1].toLowerCase());return localStorage.getItem('zw-fam')||''}catch(e){return''}})();
@@ -3976,7 +4176,7 @@ async function famLoad(force){if(mode!=='cloud'||(!force&&Date.now()-FAM.at<1500
  const[a,m]=await Promise.all([sb.from('fam_albums').select('*').order('created_at'),sb.from('fam_members').select('*')]);
  if(a.error){FAM.missing=gMissingErr(a.error)||/fam_albums/.test(a.error.message);return}FAM.missing=false;
  FAM.list=(a.data||[]).filter(x=>x.owner===uidCur||(m.data||[]).some(y=>y.album_id===x.id&&y.user_id===uidCur));FAM.mem={};(m.data||[]).forEach(x=>(FAM.mem[x.album_id]=FAM.mem[x.album_id]||[]).push(x));
- if(ui.view==='mem')renderMem();if(ui.view==='fam')renderFam();famJoinCheck()}
+ if(ui.view==='famh')renderFamh();if(ui.view==='fam')renderFam();famJoinCheck()}
 async function famItems(id,force){if(FAM.items[id]&&!force)return;const r=await sb.from('fam_items').select('*').eq('album_id',id).order('created_at',{ascending:false}).limit(300);FAM.items[id]=r.error?[]:(r.data||[]);if(ui.view==='fam'&&FAM.cur===id)renderFam()}
 function famSecHTML(){if(mode!=='cloud')return'';if(FAM.missing)return'<div class="fm-sec"><div class="mm-sh">👨‍👩‍👧 Гэр бүлийн цомог</div><p class="gi-note">Гэр бүлийн цомог ашиглахын тулд Supabase дээр supabase-family.sql-ийг нэг удаа ажиллуулна уу.</p></div>';
  return'<div class="fm-sec"><div class="mm-sh">👨‍👩‍👧 Гэр бүлийн цомог</div><div class="fm-row">'+FAM.list.map(a=>{const mm=FAM.mem[a.id]||[];return'<button type="button" class="fm-al" data-fmopen="'+a.id+'"><span class="fm-e">'+esc(a.emoji||'👨‍👩‍👧')+'</span><b>'+esc(a.name)+'</b><small>'+mm.length+' гишүүн</small></button>'}).join('')+
@@ -3986,7 +4186,7 @@ function famMediaHTML(it){const M=it.media||[],ph=M.filter(x=>x.k==='ph'),vd=M.f
  return(ph.length?'<div class="fm-ph n'+Math.min(ph.length,4)+'">'+ph.slice(0,4).map((x,i)=>'<img data-fmimg="'+esc(x.p)+'" alt=""'+(i===3&&ph.length>4?' data-more="+'+(ph.length-4)+'"':'')+'>').join('')+'</div>':'')+
   (vd.length?'<div class="mv-vd">'+vd.map(x=>'<button type="button" class="mv-v" data-fmvd="'+esc(x.p)+'">'+(x.th?'<img data-fmimg="'+esc(x.th)+'" alt="">':'')+'<span>▶</span></button>').join('')+'</div>':'')+
   (au.length?'<div class="mv-au">'+au.map(x=>'<button type="button" class="mv-a" data-fmau="'+esc(x.p)+'"><span>▶</span><b>Дуу хоолой</b><small>'+fmtDur(x.dur||0)+'</small></button>').join('')+'</div>':'')}
-function renderFam(){const a=FAM.list.find(x=>x.id===FAM.cur);if(!a){go('mem');return}const mm=FAM.mem[a.id]||[],own=a.owner===uidCur,L=FAM.items[a.id];famItems(a.id);
+function renderFam(){const a=FAM.list.find(x=>x.id===FAM.cur);if(!a){go('famh');return}const mm=FAM.mem[a.id]||[],own=a.owner===uidCur,L=FAM.items[a.id];famItems(a.id);
  $('famT').textContent=(a.emoji||'')+' '+a.name;$('famEd').hidden=!own;$('famSub').textContent=mm.length+' гишүүн';
  let h='<div class="fm-avs">'+mm.slice(0,8).map(m=>famAv(m.name||'?',34)).join('')+'<button type="button" class="fm-inv" data-fminv>+ Урих</button>'+'</div>'+
   '<div class="fm-act"><button type="button" data-fmadd><span>📸</span><b>Дурсамж нэмэх</b><small>Зураг, бичлэг, дуу, бичиг</small></button><button type="button" data-stnew><span>🎙</span><b>Түүх ярилцлага</b><small>Өвөө, эмээгээс асууж бичих</small></button></div>'+
@@ -4192,7 +4392,7 @@ $('mmF').addEventListener('submit',async e=>{e.preventDefault();{const st=$('mmF
  }catch(err){btn.disabled=false;btn.textContent='Хадгалах';toast(err.message||String(err));return}
  const lk=$('mmCapOn').checked&&$('mmCapD').value>today()?$('mmCapD').value:'';
  if(upB)stoAdd(upB);
- const row={id,d,t:t.slice(0,120),x:x.slice(0,20000),mood:MM.mood||0,ph,vd,au,lock:lk,op:lk?0:(MM.e&&MM.e.op||0),fav:!!MM.fav,lg:MM.lg?1:0,ts:MM.e?MM.e.ts:Date.now()};
+ const row={id,d,t:t.slice(0,120),x:x.slice(0,20000),mood:MM.mood||0,ph,vd,au,lock:lk,op:lk?0:(MM.e&&MM.e.op||0),fav:!!MM.fav,lg:MM.lg?1:0,...(MM.e&&MM.e.fr?{fr:MM.e.fr}:{}),ts:MM.e?MM.e.ts:Date.now()};
  S.mems=S.mems||[];const i=S.mems.findIndex(m=>m.id===id);if(i>-1)S.mems[i]=row;else S.mems.push(row);
  if(row.mood&&!(S.days[d]&&S.days[d].mood))S.days[d]={...(S.days[d]||{}),mood:row.mood,ts:Date.now()};
  commit();lgSyncSoon();if(MM.rm.length&&mode==='cloud')sb.storage.from('memories').remove(MM.rm).then(()=>{},()=>{});
