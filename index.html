@@ -2966,7 +2966,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='118';
+var APPV='119';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -4185,7 +4185,7 @@ function mmStep(n){const f=$('mmF');f.dataset.step=n;f.classList.toggle('intro',
  f.querySelectorAll('.mm-dots i').forEach(i=>i.classList.toggle('on',+i.dataset.d<=n));
  $('mmT').textContent=n==1?'Шинэ дурсамж':n==2?(MM.letter?'Ирээдүйн надад':'Юу болов?'):n==3?'Сүүлийн алхам':'Дурсамж засах';f.scrollTop=0;if(n==3||n=='e')mmDestDraw()}
 function mmIntro(on){mmStep(on?1:(MM.e?'e':2))}
-function mmDestDraw(){const d=MM.dest||'self';$('mmDest').querySelectorAll('[data-dest]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.dest===d);if(b.dataset.dest==='gift')b.hidden=mode!=='cloud'||!!MM.e});
+function mmDestDraw(){const d=MM.dest||'self';$('mmDest').querySelectorAll('[data-dest]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.dest===d);if(b.dataset.dest==='gift')b.hidden=mode!=='cloud'||!!MM.e||!!MM.letter});
  $('mmCapOn').checked=d==='cap';if(d==='cap'&&!$('mmCapD').value)$('mmCapD').value=addM($('mmD').value||today(),12);$('mmCap').hidden=d!=='cap';mmCapDraw();
  $('mmSave').textContent=d==='gift'?'Хадгалаад илгээх 💌':d==='cap'?'Капсул болгох ⏳':'Хадгалах';$('mmFavC').checked=!!MM.fav;$('mmLgC').checked=!!MM.lg;$('mmLgR').hidden=mode!=='cloud'}
 $('mmDest').addEventListener('click',e=>{const b=e.target.closest('[data-dest]');if(b){MM.dest=b.dataset.dest;mmDestDraw()}});
