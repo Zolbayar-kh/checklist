@@ -265,6 +265,31 @@ revoke execute on function public.legacy_claim(uuid, text) from public, anon, au
 grant execute on function public.legacy_ping(), public.legacy_status(), public.legacy_cancel(uuid),
   public.legacy_open(uuid), public.legacy_released(uuid), public.legacy_is_heir(uuid), public.legacy_can_read(text), public.is_paid(uuid) to authenticated;
 
+-- «Надад өв байгаа эсэхийг шалгах»: эзэн нь 30+ хоног апп-аа нээгээгүй үед л өвлөгчид нэр нь харагдана.
+-- Эзэн идэвхтэй байх үед өвлөгч юу ч харахгүй (урьдчилан нэхэх, дарамт үүсэхээс сэргийлнэ).
+create or replace function public.legacy_check()
+returns table (owner uuid, owner_name text, wait_days int, release_at timestamptz)
+language sql stable security definer set search_path = public as $$
+  select c.owner, c.owner_name, c.wait_days,
+         (select k.release_at from legacy_claims k where k.owner = c.owner and k.cancelled_at is null order by k.created_at limit 1)
+  from legacy_cfg c
+  where public.legacy_is_heir(c.owner) and not public.legacy_released(c.owner)
+    and c.last_seen < now() - interval '30 days'
+    and (exists (select 1 from legacy_items li where li.owner = c.owner) or c.note <> '' or jsonb_array_length(c.note_media) > 0)
+  order by c.owner_name
+$$;
+create or replace function public.legacy_request_owner(p_owner uuid, p_name text default '') returns timestamptz
+language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from legacy_cfg c where c.owner = p_owner and public.legacy_is_heir(c.owner)
+                 and c.last_seen < now() - interval '30 days') then
+    raise exception 'not available';
+  end if;
+  return public.legacy_claim(p_owner, p_name);
+end $$;
+revoke execute on function public.legacy_check(), public.legacy_request_owner(uuid, text) from public, anon;
+grant execute on function public.legacy_check(), public.legacy_request_owner(uuid, text) to authenticated;
+
 -- Файлууд: нээгдсэн бол өвлөгч тухайн дурсамжийн файлуудыг уншиж болно
 drop policy if exists mem_legacy_read on storage.objects;
 create policy mem_legacy_read on storage.objects for select to authenticated

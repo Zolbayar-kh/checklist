@@ -944,13 +944,19 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .mm-ot{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;text-align:left;font:inherit;padding:6px 0;cursor:pointer}.mm-ot img,.mm-ote{width:48px;height:48px;border-radius:14px;object-fit:cover;flex:none;background:#FFF4E8;display:grid;place-items:center;font-size:22px}.mm-ote .mood-svg{width:32px;height:32px}
 .mm-ot span{display:grid;min-width:0}.mm-ot small{font-size:12px;color:var(--soft)}.mm-ot b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mm-fl{display:flex;gap:6px;margin:12px -4px 0;padding:0 4px;overflow-x:auto;scrollbar-width:none}.mm-fl::-webkit-scrollbar{display:none}.mm-fl button{white-space:nowrap;flex:none}.mm-fl button{border:0;border-radius:999px;background:var(--card);color:var(--soft);font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;cursor:pointer}.mm-fl button[aria-pressed=true]{background:var(--dark);color:var(--onDark)}
-.mm-tl{display:grid;gap:10px}
-.mmc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;width:100%;border:0;background:var(--card);border-radius:22px;padding:12px;text-align:left;font:inherit;cursor:pointer;color:var(--ink)}
-.mmc-d{display:grid;justify-items:center;align-content:start;padding-top:2px;line-height:1.1}.mmc-d b{font-size:24px;font-family:Georgia,serif}.mmc-d small{font-size:12px;color:var(--soft);font-weight:600}
-.mmc-b{min-width:0;display:grid;gap:6px}.mmc-img{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#FFF4E8}.mmc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.mm-tl{display:grid;gap:8px}
+.mm-srch{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:0 12px;margin:4px 0 8px}.mm-srch .i{width:17px;height:17px;opacity:.5;flex:none}.mm-srch input{flex:1;border:0;background:none;font:inherit;font-size:15px;padding:11px 0;outline:none;color:var(--ink);min-width:0}.mm-srch button{border:0;background:none;font-size:18px;color:var(--soft);cursor:pointer}
+.mm-sh em{font-style:normal;font-weight:600;color:var(--soft);opacity:.7;margin-left:4px}
+.mm-more{display:block;width:100%;border:0;background:var(--card);border-radius:16px;padding:13px;margin-top:10px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.mm-opts{background:var(--card);border-radius:20px;margin-top:18px;overflow:hidden}.mm-opts .mm-set{margin:0;border-radius:0;background:none}.mm-opts .mm-set+.mm-set{border-top:1px solid var(--line)}
+.mmc{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:var(--card);border-radius:18px;padding:10px 10px 10px 8px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);min-height:68px}
+.mmc-th{position:relative;width:58px;height:58px;border-radius:14px;overflow:hidden;background:#FFF4E8;flex:none}.mmc-th img{width:100%;height:100%;object-fit:cover;display:block}.mmc-th span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;background:rgba(0,0,0,.18)}
+.mmc-f{display:flex;gap:8px;flex-wrap:wrap}.mmc-f i{font-style:normal;font-size:12px;font-weight:600;color:var(--soft)}.mmc-f i.fv{color:#F03E3E}.mmc-f i.lg{color:#2F7A45}
+.mmc-d{display:grid;justify-items:center;align-content:center;line-height:1.05}.mmc-d b{font-size:21px;font-family:Georgia,serif}.mmc-d small{font-size:12px;color:var(--soft);font-weight:600}
+.mmc-b{min-width:0;display:grid;gap:3px}.mmc-img{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#FFF4E8}.mmc-img img{width:100%;height:100%;object-fit:cover;display:block}
 .mmc-img i{position:absolute;right:8px;bottom:8px;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);border-radius:999px;padding:3px 9px}.mmc-img i.v{right:auto;left:8px}
-.mmc-t{display:flex;align-items:center;gap:6px;min-width:0}.mmc-t b{font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mmc-t em{font-style:normal;color:#F03E3E;margin-left:auto}.mmc-m .mood-svg{width:22px;height:22px;display:block}
-.mmc p{margin:0;font-size:14px;line-height:1.45;color:var(--soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mmc-t{display:flex;align-items:center;gap:6px;min-width:0}.mmc-t b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mmc-t em{font-style:normal;color:#F03E3E;margin-left:auto}.mmc-m .mood-svg{width:19px;height:19px;display:block}.mmc-m{flex:none}
+.mmc p{margin:0;font-size:13px;line-height:1.4;color:var(--soft);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .mm-empty{background:var(--card);border-radius:24px;padding:26px 20px;text-align:center;margin-top:6px}.mm-empty div{font-size:44px}.mm-empty b{display:block;font-size:17px;margin:6px 0}.mm-empty p{margin:0;color:var(--soft);font-size:14px;line-height:1.5}
 .mmsheet .mm-top{display:flex;align-items:center;gap:6px;margin:4px 0 10px;background:var(--card);border-radius:999px;padding-right:6px}.mmsheet .mm-top .mm-date{flex:1;background:none}.mmsheet .mm-top .mm-fav{width:36px;height:36px;font-size:19px;background:none}
 .mm-moodw{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border-radius:20px;padding:6px 14px;margin-top:12px;flex-wrap:wrap}.mm-moodw>span{font-size:14px;font-weight:600}.mm-moodw .mm-mood{margin:0;gap:4px}.mm-moodw .mood-svg{width:32px!important;height:32px!important}
@@ -1052,6 +1058,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .lg-off{flex:1;opacity:.55;pointer-events:none}
 .mm-big.lg-big{grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.mm-big.lg-big>*{padding:12px 10px}.mm-big.lg-big span{font-size:24px}.mm-big.lg-big b{font-size:14px}.mm-big.lg-big small{font-size:11px}
 .lg-md .mm-ph{margin-top:10px}.lg-md .mm-au{margin-top:10px}.lg-letter{margin-bottom:14px}
+.lg-det{margin-top:14px;background:var(--card);border-radius:18px;padding:12px 14px}.lg-det summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--soft)}.lg-det .inp{margin-top:6px}
 .lg-note{background:linear-gradient(135deg,#EEF7EE,#E3F1E6);border-radius:20px;padding:16px;font-family:Georgia,serif;font-style:italic;font-size:16px;line-height:1.6;margin-bottom:12px;color:#22402b;white-space:pre-wrap}
 .lv-it{display:flex;gap:12px;width:100%;border:0;background:var(--card);border-radius:18px;padding:12px;margin-bottom:8px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);align-items:center}.lv-it>span:first-child{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:22px}.lv-it>span:first-child svg{width:36px;height:36px}.lv-it>span:nth-child(2){flex:1;display:grid;min-width:0}.lv-it small{font-size:12px;color:var(--soft)}.lv-it b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mmc-t em.lg{color:#2F7A45}
@@ -2925,7 +2932,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='109';
+var APPV='111';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3633,15 +3640,28 @@ const mmVids=d=>(S.days[d]&&S.days[d].media||[]);
 function mmImg(p,cls){return'<img class="'+(cls||'')+'" data-vdthumb="'+esc(p)+'" alt="" loading="lazy">'}
 function mmCapCard(m){const n=mmLeft(m),tot=Math.max(1,dDiff(m.d,m.lock)),pr=Math.max(0,Math.min(100,(1-n/tot)*100));
  return'<button type="button" class="mmc cap" data-mmv="'+esc(m.id)+'"><div class="mmc-d"><b>'+parse(m.d).getDate()+'</b><small>'+WD[parse(m.d).getDay()]+'</small></div><div class="mmc-b"><div class="cap-b"><span class="cap-ic">💌</span><span><b>'+esc(m.t||'Цагийн капсул')+'</b><small>'+longDate(m.lock)+'-нд нээгдэнэ</small></span><em>'+n+'<small>хоног</small></em></div><i class="cap-pr"><s style="width:'+pr+'%"></s></i></div></button>'}
-function mmCard(m){if(mmLocked(m))return mmCapCard(m);const dt=parse(m.d),cov=m.ph[0]||(m.vd.find(v=>v.th)||{}).th||(mmVids(m.d).find(v=>v.thumb)||{}).thumb||'',v=mmVids(m.d).length+m.vd.length;
- return'<button type="button" class="mmc'+(cov?' hasimg':'')+'" data-mmv="'+esc(m.id)+'"><div class="mmc-d"><b>'+dt.getDate()+'</b><small>'+WD[dt.getDay()]+'</small></div><div class="mmc-b">'+
-  (cov?'<div class="mmc-img">'+mmImg(cov)+(m.ph.length>1?'<i>+'+(m.ph.length-1)+'</i>':'')+(v?'<i class="v">▶ '+v+'</i>':'')+(m.au.length?'<i class="a">🎙 '+m.au.length+'</i>':'')+'</div>':'')+
-  (!cov&&(v||m.au.length)?'<div class="mmc-bd">'+(v?'<i>▶ '+v+' бичлэг</i>':'')+(m.au.length?'<i>🎙 '+m.au.length+' дуу хоолой</i>':'')+'</div>':'')+'<div class="mmc-t">'+(m.mood?'<span class="mmc-m">'+moodSVG(m.mood)+'</span>':'')+'<b>'+esc(m.t||(m.x.split('\n')[0]||'').slice(0,60)||'Дурсамж')+'</b>'+(m.fav?'<em>♥</em>':'')+(m.lg?'<em class="lg">🌳</em>':'')+'</div>'+
-  (m.x?'<p>'+esc(m.t?m.x:m.x.split('\n').slice(1).join(' ')||'').slice(0,220)+'</p>':'')+'</div></button>'}
+function mmCard(m){if(mmLocked(m))return mmCapCard(m);const dt=parse(m.d),cov=m.ph[0]||(m.vd.find(v=>v.th)||{}).th||(mmVids(m.d).find(v=>v.thumb)||{}).thumb||'',v=mmVids(m.d).length+m.vd.length,np=m.ph.length;
+ const ttl=m.t||(m.x.split('\n')[0]||'').slice(0,80)||'Дурсамж',sn=(m.t?m.x:m.x.split('\n').slice(1).join(' ')).replace(/\s+/g,' ').slice(0,140);
+ const bd=[np?'📷 '+np:'',v?'▶ '+v:'',m.au.length?'🎙 '+m.au.length:''].filter(Boolean);
+ return'<button type="button" class="mmc" data-mmv="'+esc(m.id)+'"><div class="mmc-d"><b>'+dt.getDate()+'</b><small>'+WD[dt.getDay()]+'</small></div><div class="mmc-b">'+
+  '<div class="mmc-t">'+(m.mood?'<span class="mmc-m">'+moodSVG(m.mood)+'</span>':'')+'<b>'+esc(ttl)+'</b></div>'+
+  (sn?'<p>'+esc(sn)+'</p>':'')+((bd.length||m.fav||m.lg)?'<div class="mmc-f">'+bd.map(x=>'<i>'+x+'</i>').join('')+(m.fav?'<i class="fv">♥</i>':'')+(m.lg?'<i class="lg">🌳</i>':'')+'</div>':'')+'</div>'+
+  (cov?'<div class="mmc-th">'+mmImg(cov)+(v&&!np?'<span>▶</span>':'')+'</div>':'')+'</button>'}
+function mmFilter(all){const q=(MM.q||'').trim().toLowerCase();
+ return all.filter(m=>MM.f==='fav'?m.fav:MM.f==='ph'?(!mmLocked(m)&&(m.ph.length||m.vd.length||mmVids(m.d).length)):MM.f==='au'?(!mmLocked(m)&&m.au.length):MM.f==='cap'?!!m.lock:MM.f==='lg'?!!m.lg:true)
+  .filter(m=>!q||(!mmLocked(m)&&((m.t||'')+' '+(m.x||'')).toLowerCase().includes(q))||longDate(m.d).toLowerCase().includes(q))}
+function mmListHTML(L){if(!L.length)return'<div class="empty">'+(MM.q?'«'+esc(MM.q)+'» олдсонгүй.':'Энэ шүүлтүүрт дурсамж алга.')+'</div>';
+ const MN=['1','2','3','4','5','6','7','8','9','10','11','12'],lim=MM.lim||30,S2=L.slice(0,lim),cnt={};L.forEach(m=>{const k=m.d.slice(0,7);cnt[k]=(cnt[k]||0)+1});
+ let h='',cur='';S2.forEach(m=>{const k=m.d.slice(0,7);if(k!==cur){if(cur)h+='</div>';cur=k;h+='<div class="mm-sh">'+k.slice(0,4)+' оны '+MN[+k.slice(5)-1]+'-р сар<em>· '+cnt[k]+'</em></div><div class="mm-tl">'}h+=mmCard(m)});h+='</div>';
+ if(L.length>lim)h+='<button type="button" class="mm-more" data-mmmore>Цааш үзэх · '+(L.length-lim)+' дурсамж</button>';return h}
+function mmListDraw(){const el=$('mmList');if(!el)return;el.innerHTML=mmListHTML(mmFilter(memList()));if(mode==='cloud')vdThumbs(el)}
+let mmQT=0;document.addEventListener('input',e=>{if(e.target.id!=='mmQ2')return;MM.q=e.target.value;MM.lim=30;const x=document.querySelector('[data-mmqx]');if(x)x.hidden=!MM.q;clearTimeout(mmQT);mmQT=setTimeout(mmListDraw,150)});
+document.addEventListener('click',e=>{if(e.target.closest('[data-mmmore]')){MM.lim=(MM.lim||30)+30;mmListDraw();return}if(e.target.closest('[data-mmqx]')){MM.q='';MM.lim=30;const i=$('mmQ2');if(i)i.value='';e.target.closest('[data-mmqx]').hidden=true;mmListDraw()}});
 function renderMem(){if(!memOpen()){$('memSub').textContent='Түгжээтэй';$('memBody').innerHTML='<div class="mm-lockv"><div>🔒</div><b>Миний дурсамж түгжээтэй</b><p>Зөвхөн та нээнэ.</p><button type="button" class="big" data-memunl>PIN оруулж нээх</button></div>';return}
  if(S.mpin)MEMU=Date.now();
  const all=memList(),td=today(),MN=['1','2','3','4','5','6','7','8','9','10','11','12'];
- const L=all.filter(m=>MM.f==='fav'?m.fav:MM.f==='ph'?(!mmLocked(m)&&(m.ph.length||m.vd.length||mmVids(m.d).length)):MM.f==='au'?(!mmLocked(m)&&m.au.length):MM.f==='cap'?!!m.lock:MM.f==='lg'?!!m.lg:true);
+ const L=mmFilter(all);
+ const L0=all.filter(m=>MM.f==='fav'?m.fav:MM.f==='ph'?(!mmLocked(m)&&(m.ph.length||m.vd.length||mmVids(m.d).length)):MM.f==='au'?(!mmLocked(m)&&m.au.length):MM.f==='cap'?!!m.lock:MM.f==='lg'?!!m.lg:true);
  const nph=all.reduce((a,m)=>a+m.ph.length,0);$('memSub').textContent=all.length?all.length+' дурсамж'+(nph?' · '+nph+' зураг':''):'Таны хувийн өдрийн тэмдэглэл';
  const tm=all.filter(m=>m.d===td),md=td.slice(5);
  const otd=all.filter(m=>!mmLocked(m)&&m.d!==td&&(m.d.slice(5)===md||m.d===addM(td,-1)||m.d===addD(td,-7)));
@@ -3651,10 +3671,9 @@ function renderMem(){if(!memOpen()){$('memSub').textContent='Түгжээтэй'
  if(all.length)h+='<div class="mm-fl">'+[['all','Бүгд'],['fav','♥ Дуртай'],['ph','Зураг, бичлэг'],['au','🎙 Дуу'],['cap','⏳ Капсул']].concat(all.some(m=>m.lg)?[['lg','🌳 Өв']]:[]).concat(mode==='cloud'?[['sent','📤 Илгээсэн']]:[]).map(([k,v])=>'<button type="button" data-mmf="'+k+'" aria-pressed="'+(MM.f===k)+'">'+v+'</button>').join('')+'</div>';
  if(!all.length)h+='<div class="mm-empty"><div>📔</div><b>Энд таны дурсамжууд хадгалагдана</b><p>Өдөр бүрийн онцгой мөч, зураг, мэдрэмжээ бичээрэй. Жилийн дараа эргэж харахад хамгийн үнэ цэнэтэй зүйл болно. Зөвхөн та харна.</p></div>';
  else if(MM.f==='sent')h+=sentHTML();
- else if(!L.length)h+='<div class="empty">Энэ шүүлтүүрт дурсамж алга.</div>';
- else{let cur='';L.forEach(m=>{const k=m.d.slice(0,7);if(k!==cur){if(cur)h+='</div>';cur=k;h+='<div class="mm-sh">'+k.slice(0,4)+' оны '+MN[+k.slice(5)-1]+'-р сар</div><div class="mm-tl">'}h+=mmCard(m)});h+='</div>'}
- h+=stoCard();if(mode==='cloud')stoLoad();h+=lgReqHTML();
- h+='<div class="mm-set"><span>🔒</span><span><b>PIN түгжээ</b><small>'+(S.mpin?'Идэвхтэй · 10 минут идэвхгүй бол дахин түгжинэ':'Утсаа бусдад өгөхөд дурсамжаа хамгаална')+'</small></span><button type="button" class="pill-btn'+(S.mpin?'':' dark')+'" data-mmpin>'+(S.mpin?'Унтраах':'Асаах')+'</button></div>';
+ else{if(all.length>6)h+='<label class="mm-srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="mmQ2" type="search" placeholder="Дурсамжаас хайх" value="'+esc(MM.q||'')+'" autocomplete="off"><button type="button" data-mmqx'+(MM.q?'':' hidden')+' aria-label="Цэвэрлэх">×</button></label>';h+='<div id="mmList">'+mmListHTML(L)+'</div>'}
+ h+=stoCard();if(mode==='cloud')stoLoad();h+='<div class="mm-opts">'+lgReqHTML();
+ h+='<div class="mm-set"><span>🔒</span><span><b>PIN түгжээ</b><small>'+(S.mpin?'Идэвхтэй · 10 минут идэвхгүй бол дахин түгжинэ':'Утсаа бусдад өгөхөд дурсамжаа хамгаална')+'</small></span><button type="button" class="pill-btn'+(S.mpin?'':' dark')+'" data-mmpin>'+(S.mpin?'Унтраах':'Асаах')+'</button></div></div>';
  $('memBody').innerHTML=h;if(mode==='cloud')vdThumbs($('memBody'))}
 function mmAuDraw(){$('mmAu').innerHTML=MM.au.map((a,i)=>'<div class="mm-ai"><button type="button" class="mm-ap" data-mmap="'+esc(a.p)+'">▶</button><span>🎙 Дуу хоолой · '+fmtDur(a.dur||0)+'</span><button type="button" class="x" data-mmrmau="'+i+'" aria-label="Хасах">×</button></div>').join('')+MM.addA.map((a,i)=>'<div class="mm-ai new"><audio src="'+a.u+'" controls preload="metadata"></audio><button type="button" class="x" data-mmrmaa="'+i+'" aria-label="Хасах">×</button></div>').join('')}
 function mmPhDraw(){mmAuDraw();const vt=MM.vd.map((v,i)=>'<div class="mm-pi vid">'+(v.th?mmImg(v.th):'')+'<span class="mm-vb">▶ '+fmtDur(v.dur||0)+'</span><button type="button" data-mmrmv="'+i+'" aria-label="Бичлэг хасах">×</button></div>').join('')+MM.addV.map((v,i)=>'<div class="mm-pi vid">'+(v.tu?'<img src="'+v.tu+'" alt="">':'')+'<span class="mm-vb">▶ '+fmtDur(v.dur||0)+'</span><button type="button" data-mmrmva="'+i+'" aria-label="Бичлэг хасах">×</button></div>').join('');
@@ -3806,7 +3825,7 @@ const LGW=[3,5,7,10,14,21,30,45,60,90,120,180,270,365],LGM=[1,2,3,6,9,12,18,24,3
 const lgStep=(arr,v,dir)=>dir>0?(arr.find(x=>x>v)||arr[arr.length-1]):([...arr].reverse().find(x=>x<v)||arr[0]);
 function lgHeirHTML(){if(mode!=='cloud'||!LG.st.length)return'';
  return'<div class="lg-in"><div class="mm-sh">🌳 Танд өвлүүлсэн</div>'+LG.st.map(x=>'<div class="lg-it"><span>🌳</span><span><b>'+esc(x.owner_name||'Хайртай хүн')+'</b><small>'+(x.items?x.items+' дурсамж':'Захидал')+' танд үлдээжээ</small></span><button type="button" class="pill-btn dark" data-lgview="'+x.owner+'">Үзэх</button></div>').join('')+'</div>'}
-function lgReqHTML(){return mode==='cloud'?'<div class="mm-set"><span>🌳</span><span><b>Өв нээлгэх хүсэлт</b><small>Хайртай хүн тань танд дурсамж өвлүүлсэн байж магадгүй бол</small></span><button type="button" class="pill-btn" data-lgreq>Хүсэлт</button></div>':''}
+function lgReqHTML(){return mode==='cloud'?'<div class="mm-set"><span>🌳</span><span><b>Надад өв байгаа юу?</b><small>Хайртай хүн тань танд дурсамж үлдээсэн эсэхийг шалгах</small></span><button type="button" class="pill-btn" data-lgreq>Шалгах</button></div>':''}
 /* тохиргоо */
 function openLg(){if(mode!=='cloud'){toast('Бүртгэлээрээ нэвтэрнэ үү');return}if(LG.missing){toast('Supabase дээр supabase-legacy.sql-ийг нэг удаа ажиллуулна уу');return}
  const c=LG.cfg;LG.edit={wait:c?c.wait_days:30,idle:c?c.idle_days:365,note:c?c.note:'',heirs:LG.heirs.map(h=>({...h})),media:c&&Array.isArray(c.note_media)?c.note_media.slice():[],add:[],rm:[]};lgDraw();vdThumbs($('lgBody'));closeAll();openVeil('veilLg')}
@@ -3819,7 +3838,7 @@ function lgDraw(){const E=LG.edit,paid=lgPaid(),n=(S.mems||[]).filter(m=>m.lg).l
   (E.heirs.length?E.heirs.map((x,i)=>'<div class="lg-h"><span>👤</span><span><b>'+esc(x.name||x.email.split('@')[0])+'</b><small>'+esc(x.email)+'</small></span><button type="button" class="ic-btn ic-del" data-lghrm="'+i+'" aria-label="Хасах">×</button></div>').join(''):'')+
   (E.heirs.length<5?'<div class="lg-add"><input class="inp" id="lgHn" maxlength="40" placeholder="Нэр"><input class="inp" id="lgHe" type="email" inputmode="email" autocapitalize="off" placeholder="Имэйл"><button type="button" class="pill-btn dark" id="lgHadd">Нэмэх</button></div>':'');
  h+='<div class="lg-sec">Хэзээ нээгдэх вэ? <small>Доорх хоёр тохиолдлын аль нэг нь болоход нээгдэнэ. Та апп-аа нээх бүрд хоёулаа дахин эхэлнэ.</small></div>'+
-  '<div class="lg-rule"><div class="lg-rh"><span>🙋</span><span><b>1. Өвлөгч хүсэлт гаргавал</b><small>Таныг байхгүй болсон үед '+hn+' Oddo-оос «Өв нээлгэх» хүсэлт гаргаж болно. Танд имэйл, мэдэгдэл очих ба энэ хугацаанд апп-аа нээвэл хүсэлт цуцлагдана.</small></span></div>'+
+  '<div class="lg-rule"><div class="lg-rh"><span>🙋</span><span><b>1. Өвлөгч хүсэлт гаргавал</b><small>Та 30+ хоног апп-аа нээгээгүй бол '+hn+' Oddo-оос таныг харж, «Нээлгэх» хүсэлт гаргаж болно. Танд имэйл, мэдэгдэл очих ба энэ хугацаанд апп-аа нээвэл хүсэлт цуцлагдана.</small></span></div>'+
   '<div class="lg-step"><button type="button" data-lgst="w" data-dir="-1" aria-label="Багасгах">−</button><div><b>'+E.wait+' хоног</b><small>хүлээгээд нээгдэнэ</small></div><button type="button" data-lgst="w" data-dir="1" aria-label="Нэмэх">+</button></div>'+
   '<div class="mm-capq lg-pre">'+WP.map(v=>'<button type="button" data-lgw="'+v+'" aria-pressed="'+(E.wait===v)+'">'+v+' хоног</button>').join('')+'</div></div>'+
   '<div class="lg-rule"><div class="lg-rh"><span>🕰</span><span><b>2. Та удаан ороогүй бол</b><small>Хэн ч хүсэлт гаргаагүй байсан ч өөрөө нээгдэнэ. Нээгдэхээс 30 хоногийн өмнөөс танд сануулна.</small></span></div>'+
@@ -3855,6 +3874,10 @@ document.addEventListener('click',async e=>{
  const mr=e.target.closest('[data-lgmrm]');if(mr&&LG.edit){const m=LG.edit.media.splice(+mr.dataset.lgmrm,1)[0];if(m){LG.edit.rm.push(m.p);if(m.th)LG.edit.rm.push(m.th)}lgMdDraw();return}
  const ar=e.target.closest('[data-lgarm]');if(ar&&LG.edit){LG.edit.add.splice(+ar.dataset.lgarm,1);lgMdDraw();return}
  if(e.target.closest('[data-lgreq]')){openLr();return}
+ const ro=e.target.closest('[data-lgreqo]');if(ro){const x=(LG.chk||[]).find(y=>y.owner===ro.dataset.lgreqo);if(!x)return;
+  const ok=await askConfirm({title:'Нээлгэх хүсэлт гаргах уу?',text:(x.owner_name||'Тэр хүн')+'-д имэйл, мэдэгдэл очно. Тэр '+x.wait_days+' хоногийн дотор апп-аа нээхгүй бол дурсамжууд танд нээгдэнэ.',ok:'Хүсэлт гаргах',emoji:'🌳'});if(ok!=='ok')return;
+  const{data,error}=await sb.rpc('legacy_request_owner',{p_owner:x.owner,p_name:MYNAME||''});if(error){toast(/too many/i.test(error.message)?'Өнөөдөр хүсэлт гаргасан байна. Маргааш дахин оролдоно уу.':error.message);return}
+  toast('🌳 Хүсэлт илгээгдлээ. '+(data?shortDate(String(data).slice(0,10))+'-нд нээгдэнэ.':''));openLr();return}
  if(e.target.closest('#lrGo')){const em=($('lrMail').value||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast('Имэйл хаягаа зөв бичнэ үү');$('lrMail').focus();return}
   if(em===(emailCur||'').toLowerCase()){toast('Өөрийн имэйлээ биш, тэр хүний имэйлийг бичнэ үү');return}
   const ok=await askConfirm({title:'Хүсэлт илгээх үү?',text:'Хэрэв тэр хүн таныг өвлөгчөөр сонгосон бол түүнд мэдэгдэл очно. Тэр хариу өгөхгүй бол тогтоосон хугацааны дараа дурсамжууд танд нээгдэж, имэйлээр мэдэгдэнэ.',ok:'Илгээх',emoji:'🌳'});if(ok!=='ok')return;
@@ -3903,11 +3926,17 @@ async function lgSave(){const E=LG.edit,b=$('lgSave');if(!lgPaid()){openPay();re
   const n=(S.mems||[]).filter(m=>m.lg).length;toast(n?'🌳 Хадгалагдлаа. '+n+' дурсамж өвлүүлэхээр бэлэн':'🌳 Хадгалагдлаа. Одоо дурсамжаа «🌳 Өвлүүлэх» гэж тэмдэглээрэй')}
  catch(err){toast(lgMissing(err)?'Supabase дээр supabase-legacy.sql-ийг ажиллуулна уу':/row-level|policy/i.test(err.message||'')?'Жилийн эрх идэвхтэй байх шаардлагатай':(err.message||String(err)))}
  finally{if(document.body.contains(b)){b.disabled=false;b.textContent='Хадгалах'}}}
-function openLr(){$('lvT').textContent='🌳 Өв нээлгэх хүсэлт';
- $('lvBody').innerHTML='<div class="lg-intro"><b>Хайртай хүн тань танд дурсамж үлдээсэн үү?</b>Oddo хэрэглэгч таныг өвлөгчөөр сонгосон бол, тэр хүнийг байхгүй болсон үед та дурсамжуудыг нь нээлгэх хүсэлт гаргаж болно. Тэр хүнд мэдэгдэл очих бөгөөд тогтоосон хугацаанд хариу өгөхгүй бол дурсамжууд танд нээгдэнэ.</div>'+
-  '<label class="fl" for="lrMail">Тэр хүний Oddo-д бүртгэлтэй имэйл</label><input class="inp" id="lrMail" type="email" inputmode="email" autocapitalize="off" placeholder="name@gmail.com">'+
-  '<p class="dhint">Нууцлалын үүднээс өв байгаа эсэхийг энд харуулахгүй. Нээгдэх үед танд имэйлээр мэдэгдэж, «Миний дурсамж» хэсэгт гарч ирнэ.</p><button type="button" class="big" id="lrGo">Хүсэлт илгээх</button>';
- closeAll();openVeil('veilLv');setTimeout(()=>$('lrMail').focus(),250)}
+async function openLr(){$('lvT').textContent='🌳 Надад өв байгаа юу?';$('lvBody').innerHTML='<div class="empty">Шалгаж байна…</div>';closeAll();openVeil('veilLv');
+ let C=[];try{const r=await sb.rpc('legacy_check');C=r.error?[]:(r.data||[])}catch(e){}LG.chk=C;try{LG.at=0;await lgLoad(true)}catch(e){}
+ let h='';
+ if(LG.st.length)h+='<div class="lg-in"><div class="mm-sh">✓ Танд нээгдсэн</div>'+LG.st.map(x=>'<div class="lg-it"><span>🌳</span><span><b>'+esc(x.owner_name||'Хайртай хүн')+'</b><small>'+(x.items?x.items+' дурсамж':'Захидал')+'</small></span><button type="button" class="pill-btn dark" data-lgview="'+x.owner+'">Үзэх</button></div>').join('')+'</div>';
+ if(C.length)h+='<div class="lg-in"><div class="mm-sh">🌳 Таныг өвлөгчөөр сонгосон</div>'+C.map(x=>{const nm=esc(x.owner_name||'Нэгэн хүн');
+   return x.release_at?'<div class="lg-it"><span>⏳</span><span><b>'+nm+'</b><small>Хүсэлт гаргасан · '+shortDate(x.release_at.slice(0,10))+'-нд нээгдэнэ</small></span></div>'
+    :'<div class="lg-it"><span>🔒</span><span><b>'+nm+'</b><small>30+ хоног апп-аа нээгээгүй байна · хүсэлтээс '+x.wait_days+' хоногийн дараа нээгдэнэ</small></span><button type="button" class="pill-btn" data-lgreqo="'+x.owner+'">Нээлгэх</button></div>'}).join('')+'</div>';
+ if(!LG.st.length&&!C.length)h+='<div class="lg-lock"><div>🌳</div><b>Одоогоор харагдах өв алга</b><p>Нууцлалын үүднээс өв үлдээсэн хүн тань 30-аас дээш хоног апп-аа нээгээгүй үед л энд харагдана. Нээгдсэн өв «Миний дурсамж» хэсэгт гарч, танд имэйлээр мэдэгдэнэ.</p></div>';
+ h+='<details class="lg-det"><summary>Тэр хүний имэйлийг мэдэх бол хүсэлт гаргах</summary><p class="dhint">Хэрэв тэр хүн таныг өвлөгчөөр сонгосон бол түүнд мэдэгдэл очно. Өв байгаа эсэхийг нууцлалын үүднээс харуулахгүй.</p>'+
+  '<input class="inp" id="lrMail" type="email" inputmode="email" autocapitalize="off" placeholder="Тэр хүний Oddo имэйл"><button type="button" class="big" id="lrGo">Хүсэлт илгээх</button></details>';
+ $('lvBody').innerHTML=h}
 /* серверт хуулбар (зөвхөн тэмдэглэсэн дурсамж) */
 let lgST=0;function lgSyncSoon(){clearTimeout(lgST);lgST=setTimeout(()=>lgSync().catch(()=>{}),2500)}
 async function lgSync(){if(mode!=='cloud'||!LG.cfg||LG.missing)return;
@@ -4198,7 +4227,7 @@ document.addEventListener('click',e=>{
  const md=e.target.closest('[data-mmday]');if(md){e.preventDefault();const d=md.dataset.mmday||today(),l=(S.mems||[]).filter(m=>m.d===d);const op=l.filter(m=>!mmLocked(m));if(op.length){if(ui.view!=='mem')go('mem');openMv(op[0].id)}else openMm(null,d);return}
  const n=e.target.closest('[data-mmnew]');if(n){e.preventDefault();openMm(null,n.dataset.mmnew||today());return}
  const c=e.target.closest('[data-mmv]');if(c){e.preventDefault();openMv(c.dataset.mmv);return}
- const f=e.target.closest('[data-mmf]');if(f){MM.f=f.dataset.mmf;renderMem()}});
+ const f=e.target.closest('[data-mmf]');if(f){MM.f=f.dataset.mmf;MM.lim=30;renderMem()}});
 setTimeout(()=>{try{mmCapCheck();giftLoad(true);lgLoad(true);if(FJOIN)famLoad(true)}catch(e){}},4000);
 /* ---- period review & analysis ---- */
 const NEG_W=[['ядар','ядаргаа'],['стресс','стресс'],['санаа зов','санаа зовнил'],['уур','уур бухимдал'],['бухимд','уур бухимдал'],['гуни','гуниг'],['өвд','эрүүл мэнд'],['нойр','нойр'],['унт','нойр'],['залхуу','залхуурал'],['хоцор','хоцрол'],['цаг хүрэхгүй','цаг хомс'],['завгүй','ачаалал'],['ачаал','ачаалал'],['мөнгө','мөнгө санхүү'],['өр','өр зээл'],['зээл','өр зээл'],['ганцаар','ганцаардал'],['маргаан','харилцаа'],['хэрүүл','харилцаа'],['мэдэхгүй','тодорхойгүй байдал'],['тодорхойгүй','тодорхойгүй байдал'],['айд','айдас'],['сэтгэл хөдөл','сэтгэл санаа']];
