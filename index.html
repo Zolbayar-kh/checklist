@@ -1074,6 +1074,13 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .lgw-add{display:grid;gap:8px;margin-top:6px}.lgw-add .inp{margin:0}.lgw-add .pill-btn{justify-self:start;padding:10px 18px}
 .lgw-letter{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 2px 10px rgba(80,40,20,.05);margin-bottom:10px}.lgw-letter .inp{margin:0;border-radius:0;background:transparent;box-shadow:none;width:100%}.lgw-letter #lgTitle{font-weight:700;border-bottom:1px solid var(--line)}.lgw-letter textarea{min-height:150px;resize:vertical;display:block}.lgw-letter .inp:focus{box-shadow:none!important;outline:none;border-color:var(--line)}.lgw-letter:focus-within{box-shadow:0 0 0 2px #FFC27A}
 .mm-big.lg-big{grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:0}.mm-big.lg-big>*{padding:12px 10px}.mm-big.lg-big span{font-size:24px}.mm-big.lg-big b{font-size:14px}.mm-big.lg-big small{font-size:11px}
+.mm-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.mm-pair:has(>:only-child){grid-template-columns:1fr}
+.mm-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:0;border-radius:22px;padding:14px;text-align:left;font:inherit;cursor:pointer;color:#fff;min-height:118px;box-shadow:0 12px 24px -16px rgba(40,20,10,.6)}
+.mm-tile.fut{background:linear-gradient(150deg,#2b1d14,#5a3316)}.mm-tile.lgt{background:linear-gradient(150deg,#1f3a2a,#3d6b47)}
+.mm-tile .mt-i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:22px;margin-bottom:4px}
+.mm-tile b{font-size:15px;line-height:1.25}.mm-tile small{font-size:12.5px;opacity:.85}.mm-tile.fut small{color:#FFC27A;opacity:1}.mm-tile.lgt small{color:#BFE6C4;opacity:1}
+.mm-tile .mt-a{position:absolute;top:14px;right:12px;width:16px;height:16px;opacity:.6;transform:rotate(-90deg)}
+#mmList>.empty{margin-top:14px}
 .mm-lgp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.mm-lgp span{font-size:13.5px;font-weight:700;color:#2F7A45;margin-right:2px}.mm-lgp button{border:0;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;background:var(--g3);color:var(--soft);cursor:pointer}.mm-lgp button[aria-pressed=true]{background:#2F7A45;color:#fff}.mm-lgp button:disabled{opacity:.75}
 .lgl-h{margin-bottom:12px}.lgl-h b{display:block;font-size:20px}.lgl-h p{margin:4px 0 0;color:var(--soft);font-size:14px}
 .lgl-c{background:var(--card);border-radius:20px;padding:14px;margin-bottom:10px}.lgl-t{display:flex;align-items:center;gap:8px}.lgl-t span{font-size:20px}.lgl-t b{font-size:16px}.lgl-a{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
@@ -2992,7 +2999,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='125';
+var APPV='126';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3746,7 +3753,10 @@ function renderMem(){if(!$('monb').hidden||1)setTimeout(()=>{if(ui.view==='mem'&
  const tm=all.filter(m=>m.d===td),md=td.slice(5);
  const otd=all.filter(m=>!mmLocked(m)&&m.d!==td&&(m.d.slice(5)===md||m.d===addM(td,-1)||m.d===addD(td,-7)));
  let h='<button type="button" class="mm-hero" data-mmnew="'+td+'"><span class="mm-hq">“'+esc(mmQ(td))+'”</span><b>'+(tm.length?'Өнөөдрийн дурсамжаа нэмэх':'Өнөөдрийн дурсамжаа бичих')+'</b><small>'+esc(longDate(td))+(mode==='cloud'?' · бичгээр, дуугаар, бичлэгээр':'')+'</small><span class="mm-hp"><svg class="i"><use href="#i-plus"/></svg></span></button>';
- h+=giftHTML()+lgHeirHTML()+famSecHTML();if(mode==='cloud'){giftLoad();famLoad();lgLoad()}const caps=all.filter(mmLocked);h+='<button type="button" class="mm-fut" data-mmfut><span>💌</span><span><b>Ирээдүйн өөртөө захидал</b><small>'+(caps.length?caps.length+' капсул хүлээгдэж байна · хамгийн ойрх нь '+Math.min(...caps.map(mmLeft))+' хоногийн дараа':'Бичээд түгжчих, сонгосон өдөр нээгдэнэ')+'</small></span><svg class="i"><use href="#i-chev"/></svg></button>'+lgEntryHTML(all);
+ {const caps=all.filter(mmLocked),P=LG.packs||[],nlg=all.filter(lgHas).length;
+  h+='<div class="mm-pair"><button type="button" class="mm-tile fut" data-mmfut><span class="mt-i">💌</span><b>Ирээдүйн өөртөө</b><small>'+(caps.length?caps.length+' капсул · '+Math.min(...caps.map(mmLeft))+' хоногийн дараа':'Бичээд түгжчих')+'</small><svg class="i mt-a"><use href="#i-chev"/></svg></button>'+
+   (mode==='cloud'?'<button type="button" class="mm-tile lgt" data-lgopen><span class="mt-i">🌳</span><b>Дурсамжаа өвлүүлэх</b><small>'+(P.length?P.length+' өв · '+nlg+' дурсамж':'Хайртай хүмүүстээ үлдээ')+'</small><svg class="i mt-a"><use href="#i-chev"/></svg></button>':'')+'</div>'}
+ h+=giftHTML()+lgHeirHTML()+famSecHTML();if(mode==='cloud'){giftLoad();famLoad();lgLoad()}
  if(otd.length)h+='<div class="mm-otd"><div class="mm-sh">✨ Энэ өдөр өмнө нь</div>'+otd.slice(0,3).map(m=>{const k=m.d.slice(5)===md?(+td.slice(0,4)-(+m.d.slice(0,4)))+' жилийн өмнө':m.d===addM(td,-1)?'1 сарын өмнө':'7 хоногийн өмнө';return'<button type="button" class="mm-ot" data-mmv="'+esc(m.id)+'">'+(m.ph[0]?mmImg(m.ph[0]):'<span class="mm-ote">'+(m.mood?moodSVG(m.mood):'📔')+'</span>')+'<span><small>'+k+'</small><b>'+esc(m.t||m.x.slice(0,50)||'Дурсамж')+'</b></span></button>'}).join('')+'</div>';
  if(all.length)h+='<div class="mm-fl">'+[['all','Бүгд'],['fav','♥ Дуртай'],['ph','Зураг, бичлэг'],['au','🎙 Дуу'],['cap','⏳ Капсул']].concat(all.some(lgHas)?[['lg','🌳 Өв']]:[]).concat(mode==='cloud'?[['sent','📤 Илгээсэн']]:[]).map(([k,v])=>'<button type="button" data-mmf="'+k+'" aria-pressed="'+(MM.f===k)+'">'+v+'</button>').join('')+'</div>';
  if(!all.length)h+='<div class="mm-empty"><div>📔</div><b>Энд таны дурсамжууд хадгалагдана</b><p>Өдөр бүрийн онцгой мөч, зураг, мэдрэмжээ бичээрэй. Жилийн дараа эргэж харахад хамгийн үнэ цэнэтэй зүйл болно. Зөвхөн та харна.</p></div>';
