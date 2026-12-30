@@ -3040,7 +3040,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='144';
+var APPV='145';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -6683,8 +6683,8 @@ document.addEventListener('click',async e=>{
  const ps=e.target.closest('[data-pst]');if(ps){ui.pst=ps.dataset.pst;renderPd();return}
  if(e.target.closest('#invBtn')){pjInvite();return}
  if(e.target.closest('#copyLink')){try{await navigator.clipboard.writeText(appUrl);toast('Холбоос хуулагдлаа')}catch(err){toast('Хуулж чадсангүй. Доорх холбоосыг гараар хуулна уу.')}return}
- const mr=e.target.closest('[data-mrm]');if(mr){const uid2=mr.dataset.mrm,arr=PJ.members[ui.pid]||[],m=arr.find(x=>x.user_id===uid2);if(m)arr.splice(arr.indexOf(m),1);renderPd();toast(memName(m)+' төслөөс хасагдлаа');const{error}=await sb.from('project_members').delete().eq('project_id',ui.pid).eq('user_id',uid2);if(error)pjFail(error);return}
- if(e.target.closest('[data-mleave]')){const id=ui.pid;PJ.list=PJ.list.filter(p=>p.id!==id);go('proj');toast('Төслөөс гарлаа');const{error}=await sb.from('project_members').delete().eq('project_id',id).eq('user_id',uidCur);if(error)pjFail(error);return}
+ const mr=e.target.closest('[data-mrm]');if(mr){const uid2=mr.dataset.mrm,arr=PJ.members[ui.pid]||[],m=arr.find(x=>x.user_id===uid2);{const n=pjTasks(ui.pid).filter(t=>t.assignee===uid2&&t.status!=='done').length;if(await askConfirm({title:'Гишүүнийг хасах уу?',text:memName(m)+' энэ төслийг цаашид харахгүй.'+(n?' Түүнд оноогдсон '+n+' дуусаагүй ажил байгаа тул өөр хүнд шилжүүлээрэй.':'')+' Дараа нь дахин урьж болно.',ok:'Хасах',danger:true,emoji:'👤'})!=='ok')return}if(m)arr.splice(arr.indexOf(m),1);renderPd();toast(memName(m)+' төслөөс хасагдлаа');const{error}=await sb.from('project_members').delete().eq('project_id',ui.pid).eq('user_id',uid2);if(error)pjFail(error);return}
+ if(e.target.closest('[data-mleave]')){if(await askConfirm({title:'Төслөөс гарах уу?',text:'Энэ төслийг цаашид харахгүй. Буцаж орохын тулд эзэн тань дахин урих хэрэгтэй.',ok:'Гарах',danger:true,emoji:'🚪'})!=='ok')return;const id=ui.pid;PJ.list=PJ.list.filter(p=>p.id!==id);go('proj');toast('Төслөөс гарлаа');const{error}=await sb.from('project_members').delete().eq('project_id',id).eq('user_id',uidCur);if(error)pjFail(error);return}
  const ivr=e.target.closest('[data-invr]');if(ivr){INVR[ui.pid]=ivr.dataset.invr;document.querySelectorAll('[data-invr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.invr===INVR[ui.pid]));return}
  const ir=e.target.closest('[data-irm]');if(ir){const em=ir.dataset.irm;PJ.invites[ui.pid]=(PJ.invites[ui.pid]||[]).filter(v=>v.email!==em);renderPd();const{error}=await sb.from('project_invites').delete().eq('project_id',ui.pid).eq('email',em);if(error)pjFail(error);return}
  const pgo=e.target.closest('[data-pgo]');if(pgo){const k=pgo.dataset.pgo;ui.pgo[k]=!ui.pgo[k];renderPd();return}
