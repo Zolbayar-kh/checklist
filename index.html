@@ -2037,7 +2037,7 @@ h1.pgt strong{display:inline;font-weight:700}
 .tv-t{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.015em;margin:4px 2px 6px}.tv-t.dn{text-decoration:line-through;color:var(--soft)}
 .tv-d{margin:0 2px 14px;color:color-mix(in srgb,var(--ink) 78%,transparent);font-size:15px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
 .tv-add{border:0;background:none;color:var(--soft);font:inherit;font-size:14px;padding:2px 2px 12px;cursor:pointer}
-.tvsheet .tk-flow{margin-bottom:12px}
+.tvsheet .tk-flow{margin-bottom:12px}.pv-who{display:inline-flex;align-items:center;gap:8px}.tvsheet .tk-flow button:disabled{cursor:default}.pv-cm{width:100%;margin:2px 0 4px}
 .tv-card{background:var(--card);border-radius:22px;padding:2px 16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(80,40,20,.04)}
 .tv-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;border-top:1px solid var(--line)}.tv-row:first-child{border-top:0}
 .tv-k{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--soft);font-weight:500}.tv-k .i{width:18px;height:18px}.tv-k .tk-cur{width:18px;text-align:center}
@@ -2735,6 +2735,12 @@ h1.pgt strong{display:inline;font-weight:700}
   <div id="tvBody"></div>
  </div>
 </div>
+<div class="veil" id="veilPtv">
+ <div class="sheet tvsheet" role="dialog" aria-modal="true" aria-labelledby="pvH">
+  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="pvH">Ажил</b><button class="circle tv-ed" type="button" id="pvEdit" aria-label="Засах" title="Засах"><svg class="i"><use href="#i-edit"/></svg></button></div>
+  <div id="pvBody"></div>
+ </div>
+</div>
 <div class="veil" id="veilMkh">
  <div class="sheet gsheet" role="dialog" aria-modal="true" aria-labelledby="mkhT">
   <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="mkhT">Чагтын түүх ба дүгнэлт</b><span style="width:44px"></span></div>
@@ -3034,7 +3040,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='140';
+var APPV='141';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3580,7 +3586,7 @@ function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<to
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){if(typeof MMR!=='undefined'&&MMR)mmRecStop(true);if(typeof REC!=='undefined'&&REC)recStop(true);['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv','veilMkh','veilMkr','veilPf','veilMm','veilMv','veilPin','veilGf','veilGv','veilFn','veilFi','veilSt','veilSto','veilLg','veilLv'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
+function closeAll(){if(typeof MMR!=='undefined'&&MMR)mmRecStop(true);if(typeof REC!=='undefined'&&REC)recStop(true);['veil','veilPtv','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv','veilMkh','veilMkr','veilPf','veilMm','veilMv','veilPin','veilGf','veilGv','veilFn','veilFi','veilSt','veilSto','veilLg','veilLv'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
@@ -4652,7 +4658,7 @@ $('bdBody').addEventListener('click',e=>{
 function myPjItems(){if(mode!=='cloud'||!PJ.loaded||S.showPj===false)return[];const out=[];
  PJ.list.filter(p=>!p.archived).forEach(p=>(PJ.tasks[p.id]||[]).forEach(t=>{if(t.assignee!==uidCur)return;
   out.push({id:'p:'+t.id,title:t.title,due:t.due_date||'',time:'',status:t.status,prio:t.priority||'med',steps:Array.isArray(t.steps)?t.steps:[],amount:0,repeat:'',cat:'',_pj:p,_t:t,created:0})}));return out}
-function pjItemOpen(id){const tid=id.slice(2);for(const p of PJ.list){const t=(PJ.tasks[p.id]||[]).find(x=>x.id===tid);if(t){ui.pid=p.id;ui.ptab='tasks';go('pd');setTimeout(()=>openPT(t),60);return true}}return false}
+function pjItemOpen(id){const tid=id.slice(2);for(const p of PJ.list){const t=(PJ.tasks[p.id]||[]).find(x=>x.id===tid);if(t){ui.pid=p.id;ui.ptab='tasks';go('pd');setTimeout(()=>(ckRoleOf(p.id,t)?openPT:openPTV)(t),60);return true}}return false}
 function pjItemTask(id){const tid=id.slice(2);for(const p of PJ.list){const t=(PJ.tasks[p.id]||[]).find(x=>x.id===tid);if(t)return t}return null}
 /* comments */
 let pcList=[],pcOk=true,pcTask=null;
@@ -6570,6 +6576,34 @@ $('ppArch').onclick=async()=>{const p=pjOf(ppd.id);if(!p)return;const v=!p.archi
 $('ppDel').onclick=async()=>{if(!pjDelArm){pjDelArm=true;$('ppDel').textContent='Дахин дарж баталгаажуулна уу: бүх ажил устна';return}
  const id=ppd.id;closeAll();PJ.list=PJ.list.filter(p=>p.id!==id);delete PJ.tasks[id];go('proj');toast('Төсөл устгагдлаа');const{error}=await sb.from('projects').delete().eq('id',id);if(error)pjFail(error)};
 
+/* task view: read first, edit with the pencil */
+var PTV=null;
+function openPTV(t){PTV={pid:t.project_id||ui.pid,id:t.id};ptvDraw();if(!$('veilPtv').classList.contains('on')){closeAll();openVeil('veilPtv')}}
+function ptvDraw(){if(!PTV)return;const t=pjTasks(PTV.pid).find(x=>x.id===PTV.id);if(!t){closeAll();return}
+ const pid=PTV.pid,p=pjOf(pid)||{},ed=canEd(pid),td=today(),late=t.due_date&&t.due_date<td&&t.status!=='done',m=t.assignee?memOf(pid,t.assignee):null;
+ const fd=d=>d===td?'Өнөөдөр':d===addD(td,1)?'Маргааш':d===addD(td,-1)?'Өчигдөр':longDate(d);
+ const dd=t.start_date&&t.due_date&&t.start_date!==t.due_date?fd(t.start_date)+' → '+fd(t.due_date):t.due_date?fd(t.due_date):t.start_date?fd(t.start_date):'';
+ const steps=Array.isArray(t.steps)?t.steps.filter(x=>x&&x.t):[],sd=steps.filter(x=>x.done).length,sp=steps.length?Math.round(sd/steps.length*100):0;
+ const row=(ic,k,v)=>'<div class="tv-row"><span class="tv-k">'+ic+k+'</span><span class="tv-v">'+v+'</span></div>';
+ const IC={d:'<svg class="i" viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>',u:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',p:'<svg class="i" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',m:'<b class="tk-cur">₮</b>'};
+ const flow='<div class="tk-flow" data-v="'+t.status+'"><i class="tf-line"><b></b></i>'+[['todo','Хийх','<circle cx="12" cy="12" r="4"/>'],['doing','Хийгдэж буй','<path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="8" fill="none"/>'],['done','Дууссан','<path d="M6 12.5l4 4 8-9"/>']].map(([k,l,svg])=>'<button type="button" data-pvst="'+k+'" data-v="'+k+'" aria-pressed="'+(t.status===k)+'"'+(ed?'':' disabled')+'><span class="tf-d"><svg viewBox="0 0 24 24">'+svg+'</svg></span><em>'+l+'</em></button>').join('')+'</div>';
+ const act=t.status==='todo'?['doing','▶ Эхлүүлэх']:t.status==='doing'?['done','✓ Дуусгах']:['todo','↺ Дахин нээх'];
+ $('pvEdit').hidden=!ed;$('pvH').textContent='Багийн ажил';
+ $('pvBody').innerHTML='<div class="tv-top"><span class="tv-cat" style="--c:'+esc(p.color||'#FF8A1F')+'"><i></i>'+esc(p.name||'Төсөл')+'</span>'+(late?'<span class="tv-late">Хоцорсон</span>':'')+'</div>'+
+  '<h2 class="tv-t'+(t.status==='done'?' dn':'')+'">'+esc(t.title)+'</h2>'+(t.description?'<p class="tv-d">'+esc(t.description)+'</p>':(ed?'<button type="button" class="tv-add" data-pvedit>+ Тайлбар нэмэх</button>':''))+
+  flow+
+  '<div class="tv-card">'+row(IC.u,'Хариуцагч',m?'<span class="pv-who">'+avHTML(m,24)+'<b>'+esc(memName(m))+(m.user_id===uidCur?' (би)':'')+'</b></span>':'<span class="muted">Хуваарилаагүй</span>')+
+   row(IC.d,'Огноо',dd?'<b class="'+(late?'bad':'')+'">'+dd+'</b>':'<span class="muted">Тавиагүй</span>')+
+   row(IC.p,'Чухалчлал','<span class="tv-pr p-'+esc(t.priority||'med')+'">'+PR[t.priority||'med']+'</span>')+
+   (num(t.planned)||num(t.actual)?row(IC.m,'Төсөв','<b>'+money(num(t.actual))+'</b><em> / '+money(num(t.planned))+'</em>'):'')+'</div>'+
+  (steps.length?'<div class="tv-card tv-steps"><div class="tv-sh"><b>Алхамууд</b><span>'+sd+'/'+steps.length+'</span></div><div class="tv-bar"><i style="width:'+sp+'%"></i></div>'+steps.map(x=>'<div class="tv-s'+(x.done?' ok':'')+'"><span class="tv-sc">'+okSvg+'</span><span>'+esc(x.t)+'</span></div>').join('')+'</div>':'')+
+  '<button type="button" class="tv-add pv-cm" data-pvcm>💬 Сэтгэгдэл харах, бичих</button>'+
+  (ed?'<button type="button" class="big tv-act" data-pvgo="'+act[0]+'">'+act[1]+'</button>':'')}
+$('veilPtv').addEventListener('click',e=>{const t=PTV&&pjTasks(PTV.pid).find(x=>x.id===PTV.id);if(!t)return;
+ const st=e.target.closest('[data-pvst],[data-pvgo]');if(st&&canEd(PTV.pid)){const v=st.dataset.pvst||st.dataset.pvgo;if(v!==t.status){const rc=st.getBoundingClientRect();ptSet(t,v);if(v==='done')burst(rc.left+rc.width/2,rc.top+rc.height/2);ptvDraw()}return}
+ if(e.target.closest('[data-pvedit]')){$('pvEdit').click();return}
+ if(e.target.closest('[data-pvcm]')){$('veilPtv').classList.remove('on');openPT(t);setTimeout(()=>{const b=$('ptCmBox');if(b)b.scrollIntoView({behavior:'smooth',block:'start'})},350)}});
+$('pvEdit').onclick=()=>{const t=PTV&&pjTasks(PTV.pid).find(x=>x.id===PTV.id);if(!t)return;$('veilPtv').classList.remove('on');openPT(t)};
 /* task sheet */
 function openPT(t,preset={}){
  if(!t&&!canCreate())return;
@@ -6640,7 +6674,7 @@ document.addEventListener('click',async e=>{
  const mf=e.target.closest('[data-minef]');if(mf){ui.mineF=mf.dataset.minef;ui.mineFU=true;ui.mineAll=false;renderProj();return}
  const mall=e.target.closest('[data-mineall]');if(mall){ui.mineAll=!ui.mineAll;renderProj();return}
  const md=e.target.closest('[data-mdone]');if(md){const r=md.closest('[data-pjt]'),t=pjTasks(r.dataset.pjt).find(x=>x.id===r.dataset.tid);if(t){const rc=md.getBoundingClientRect();ptSet(t,'done');burst(rc.left+rc.width/2,rc.top+rc.height/2);toast('«'+t.title.slice(0,26)+'» дууслаа',()=>ptSet(t,'todo'))}return}
- const mine=e.target.closest('[data-pjt]');if(mine){ui.pid=mine.dataset.pjt;ui.ptab='tasks';go('pd');const t=pjTasks(ui.pid).find(x=>x.id===mine.dataset.tid);if(t)openPT(t);return}
+ const mine=e.target.closest('[data-pjt]');if(mine){ui.pid=mine.dataset.pjt;ui.ptab='tasks';go('pd');const t=pjTasks(ui.pid).find(x=>x.id===mine.dataset.tid);if(t)(ckRoleOf(ui.pid,t)?openPT:openPTV)(t);return}
  const pc=e.target.closest('.pjc[data-pj],.pjc2[data-pj]');if(pc){ui.pid=pc.dataset.pj;ui.ptab=isCk(ui.pid)?'chk':'tasks';ui.pst='all';go('pd');return}
  if(ui.view!=='pd')return;
  if(e.target.closest('[data-pedit]')){openPP(pjOf(ui.pid));return}
@@ -6656,7 +6690,7 @@ document.addEventListener('click',async e=>{
  const pgo=e.target.closest('[data-pgo]');if(pgo){const k=pgo.dataset.pgo;ui.pgo[k]=!ui.pgo[k];renderPd();return}
  const card=e.target.closest('[data-ptid]');
  if(card){const t=pjTasks(ui.pid).find(x=>x.id===card.dataset.ptid);if(!t)return;const a=e.target.closest('[data-pact2]');
-  if(a&&(a.dataset.pact2==='tog'||a.dataset.pact2==='cyc')){const nx={todo:'doing',doing:'done',done:'todo'}[t.status]||'doing';const rc=a.getBoundingClientRect();ptSet(t,nx);if(nx==='done'){burst(rc.left+rc.width/2,rc.top+rc.height/2);requestAnimationFrame(()=>document.querySelectorAll('.task[data-ptid="'+CSS.escape(t.id)+'"]').forEach(c=>{c.classList.add('justdone');setTimeout(()=>c.classList.remove('justdone'),600)}))}}else openPT(t);return}
+  if(a&&(a.dataset.pact2==='tog'||a.dataset.pact2==='cyc')){const nx={todo:'doing',doing:'done',done:'todo'}[t.status]||'doing';const rc=a.getBoundingClientRect();ptSet(t,nx);if(nx==='done'){burst(rc.left+rc.width/2,rc.top+rc.height/2);requestAnimationFrame(()=>document.querySelectorAll('.task[data-ptid="'+CSS.escape(t.id)+'"]').forEach(c=>{c.classList.add('justdone');setTimeout(()=>c.classList.remove('justdone'),600)}))}}else if(ckRoleOf(ui.pid,t)||e.target.closest('.mk-f'))openPT(t);else openPTV(t);return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('pjc')){ui.pid=e.target.dataset.pj;go('pd')}});
 
