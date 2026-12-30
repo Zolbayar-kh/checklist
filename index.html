@@ -1062,6 +1062,33 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .lg-note{background:linear-gradient(135deg,#EEF7EE,#E3F1E6);border-radius:20px;padding:16px;font-family:Georgia,serif;font-style:italic;font-size:16px;line-height:1.6;margin-bottom:12px;color:#22402b;white-space:pre-wrap}
 .lv-it{display:flex;gap:12px;width:100%;border:0;background:var(--card);border-radius:18px;padding:12px;margin-bottom:8px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);align-items:center}.lv-it>span:first-child{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:22px}.lv-it>span:first-child svg{width:36px;height:36px}.lv-it>span:nth-child(2){flex:1;display:grid;min-width:0}.lv-it small{font-size:12px;color:var(--soft)}.lv-it b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mmc-t em.lg{color:#2F7A45}
+/* дурсамжийн танилцуулга */
+#monb{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 70% at 50% 30%,#F4F8FF 0%,#E6F0FB 60%,#DCE8F7 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));opacity:0;transition:opacity .3s;overflow:hidden}
+#monb.on{opacity:1}
+.mo-skip{position:absolute;top:max(18px,env(safe-area-inset-top));right:18px;border:0;background:rgba(255,255,255,.8);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;font-size:14px;color:#5b6b7d;cursor:pointer}
+.mo-stage{position:relative;width:100%;max-width:420px;height:min(420px,52vh);margin-bottom:10px}
+.mo-card{position:absolute;left:50%;top:50%;width:min(250px,62vw);aspect-ratio:3/4;margin:0;border-radius:34px;background:linear-gradient(160deg,var(--g1),var(--g2));color:#fff;padding:18px 18px 20px;display:flex;flex-direction:column;box-shadow:0 30px 50px -24px rgba(30,40,80,.55);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s;cursor:pointer;overflow:visible;transform:translate(-50%,-50%)}
+.mo-card[data-pos=c]{z-index:3;transform:translate(-50%,-50%) rotate(0) scale(1)}
+.mo-card[data-pos=l]{z-index:2;transform:translate(-112%,-48%) rotate(-9deg) scale(.82);filter:brightness(.9)}
+.mo-card[data-pos=r]{z-index:2;transform:translate(12%,-48%) rotate(9deg) scale(.82);filter:brightness(.9)}
+.mo-card[data-pos=ll]{z-index:1;opacity:0;transform:translate(-150%,-46%) rotate(-14deg) scale(.7)}
+.mo-card[data-pos=rr]{z-index:1;opacity:0;transform:translate(50%,-46%) rotate(14deg) scale(.7)}
+.mo-k{font-size:14px;font-weight:600;opacity:.65}
+.mo-art{flex:1;position:relative;display:grid;place-items:center}
+.mo-art i{position:absolute;width:88%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.16) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 35%,transparent 70%);mask:radial-gradient(circle,#000 35%,transparent 70%);animation:mospin 30s linear infinite}
+.mo-art span{position:relative;font-size:78px;filter:drop-shadow(0 14px 20px rgba(0,0,0,.3));animation:floaty 3.4s ease-in-out infinite}
+.mo-card b{font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.3px}
+.mo-chip{position:absolute;display:flex;align-items:center;gap:6px;background:#fff;color:#1d2a3a;border-radius:999px;padding:8px 14px 8px 10px;font-style:normal;font-weight:700;font-size:14px;box-shadow:0 12px 24px -10px rgba(30,40,80,.45);white-space:nowrap;opacity:0;transition:opacity .3s .15s,transform .4s .15s}
+.mo-chip span{font-size:17px}
+.mo-chip.tl{left:-26px;top:46%;transform:translateX(-8px)}.mo-chip.br{right:-22px;top:16%;transform:translateX(8px)}
+.mo-card[data-pos=c] .mo-chip{opacity:1;transform:none}
+.mo-spark{position:absolute;color:#1E90FF;font-size:22px;animation:mospark 2.6s ease-in-out infinite}.mo-spark.s1{left:8%;top:6%}.mo-spark.s2{right:10%;bottom:4%;font-size:16px;animation-delay:.8s;color:#F56A00}.mo-spark.s3{left:14%;bottom:10%;font-size:14px;animation-delay:1.5s;color:#c2577f}
+.mo-txt{text-align:center;max-width:380px;min-height:120px}.mo-txt h2{font-size:24px;margin:6px 0 8px;color:#1d2a3a;letter-spacing:-.3px}.mo-txt p{margin:0;color:#5b6b7d;font-size:15.5px;line-height:1.55}
+.mo-dots{display:flex;gap:7px;margin:16px 0 18px}.mo-dots i{width:8px;height:8px;border-radius:4px;background:#c3d0de;transition:width .3s,background .3s;cursor:pointer}.mo-dots i.on{width:24px;background:#1E90FF}
+.mo-go{width:100%;max-width:360px;border:0;border-radius:999px;padding:16px;font:inherit;font-weight:800;font-size:17px;color:#fff;background:linear-gradient(135deg,#3aa0ff,#1E6FFF);box-shadow:0 14px 28px -10px rgba(30,111,255,.6);cursor:pointer}
+.mo-again{display:block;margin:14px auto 0;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--soft);cursor:pointer}
+@keyframes mospin{to{transform:rotate(360deg)}}
+@keyframes mospark{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.15);opacity:1}}
 .mm-set{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:12px 14px;margin-top:18px}.mm-set>span:first-child{font-size:22px}.mm-set>span:nth-child(2){flex:1;display:grid}.mm-set b{font-size:14.5px}.mm-set small{font-size:12px;color:var(--soft)}
 .mm-lockv{text-align:center;background:var(--card);border-radius:26px;padding:36px 20px;margin-top:10px}.mm-lockv div{font-size:54px}.mm-lockv b{display:block;font-size:18px;margin:8px 0 4px}.mm-lockv p{color:var(--soft);margin:0 0 16px}
 .pinsheet{text-align:center}.pin-ic{font-size:40px;margin-top:-6px}.pinsheet>b{display:block;font-size:19px;margin-top:6px}.pinsheet>p{margin:4px 0 0;color:var(--soft);font-size:14px;min-height:20px}
@@ -2446,6 +2473,13 @@ h1.pgt strong{display:inline;font-weight:700}
   <p class="gi-note">Жилд 12 хүртэл сарын бэлэг авах боломжтой.</p>
  </div>
 </div>
+<div id="monb" hidden role="dialog" aria-modal="true" aria-label="Миний дурсамж танилцуулга">
+ <button type="button" class="mo-skip" data-mo="skip">Алгасах</button>
+ <div class="mo-stage" id="moStage"></div>
+ <div class="mo-txt"><h2 id="moH"></h2><p id="moP"></p></div>
+ <div class="mo-dots" id="moDots"></div>
+ <button type="button" class="mo-go" id="moGo" data-mo="next">Цааш</button>
+</div>
 <div id="onb" hidden role="dialog" aria-modal="true" aria-labelledby="obH">
  <div class="ob-top"><div class="ob-dots" id="obDots"><i></i><i></i><i></i></div><button type="button" class="ob-skip" id="obSkip">Алгасах</button></div>
  <div class="ob-mz"><div class="mz" data-mz></div></div>
@@ -2932,7 +2966,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='117';
+var APPV='118';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3657,7 +3691,27 @@ function mmListHTML(L){if(!L.length)return'<div class="empty">'+(MM.q?'«'+esc(M
 function mmListDraw(){const el=$('mmList');if(!el)return;el.innerHTML=mmListHTML(mmFilter(memList()));if(mode==='cloud')vdThumbs(el)}
 let mmQT=0;document.addEventListener('input',e=>{if(e.target.id!=='mmQ2')return;MM.q=e.target.value;MM.lim=30;const x=document.querySelector('[data-mmqx]');if(x)x.hidden=!MM.q;clearTimeout(mmQT);mmQT=setTimeout(mmListDraw,150)});
 document.addEventListener('click',e=>{if(e.target.closest('[data-mmmore]')){MM.lim=(MM.lim||30)+30;mmListDraw();return}if(e.target.closest('[data-mmqx]')){MM.q='';MM.lim=30;const i=$('mmQ2');if(i)i.value='';e.target.closest('[data-mmqx]').hidden=true;mmListDraw()}});
-function renderMem(){if(!memOpen()){$('memSub').textContent='Түгжээтэй';$('memBody').innerHTML='<div class="mm-lockv"><div>🔒</div><b>Миний дурсамж түгжээтэй</b><p>Зөвхөн та нээнэ.</p><button type="button" class="big" data-memunl>PIN оруулж нээх</button></div>';return}
+/* ---- 📔 дурсамж: анхны танилцуулга ---- */
+const MOS=[
+ {e:'📔',k:'Өдрийн тэмдэглэл',t:'Өдөр бүрийн мөчөө хадгал',p:'Өдөр ямар байсныг одоор үнэлээд, хэдэн үгээр үлдээ. Жилийн дараа эргэж харахад хамгийн үнэ цэнэтэй зүйл болно.',g:'#5b3b8c,#c2577f',c:[['⭐','Гайхалтай өдөр','tl'],['🔒','Зөвхөн чи','br']]},
+ {e:'🎙️',k:'Зураг · бичлэг · дуу',t:'Бичихэд залхуу байвал ярь',p:'Зураг, видео бичлэг, дуу хоолой бүгд дурсамж болно. Хайртай хүмүүсийнхээ дуу хоолойг ч хадгалаарай.',g:'#d9531e,#f5a23a',c:[['🎙️','1:24','tl'],['▶','0:32','br']]},
+ {e:'💌',k:'Цагийн капсул',t:'Ирээдүйн өөртөө захидал',p:'Одоогийн бодол, мөрөөдлөө бичээд түгжчих. Сонгосон өдөр нь нээгдэнэ.',g:'#3a2414,#b8752d',c:[['⏳','365 хоног','tl'],['🗓','Шинэ жил','br']]},
+ {e:'👨‍👩‍👧',k:'Гэр бүлийн цомог',t:'Гэр бүлээрээ хамт',p:'Нэг цомогт зураг, түүхээ хуваалц. Ахмадуудын амьдралын түүхийг асуулт асууж бичүүлээрэй.',g:'#16707a,#46b3a6',c:[['＋','3 гишүүн','tl'],['🎙️','Ээжийн түүх','br']]},
+ {e:'🌳',k:'Дурсамжийн өв',t:'Хайртай хүмүүстээ үлдээ',p:'Хэзээ нэгэн цагт итгэдэг хүмүүст тань нээгдэх дурсамжаа сонго. Тэр болтол хэн ч харахгүй.',g:'#1f3a2a,#4f8a5a',c:[['🛡️','Хамгаалагдсан','tl'],['💛','Сараа','br']]}];
+let MOI=0;const moKey=()=>'zw-memonb-'+(uidCur||'local');
+function moCheck(){try{if(localStorage.getItem(moKey())||localStorage.getItem('zw-onb-skip'))return}catch(e){return}moOpen()}
+function moOpen(){MOI=0;$('moStage').innerHTML=MOS.map((m,i)=>'<div class="mo-card" data-moi="'+i+'" style="--g1:'+m.g.split(',')[0]+';--g2:'+m.g.split(',')[1]+'"><span class="mo-k">'+m.k+'</span><div class="mo-art"><i></i><span>'+m.e+'</span></div><b>'+m.t+'</b>'+m.c.map(c=>'<em class="mo-chip '+c[2]+'"><span>'+c[0]+'</span>'+c[1]+'</em>').join('')+'</div>').join('')+'<span class="mo-spark s1">✦</span><span class="mo-spark s2">✦</span><span class="mo-spark s3">✦</span>';
+ $('moDots').innerHTML=MOS.map((_,i)=>'<i data-mod="'+i+'"></i>').join('');$('monb').hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>$('monb').classList.add('on'));moDraw()}
+function moDraw(){document.querySelectorAll('#moStage .mo-card').forEach(c=>{const k=+c.dataset.moi-MOI;c.dataset.pos=k===0?'c':k===-1?'l':k===1?'r':k<0?'ll':'rr'});
+ const m=MOS[MOI];$('moH').textContent=m.t;$('moP').textContent=m.p;document.querySelectorAll('#moDots i').forEach((d,i)=>d.classList.toggle('on',i===MOI));$('moGo').textContent=MOI===MOS.length-1?'Эхлэх ✨':'Цааш'}
+function moClose(){try{localStorage.setItem(moKey(),'1')}catch(e){}const el=$('monb');el.classList.remove('on');setTimeout(()=>{el.hidden=true;if(!document.querySelector('.veil.on'))document.body.style.overflow=''},300)}
+function moStep(d){const n=MOI+d;if(n<0)return;if(n>=MOS.length){moClose();return}MOI=n;moDraw()}
+document.addEventListener('click',e=>{if(e.target.closest('#monb')){const b=e.target.closest('[data-mo]');if(b){if(b.dataset.mo==='skip')moClose();else moStep(1);return}
+ const c=e.target.closest('.mo-card');if(c){const k=+c.dataset.moi-MOI;if(k)moStep(k>0?1:-1);return}const d=e.target.closest('[data-mod]');if(d){MOI=+d.dataset.mod;moDraw()}return}
+ if(e.target.closest('[data-moopen]'))moOpen()});
+{let x0=null;document.addEventListener('touchstart',e=>{if(e.target.closest('#moStage'))x0=e.touches[0].clientX},{passive:true});document.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)moStep(dx<0?1:-1)},{passive:true})}
+document.addEventListener('keydown',e=>{if($('monb').hidden)return;if(e.key==='ArrowRight')moStep(1);if(e.key==='ArrowLeft')moStep(-1);if(e.key==='Escape')moClose()});
+function renderMem(){if(!$('monb').hidden||1)setTimeout(()=>{if(ui.view==='mem'&&$('monb').hidden)moCheck()},350);if(!memOpen()){$('memSub').textContent='Түгжээтэй';$('memBody').innerHTML='<div class="mm-lockv"><div>🔒</div><b>Миний дурсамж түгжээтэй</b><p>Зөвхөн та нээнэ.</p><button type="button" class="big" data-memunl>PIN оруулж нээх</button></div>';return}
  if(S.mpin)MEMU=Date.now();
  const all=memList(),td=today(),MN=['1','2','3','4','5','6','7','8','9','10','11','12'];
  const L=mmFilter(all);
@@ -3673,7 +3727,7 @@ function renderMem(){if(!memOpen()){$('memSub').textContent='Түгжээтэй'
  else if(MM.f==='sent')h+=sentHTML();
  else{if(all.length>6)h+='<label class="mm-srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="mmQ2" type="search" placeholder="Дурсамжаас хайх" value="'+esc(MM.q||'')+'" autocomplete="off"><button type="button" data-mmqx'+(MM.q?'':' hidden')+' aria-label="Цэвэрлэх">×</button></label>';h+='<div id="mmList">'+mmListHTML(L)+'</div>'}
  h+=stoCard();if(mode==='cloud')stoLoad();h+='<div class="mm-opts">'+lgReqHTML();
- h+='<div class="mm-set"><span>🔒</span><span><b>PIN түгжээ</b><small>'+(S.mpin?'Идэвхтэй · 10 минут идэвхгүй бол дахин түгжинэ':'Утсаа бусдад өгөхөд дурсамжаа хамгаална')+'</small></span><button type="button" class="pill-btn'+(S.mpin?'':' dark')+'" data-mmpin>'+(S.mpin?'Унтраах':'Асаах')+'</button></div></div>';
+ h+='<div class="mm-set"><span>🔒</span><span><b>PIN түгжээ</b><small>'+(S.mpin?'Идэвхтэй · 10 минут идэвхгүй бол дахин түгжинэ':'Утсаа бусдад өгөхөд дурсамжаа хамгаална')+'</small></span><button type="button" class="pill-btn'+(S.mpin?'':' dark')+'" data-mmpin>'+(S.mpin?'Унтраах':'Асаах')+'</button></div></div><button type="button" class="mo-again" data-moopen>✦ Танилцуулгыг дахин үзэх</button>';
  $('memBody').innerHTML=h;if(mode==='cloud')vdThumbs($('memBody'))}
 function mmAuDraw(){$('mmAu').innerHTML=MM.au.map((a,i)=>'<div class="mm-ai"><button type="button" class="mm-ap" data-mmap="'+esc(a.p)+'">▶</button><span>🎙 Дуу хоолой · '+fmtDur(a.dur||0)+'</span><button type="button" class="x" data-mmrmau="'+i+'" aria-label="Хасах">×</button></div>').join('')+MM.addA.map((a,i)=>'<div class="mm-ai new"><audio src="'+a.u+'" controls preload="metadata"></audio><button type="button" class="x" data-mmrmaa="'+i+'" aria-label="Хасах">×</button></div>').join('')}
 function mmPhDraw(){mmAuDraw();const vt=MM.vd.map((v,i)=>'<div class="mm-pi vid">'+(v.th?mmImg(v.th):'')+'<span class="mm-vb">▶ '+fmtDur(v.dur||0)+'</span><button type="button" data-mmrmv="'+i+'" aria-label="Бичлэг хасах">×</button></div>').join('')+MM.addV.map((v,i)=>'<div class="mm-pi vid">'+(v.tu?'<img src="'+v.tu+'" alt="">':'')+'<span class="mm-vb">▶ '+fmtDur(v.dur||0)+'</span><button type="button" data-mmrmva="'+i+'" aria-label="Бичлэг хасах">×</button></div>').join('');
