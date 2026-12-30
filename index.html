@@ -3006,7 +3006,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='127';
+var APPV='128';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3369,7 +3369,7 @@ function render(){
  ({home:()=>{renderHome();renderHomeLinks()},cal:renderCal,plans:renderPlans,ch:renderCh,fin:renderFin,stats:renderStats,me:renderMe,cats:renderCats,proj:renderProj,pd:renderPd,mem:renderMem,fam:renderFam})[ui.view]();
 }
 var HOLD=new Set();
-function go(v){if(v!==ui.view&&HOLD)HOLD.clear();ui.view=v;if(v==='ch'&&mode==='cloud'&&typeof GCH!=='undefined'&&Date.now()-GCH.last>20000)gLoad();render();window.scrollTo({top:0});enterFx($('v-'+v))}
+function go(v){if(v==='mem'&&ui.view!=='mem'&&typeof memOpen==='function'&&!memOpen()){memGate(()=>go('mem'));return}if(v!==ui.view&&HOLD)HOLD.clear();ui.view=v;if(v==='ch'&&mode==='cloud'&&typeof GCH!=='undefined'&&Date.now()-GCH.last>20000)gLoad();render();window.scrollTo({top:0});enterFx($('v-'+v))}
 const reduceMo=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function enterFx(sec){if(!sec||reduceMo())return;sec.classList.remove('enter');void sec.offsetWidth;sec.classList.add('enter');clearTimeout(sec._et);sec._et=setTimeout(()=>sec.classList.remove('enter'),1100);
  if(sec.id==='v-home'){const a=$('ringArc'),t=a.style.strokeDashoffset,el=$('pct'),to=+el.textContent||0;a.style.transition='none';a.style.strokeDashoffset=301.6;void a.getBoundingClientRect();a.style.transition='';requestAnimationFrame(()=>a.style.strokeDashoffset=t);
