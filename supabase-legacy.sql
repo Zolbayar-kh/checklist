@@ -420,3 +420,6 @@ do $$ declare c record; pid uuid; begin
 end $$;
 revoke execute on function public.legacy_in_pack(uuid) from anon;
 grant execute on function public.legacy_in_pack(uuid), public.legacy_item_ok(uuid, text) to authenticated;
+
+-- Дурсамжид файл (PDF, баримт бичиг гэх мэт) хавсаргах: memories bucket-ийн файлын төрлийн хязгаарыг авна
+update storage.buckets set allowed_mime_types = null where id = 'memories';

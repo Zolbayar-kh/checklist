@@ -27,3 +27,6 @@ create policy mem_update on storage.objects for update to authenticated
 drop policy if exists mem_delete on storage.objects;
 create policy mem_delete on storage.objects for delete to authenticated
   using (bucket_id = 'memories' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- Файл хавсралт (PDF, баримт бичиг гэх мэт) зөвшөөрөх
+update storage.buckets set allowed_mime_types = null where id = 'memories';

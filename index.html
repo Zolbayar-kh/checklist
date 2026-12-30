@@ -1073,7 +1073,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .lgw-h{margin-bottom:12px}.lgw-h b{display:block;font-size:20px;letter-spacing:-.2px}.lgw-h p{margin:4px 0 0;color:var(--soft);font-size:14px;line-height:1.5}
 .lgw-add{display:grid;gap:8px;margin-top:6px}.lgw-add .inp{margin:0}.lgw-add .pill-btn{justify-self:start;padding:10px 18px}
 .lgw-letter{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 2px 10px rgba(80,40,20,.05);margin-bottom:10px}.lgw-letter .inp{margin:0;border-radius:0;background:transparent;box-shadow:none;width:100%}.lgw-letter #lgTitle{font-weight:700;border-bottom:1px solid var(--line)}.lgw-letter textarea{min-height:150px;resize:vertical;display:block}.lgw-letter .inp:focus{box-shadow:none!important;outline:none;border-color:var(--line)}.lgw-letter:focus-within{box-shadow:0 0 0 2px #FFC27A}
-.mm-big.lg-big{grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:0}.mm-big.lg-big>*{padding:12px 10px}.mm-big.lg-big span{font-size:24px}.mm-big.lg-big b{font-size:14px}.mm-big.lg-big small{font-size:11px}
+.mm-big.lg-big{grid-template-columns:1fr 1fr;gap:8px;margin-top:0}.mm-big.lg-big>*{padding:12px 10px}.mm-big.lg-big span{font-size:24px}.mm-big.lg-big b{font-size:14px}.mm-big.lg-big small{font-size:11px}
 .fm-strip{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 6px;margin:0 -2px}.fm-strip::-webkit-scrollbar{display:none}
 .fm-bub{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;padding:0;font:inherit;cursor:pointer;color:var(--ink);width:76px}
 .fm-ring{width:70px;height:70px;border-radius:24px;padding:3px;background:conic-gradient(from 210deg,#3aa0ff,#7c5cff,#ff5fa2,#ffb347,#4fd18b,#3aa0ff);display:block}
@@ -1081,6 +1081,10 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .fm-bub b{font-size:12.5px;font-weight:700;max-width:80px;text-align:center;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .fm-bub.add .fm-ring{background:none;border:2px dashed #c9b8a6;border-radius:50%;padding:0}.fm-bub.add .fm-ring>span{background:none;border-radius:50%;font-size:26px;color:var(--soft)}.fm-bub.add b{font-weight:500;color:var(--soft)}
 .fm-hint{align-self:center;margin:0 0 18px;color:var(--soft);font-size:14px;line-height:1.5;min-width:160px;flex:1}
+.fl-list{display:grid;gap:6px;margin:8px 0 12px}.fl-list:empty{display:none}
+.fl-chip{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:6px 8px 6px 6px;box-shadow:inset 0 0 0 1px var(--line)}.fl-chip.new{box-shadow:inset 0 0 0 1px #FFC27A;background:#FFF8F0}
+.fl-open{flex:1;display:flex;align-items:center;gap:10px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;color:var(--ink);min-width:0;padding:0}.fl-open>span:first-child{width:38px;height:38px;border-radius:12px;background:#FFF1E2;display:grid;place-items:center;font-size:20px;flex:none}.fl-open>span:nth-child(2){display:grid;min-width:0}.fl-open b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl-open small{font-size:12px;color:var(--soft)}
+.fl-chip .x{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:var(--g3);color:var(--soft);font-size:16px;cursor:pointer}
 .mm-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.mm-pair:has(>:only-child){grid-template-columns:1fr}
 .mm-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:0;border-radius:22px;padding:14px;text-align:left;font:inherit;cursor:pointer;color:#fff;min-height:118px;box-shadow:0 12px 24px -16px rgba(40,20,10,.6)}
 .mm-tile.fut{background:linear-gradient(150deg,#2b1d14,#5a3316)}.mm-tile.lgt{background:linear-gradient(150deg,#1f3a2a,#3d6b47)}
@@ -1145,7 +1149,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .mmsheet[data-step="1"] .shead button[type=submit],.mmsheet[data-step="2"] .shead button[type=submit]{visibility:hidden}
 .mmsheet[data-step="2"] .mm-mc .mm-mood{display:none}.mmsheet[data-step="2"] .mm-mc{padding:10px 14px}.mmsheet[data-step="2"] .mm-mcs .mood-svg{width:38px;height:38px}
 .mmsheet[data-step="3"] #mmMc,.mmsheet[data-step="3"] .mm-rec{display:none!important}
-.mm-steps{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 10px}.mm-back{border:0;background:none;font:inherit;font-weight:600;color:var(--soft);cursor:pointer;padding:6px 2px}
+.mm-steps.lgw-bar{display:grid;margin:-2px 0 14px}.mm-nav{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:14px}.mm-nav .ghostbtn{margin:0;padding:14px 18px}.mm-nav .big{margin:0}.mmsheet[data-step="e"] .mm-nav,.mmsheet[data-step="1"] .mm-nav{grid-template-columns:1fr}.mm-back{border:0;background:none;font:inherit;font-weight:600;color:var(--soft);cursor:pointer;padding:6px 2px}
 .mm-dots{display:flex;gap:6px}.mm-dots i{width:22px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--soft) 25%,transparent)}.mm-dots i.on{background:#F56A00}
 .mm-big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.mm-big>*{display:grid;justify-items:start;text-align:left;gap:2px;border:0;border-radius:22px;padding:16px;font:inherit;cursor:pointer;color:var(--ink);box-shadow:0 10px 24px -18px rgba(120,70,30,.45);transition:transform .15s}
 .mm-big>*:active{transform:scale(.97)}.mm-big span{font-size:30px;margin-bottom:4px}.mm-big b{font-size:16px}.mm-big small{font-size:12.5px;opacity:.75}
@@ -2560,7 +2564,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <div class="veil" id="veilMm">
  <form class="sheet mmsheet" id="mmF" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="mmT">
   <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="mmT">Дурсамж</b><button class="circle" type="submit" aria-label="Хадгалах"><svg class="i"><use href="#i-ok"/></svg></button></div>
-  <div class="mm-steps" data-v="23"><button type="button" class="mm-back" data-mmback>‹ Буцах</button><span class="mm-dots"><i data-d="1"></i><i data-d="2"></i><i data-d="3"></i></span></div>
+  <div class="mm-steps lgw-bar" id="mmBar" data-v="123"></div>
   <div class="mm-intro" id="mmIntro" data-v="1"><h3 id="mmIH"></h3><p id="mmIP"></p>
    <div class="mm-imood" id="mmIMood"></div>
    <p class="mm-inote">🔒 Зөвхөн та харна</p></div>
@@ -2568,13 +2572,14 @@ h1.pgt strong{display:inline;font-weight:700}
   <div class="mm-top" data-v="e"><label class="mm-date"><svg class="i"><use href="#i-cal"/></svg><span id="mmDl"></span><input type="date" id="mmD"></label><button type="button" class="mm-fav" id="mmFav" aria-pressed="false" aria-label="Дуртай">♡</button></div>
   <input class="mm-title" id="mmTi" maxlength="120" placeholder="Гарчиг (заавал биш)" data-v="e">
   <div class="mm-paper" data-v="2e"><p class="mm-q" id="mmQ" hidden></p><textarea id="mmX" rows="4" placeholder="Өнөөдөр юу болов?"></textarea></div>
-  <div class="mm-big" id="mmTools" data-v="2e"><label for="mmFile"><span>📷</span><b>Зураг</b><small>Мөчөө хадгалах</small></label><label for="mmVid"><span>🎬</span><b>Бичлэг</b><small>Хөдөлгөөнтэй дурсамж</small></label><button type="button" id="mmRec"><span>🎙</span><b>Дуу хоолой</b><small>Ярьж үлдээх</small></button><label class="dt-t"><span>🗓</span><b id="mmDateTl">Өнөөдөр</b><small>Огноо солих</small><input type="date" id="mmD2"></label></div>
+  <div class="mm-big" id="mmTools" data-v="2e"><label for="mmFile"><span>📷</span><b>Зураг</b><small>Мөчөө хадгалах</small></label><label for="mmVid"><span>🎬</span><b>Бичлэг</b><small>Хөдөлгөөнтэй дурсамж</small></label><button type="button" id="mmRec"><span>🎙</span><b>Дуу хоолой</b><small>Ярьж үлдээх</small></button><label for="mmDoc"><span>📎</span><b>Файл</b><small>PDF, баримт бичиг</small></label></div><input type="file" id="mmDoc" multiple hidden><b id="mmDateTl" hidden></b><input type="date" id="mmD2" hidden>
   <div class="mm-rec" id="mmRecP" hidden><i></i><b id="mmRecT">0:00</b><span>Бичиж байна…</span><button type="button" id="mmRecX">Болих</button><button type="button" class="pill-btn dark" id="mmRecS">Зогсоох</button></div>
   <div class="mm-au" id="mmAu" data-v="2e"></div>
+  <div class="fl-list" id="mmFl" data-v="2e"></div>
   <div class="mm-ph" id="mmPh" data-v="2e"></div>
   <input type="file" id="mmFile" accept="image/*" multiple hidden>
   <input type="file" id="mmVid" accept="video/*" hidden>
-  <button type="button" class="big" id="mmNext" data-v="2">Цааш ›</button>
+
   <div class="mm-dest" id="mmDest" data-v="3e"><h3 class="mm-dh" data-v="3">Хэрхэн хадгалах вэ?</h3>
    <button type="button" data-dest="self"><span>📔</span><span><b>Өөртөө хадгалах</b><small>Миний дурсамжид шууд нэмэгдэнэ</small></span><i></i></button>
    <button type="button" data-dest="cap"><span>⏳</span><span><b>Цагийн капсул</b><small>Сонгосон өдөр хүртэл түгжигдэнэ</small></span><i></i></button>
@@ -2582,7 +2587,7 @@ h1.pgt strong{display:inline;font-weight:700}
    <label class="mm-favr"><input type="checkbox" id="mmFavC"> ♥ Дуртай дурсамж</label><div class="mm-lgp" id="mmLgR" hidden></div></div>
   <div class="mm-cap" id="mmCap" hidden><input type="checkbox" class="sw" id="mmCapOn" hidden>
    <div id="mmCapB"><span class="tk-lbl" style="margin-top:0">Хэзээ нээгдэх вэ?</span><div class="mm-capq"></div><input class="inp" type="date" id="mmCapD"><p class="dhint" id="mmCapH"></p></div></div>
-  <button class="big" type="submit" id="mmSave" data-v="3e">Хадгалах</button>
+  <div class="mm-nav"><button type="button" class="ghostbtn" data-mmback data-v="23">‹ Буцах</button><button type="button" class="big" id="mmNext" data-v="2">Цааш ›</button><button class="big" type="submit" id="mmSave" data-v="3e">Хадгалах</button></div>
   <button class="del" type="button" id="mmDel" hidden data-v="e">Устгах</button>
  </form>
 </div>
@@ -2628,9 +2633,9 @@ h1.pgt strong{display:inline;font-weight:700}
   <div class="mm-mc fi-mc"><div class="mm-mct"><span class="fi-me" id="fiEm">👨‍👩‍👧</span><span><b id="fiMcT">Гэр бүлдээ ямар мөч хуваалцах вэ?</b><small id="fiSub">Бүх гишүүд харна</small></span></div></div>
   <span id="fiDl" hidden></span><input id="fiTi" hidden>
   <div class="mm-paper"><textarea id="fiX" rows="4" placeholder="Энэ мөчийн тухай…"></textarea></div>
-  <div class="mm-big" id="fiTools"><label for="fiFile"><span>📷</span><b>Зураг</b><small>Мөчөө хадгалах</small></label><label for="fiVid"><span>🎬</span><b>Бичлэг</b><small>Хөдөлгөөнтэй дурсамж</small></label><button type="button" data-recfor="fi"><span>🎙</span><b>Дуу хоолой</b><small>Ярьж үлдээх</small></button><label class="dt-t"><span>🗓</span><b id="fiDateTl">Өнөөдөр</b><small>Огноо солих</small><input type="date" id="fiD"></label></div>
+  <div class="mm-big" id="fiTools"><label for="fiFile"><span>📷</span><b>Зураг</b><small>Мөчөө хадгалах</small></label><label for="fiVid"><span>🎬</span><b>Бичлэг</b><small>Хөдөлгөөнтэй дурсамж</small></label><button type="button" data-recfor="fi"><span>🎙</span><b>Дуу хоолой</b><small>Ярьж үлдээх</small></button><label for="fiDoc"><span>📎</span><b>Файл</b><small>PDF, баримт</small></label><label class="dt-t"><span>🗓</span><b id="fiDateTl">Өнөөдөр</b><small>Огноо солих</small><input type="date" id="fiD"></label></div>
   <div class="mm-rec" id="fiRec" hidden><i></i><b class="rec-t">0:00</b><span>Бичиж байна…</span><button type="button" data-recx>Болих</button><button type="button" class="pill-btn dark" data-recs>Зогсоох</button></div>
-  <div class="mm-au" id="fiAu"></div><div class="mm-ph" id="fiPh"></div>
+  <input type="file" id="fiDoc" multiple hidden><div class="mm-au" id="fiAu"></div><div class="fl-list" id="fiFl"></div><div class="mm-ph" id="fiPh"></div>
   <input type="file" id="fiFile" accept="image/*" multiple hidden><input type="file" id="fiVid" accept="video/*" hidden>
   <button class="big" type="submit" id="fiSave">Цомогт нэмэх</button>
  </form>
@@ -3011,7 +3016,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='130';
+var APPV='132';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3076,7 +3081,7 @@ function norm(s){
  const budgets=seedFin?{food:600000,home:900000,trans:150000,bills:1250000,fun:200000}:(s.budgets&&typeof s.budgets==='object'?Object.fromEntries(Object.entries(s.budgets).filter(([k,v])=>+v>0).map(([k,v])=>[k,+v])):{});
  const jars=seedFin?sampleJars():(Array.isArray(s.jars)?s.jars:[]).map(j=>({id:j.id||uid(),name:String(j.name||''),target:Math.max(0,+j.target||0),saved:Math.max(0,+j.saved||0),due:j.due||'',color:PAL[j.color]?j.color:'teal',sample:!!j.sample,mt:+j.mt||0}));
  const fc=s.fcats&&typeof s.fcats==='object'?s.fcats:{},fcl=a=>(Array.isArray(a)?a:[]).filter(c=>c&&c.id&&c.name).map(c=>({id:String(c.id),name:String(c.name).slice(0,30),color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#8d8794'}));
- return{cats,items,horizons,plans,challenges,tx,budgets,jars,fcats:{exp:fcl(fc.exp),inc:fcl(fc.inc)},fnames:objOf(s.fnames,v=>typeof v==='string'&&v.trim()?v.slice(0,30):null),fcolors:objOf(s.fcolors,v=>/^#[0-9a-f]{6}$/i.test(v)?v:null),fhidden:Array.isArray(s.fhidden)?s.fhidden.filter(x=>typeof x==='string'):[],earned:Array.isArray(s.earned)?s.earned:null,sb:seedFin?true:!!s.sb,fv:1,wgoals:Array.isArray(s.wgoals)?s.wgoals.filter(g=>g&&g.id&&g.t&&/^\d{4}-\d\d-\d\d$/.test(g.wk)).map(g=>({id:String(g.id),wk:g.wk,t:String(g.t).slice(0,140),pid:String(g.pid||''),done:!!g.done,carried:!!g.carried,ts:+g.ts||0,mt:+g.mt||0})):[],mems:Array.isArray(s.mems)?s.mems.filter(m=>m&&m.id).map(m=>({id:String(m.id),d:/^\d{4}-\d\d-\d\d$/.test(m.d)?m.d:today(),t:String(m.t||'').slice(0,120),x:String(m.x||'').slice(0,20000),mood:Math.max(0,Math.min(5,+m.mood||0)),ph:Array.isArray(m.ph)?m.ph.filter(p=>typeof p==='string').slice(0,8):[],vd:Array.isArray(m.vd)?m.vd.filter(v=>v&&typeof v.p==='string').slice(0,4).map(v=>({p:v.p,th:String(v.th||''),dur:+v.dur||0})):[],au:Array.isArray(m.au)?m.au.filter(v=>v&&typeof v.p==='string').slice(0,6).map(v=>({p:v.p,dur:+v.dur||0})):[],fav:!!m.fav,lg:m.lg?1:0,lock:/^\d{4}-\d\d-\d\d$/.test(m.lock)?m.lock:'',op:+m.op||0,ts:+m.ts||0,mt:+m.mt||0})):[],mpin:s.mpin&&typeof s.mpin.h==='string'&&typeof s.mpin.s==='string'?{h:s.mpin.h,s:s.mpin.s,ts:+s.mpin.ts||0}:null,mpinx:+s.mpinx||0,lgAll:s.lgAll?1:0,days:objOf(s.days,v=>v&&typeof v==='object'&&/./.test(JSON.stringify(v))?{mood:Math.max(0,Math.min(5,+v.mood||0)),note:String(v.note||'').slice(0,4000),top:String(v.top||'').slice(0,200),ts:+v.ts||0,media:Array.isArray(v.media)?v.media.filter(m=>m&&m.id&&m.path).slice(0,50).map(m=>({id:String(m.id),path:String(m.path),thumb:String(m.thumb||''),type:m.type==='image'?'image':'video',dur:+m.dur||0,ts:+m.ts||0})):[]}:null),del,push:objOf(s.push,v=>typeof v==='boolean'?v:null),updated:s.updated||0};
+ return{cats,items,horizons,plans,challenges,tx,budgets,jars,fcats:{exp:fcl(fc.exp),inc:fcl(fc.inc)},fnames:objOf(s.fnames,v=>typeof v==='string'&&v.trim()?v.slice(0,30):null),fcolors:objOf(s.fcolors,v=>/^#[0-9a-f]{6}$/i.test(v)?v:null),fhidden:Array.isArray(s.fhidden)?s.fhidden.filter(x=>typeof x==='string'):[],earned:Array.isArray(s.earned)?s.earned:null,sb:seedFin?true:!!s.sb,fv:1,wgoals:Array.isArray(s.wgoals)?s.wgoals.filter(g=>g&&g.id&&g.t&&/^\d{4}-\d\d-\d\d$/.test(g.wk)).map(g=>({id:String(g.id),wk:g.wk,t:String(g.t).slice(0,140),pid:String(g.pid||''),done:!!g.done,carried:!!g.carried,ts:+g.ts||0,mt:+g.mt||0})):[],mems:Array.isArray(s.mems)?s.mems.filter(m=>m&&m.id).map(m=>({id:String(m.id),d:/^\d{4}-\d\d-\d\d$/.test(m.d)?m.d:today(),t:String(m.t||'').slice(0,120),x:String(m.x||'').slice(0,20000),mood:Math.max(0,Math.min(5,+m.mood||0)),ph:Array.isArray(m.ph)?m.ph.filter(p=>typeof p==='string').slice(0,8):[],vd:Array.isArray(m.vd)?m.vd.filter(v=>v&&typeof v.p==='string').slice(0,4).map(v=>({p:v.p,th:String(v.th||''),dur:+v.dur||0})):[],au:Array.isArray(m.au)?m.au.filter(v=>v&&typeof v.p==='string').slice(0,6).map(v=>({p:v.p,dur:+v.dur||0})):[],fl:Array.isArray(m.fl)?m.fl.filter(v=>v&&typeof v.p==='string').slice(0,20).map(v=>({p:v.p,n:String(v.n||'файл').slice(0,120),sz:+v.sz||0})):[],fav:!!m.fav,lg:m.lg?1:0,lock:/^\d{4}-\d\d-\d\d$/.test(m.lock)?m.lock:'',op:+m.op||0,ts:+m.ts||0,mt:+m.mt||0})):[],mpin:s.mpin&&typeof s.mpin.h==='string'&&typeof s.mpin.s==='string'?{h:s.mpin.h,s:s.mpin.s,ts:+s.mpin.ts||0}:null,mpinx:+s.mpinx||0,lgAll:s.lgAll?1:0,days:objOf(s.days,v=>v&&typeof v==='object'&&/./.test(JSON.stringify(v))?{mood:Math.max(0,Math.min(5,+v.mood||0)),note:String(v.note||'').slice(0,4000),top:String(v.top||'').slice(0,200),ts:+v.ts||0,media:Array.isArray(v.media)?v.media.filter(m=>m&&m.id&&m.path).slice(0,50).map(m=>({id:String(m.id),path:String(m.path),thumb:String(m.thumb||''),type:m.type==='image'?'image':'video',dur:+m.dur||0,ts:+m.ts||0})):[]}:null),del,push:objOf(s.push,v=>typeof v==='boolean'?v:null),updated:s.updated||0};
 }
 const REP={daily:'Өдөр бүр',weekly:'7 хоног бүр',monthly:'Сар бүр'};
 const EXP=[['food','Хоол хүнс','#f0844f'],['home','Орон байр','#9b6cf0'],['trans','Тээвэр','#4e9be8'],['bills','Төлбөр, зээл','#e866a0'],['health','Эрүүл мэнд','#2fb3a0'],['fun','Зугаа цэнгэл','#8fb83a'],['shop','Хувцас, бараа','#d9a21b'],['edu','Боловсрол','#5b6ee8'],['other','Бусад','#8d8794']];
@@ -3701,6 +3706,17 @@ $('dBody').addEventListener('click',e=>{
  const ch=e.target.closest('[data-dch]');if(ch){const c=S.challenges.find(x=>x.id===ch.dataset.dch);if(c){const k=c.checks.indexOf(dd.d);if(k>-1)c.checks.splice(k,1);else c.checks.push(dd.d);commit();dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay()}return}
  const dy=e.target.closest('[data-dday]');if(dy){dd.note=$('dNote').value;dd.top=$('dTop').value;const v=S.days[dy.dataset.dday]||{};dd={d:dy.dataset.dday,mood:v.mood||0,note:v.note||'',top:v.top||''};drawDay();$('dSheet').scrollTop=0}
 });
+/* 📎 файл хавсралт */
+const FL_MAX=50*1024*1024;
+const flExt=n=>((String(n||'').match(/\.([a-z0-9]{1,6})$/i)||[])[1]||'bin').toLowerCase();
+const flIco=n=>({pdf:'📕',doc:'📘',docx:'📘',xls:'📗',xlsx:'📗',csv:'📗',ppt:'📙',pptx:'📙',txt:'📄',zip:'🗜',rar:'🗜',jpg:'🖼',jpeg:'🖼',png:'🖼',heic:'🖼'})[flExt(n)]||'📄';
+const flSz=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+function flChip(m,bk,rm){return'<div class="fl-chip"><button type="button" class="fl-open" data-fldl="'+esc(m.p||'')+'" data-flb="'+bk+'" data-fln="'+esc(m.n||'файл')+'"><span>'+flIco(m.n)+'</span><span><b>'+esc(m.n||'Файл')+'</b><small>'+(m.sz?flSz(m.sz):'Файл')+'</small></span></button>'+(rm?'<button type="button" class="x" '+rm+' aria-label="Хасах">×</button>':'')+'</div>'}
+function flNew(f,rm){return'<div class="fl-chip new"><span class="fl-open"><span>'+flIco(f.name)+'</span><span><b>'+esc(f.name)+'</b><small>'+flSz(f.size)+' · шинэ</small></span></span><button type="button" class="x" '+rm+' aria-label="Хасах">×</button></div>'}
+function flPick(list,files){let skip=0;[...(files||[])].forEach(f=>{if(f.size>FL_MAX){skip++;return}if(list.length<20)list.push(f)});if(skip)toast('50 MB-аас том файлыг алгаслаа')}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-fldl]');if(!b||!b.dataset.fldl)return;e.preventDefault();
+ try{const bk=b.dataset.flb||'memories',p=b.dataset.fldl;if(bk==='gift'&&GV){const g=GV.g,u=await gvSrc(g,p,GV.key),a=document.createElement('a');a.href=u;a.download=b.dataset.fln||'file';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1500);return}
+  const{data,error}=await sb.storage.from(bk).createSignedUrl(p,3600,{download:b.dataset.fln||true});if(error)throw error;window.open(data.signedUrl,'_blank')}catch(err){toast('Файл нээж чадсангүй')}});
 function memTile(d){const l=(S.mems||[]).filter(m=>m.d===d&&!mmLocked(m)),n=l.reduce((a,m)=>a+m.ph.length,0),v=(S.days[d]&&S.days[d].media||[]).length,isT=d===today();
  return'<span class="dc-i mm-i">📔</span><span class="dc-t"><b>'+(l.length?(isT?'Өнөөдрийн дурсамж':'Дурсамж')+(l.length>1?' ('+l.length+')':''):'Дурсамж үлдээх')+'</b><small>'+(l.length?esc((l[0].t||l[0].x||'').slice(0,40))||(n?n+' зураг':'Харах'):(v?v+' видео · ':'')+(isT?'Өнөөдрийн онцгой мөч, зураг':'Энэ өдрийн мөч, зураг'))+'</small></span><svg class="i dc-a"><use href="#i-chev"/></svg>'}
 function renderDayCard(){const d=today(),v=S.days[d],st=dayStats(d),h=new Date().getHours();
@@ -3721,7 +3737,7 @@ function mmCapCard(m){const n=mmLeft(m),tot=Math.max(1,dDiff(m.d,m.lock)),pr=Mat
  return'<button type="button" class="mmc cap" data-mmv="'+esc(m.id)+'"><div class="mmc-d"><b>'+parse(m.d).getDate()+'</b><small>'+WD[parse(m.d).getDay()]+'</small></div><div class="mmc-b"><div class="cap-b"><span class="cap-ic">💌</span><span><b>'+esc(m.t||'Цагийн капсул')+'</b><small>'+longDate(m.lock)+'-нд нээгдэнэ</small></span><em>'+n+'<small>хоног</small></em></div><i class="cap-pr"><s style="width:'+pr+'%"></s></i></div></button>'}
 function mmCard(m){if(mmLocked(m))return mmCapCard(m);const dt=parse(m.d),cov=m.ph[0]||(m.vd.find(v=>v.th)||{}).th||(mmVids(m.d).find(v=>v.thumb)||{}).thumb||'',v=mmVids(m.d).length+m.vd.length,np=m.ph.length;
  const ttl=m.t||(m.x.split('\n')[0]||'').slice(0,80)||'Дурсамж',sn=(m.t?m.x:m.x.split('\n').slice(1).join(' ')).replace(/\s+/g,' ').slice(0,140);
- const bd=[np?'📷 '+np:'',v?'▶ '+v:'',m.au.length?'🎙 '+m.au.length:''].filter(Boolean);
+ const bd=[np?'📷 '+np:'',v?'▶ '+v:'',m.au.length?'🎙 '+m.au.length:'',(m.fl||[]).length?'📎 '+m.fl.length:''].filter(Boolean);
  return'<button type="button" class="mmc" data-mmv="'+esc(m.id)+'"><div class="mmc-d'+(m.d===today()?' td':'')+'"><b>'+dt.getDate()+'</b><small>'+WD[dt.getDay()]+'</small></div><div class="mmc-b">'+
   '<div class="mmc-t">'+(m.mood?'<span class="mmc-m">'+moodSVG(m.mood)+'</span>':'')+'<b>'+esc(ttl)+'</b></div>'+
   (sn?'<p>'+esc(sn)+'</p>':'')+((bd.length||m.fav||lgHas(m))?'<div class="mmc-f">'+bd.map(x=>'<i>'+x+'</i>').join('')+(m.fav?'<i class="fv">♥</i>':'')+(lgHas(m)?'<i class="lg">🌳</i>':'')+'</div>':'')+'</div>'+
@@ -3778,7 +3794,8 @@ function renderMem(){if(!$('monb').hidden||1)setTimeout(()=>{if(ui.view==='mem'&
  h+='<div class="mm-set"><span>🔒</span><span><b>PIN түгжээ</b><small>'+(S.mpin?'Идэвхтэй · 10 минут идэвхгүй бол дахин түгжинэ':'Утсаа бусдад өгөхөд дурсамжаа хамгаална')+'</small></span><button type="button" class="pill-btn'+(S.mpin?'':' dark')+'" data-mmpin>'+(S.mpin?'Унтраах':'Асаах')+'</button></div></div><button type="button" class="mo-again" data-moopen>✦ Танилцуулгыг дахин үзэх</button>';
  $('memBody').innerHTML=h;if(mode==='cloud')vdThumbs($('memBody'))}
 function mmAuDraw(){$('mmAu').innerHTML=MM.au.map((a,i)=>'<div class="mm-ai"><button type="button" class="mm-ap" data-mmap="'+esc(a.p)+'">▶</button><span>🎙 Дуу хоолой · '+fmtDur(a.dur||0)+'</span><button type="button" class="x" data-mmrmau="'+i+'" aria-label="Хасах">×</button></div>').join('')+MM.addA.map((a,i)=>'<div class="mm-ai new"><audio src="'+a.u+'" controls preload="metadata"></audio><button type="button" class="x" data-mmrmaa="'+i+'" aria-label="Хасах">×</button></div>').join('')}
-function mmPhDraw(){mmAuDraw();const vt=MM.vd.map((v,i)=>'<div class="mm-pi vid">'+(v.th?mmImg(v.th):'')+'<span class="mm-vb">▶ '+fmtDur(v.dur||0)+'</span><button type="button" data-mmrmv="'+i+'" aria-label="Бичлэг хасах">×</button></div>').join('')+MM.addV.map((v,i)=>'<div class="mm-pi vid">'+(v.tu?'<img src="'+v.tu+'" alt="">':'')+'<span class="mm-vb">▶ '+fmtDur(v.dur||0)+'</span><button type="button" data-mmrmva="'+i+'" aria-label="Бичлэг хасах">×</button></div>').join('');
+function mmFlDraw(){const el=$('mmFl');if(el)el.innerHTML=(MM.fl||[]).map((m,i)=>flChip(m,'memories','data-mmflx="'+i+'"')).join('')+(MM.addF||[]).map((f,i)=>flNew(f,'data-mmfla="'+i+'"')).join('')}
+function mmPhDraw(){mmAuDraw();mmFlDraw();const vt=MM.vd.map((v,i)=>'<div class="mm-pi vid">'+(v.th?mmImg(v.th):'')+'<span class="mm-vb">▶ '+fmtDur(v.dur||0)+'</span><button type="button" data-mmrmv="'+i+'" aria-label="Бичлэг хасах">×</button></div>').join('')+MM.addV.map((v,i)=>'<div class="mm-pi vid">'+(v.tu?'<img src="'+v.tu+'" alt="">':'')+'<span class="mm-vb">▶ '+fmtDur(v.dur||0)+'</span><button type="button" data-mmrmva="'+i+'" aria-label="Бичлэг хасах">×</button></div>').join('');
  const l0=MM.ph.map((p,i)=>'<div class="mm-pi">'+mmImg(p)+'<button type="button" data-mmrm="'+i+'" aria-label="Зураг хасах">×</button></div>').join('')+MM.add.map((f,i)=>'<div class="mm-pi"><img src="'+f.u+'" alt=""><button type="button" data-mmrma="'+i+'" aria-label="Зураг хасах">×</button></div>').join('');
  $('mmPh').innerHTML=vt+l0;$('mmTools').classList.toggle('off',mode!=='cloud');if(mode==='cloud')vdThumbs($('mmPh'))}
 const MMSAY={1:['Хэцүү өдөр байжээ 🤍','Бичээд гаргачихвал сэтгэл хөнгөрнө. Юу болсон бэ?'],2:['Тийм өдөр ч байдаг','Юу таны сэтгэлийг зовоов? Энд үлдээгээрэй.'],3:['Ердийн нэг өдөр','Гэхдээ жижигхэн ч гэсэн сайхан мөч байсан уу?'],4:['Сайхан өдөр байжээ 🙂','Юу таныг баярлуулав? Тэр мөчөө хадгалъя.'],5:['Гайхалтай өдөр! ✨','Энэ мөчийг мартахгүйн тулд хадгалъя. Юу болов?']};
@@ -3866,11 +3883,11 @@ $('gfF').addEventListener('submit',async e=>{e.preventDefault();if(!GS)return;co
  const enc=$('gfEnc').checked,pass=$('gfPass').value;if(enc&&pass.length<4){toast('Нууц үг 4+ тэмдэгт байх ёстой');$('gfPass').focus();return}
  const btn=$('gfSend');btn.disabled=true;const id=uuid();
  try{let key=null,kdf=null;if(enc){const salt=crypto.getRandomValues(new Uint8Array(16)),it=150000;key=await gKey(pass,salt,it);kdf={s:b64e(salt),it}}
-  const src=[...m.ph.map(p=>({k:'ph',p})),...m.vd.map(v=>({k:'vd',p:v.p,th:v.th,dur:v.dur})),...m.au.map(a=>({k:'au',p:a.p,dur:a.dur}))],media=[];let i=0;
+  const src=[...m.ph.map(p=>({k:'ph',p})),...m.vd.map(v=>({k:'vd',p:v.p,th:v.th,dur:v.dur})),...m.au.map(a=>({k:'au',p:a.p,dur:a.dur})),...(m.fl||[]).map(f=>({k:'fl',p:f.p,n:f.n,sz:f.sz}))],media=[];let i=0;
   const put=async(path,k)=>{btn.textContent='Илгээж байна… '+(++i)+'/'+(src.length+src.filter(x=>x.th).length);const u=await vdUrl(path),res=await fetch(u);if(!res.ok)throw new Error('Файл уншиж чадсангүй');let buf=new Uint8Array(await res.arrayBuffer());const mt=res.headers.get('content-type')||(k==='ph'?'image/jpeg':k==='au'?'audio/mp4':'video/mp4');
    if(key)buf=await gEnc(key,buf);const ext=key?'bin':(path.split('.').pop()||'bin'),dst=uidCur+'/'+id+'/'+i+'.'+ext;
    const up=await sb.storage.from('gifts').upload(dst,new Blob([buf],{type:key?'application/octet-stream':mt}),{upsert:false});if(up.error)throw new Error(/bucket|not found/i.test(up.error.message)?'supabase-gifts.sql ажиллуулах шаардлагатай':up.error.message);return{p:dst,mt}};
-  for(const x of src){const a=await put(x.p,x.k),o={k:x.k,p:a.p,mt:a.mt,dur:x.dur||0};if(x.th){const t=await put(x.th,'ph');o.th=t.p}media.push(o)}
+  for(const x of src){const a=await put(x.p,x.k),o={k:x.k,p:a.p,mt:a.mt,dur:x.dur||0,...(x.k==='fl'?{n:x.n,sz:x.sz}:{})};if(x.th){const t=await put(x.th,'ph');o.th=t.p}media.push(o)}
   btn.textContent='Илгээж байна…';
   const plain=JSON.stringify({t:m.t,x:m.x,note:$('gfNote').value.trim()});const body=key?b64e(await gEnc(key,new TextEncoder().encode(plain))):plain;
   const row={id,sender:uidCur,sender_name:MYNAME||emailCur.split('@')[0],to_email:em,to_name:$('gfName').value.trim().slice(0,40),deliver_on:dateOn||null,body,media,mood:m.mood||0,mem_date:m.d,enc,kdf,hint:enc?$('gfHint').value.trim().slice(0,80):'',created_at:new Date().toISOString()};
@@ -3888,6 +3905,7 @@ async function gvShow(g,key){const b=$('gvBody');let c;try{c=JSON.parse(key?new 
   (meta('ph').length?'<div class="mv-ph">'+meta('ph').map((y,i)=>'<img data-gvph="'+i+'" alt="">').join('')+'</div>':'')+
   (meta('vd').length?'<div class="mv-vd">'+meta('vd').map((y,i)=>'<button type="button" class="mv-v" data-gvvd="'+i+'"><img data-gvth="'+i+'" alt=""><span>▶</span></button>').join('')+'</div>':'')+
   (meta('au').length?'<div class="mv-au">'+meta('au').map((y,i)=>'<button type="button" class="mv-a" data-gvau="'+i+'"><span>▶</span><b>Дуу хоолой</b><small>'+fmtDur(y.dur||0)+'</small></button>').join('')+'</div>':'')+
+  (meta('fl').length?'<div class="fl-list">'+meta('fl').map(y=>flChip(y,g.bk==='memories'&&!key?'memories':'gift')).join('')+'</div>':'')+
   ((g.mood||c.t||c.x)?'<div class="mv-tx">'+(g.mood?'<span class="mv-m">'+moodSVG(g.mood)+'</span>':'')+(c.t?'<h2>'+esc(c.t)+'</h2>':'')+(c.x?'<p>'+esc(c.x).replace(/\n/g,'<br>')+'</p>':'')+'</div>':'');
  GV={g,key};meta('ph').forEach(async(y,i)=>{try{const el=b.querySelector('[data-gvph="'+i+'"]');if(el)el.src=await gvSrc(g,y.p,key)}catch(e){}});
  meta('vd').forEach(async(y,i)=>{if(!y.th)return;try{const el=b.querySelector('[data-gvth="'+i+'"]');if(el)el.src=await gvSrc(g,y.th,key)}catch(e){}});
@@ -3967,8 +3985,8 @@ function lgDraw(){const E=LG.edit,paid=lgPaid(),c=LG.cfg,st=E.step;
  if(st===3)h+='<div class="lgw-h"><b>Захидал үлдээх үү?</b><p>Заавал биш. Дурсамжууд нээгдэх үед хамгийн түрүүнд энэ захидал харагдана.</p></div>'+
   '<div class="lgw-letter"><input class="inp" id="lgTitle" maxlength="60" placeholder="Гарчиг (жишээ нь: Ээждээ)" value="'+esc(E.title||'')+'">'+
   '<textarea class="inp" id="lgNote" rows="6" maxlength="5000" placeholder="Хайртай үр хүүхдүүд минь…">'+esc(E.note||'')+'</textarea></div>'+
-  '<div class="mm-big lg-big"><label for="lgPh"><span>📷</span><b>Зураг</b><small>Дурсгалт зураг</small></label><label for="lgVd"><span>🎬</span><b>Бичлэг</b><small>Видео захиас</small></label><button type="button" data-lgrec><span>🎙️</span><b>Дуу хоолой</b><small>Ярьж үлдээх</small></button></div>'+
-  '<input type="file" id="lgPh" accept="image/*" multiple hidden><input type="file" id="lgVd" accept="video/*" hidden>'+
+  '<div class="mm-big lg-big"><label for="lgPh"><span>📷</span><b>Зураг</b><small>Дурсгалт зураг</small></label><label for="lgVd"><span>🎬</span><b>Бичлэг</b><small>Видео захиас</small></label><button type="button" data-lgrec><span>🎙️</span><b>Дуу хоолой</b><small>Ярьж үлдээх</small></button><label for="lgDoc"><span>📎</span><b>Файл</b><small>Баримт бичиг</small></label></div>'+
+  '<input type="file" id="lgPh" accept="image/*" multiple hidden><input type="file" id="lgVd" accept="video/*" hidden><input type="file" id="lgDoc" multiple hidden>'+
   '<div class="mm-rec" id="lgRec" hidden><i></i><b class="rec-t">0:00</b><span>Бичиж байна…</span><button type="button" data-recx>Болих</button><button type="button" class="pill-btn dark" data-recs>Зогсоох</button></div>'+
   '<div class="lg-md" id="lgMd">'+lgMdHTML()+'</div>';
  if(st===4){const all=memList().filter(m=>!mmLocked(m)),n=all.filter(m=>E.pick.has(m.id)).length,hasL=!!((E.note||'').trim()||E.media.length||E.add.length),md=E.pm||(n&&n===all.length?'all':n?'pick':(all.length?'':'none'));
@@ -3983,11 +4001,13 @@ function lgDraw(){const E=LG.edit,paid=lgPaid(),c=LG.cfg,st=E.step;
 function lgMdHTML(){const E=LG.edit;if(!E)return'';
  const a=E.media.map((m,i)=>m.k==='au'?'<div class="mm-ai"><button type="button" class="mm-ap" data-lvau="'+esc(m.p)+'">▶</button><span>🎙 Дуу хоолой · '+fmtDur(m.dur||0)+'</span><button type="button" class="x" data-lgmrm="'+i+'" aria-label="Хасах">×</button></div>':'').join('')+
   E.add.map((m,i)=>m.k==='au'?'<div class="mm-ai new"><audio src="'+m.u+'" controls preload="metadata"></audio><button type="button" class="x" data-lgarm="'+i+'" aria-label="Хасах">×</button></div>':'').join('');
- const g=E.media.map((m,i)=>m.k==='au'?'':'<div class="mm-pi'+(m.k==='vd'?' vid':'')+'">'+mmImg(m.k==='vd'?(m.th||''):m.p)+(m.k==='vd'?'<span class="mm-vb">▶ '+fmtDur(m.dur||0)+'</span>':'')+'<button type="button" data-lgmrm="'+i+'" aria-label="Хасах">×</button></div>').join('')+
-  E.add.map((m,i)=>m.k==='au'?'':'<div class="mm-pi'+(m.k==='vd'?' vid':'')+'">'+((m.k==='vd'?m.tu:m.u)?'<img src="'+(m.k==='vd'?m.tu:m.u)+'" alt="">':'')+(m.k==='vd'?'<span class="mm-vb">▶ '+fmtDur(m.dur||0)+'</span>':'')+'<button type="button" data-lgarm="'+i+'" aria-label="Хасах">×</button></div>').join('');
- return(a?'<div class="mm-au">'+a+'</div>':'')+(g?'<div class="mm-ph">'+g+'</div>':'')}
+ const g=E.media.map((m,i)=>m.k==='au'||m.k==='fl'?'':'<div class="mm-pi'+(m.k==='vd'?' vid':'')+'">'+mmImg(m.k==='vd'?(m.th||''):m.p)+(m.k==='vd'?'<span class="mm-vb">▶ '+fmtDur(m.dur||0)+'</span>':'')+'<button type="button" data-lgmrm="'+i+'" aria-label="Хасах">×</button></div>').join('')+
+ E.add.map((m,i)=>m.k==='au'||m.k==='fl'?'':'<div class="mm-pi'+(m.k==='vd'?' vid':'')+'">'+((m.k==='vd'?m.tu:m.u)?'<img src="'+(m.k==='vd'?m.tu:m.u)+'" alt="">':'')+(m.k==='vd'?'<span class="mm-vb">▶ '+fmtDur(m.dur||0)+'</span>':'')+'<button type="button" data-lgarm="'+i+'" aria-label="Хасах">×</button></div>').join('');
+ const fl=E.media.map((m,i)=>m.k==='fl'?flChip(m,'memories','data-lgmrm="'+i+'"'):'').join('')+E.add.map((m,i)=>m.k==='fl'?flNew(m.f,'data-lgarm="'+i+'"'):'').join('');
+ return(a?'<div class="mm-au">'+a+'</div>':'')+(fl?'<div class="fl-list">'+fl+'</div>':'')+(g?'<div class="mm-ph">'+g+'</div>':'')}
 function lgMdDraw(){const el=$('lgMd');if(el){el.innerHTML=lgMdHTML();vdThumbs(el)}}
 document.addEventListener('change',async e=>{const t=e.target;if(!LG.edit)return;
+ if(t.id==='lgDoc'){const L=[];flPick(L,t.files);L.forEach(f=>LG.edit.add.push({k:'fl',f}));t.value='';lgMdDraw()}
  if(t.id==='lgPh'){[...t.files].slice(0,10).forEach(f=>LG.edit.add.push({k:'ph',f,u:URL.createObjectURL(f)}));t.value='';lgMdDraw()}
  if(t.id==='lgVd'&&t.files[0]){const f=t.files[0];t.value='';if(f.size>50*1024*1024){toast('Бичлэг 50 MB-аас бага байх ёстой');return}const o={k:'vd',f,u:URL.createObjectURL(f),dur:0,th:null,tu:''};LG.edit.add.push(o);lgMdDraw();
   try{const p=await vdPoster(f);o.th=p.thumb;o.dur=p.dur;if(p.thumb)o.tu=URL.createObjectURL(p.thumb);lgMdDraw()}catch(x){}}});
@@ -4043,17 +4063,18 @@ document.addEventListener('click',async e=>{
  const cc=e.target.closest('[data-lgcancel]');if(cc){const{error}=await sb.rpc('legacy_cancel',{p_owner:cc.dataset.lgcancel});if(error){toast(error.message);return}LG.at=0;await lgLoad(true);renderMem();toast('Хүсэлт цуцлагдлаа');return}
  const vw=e.target.closest('[data-lgview]');if(vw){openLv(vw.dataset.lgview);return}
  const it=e.target.closest('[data-lvit]');if(it){const L=LG.items[it.dataset.lvo]||[],r=L.find(y=>y.mid===it.dataset.lvit);if(!r)return;const x=LG.st.find(y=>y.owner===r.owner)||{},d=r.data||{};
-  const g={id:'lg-'+r.mid,lg:1,bk:'memories',sender_name:x.owner_name,mem_date:d.d,mood:d.mood||0,opened_at:'1',body:JSON.stringify({t:d.t||'',x:d.x||''}),media:[...(d.ph||[]).map(p=>({k:'ph',p})),...(d.vd||[]).map(v=>({k:'vd',p:v.p,th:v.th,dur:v.dur})),...(d.au||[]).map(a=>({k:'au',p:a.p,dur:a.dur}))]};
+  const g={id:'lg-'+r.mid,lg:1,bk:'memories',sender_name:x.owner_name,mem_date:d.d,mood:d.mood||0,opened_at:'1',body:JSON.stringify({t:d.t||'',x:d.x||''}),media:[...(d.ph||[]).map(p=>({k:'ph',p})),...(d.vd||[]).map(v=>({k:'vd',p:v.p,th:v.th,dur:v.dur})),...(d.au||[]).map(a=>({k:'au',p:a.p,dur:a.dur})),...(d.fl||[]).map(f=>({k:'fl',p:f.p,n:f.n,sz:f.sz}))]};
   $('gvT').textContent='🌳 Өвлүүлсэн дурсамж';closeAll();openVeil('veilGv');await gvShow(g,null);LG.back=r.owner;return}
 });
 async function lgSave(){const E=LG.edit,b=$('lgSave');if(!lgPaid()){openPay();return}if(!E.heirs.length){toast('👥 Дор хаяж нэг өвлөгч нэмнэ үү');return}if(REC){toast('Эхлээд дуу бичлэгээ зогсооно уу');return}
- const upB=E.add.reduce((a,x)=>a+(x.k==='ph'?Math.min(x.f.size,600000):x.k==='vd'?x.f.size+60000:x.b.size),0);if(upB&&!stoNeed(upB))return;
+ const upB=E.add.reduce((a,x)=>a+(x.k==='ph'?Math.min(x.f.size,600000):x.k==='vd'?x.f.size+60000:x.k==='fl'?x.f.size:x.b.size),0);if(upB&&!stoNeed(upB))return;
  b.disabled=true;b.textContent=E.add.length?'Хуулж байна…':'Хадгалж байна…';
  try{const rnd=()=>Math.random().toString(36).slice(2,8);let i=0;
   for(const a of E.add){b.textContent='Хуулж байна… '+(++i)+'/'+E.add.length;
    if(a.k==='ph'){const blob=await gShrink(a.f,1600),p=uidCur+'/legacy/'+rnd()+'.jpg',u=await sb.storage.from('memories').upload(p,blob,{contentType:'image/jpeg',upsert:false});if(u.error)throw u.error;E.media.push({k:'ph',p})}
    else if(a.k==='vd'){const ext=/quicktime|mov/i.test(a.f.type)?'mov':/webm/.test(a.f.type)?'webm':'mp4',p=uidCur+'/legacy/'+rnd()+'.'+ext,u=await sb.storage.from('memories').upload(p,a.f,{contentType:a.f.type||'video/mp4',upsert:false});if(u.error)throw u.error;let th='';
     if(a.th){const tp=p.replace(/\.\w+$/,'')+'.jpg',u2=await sb.storage.from('memories').upload(tp,a.th,{contentType:'image/jpeg',upsert:true});if(!u2.error)th=tp}E.media.push({k:'vd',p,th,dur:a.dur||0})}
+   else if(a.k==='fl'){const p=uidCur+'/legacy/'+rnd()+'.'+flExt(a.f.name),u=await sb.storage.from('memories').upload(p,a.f,{contentType:a.f.type||'application/octet-stream',upsert:false});if(u.error)throw u.error;E.media.push({k:'fl',p,n:a.f.name.slice(0,120),sz:a.f.size})}
    else{const ty=a.b.type||'audio/webm',ext=/mp4|m4a|aac/.test(ty)?'m4a':/ogg/.test(ty)?'ogg':'webm',p=uidCur+'/legacy/'+rnd()+'.'+ext,u=await sb.storage.from('memories').upload(p,a.b,{contentType:ty,upsert:false});if(u.error)throw u.error;E.media.push({k:'au',p,dur:a.dur||0})}}
   E.add=[];if(upB)stoAdd(upB);b.textContent='Хадгалж байна…';
   const paths=E.media.flatMap(m=>[m.p,m.th].filter(Boolean)),now=new Date().toISOString();
@@ -4081,7 +4102,7 @@ async function openLr(){$('lvT').textContent='🌳 Надад өв байгаа 
 /* серверт хуулбар (зөвхөн тэмдэглэсэн дурсамж) */
 let lgST=0;function lgSyncSoon(){clearTimeout(lgST);lgST=setTimeout(()=>lgSync().catch(()=>{}),2500)}
 async function lgSync(){if(mode!=='cloud'||!LG.cfg||LG.missing)return;
- const L=(S.mems||[]).filter(lgHas).map(m=>({mid:m.id,data:{d:m.d,t:m.t||'',x:m.x||'',mood:m.mood||0,ph:m.ph||[],vd:m.vd||[],au:m.au||[]},paths:[...(m.ph||[]),...(m.vd||[]).flatMap(v=>[v.p,v.th].filter(Boolean)),...(m.au||[]).map(a=>a.p)]}));
+ const L=(S.mems||[]).filter(lgHas).map(m=>({mid:m.id,data:{d:m.d,t:m.t||'',x:m.x||'',mood:m.mood||0,ph:m.ph||[],vd:m.vd||[],au:m.au||[],fl:m.fl||[]},paths:[...(m.ph||[]),...(m.vd||[]).flatMap(v=>[v.p,v.th].filter(Boolean)),...(m.au||[]).map(a=>a.p),...(m.fl||[]).map(f=>f.p)]}));
  const hs=JSON.stringify(L),k='zw-lgh-'+uidCur;let old='';try{old=localStorage.getItem(k)||''}catch(e){}
  const hh=String(hs.length)+':'+[...hs].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7);if(old===hh)return;
  const ex=await sb.from('legacy_items').select('mid').eq('owner',uidCur);if(ex.error)return;
@@ -4097,6 +4118,7 @@ async function openLv(pack){const x=LG.st.find(y=>y.pack===pack)||{},owner=x.own
  $('lvBody').innerHTML=(x.note||NM.length?'<div class="lg-letter">'+(x.note?'<div class="lg-note">'+esc(x.note)+'</div>':'')+
    (NM.some(m=>m.k==='ph')?'<div class="mv-ph">'+NM.filter(m=>m.k==='ph').map(m=>mmImg(m.p)).join('')+'</div>':'')+
    (NM.some(m=>m.k==='vd')?'<div class="mv-vd">'+NM.filter(m=>m.k==='vd').map(m=>'<button type="button" class="mv-v" data-lvplay="'+esc(m.p)+'">'+(m.th?mmImg(m.th):'')+'<span>▶</span></button>').join('')+'</div>':'')+
+   (NM.some(m=>m.k==='fl')?'<div class="fl-list">'+NM.filter(m=>m.k==='fl').map(m=>flChip(m,'memories')).join('')+'</div>':'')+
    (NM.some(m=>m.k==='au')?'<div class="mv-au">'+NM.filter(m=>m.k==='au').map(m=>'<button type="button" class="mv-a" data-lvau="'+esc(m.p)+'"><span>▶</span><b>Дуу хоолой</b><small>'+fmtDur(m.dur||0)+'</small></button>').join('')+'</div>':'')+'</div>':'')+'<p class="dhint" style="margin:0 0 10px">'+esc(x.owner_name||'Хайртай хүн')+' эдгээр '+L.length+' дурсамжийг танд үлдээжээ 🤍</p>'+
   L.map(r=>{const d=r.data||{},nf=(d.ph||[]).length+(d.vd||[]).length+(d.au||[]).length;return'<button type="button" class="lv-it" data-lvit="'+esc(r.mid)+'" data-lvo="'+owner+'"><span>'+(d.mood?moodSVG(d.mood):'📔')+'</span><span><b>'+esc(d.t||(d.x||'').split('\n')[0].slice(0,60)||'Дурсамж')+'</b><small>'+(d.d?longDate(d.d):'')+(nf?' · '+nf+' файл':'')+'</small></span><svg class="i" style="width:16px;height:16px;transform:rotate(-90deg);opacity:.5"><use href="#i-chev"/></svg></button>'}).join('');vdThumbs($('lvBody'))}
 document.addEventListener('click',async e=>{const v=e.target.closest('[data-lvplay]');if(v){try{const u=await vdUrl(v.dataset.lvplay);v.outerHTML='<video src="'+u+'" controls autoplay playsinline class="mv-video"></video>'}catch(err){toast('Тоглуулж чадсангүй')}return}
@@ -4123,10 +4145,11 @@ function famSecHTML(){if(mode!=='cloud')return'';if(FAM.missing)return'<div clas
  return'<div class="fm-sec"><div class="mm-sh">👨‍👩‍👧 Гэр бүлийн цомог</div><div class="fm-strip">'+FAM.list.map(a=>'<button type="button" class="fm-bub" data-fmopen="'+a.id+'"><span class="fm-ring"><span>'+esc(a.emoji||'👨‍👩‍👧')+'</span></span><b>'+esc(a.name)+'</b></button>').join('')+
   '<button type="button" class="fm-bub add" data-fmnew><span class="fm-ring"><span>＋</span></span><b>Нэмэх</b></button>'+(FAM.list.length?'':'<p class="fm-hint">Гэр бүлээрээ нэг цомогт зураг, түүхээ хамтдаа хуваалцаарай</p>')+'</div></div>'}
 const famAv=(n,sz)=>'<span class="pav" style="--ac:'+avColor(n)+';--as:'+(sz||32)+'px">'+esc((n||'?')[0].toUpperCase())+'</span>';
-function famMediaHTML(it){const M=it.media||[],ph=M.filter(x=>x.k==='ph'),vd=M.filter(x=>x.k==='vd'),au=M.filter(x=>x.k==='au');
+function famMediaHTML(it){const M=it.media||[],ph=M.filter(x=>x.k==='ph'),vd=M.filter(x=>x.k==='vd'),au=M.filter(x=>x.k==='au'),fl=M.filter(x=>x.k==='fl');
  return(ph.length?'<div class="fm-ph n'+Math.min(ph.length,4)+'">'+ph.slice(0,4).map((x,i)=>'<img data-fmimg="'+esc(x.p)+'" alt=""'+(i===3&&ph.length>4?' data-more="+'+(ph.length-4)+'"':'')+'>').join('')+'</div>':'')+
   (vd.length?'<div class="mv-vd">'+vd.map(x=>'<button type="button" class="mv-v" data-fmvd="'+esc(x.p)+'">'+(x.th?'<img data-fmimg="'+esc(x.th)+'" alt="">':'')+'<span>▶</span></button>').join('')+'</div>':'')+
-  (au.length?'<div class="mv-au">'+au.map(x=>'<button type="button" class="mv-a" data-fmau="'+esc(x.p)+'"><span>▶</span><b>Дуу хоолой</b><small>'+fmtDur(x.dur||0)+'</small></button>').join('')+'</div>':'')}
+  (au.length?'<div class="mv-au">'+au.map(x=>'<button type="button" class="mv-a" data-fmau="'+esc(x.p)+'"><span>▶</span><b>Дуу хоолой</b><small>'+fmtDur(x.dur||0)+'</small></button>').join('')+'</div>':'')+
+  (fl.length?'<div class="fl-list">'+fl.map(x=>flChip(x,'family')).join('')+'</div>':'')}
 function renderFam(){const a=FAM.list.find(x=>x.id===FAM.cur);if(!a){go('mem');return}const mm=FAM.mem[a.id]||[],own=a.owner===uidCur,L=FAM.items[a.id];famItems(a.id);
  $('famT').textContent=(a.emoji||'')+' '+a.name;$('famEd').hidden=!own;$('famSub').textContent=mm.length+' гишүүн';
  let h='<div class="fm-avs">'+mm.slice(0,8).map(m=>famAv(m.name||'?',34)).join('')+'<button type="button" class="fm-inv" data-fminv>+ Урих</button>'+'</div>'+
@@ -4158,29 +4181,32 @@ function recStart(panel,onDone){if(!navigator.mediaDevices||!window.MediaRecorde
  }).catch(()=>toast('Микрофоны зөвшөөрөл өгөөгүй байна'))}
 function recStop(cancel){if(!REC)return;const r=REC;REC=null;clearInterval(r.t);r.cancel=!!cancel;try{r.rec.state!=='inactive'&&r.rec.stop()}catch(e){r.st.getTracks().forEach(t=>t.stop())}r.panel.hidden=true;if(r.panel.onend)r.panel.onend()}
 async function famUpload(aid,blob,ext,type){const p=aid+'/'+uidCur+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+'.'+ext;const up=await sb.storage.from('family').upload(p,blob,{contentType:type,upsert:false});if(up.error)throw new Error(/bucket|not found/i.test(up.error.message)?'supabase-family.sql ажиллуулах шаардлагатай':up.error.message);return p}
-async function famMedia(aid,ph,vd,au){const media=[];for(const f of ph){const b=await gShrink(f,1600);media.push({k:'ph',p:await famUpload(aid,b,'jpg','image/jpeg')})}
+async function famMedia(aid,ph,vd,au,fl){const media=[];for(const f of ph){const b=await gShrink(f,1600);media.push({k:'ph',p:await famUpload(aid,b,'jpg','image/jpeg')})}
  for(const v of vd){const ext=/quicktime|mov/i.test(v.f.type)?'mov':/webm/.test(v.f.type)?'webm':'mp4',o={k:'vd',p:await famUpload(aid,v.f,ext,v.f.type||'video/mp4'),dur:v.dur||0};if(v.th)o.th=await famUpload(aid,v.th,'jpg','image/jpeg');media.push(o)}
- for(const a of au){const ty=a.b.type||'audio/webm';media.push({k:'au',p:await famUpload(aid,a.b,/mp4|m4a|aac/.test(ty)?'m4a':'webm',ty),dur:a.dur||0})}return media}
+ for(const a of au){const ty=a.b.type||'audio/webm';media.push({k:'au',p:await famUpload(aid,a.b,/mp4|m4a|aac/.test(ty)?'m4a':'webm',ty),dur:a.dur||0})}
+ for(const f of fl||[])media.push({k:'fl',p:await famUpload(aid,f,flExt(f.name),f.type||'application/octet-stream'),n:f.name.slice(0,120),sz:f.size});return media}
 /* composer */
-function fiDraw(){const K=FI.keep||[];$('fiAu').innerHTML=K.map((m,i)=>m.k!=='au'?'':'<div class="mm-ai"><span>🎙 Дуу хоолой · '+fmtDur(m.dur||0)+'</span><button type="button" class="x" data-fikx="'+i+'">×</button></div>').join('')+FI.au.map((a,i)=>'<div class="mm-ai new"><audio src="'+a.u+'" controls preload="metadata"></audio><button type="button" class="x" data-fiax="'+i+'">×</button></div>').join('');
+function fiDraw(){const K=FI.keep||[];{const el=$('fiFl');if(el)el.innerHTML=K.map((m,i)=>m.k==='fl'?flChip(m,'family','data-fikx="'+i+'"'):'').join('')+(FI.fl||[]).map((f,i)=>flNew(f,'data-fiflx="'+i+'"')).join('')}$('fiAu').innerHTML=K.map((m,i)=>m.k!=='au'?'':'<div class="mm-ai"><span>🎙 Дуу хоолой · '+fmtDur(m.dur||0)+'</span><button type="button" class="x" data-fikx="'+i+'">×</button></div>').join('')+FI.au.map((a,i)=>'<div class="mm-ai new"><audio src="'+a.u+'" controls preload="metadata"></audio><button type="button" class="x" data-fiax="'+i+'">×</button></div>').join('');
  $('fiPh').innerHTML=K.map((m,i)=>m.k==='ph'?'<div class="mm-pi"><img data-fmimg="'+esc(m.p)+'" alt=""><button type="button" data-fikx="'+i+'">×</button></div>':m.k==='vd'?'<div class="mm-pi vid">'+(m.th?'<img data-fmimg="'+esc(m.th)+'" alt="">':'')+'<span class="mm-vb">▶ '+fmtDur(m.dur||0)+'</span><button type="button" data-fikx="'+i+'">×</button></div>':'').join('')+FI.vd.map((v,i)=>'<div class="mm-pi vid">'+(v.tu?'<img src="'+v.tu+'" alt="">':'')+'<span class="mm-vb">▶ '+fmtDur(v.dur||0)+'</span><button type="button" data-fivx="'+i+'">×</button></div>').join('')+FI.ph.map((f,i)=>'<div class="mm-pi"><img src="'+f.u+'" alt=""><button type="button" data-fipx="'+i+'">×</button></div>').join('');{const v=$('fiD').value||today();$('fiDl').textContent=longDate(v);$('fiDateTl').textContent=v===today()?'Өнөөдөр':shortDate(v)}famThumbs($('fiPh'))}
-function openFi(eid){const it=eid&&(FAM.items[FAM.cur]||[]).find(x=>x.id===eid);FI={ph:[],vd:[],au:[],edit:it||null,keep:it?(it.media||[]).slice():[],rm:[]};
+function openFi(eid){const it=eid&&(FAM.items[FAM.cur]||[]).find(x=>x.id===eid);FI={ph:[],vd:[],au:[],fl:[],edit:it||null,keep:it?(it.media||[]).slice():[],rm:[]};
  {const a=FAM.list.find(x=>x.id===FAM.cur);if(it&&it.kind==='story'){$('fiEm').textContent='🎙';$('fiMcT').textContent='«'+it.q+'»';$('fiSub').textContent=(it.subject||'')+' · түүх засах'}else if(a){$('fiEm').textContent=a.emoji||'👨‍👩‍👧';$('fiMcT').textContent=it?'Дурсамж засах':'Гэр бүлдээ ямар мөч хуваалцах вэ?';$('fiSub').textContent='«'+a.name+'» цомгийн '+(FAM.mem[a.id]||[]).length+' гишүүн харна'}}
  $('fiT').textContent=it?'Засах':'Цомогт нэмэх';$('fiSave').textContent=it?'Хадгалах':'Цомогт нэмэх';$('fiD').value=it?it.d:today();$('fiTi').value=it?it.t||'':'';$('fiX').value=it?it.x||'':'';fiDraw();closeAll();openVeil('veilFi')}
 $('fiD').onchange=fiDraw;
+$('fiDoc').onchange=()=>{flPick(FI.fl,$('fiDoc').files);$('fiDoc').value='';fiDraw()};
 $('fiFile').onchange=()=>{[...($('fiFile').files||[])].slice(0,12-FI.ph.length).forEach(f=>FI.ph.push({f,u:URL.createObjectURL(f)}));$('fiFile').value='';fiDraw()};
 $('fiVid').onchange=async()=>{const f=$('fiVid').files&&$('fiVid').files[0];$('fiVid').value='';if(!f)return;if(f.size>VD_MAX_B){toast('Бичлэг хэт том ('+Math.round(f.size/1048576)+'MB)');return}const it={f,dur:0};FI.vd.push(it);fiDraw();const p=await vdPoster(f);it.th=p.thumb;it.dur=p.dur;if(p.thumb)it.tu=URL.createObjectURL(p.thumb);fiDraw()};
 $('fiRec').onstart=()=>{$('fiTools').hidden=true};$('fiRec').onend=()=>{$('fiTools').hidden=false};
 $('fiF').addEventListener('click',e=>{if(e.target.closest('[data-recfor=fi]')){recStart($('fiRec'),a=>{FI.au.push(a);fiDraw()});return}if(e.target.closest('#fiRec [data-recs]')){recStop();return}if(e.target.closest('#fiRec [data-recx]')){recStop(true);return}
  const kx=e.target.closest('[data-fikx]');if(kx){const m=FI.keep.splice(+kx.dataset.fikx,1)[0];if(m){FI.rm.push(m.p);if(m.th)FI.rm.push(m.th)}fiDraw();return}
+ const fx=e.target.closest('[data-fiflx]');if(fx){FI.fl.splice(+fx.dataset.fiflx,1);fiDraw();return}
  const a=e.target.closest('[data-fiax]');if(a){FI.au.splice(+a.dataset.fiax,1);fiDraw();return}const v=e.target.closest('[data-fivx]');if(v){FI.vd.splice(+v.dataset.fivx,1);fiDraw();return}const p=e.target.closest('[data-fipx]');if(p){FI.ph.splice(+p.dataset.fipx,1);fiDraw()}});
 $('fiF').addEventListener('submit',async e=>{e.preventDefault();if(REC){toast('Эхлээд бичлэгээ зогсооно уу');return}const t=$('fiTi').value.trim(),x=$('fiX').value.trim();
- if(!t&&!x&&!FI.ph.length&&!FI.vd.length&&!FI.au.length&&!(FI.keep||[]).length){toast('Юу ч болов нэмээрэй');return}const upB=FI.ph.reduce((a,x)=>a+Math.min(x.f.size,600000),0)+FI.vd.reduce((a,x)=>a+x.f.size+60000,0)+FI.au.reduce((a,x)=>a+x.b.size,0);if(upB&&!stoNeed(upB))return;
+ if(!t&&!x&&!FI.ph.length&&!FI.vd.length&&!FI.au.length&&!FI.fl.length&&!(FI.keep||[]).length){toast('Юу ч болов нэмээрэй');return}const upB=FI.ph.reduce((a,x)=>a+Math.min(x.f.size,600000),0)+FI.vd.reduce((a,x)=>a+x.f.size+60000,0)+FI.au.reduce((a,x)=>a+x.b.size,0)+FI.fl.reduce((a,f)=>a+f.size,0);if(upB&&!stoNeed(upB))return;
  const b=$('fiSave');b.disabled=true;b.textContent='Хуулж байна…';const aid=FAM.cur;
- if(FI.edit){const it=FI.edit;try{const add=await famMedia(aid,FI.ph.map(p=>p.f),FI.vd,FI.au),patch={d:$('fiD').value||it.d,t:t.slice(0,120),x:x.slice(0,20000),media:[...FI.keep,...add]};
+ if(FI.edit){const it=FI.edit;try{const add=await famMedia(aid,FI.ph.map(p=>p.f),FI.vd,FI.au,FI.fl),patch={d:$('fiD').value||it.d,t:t.slice(0,120),x:x.slice(0,20000),media:[...FI.keep,...add]};
    const{error}=await sb.from('fam_items').update(patch).eq('id',it.id);if(error)throw error;Object.assign(it,patch);if(upB)stoAdd(upB);if(FI.rm.length)sb.storage.from('family').remove(FI.rm).then(()=>{},()=>{});closeAll();renderFam();toast('Хадгалагдлаа')}
   catch(err){toast(err.message||String(err))}finally{b.disabled=false;b.textContent='Хадгалах'}return}
- try{const media=await famMedia(aid,FI.ph.map(p=>p.f),FI.vd,FI.au),row={id:uuid(),album_id:aid,author:uidCur,author_name:famMy(),kind:'mem',d:$('fiD').value||today(),t:t.slice(0,120),x:x.slice(0,20000),media,created_at:new Date().toISOString()};
+ try{const media=await famMedia(aid,FI.ph.map(p=>p.f),FI.vd,FI.au,FI.fl),row={id:uuid(),album_id:aid,author:uidCur,author_name:famMy(),kind:'mem',d:$('fiD').value||today(),t:t.slice(0,120),x:x.slice(0,20000),media,created_at:new Date().toISOString()};
   const{error}=await sb.from('fam_items').insert(row);if(error)throw error;if(upB)stoAdd(upB);(FAM.items[aid]=FAM.items[aid]||[]).unshift(row);FAM.tab='mem';closeAll();renderFam();toast('Цомогт нэмэгдлээ ✨')}catch(err){toast(err.message||String(err))}finally{b.disabled=false;b.textContent='Цомогт нэмэх'}});
 /* story interview */
 function stPick(sj){const done=new Set((FAM.items[FAM.cur]||[]).filter(x=>x.kind==='story'&&x.subject===sj).map(x=>x.q));const all=[];STQ.forEach(([c,l])=>l.forEach(q=>all.push([c,q])));const left=all.filter(([c,q])=>!done.has(q)&&(!SQ.cat||SQ.cat===c));const pool=left.length?left:all.filter(([c])=>!SQ.cat||SQ.cat===c);return pool[Math.floor(Math.random()*pool.length)]}
@@ -4269,7 +4295,8 @@ function mmGreet(d){const h=new Date().getHours(),nm=MYNAME?MYNAME+', ':'',mo=(S
  if(h<17)return[pk([nm+'өдөр чинь сайхан өнгөрч байна уу? 🙂',nm+'өнөөдөр дажгүй явж байна уу?']),pk(['Одоо болж буй нэг сайхан мөчийг хадгалъя.','Жижигхэн ч гэсэн нэг баяр баясгалан тохиосон уу?'])];
  return[pk([nm+'өнөөдөр хэр байв? Дажгүй биз дээ 🙂',nm+'өдрөө сайхан өнгөрүүлэв үү? 🌙',nm+'өнөөдрийн хамгийн сайхан мөч юу байв? ✨']),pk(['Өдрөө ганц хоёр үгээр ч болов үлдээе. Жилийн дараа эргэж харахад инээмсэглэл тодруулна.','Сэтгэлд үлдсэн зүйлээ бичих, зурагдах, ярих — аль нь ч болно.','Яаж үлдээмээр байна? Сонголтоо хийгээрэй 👇'])]}
 function mmStep(n){const f=$('mmF');f.dataset.step=n;f.classList.toggle('intro',n==1);$('mmIntro').hidden=n!=1;
- f.querySelectorAll('.mm-dots i').forEach(i=>i.classList.toggle('on',+i.dataset.d<=n));
+ {const S3=MM.letter?[['2','Захидал'],['3','Түгжих']]:[['1','Сэтгэл санаа'],['2','Дурсамж'],['3','Хадгалах']],k=S3.findIndex(x=>x[0]==n),cnt=S3.length;$('mmBar').style.gridTemplateColumns='repeat('+cnt+',1fr)';
+  $('mmBar').innerHTML='<i class="lgw-line" style="left:'+(50/cnt)+'%;right:'+(50/cnt)+'%"><b style="width:'+(k<0?0:k/(cnt-1)*100)+'%"></b></i>'+S3.map((x,i)=>'<button type="button" data-mmgo="'+x[0]+'" class="'+(i===k?'on':i<k?'dn':'')+'"><span>'+(i<k?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':(i+1))+'</span><small>'+x[1]+'</small></button>').join('')}
  $('mmT').textContent=n==1?'Шинэ дурсамж':n==2?(MM.letter?'Ирээдүйн надад':'Юу болов?'):n==3?'Сүүлийн алхам':'Дурсамж засах';f.scrollTop=0;if(n==3||n=='e')mmDestDraw()}
 function mmIntro(on){mmStep(on?1:(MM.e?'e':2))}
 function mmDestDraw(){const d=MM.dest||'self';{const dh=$('mmDest').querySelector('.mm-dh');if(dh)dh.textContent=MM.letter?'Захидлаа түгжих':'Хэрхэн хадгалах вэ?'}$('mmDest').querySelectorAll('[data-dest]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.dest===d);if(b.dataset.dest==='gift')b.hidden=mode!=='cloud'||!!MM.e||!!MM.letter;if(b.dataset.dest==='self')b.hidden=!!MM.letter});
@@ -4284,12 +4311,14 @@ async function mmLgpSave(mid){if(mode!=='cloud'||!LG.packs.length||!MM.lgp)retur
  for(const p of LG.packs){if(p.all_mems)continue;const has=(p.mids||[]).includes(mid),want=MM.lgp.has(p.id);if(has===want)continue;p.mids=want?[...(p.mids||[]),mid]:(p.mids||[]).filter(x=>x!==mid);ch=true;try{await sb.from('legacy_packs').update({mids:p.mids,updated_at:new Date().toISOString()}).eq('id',p.id)}catch(e){}}
  if(ch)lgSyncSoon()}
 $('mmNext').onclick=()=>{if(MMR){toast('Эхлээд дуу бичлэгээ зогсооно уу');return}mmStep(3)};
-$('mmF').addEventListener('click',e=>{if(e.target.closest('[data-mmback]')){const n=$('mmF').dataset.step;if(n==3)mmStep(2);else if(n==2){if(MM.letter)closeAll();else mmStep(1)}}});
+$('mmF').addEventListener('click',e=>{const sg=e.target.closest('[data-mmgo]');if(sg&&sg.classList.contains('dn')){if(MMR){toast('Эхлээд дуу бичлэгээ зогсооно уу');return}mmStep(+sg.dataset.mmgo);return}if(e.target.closest('[data-mmback]')){const n=$('mmF').dataset.step;if(n==3)mmStep(2);else if(n==2){if(MM.letter)closeAll();else mmStep(1)}}});
+$('mmDoc').onchange=()=>{if(mode!=='cloud'){toast('Файл хавсаргахын тулд нэвтэрнэ үү');$('mmDoc').value='';return}flPick(MM.addF,$('mmDoc').files);$('mmDoc').value='';mmFlDraw()};
+$('mmFl').onclick=e=>{const a=e.target.closest('[data-mmflx]');if(a){const m=MM.fl.splice(+a.dataset.mmflx,1)[0];if(m)MM.rm.push(m.p);mmFlDraw();return}const b=e.target.closest('[data-mmfla]');if(b){MM.addF.splice(+b.dataset.mmfla,1);mmFlDraw()}};
 $('mmD2').onchange=()=>{if($('mmD2').value){$('mmD').value=$('mmD2').value;mmDl()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mmi]');if(!b)return;const k=b.dataset.mmi;mmIntro(false);
  if(k==='text')setTimeout(()=>$('mmX').focus(),60);else if(k==='voice')$('mmRec').click()});
 function openMm(id,d,o){if(id&&!memOpen()){memGate(()=>openMm(id,d,o));return}if(MMR)mmRecStop(true);const m=id&&(S.mems||[]).find(x=>x.id===id);d=m?m.d:(d||today());
- MM.e=m||null;MM.ph=m?m.ph.slice():[];MM.vd=m?m.vd.slice():[];MM.au=m?m.au.slice():[];MM.add=[];MM.addV=[];MM.addA=[];MM.rm=[];mmRecStop(true);MM.mood=m?m.mood:0;MM.letter=!m&&!!(o&&o.cap);MM.dest=MM.letter?'cap':'self';MM.fav=m?m.fav:false;MM.lgp=new Set((LG.packs||[]).filter(p=>!p.all_mems&&m&&(p.mids||[]).includes(m.id)).map(p=>p.id));
+ MM.e=m||null;MM.ph=m?m.ph.slice():[];MM.vd=m?m.vd.slice():[];MM.au=m?m.au.slice():[];MM.add=[];MM.addV=[];MM.addA=[];MM.rm=[];mmRecStop(true);MM.mood=m?m.mood:0;MM.letter=!m&&!!(o&&o.cap);MM.dest=MM.letter?'cap':'self';MM.fav=m?m.fav:false;MM.fl=m?(m.fl||[]).slice():[];MM.addF=[];MM.lgp=new Set((LG.packs||[]).filter(p=>!p.all_mems&&m&&(p.mids||[]).includes(m.id)).map(p=>p.id));
  $('mmT').textContent=m?'Дурсамж засах':'Шинэ дурсамж';$('mmD').value=d;$('mmTi').value=m?m.t:'';$('mmX').value=m?m.x:'';$('mmDel').hidden=!m;$('mmFav').setAttribute('aria-pressed',MM.fav);$('mmFav').textContent=MM.fav?'♥':'♡';
  $('mmCapOn').checked=!!(m?m.lock:(o&&o.cap));$('mmCapD').value=m?m.lock:(o&&o.cap?addM(d,12):'');mmCapDraw();
  mmDl();mmMoodDraw();mmPhDraw();mmStep(m?'e':(o&&o.cap?2:1));if(o&&o.cap){$('mmTi').value=$('mmTi').value||'Ирээдүйн надад';setTimeout(()=>$('mmX').focus(),300)}if(!m){const g=mmGreet(d);$('mmIH').textContent=g[0].replace(/\s*[🙂🌙✨☀️]+$/u,'');$('mmIP').textContent='Сэтгэл санаагаа сонгоорой 👇'}MM.dest=m&&m.lock?'cap':(o&&o.cap?'cap':'self');
@@ -4323,10 +4352,10 @@ $('mmPh').onclick=e=>{const v=e.target.closest('[data-mmrmv]');if(v){const x=MM.
  const a=e.target.closest('[data-mmrm]');if(a){MM.rm.push(MM.ph.splice(+a.dataset.mmrm,1)[0]);mmPhDraw();return}const b=e.target.closest('[data-mmrma]');if(b){MM.add.splice(+b.dataset.mmrma,1);mmPhDraw()}};
 $('mmF').addEventListener('submit',async e=>{e.preventDefault();{const st=$('mmF').dataset.step;if(st==1)return;if(st==2){$('mmNext').click();return}}const t=$('mmTi').value.trim(),x=$('mmX').value.trim(),d=$('mmD').value||today();
  if(MMR){toast('Эхлээд дуу бичлэгээ зогсооно уу');return}
- if(!t&&!x&&!MM.ph.length&&!MM.add.length&&!MM.vd.length&&!MM.addV.length&&!MM.au.length&&!MM.addA.length){$('mmX').focus();toast('Бичих, зураг, бичлэг эсвэл дуу хоолойгоор үлдээгээрэй');return}
- const btn=$('mmSave');btn.disabled=true;btn.textContent=(MM.add.length||MM.addV.length||MM.addA.length)?'Хуулж байна…':'Хадгалж байна…';
- const upB=MM.add.reduce((a,x)=>a+Math.min(x.f.size,600000),0)+MM.addV.reduce((a,x)=>a+x.f.size+60000,0)+MM.addA.reduce((a,x)=>a+x.b.size,0);if(upB&&!stoNeed(upB)){btn.disabled=false;btn.textContent='Хадгалах';return}
- const id=MM.e?MM.e.id:uid(),ph=MM.ph.slice(),vd=MM.vd.slice(),au=MM.au.slice();
+ if(!t&&!x&&!MM.ph.length&&!MM.add.length&&!MM.vd.length&&!MM.addV.length&&!MM.au.length&&!MM.addA.length&&!(MM.fl||[]).length&&!(MM.addF||[]).length){$('mmX').focus();toast('Бичих, зураг, бичлэг эсвэл дуу хоолойгоор үлдээгээрэй');return}
+ const btn=$('mmSave');btn.disabled=true;btn.textContent=(MM.add.length||MM.addV.length||MM.addA.length||MM.addF.length)?'Хуулж байна…':'Хадгалж байна…';
+ const upB=MM.add.reduce((a,x)=>a+Math.min(x.f.size,600000),0)+MM.addV.reduce((a,x)=>a+x.f.size+60000,0)+MM.addA.reduce((a,x)=>a+x.b.size,0)+(MM.addF||[]).reduce((a,f)=>a+f.size,0);if(upB&&!stoNeed(upB)){btn.disabled=false;btn.textContent='Хадгалах';return}
+ const id=MM.e?MM.e.id:uid(),ph=MM.ph.slice(),vd=MM.vd.slice(),au=MM.au.slice(),fl=(MM.fl||[]).slice();
  const upErr=e=>new Error(/bucket|not found|mime|type/i.test(e.message)?'Хадгалахын тулд Supabase дээр supabase-memories.sql-ийг дахин ажиллуулна уу':e.message),rnd=()=>Math.random().toString(36).slice(2,8);
  try{for(const a of MM.add){const blob=await gShrink(a.f,1600),p=uidCur+'/mem/'+id+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
    const up=await sb.storage.from('memories').upload(p,blob,{contentType:'image/jpeg',upsert:false});if(up.error)throw new Error(/bucket|not found/i.test(up.error.message)?'Зураг хадгалахын тулд Supabase дээр supabase-memories.sql ажиллуулна уу':up.error.message);ph.push(p)}
@@ -4335,10 +4364,11 @@ $('mmF').addEventListener('submit',async e=>{e.preventDefault();{const st=$('mmF
    if(v.th){const tp=p.replace(/\.\w+$/,'')+'.jpg',u2=await sb.storage.from('memories').upload(tp,v.th,{contentType:'image/jpeg',upsert:true});if(!u2.error)th=tp}vd.push({p,th,dur:v.dur||0})}
   for(const a of MM.addA){const ty=a.b.type||'audio/webm',ext=/mp4|m4a|aac/.test(ty)?'m4a':/ogg/.test(ty)?'ogg':'webm',p=uidCur+'/mem/'+id+'-'+rnd()+'.'+ext;
    const up=await sb.storage.from('memories').upload(p,a.b,{contentType:ty,upsert:false});if(up.error)throw upErr(up.error);au.push({p,dur:a.dur||0})}
+  for(const f of MM.addF||[]){const p=uidCur+'/mem/'+id+'-'+rnd()+'.'+flExt(f.name);const up=await sb.storage.from('memories').upload(p,f,{contentType:f.type||'application/octet-stream',upsert:false});if(up.error)throw new Error(/mime|type/i.test(up.error.message)?'Файл хавсаргахын тулд Supabase дээр supabase-legacy.sql-ийг дахин ажиллуулна уу':up.error.message);fl.push({p,n:f.name.slice(0,120),sz:f.size})}
  }catch(err){btn.disabled=false;btn.textContent='Хадгалах';toast(err.message||String(err));return}
  const lk=$('mmCapOn').checked&&$('mmCapD').value>today()?$('mmCapD').value:'';
  if(upB)stoAdd(upB);
- const row={id,d,t:t.slice(0,120),x:x.slice(0,20000),mood:MM.mood||0,ph,vd,au,lock:lk,op:lk?0:(MM.e&&MM.e.op||0),fav:!!MM.fav,ts:MM.e?MM.e.ts:Date.now()};
+ const row={id,d,t:t.slice(0,120),x:x.slice(0,20000),mood:MM.mood||0,ph,vd,au,fl,lock:lk,op:lk?0:(MM.e&&MM.e.op||0),fav:!!MM.fav,ts:MM.e?MM.e.ts:Date.now()};
  S.mems=S.mems||[];const i=S.mems.findIndex(m=>m.id===id);if(i>-1)S.mems[i]=row;else S.mems.push(row);
  if(row.mood&&!(S.days[d]&&S.days[d].mood))S.days[d]={...(S.days[d]||{}),mood:row.mood,ts:Date.now()};
  commit();mmLgpSave(id);lgSyncSoon();if(MM.rm.length&&mode==='cloud')sb.storage.from('memories').remove(MM.rm).then(()=>{},()=>{});
@@ -4346,7 +4376,7 @@ $('mmF').addEventListener('submit',async e=>{e.preventDefault();{const st=$('mmF
 let mmDelArm=false;
 $('mmDel').onclick=()=>{if(!MM.e)return;if(!mmDelArm){mmDelArm=true;$('mmDel').textContent='Дахин дарж баталгаажуулна уу';setTimeout(()=>{mmDelArm=false;$('mmDel').textContent='Устгах'},3500);return}
  mmDelArm=false;$('mmDel').textContent='Устгах';const m=MM.e;S.mems=S.mems.filter(x=>x.id!==m.id);commit();lgSyncSoon();closeAll();renderMem();
- toast('Дурсамж устгагдлаа',()=>{S.mems.push(m);commit();renderMem()});const fl=[...m.ph,...m.vd.flatMap(v=>[v.p,v.th].filter(Boolean)),...m.au.map(a=>a.p)];setTimeout(()=>{if(!S.mems.some(x=>x.id===m.id)&&fl.length&&mode==='cloud')sb.storage.from('memories').remove(fl).then(()=>{},()=>{})},9000)};
+ toast('Дурсамж устгагдлаа',()=>{S.mems.push(m);commit();renderMem()});const fl=[...m.ph,...m.vd.flatMap(v=>[v.p,v.th].filter(Boolean)),...m.au.map(a=>a.p),...(m.fl||[]).map(f=>f.p)];setTimeout(()=>{if(!S.mems.some(x=>x.id===m.id)&&fl.length&&mode==='cloud')sb.storage.from('memories').remove(fl).then(()=>{},()=>{})},9000)};
 var MVID=null;
 function openMv(id){if(!memOpen()){memGate(()=>openMv(id));return}const m=memList().find(x=>x.id===id);if(!m)return;MVID=m;
  if(mmLocked(m)){$('mvT').textContent='Цагийн капсул';$('mvEd').hidden=true;const n=mmLeft(m);
@@ -4357,6 +4387,7 @@ function openMv(id){if(!memOpen()){memGate(()=>openMv(id));return}const m=memLis
  $('mvBody').innerHTML=(m.ph.length?'<div class="mv-ph">'+m.ph.map(p=>mmImg(p)).join('')+'</div>':'')+
   (v.length?'<div class="mv-vd">'+v.map(x=>'<button type="button" class="mv-v" data-mvv="'+esc(x.path)+'">'+(x.thumb?mmImg(x.thumb):'')+'<span>▶</span></button>').join('')+'</div>':'')+
   (m.au.length?'<div class="mv-au">'+m.au.map(a=>'<button type="button" class="mv-a" data-mva="'+esc(a.p)+'"><span>▶</span><b>Дуу хоолой</b><small>'+fmtDur(a.dur||0)+'</small></button>').join('')+'</div>':'')+
+  ((m.fl||[]).length?'<div class="fl-list">'+m.fl.map(f=>flChip(f,'memories')).join('')+'</div>':'')+
   (m.mood||m.t||m.x?'<div class="mv-tx">':'<div hidden>')+(m.mood?'<span class="mv-m">'+moodSVG(m.mood)+'</span>':'')+(m.t?'<h2>'+esc(m.t)+(m.fav?' <em>♥</em>':'')+'</h2>':'')+(m.x?'<p>'+esc(m.x).replace(/\n/g,'<br>')+'</p>':'')+'</div>'+
   (m.pseudo?'<button type="button" class="pill-btn dark" data-mmnew="'+m.d+'" style="margin-top:14px">Энэ өдрийн дурсамж бичих</button>':'<button type="button" class="gf-btn" data-gfsend="'+esc(m.id)+'">💌 Хайртай хүндээ илгээх</button>');
  closeAll();openVeil('veilMv');if(mode==='cloud')vdThumbs($('mvBody'))}
