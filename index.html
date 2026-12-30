@@ -2966,7 +2966,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='119';
+var APPV='120';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -4185,9 +4185,9 @@ function mmStep(n){const f=$('mmF');f.dataset.step=n;f.classList.toggle('intro',
  f.querySelectorAll('.mm-dots i').forEach(i=>i.classList.toggle('on',+i.dataset.d<=n));
  $('mmT').textContent=n==1?'Шинэ дурсамж':n==2?(MM.letter?'Ирээдүйн надад':'Юу болов?'):n==3?'Сүүлийн алхам':'Дурсамж засах';f.scrollTop=0;if(n==3||n=='e')mmDestDraw()}
 function mmIntro(on){mmStep(on?1:(MM.e?'e':2))}
-function mmDestDraw(){const d=MM.dest||'self';$('mmDest').querySelectorAll('[data-dest]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.dest===d);if(b.dataset.dest==='gift')b.hidden=mode!=='cloud'||!!MM.e||!!MM.letter});
+function mmDestDraw(){const d=MM.dest||'self';{const dh=$('mmDest').querySelector('.mm-dh');if(dh)dh.textContent=MM.letter?'Захидлаа түгжих':'Хэрхэн хадгалах вэ?'}$('mmDest').querySelectorAll('[data-dest]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.dest===d);if(b.dataset.dest==='gift')b.hidden=mode!=='cloud'||!!MM.e||!!MM.letter;if(b.dataset.dest==='self')b.hidden=!!MM.letter});
  $('mmCapOn').checked=d==='cap';if(d==='cap'&&!$('mmCapD').value)$('mmCapD').value=addM($('mmD').value||today(),12);$('mmCap').hidden=d!=='cap';mmCapDraw();
- $('mmSave').textContent=d==='gift'?'Хадгалаад илгээх 💌':d==='cap'?'Капсул болгох ⏳':'Хадгалах';$('mmFavC').checked=!!MM.fav;$('mmLgC').checked=!!MM.lg;$('mmLgR').hidden=mode!=='cloud'}
+ $('mmSave').textContent=d==='gift'?'Хадгалаад илгээх 💌':d==='cap'?'Капсул болгох ⏳':'Хадгалах';$('mmFavC').checked=!!MM.fav;$('mmLgC').checked=!!MM.lg;$('mmLgR').hidden=mode!=='cloud'||!!MM.letter;$('mmDest').querySelector('[data-dest=cap]').hidden=!!MM.letter}
 $('mmDest').addEventListener('click',e=>{const b=e.target.closest('[data-dest]');if(b){MM.dest=b.dataset.dest;mmDestDraw()}});
 $('mmFavC').onchange=()=>{MM.fav=$('mmFavC').checked;$('mmFav').textContent=MM.fav?'♥':'♡'};
 $('mmLgC').onchange=()=>{const c=$('mmLgC');if(c.checked&&!lgPaid()){c.checked=false;toast('🌳 Дурсамжаа өвлүүлэх нь жилийн эрхтэй хэрэглэгчдэд',()=>openPay(),'Эрх авах');return}MM.lg=c.checked;if(c.checked&&!LG.cfg)toast('Өвлөгчөө сонгоогүй байна. Хадгалсны дараа «🌳 Дурсамжаа өвлүүлэх» хэсгээс тохируулаарай')};
@@ -4197,7 +4197,7 @@ $('mmD2').onchange=()=>{if($('mmD2').value){$('mmD').value=$('mmD2').value;mmDl(
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mmi]');if(!b)return;const k=b.dataset.mmi;mmIntro(false);
  if(k==='text')setTimeout(()=>$('mmX').focus(),60);else if(k==='voice')$('mmRec').click()});
 function openMm(id,d,o){if(id&&!memOpen()){memGate(()=>openMm(id,d,o));return}if(MMR)mmRecStop(true);const m=id&&(S.mems||[]).find(x=>x.id===id);d=m?m.d:(d||today());
- MM.e=m||null;MM.ph=m?m.ph.slice():[];MM.vd=m?m.vd.slice():[];MM.au=m?m.au.slice():[];MM.add=[];MM.addV=[];MM.addA=[];MM.rm=[];mmRecStop(true);MM.mood=m?m.mood:0;MM.dest='self';MM.letter=!m&&!!(o&&o.cap);MM.fav=m?m.fav:false;MM.lg=m?!!m.lg:false;
+ MM.e=m||null;MM.ph=m?m.ph.slice():[];MM.vd=m?m.vd.slice():[];MM.au=m?m.au.slice():[];MM.add=[];MM.addV=[];MM.addA=[];MM.rm=[];mmRecStop(true);MM.mood=m?m.mood:0;MM.letter=!m&&!!(o&&o.cap);MM.dest=MM.letter?'cap':'self';MM.fav=m?m.fav:false;MM.lg=m?!!m.lg:false;
  $('mmT').textContent=m?'Дурсамж засах':'Шинэ дурсамж';$('mmD').value=d;$('mmTi').value=m?m.t:'';$('mmX').value=m?m.x:'';$('mmDel').hidden=!m;$('mmFav').setAttribute('aria-pressed',MM.fav);$('mmFav').textContent=MM.fav?'♥':'♡';
  $('mmCapOn').checked=!!(m?m.lock:(o&&o.cap));$('mmCapD').value=m?m.lock:(o&&o.cap?addM(d,12):'');mmCapDraw();
  mmDl();mmMoodDraw();mmPhDraw();mmStep(m?'e':(o&&o.cap?2:1));if(o&&o.cap){$('mmTi').value=$('mmTi').value||'Ирээдүйн надад';setTimeout(()=>$('mmX').focus(),300)}if(!m){const g=mmGreet(d);$('mmIH').textContent=g[0].replace(/\s*[🙂🌙✨☀️]+$/u,'');$('mmIP').textContent='Сэтгэл санаагаа сонгоорой 👇'}MM.dest=m&&m.lock?'cap':(o&&o.cap?'cap':'self');
