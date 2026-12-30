@@ -38,7 +38,23 @@ create table if not exists public.legacy_heirs (
   name       text not null default '' check (char_length(name) <= 60),
   created_at timestamptz not null default now()
 );
-create unique index if not exists legacy_heirs_uq on public.legacy_heirs (owner, lower(email));
+-- Нэг хэрэглэгч хэд хэдэн «өв» (захидал + өвлөгчид + дурсамжууд) үүсгэж болно
+create table if not exists public.legacy_packs (
+  id         uuid primary key default gen_random_uuid(),
+  owner      uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  title      text not null default '' check (char_length(title) <= 80),
+  note       text not null default '' check (char_length(note) <= 5000),
+  note_media jsonb not null default '[]'::jsonb,
+  note_paths jsonb not null default '[]'::jsonb,
+  mids       jsonb not null default '[]'::jsonb,
+  all_mems   boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists legacy_packs_owner on public.legacy_packs (owner);
+alter table public.legacy_heirs add column if not exists pack_id uuid references public.legacy_packs (id) on delete cascade;
+drop index if exists public.legacy_heirs_uq;
+create unique index if not exists legacy_heirs_uq2 on public.legacy_heirs (owner, coalesce(pack_id, '00000000-0000-0000-0000-000000000000'::uuid), lower(email));
 create index if not exists legacy_heirs_email on public.legacy_heirs (lower(email));
 
 create table if not exists public.legacy_items (
@@ -97,12 +113,25 @@ language sql stable security definer set search_path = public as $$
   select exists (select 1 from legacy_heirs h where h.owner = p_owner and lower(h.email) = public.my_email() and public.my_email() <> '')
 $$;
 
+-- Тухайн өвийн өвлөгч мөн эсэх
+create or replace function public.legacy_in_pack(p_pack uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from legacy_heirs h where h.pack_id = p_pack and lower(h.email) = public.my_email() and public.my_email() <> '')
+$$;
+
 -- Нээгдсэн эсэх (өвлөгч шалгахгүй, зөвхөн нөхцөл)
 create or replace function public.legacy_released(p_owner uuid) returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from legacy_cfg c where c.owner = p_owner and (
     c.last_seen < now() - make_interval(days => c.idle_days)
     or exists (select 1 from legacy_claims k where k.owner = p_owner and k.cancelled_at is null and k.release_at <= now())))
+$$;
+
+-- Өвлөгч энэ дурсамжийг харж болох эсэх
+create or replace function public.legacy_item_ok(p_owner uuid, p_mid text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.legacy_released(p_owner) and exists (select 1 from legacy_packs p
+    where p.owner = p_owner and public.legacy_in_pack(p.id) and (p.all_mems or p.mids ? p_mid))
 $$;
 
 -- Миний хувьд нээлттэй эсэх
@@ -114,10 +143,12 @@ $$;
 -- Санах ойн файл унших эрх (memories bucket)
 create or replace function public.legacy_can_read(p_name text) returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (select 1 from legacy_items li
-    where li.owner::text = split_part(p_name, '/', 1) and li.paths ? p_name and public.legacy_open(li.owner))
-  or exists (select 1 from legacy_cfg c
-    where c.owner::text = split_part(p_name, '/', 1) and c.note_paths ? p_name and public.legacy_open(c.owner))
+  select public.legacy_released(public.try_uuid(split_part(p_name, '/', 1))) and (
+    exists (select 1 from legacy_items li join legacy_packs p on p.owner = li.owner
+      where li.owner::text = split_part(p_name, '/', 1) and li.paths ? p_name
+        and public.legacy_in_pack(p.id) and (p.all_mems or p.mids ? li.mid))
+    or exists (select 1 from legacy_packs p
+      where p.owner::text = split_part(p_name, '/', 1) and p.note_paths ? p_name and public.legacy_in_pack(p.id)))
 $$;
 
 -- RLS
@@ -125,6 +156,19 @@ alter table public.legacy_cfg    enable row level security;
 alter table public.legacy_heirs  enable row level security;
 alter table public.legacy_items  enable row level security;
 alter table public.legacy_claims enable row level security;
+alter table public.legacy_packs  enable row level security;
+drop policy if exists lpack_sel on public.legacy_packs;
+create policy lpack_sel on public.legacy_packs for select to authenticated using (owner = auth.uid());
+drop policy if exists lpack_ins on public.legacy_packs;
+create policy lpack_ins on public.legacy_packs for insert to authenticated
+  with check (owner = auth.uid() and public.is_paid(auth.uid()) and jsonb_array_length(mids) <= 5000 and jsonb_array_length(note_media) <= 30
+    and (select count(*) from public.legacy_packs x where x.owner = auth.uid()) < 10);
+drop policy if exists lpack_upd on public.legacy_packs;
+create policy lpack_upd on public.legacy_packs for update to authenticated
+  using (owner = auth.uid()) with check (owner = auth.uid() and jsonb_array_length(mids) <= 5000 and jsonb_array_length(note_media) <= 30);
+drop policy if exists lpack_del on public.legacy_packs;
+create policy lpack_del on public.legacy_packs for delete to authenticated using (owner = auth.uid());
+grant select, insert, update, delete on public.legacy_packs to authenticated;
 
 drop policy if exists lcfg_own on public.legacy_cfg;
 create policy lcfg_own on public.legacy_cfg for all to authenticated
@@ -136,7 +180,7 @@ drop policy if exists lheir_ins on public.legacy_heirs;
 create policy lheir_ins on public.legacy_heirs for insert to authenticated
   with check (owner = auth.uid() and public.is_paid(auth.uid())
     and lower(email) <> public.my_email()
-    and (select count(*) from public.legacy_heirs x where x.owner = auth.uid()) < 5);
+    and (select count(*) from public.legacy_heirs x where x.owner = auth.uid()) < 30);
 drop policy if exists lheir_upd on public.legacy_heirs;
 create policy lheir_upd on public.legacy_heirs for update to authenticated
   using (owner = auth.uid()) with check (owner = auth.uid());
@@ -145,7 +189,7 @@ create policy lheir_del on public.legacy_heirs for delete to authenticated using
 
 drop policy if exists litem_own_sel on public.legacy_items;
 create policy litem_own_sel on public.legacy_items for select to authenticated
-  using (owner = auth.uid() or public.legacy_open(owner));
+  using (owner = auth.uid() or public.legacy_item_ok(owner, mid));
 drop policy if exists litem_ins on public.legacy_items;
 create policy litem_ins on public.legacy_items for insert to authenticated
   with check (owner = auth.uid() and public.is_paid(auth.uid()) and pg_column_size(data) < 200000 and jsonb_array_length(paths) <= 60);
@@ -177,16 +221,15 @@ end $$;
 -- Өвлөгчийн харах жагсаалт: намайг өвлөгчөөр нэрлэсэн хүмүүс
 drop function if exists public.legacy_status();
 create or replace function public.legacy_status()
-returns table (owner uuid, owner_name text, released boolean, items int, note text, note_media jsonb)
+returns table (pack uuid, owner uuid, owner_name text, title text, released boolean, items int, note text, note_media jsonb, mids jsonb, all_mems boolean)
 language sql stable security definer set search_path = public as $$
   -- зөвхөн нээгдсэн өвүүд: түүнээс өмнө өвлөгч юу ч харахгүй
-  select c.owner, c.owner_name, true,
-         (select count(*)::int from legacy_items li where li.owner = c.owner),
-         c.note, c.note_media
-  from legacy_cfg c
-  where public.legacy_is_heir(c.owner) and public.legacy_released(c.owner)
-    and (exists (select 1 from legacy_items li where li.owner = c.owner) or c.note <> '' or jsonb_array_length(c.note_media) > 0)
-  order by c.owner_name
+  select p.id, c.owner, c.owner_name, p.title, true,
+         (select count(*)::int from legacy_items li where li.owner = c.owner and (p.all_mems or p.mids ? li.mid)),
+         p.note, p.note_media, p.mids, p.all_mems
+  from legacy_packs p join legacy_cfg c on c.owner = p.owner
+  where public.legacy_in_pack(p.id) and public.legacy_released(c.owner)
+  order by c.owner_name, p.created_at
 $$;
 
 -- Мэдэгдэл: имэйл (дараалалд) + push (supabase-push.sql байгаа бол)
@@ -275,7 +318,7 @@ language sql stable security definer set search_path = public as $$
   from legacy_cfg c
   where public.legacy_is_heir(c.owner) and not public.legacy_released(c.owner)
     and c.last_seen < now() - interval '30 days'
-    and (exists (select 1 from legacy_items li where li.owner = c.owner) or c.note <> '' or jsonb_array_length(c.note_media) > 0)
+    and exists (select 1 from legacy_packs p where p.owner = c.owner)
   order by c.owner_name
 $$;
 create or replace function public.legacy_request_owner(p_owner uuid, p_name text default '') returns timestamptz
@@ -314,7 +357,7 @@ begin
     end if;
     -- удаан ороогүйн улмаас нээгдсэн: өвлөгчдөд мэдэгдэх
     if rel <= now() and c.released_mail_at is null then
-      for h in select * from legacy_heirs where owner = c.owner loop
+      for h in select distinct on (lower(email)) * from legacy_heirs where owner = c.owner loop
         perform public.legacy_notify((select id from auth.users u where lower(u.email) = lower(h.email) limit 1), h.email,
           'Oddo — ' || coalesce(nullif(c.owner_name, ''), 'хайртай хүн') || '-ийн дурсамжууд танд нээгдлээ',
           coalesce(nullif(c.owner_name, ''), 'Хайртай хүн') || ' танд дурсамжаа үлдээжээ',
@@ -335,7 +378,7 @@ begin
   -- 3) хүсэлтээр нээгдсэн: өвлөгчдөд мэдэгдэх
   for k in select kk.*, cc.owner_name from legacy_claims kk join legacy_cfg cc on cc.owner = kk.owner
            where kk.cancelled_at is null and kk.released_mail_at is null and kk.release_at <= now() loop
-    for h in select * from legacy_heirs where owner = k.owner loop
+    for h in select distinct on (lower(email)) * from legacy_heirs where owner = k.owner loop
       perform public.legacy_notify((select id from auth.users u where lower(u.email) = lower(h.email) limit 1), h.email,
         'Oddo — ' || coalesce(nullif(k.owner_name, ''), 'хайртай хүн') || '-ийн дурсамжууд танд нээгдлээ',
         coalesce(nullif(k.owner_name, ''), 'Хайртай хүн') || ' танд дурсамжаа үлдээжээ',
@@ -365,3 +408,15 @@ do $$ begin
     end if;
   end if;
 end $$;
+
+-- Хуучин (нэг өвтэй) тохиргоог «өв» болгон шилжүүлэх
+do $$ declare c record; pid uuid; begin
+  for c in select * from public.legacy_cfg x where exists (select 1 from public.legacy_heirs h where h.owner = x.owner and h.pack_id is null) loop
+    insert into public.legacy_packs (owner, title, note, note_media, note_paths, mids)
+    values (c.owner, '', c.note, c.note_media, c.note_paths, coalesce((select jsonb_agg(mid) from public.legacy_items i where i.owner = c.owner), '[]'::jsonb))
+    returning id into pid;
+    update public.legacy_heirs set pack_id = pid where owner = c.owner and pack_id is null;
+  end loop;
+end $$;
+revoke execute on function public.legacy_in_pack(uuid) from anon;
+grant execute on function public.legacy_in_pack(uuid), public.legacy_item_ok(uuid, text) to authenticated;
