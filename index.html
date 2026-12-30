@@ -3006,7 +3006,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='128';
+var APPV='129';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3759,7 +3759,7 @@ function renderMem(){if(!$('monb').hidden||1)setTimeout(()=>{if(ui.view==='mem'&
  const nph=all.reduce((a,m)=>a+m.ph.length,0);$('memSub').textContent=all.length?all.length+' дурсамж'+(nph?' · '+nph+' зураг':''):'Таны хувийн өдрийн тэмдэглэл';
  const tm=all.filter(m=>m.d===td),md=td.slice(5);
  const otd=all.filter(m=>!mmLocked(m)&&m.d!==td&&(m.d.slice(5)===md||m.d===addM(td,-1)||m.d===addD(td,-7)));
- let h='<button type="button" class="mm-hero" data-mmnew="'+td+'"><span class="mm-hq">“'+esc(mmQ(td))+'”</span><b>'+(tm.length?'Өнөөдрийн дурсамжаа нэмэх':'Өнөөдрийн дурсамжаа бичих')+'</b><small>'+esc(longDate(td))+(mode==='cloud'?' · бичгээр, дуугаар, бичлэгээр':'')+'</small><span class="mm-hp"><svg class="i"><use href="#i-plus"/></svg></span></button>';
+ let h='<button type="button" class="mm-hero" data-mmnew="'+td+'"><b>'+(tm.length?'Өнөөдрийн дурсамжаа нэмэх':'Өнөөдрийн дурсамжаа бичих')+'</b><small>'+esc(longDate(td))+(mode==='cloud'?' · бичгээр, дуугаар, бичлэгээр':'')+'</small><span class="mm-hp"><svg class="i"><use href="#i-plus"/></svg></span></button>';
  {const caps=all.filter(mmLocked),P=LG.packs||[],nlg=all.filter(lgHas).length;
   h+='<div class="mm-pair"><button type="button" class="mm-tile fut" data-mmfut><span class="mt-i">💌</span><b>Ирээдүйн өөртөө</b><small>'+(caps.length?caps.length+' капсул · '+Math.min(...caps.map(mmLeft))+' хоногийн дараа':'Бичээд түгжчих')+'</small><svg class="i mt-a"><use href="#i-chev"/></svg></button>'+
    (mode==='cloud'?'<button type="button" class="mm-tile lgt" data-lgopen><span class="mt-i">🌳</span><b>Дурсамжаа өвлүүлэх</b><small>'+(P.length?P.length+' өв · '+nlg+' дурсамж':'Хайртай хүмүүстээ үлдээ')+'</small><svg class="i mt-a"><use href="#i-chev"/></svg></button>':'')+'</div>'}
