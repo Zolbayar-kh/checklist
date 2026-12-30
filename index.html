@@ -397,7 +397,7 @@ textarea.inp{resize:vertical;min-height:80px;border-radius:22px}
 .planseg button[aria-pressed=true]{background:var(--dark);color:var(--onDark)}
 @media(max-width:1039px){
  #v-home .cols{display:flex;flex-direction:column}#v-home .col-a{display:contents}
- #v-home .col-a>h1{order:1}#v-home .prog{order:2}#v-home .dayc,#v-home .dpair{order:2}#v-home #accBan{order:2}#v-home .col-b{order:3}#v-home .hlinks{order:4;margin-top:22px}#v-home .deskbar{order:5}#v-home .col-a>.sechead{order:6}#v-home #homeCats{order:7}
+ #v-home .col-a>h1{order:1}#v-home .prog{order:2}#v-home .dayc,#v-home .dpair,#v-home .mhub{order:2}#v-home #accBan{order:2}#v-home .col-b{order:3}#v-home .hlinks{order:4;margin-top:22px}#v-home .deskbar{order:5}#v-home .col-a>.sechead{order:6}#v-home #homeCats{order:7}
  #v-home .col-b>.sechead.first{margin-top:26px}
  #v-home .col-a>h1{font-size:30px}
 }
@@ -1064,17 +1064,22 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .mmc-t em.lg{color:#2F7A45}
 /* ---- дурсамжийн ертөнц ---- */
 body.memw{background:linear-gradient(180deg,#FBF1E4 0%,#F7E9DA 55%,#F3E2D1 100%) fixed}
-body.memw .nav{display:none!important}
 body.memw .top .hi b{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.2px}
 body.memw .mm-sh{font-family:Georgia,serif;font-size:15px;color:#7a5a43}
-body.memw #v-mem .top .circle.dark,body.memw #v-mbox .top .circle.dark,body.memw #v-famh .top .circle.dark{display:none!important}
-.mnav{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(488px,calc(100% - 24px));background:#2b1d14;border-radius:999px;padding:6px;display:grid;grid-template-columns:1fr 1fr auto 1fr 1fr;gap:2px;align-items:center;box-shadow:0 14px 34px rgba(60,30,10,.35);z-index:6}
-.mnav button{position:relative;border:0;background:none;border-radius:999px;min-height:54px;display:grid;justify-items:center;align-content:center;gap:1px;font:inherit;font-size:11.5px;font-weight:600;color:#cdb8a6;cursor:pointer;padding:0 4px}
-.mnav button span{font-size:20px;line-height:1.1;filter:saturate(.6);opacity:.85}
-.mnav button[aria-current=page]{background:rgba(255,194,122,.16);color:#FFC27A}.mnav button[aria-current=page] span{filter:none;opacity:1}
-.mnav .mnav-add{width:56px;height:56px;min-height:0;border-radius:50%;background:linear-gradient(135deg,#FFC27A,#F56A00);color:#fff;box-shadow:0 8px 20px rgba(245,106,0,.45);margin:0 4px}.mnav .mnav-add .i{width:26px;height:26px}
-.mnav i{position:absolute;top:6px;right:calc(50% - 20px);min-width:17px;height:17px;border-radius:9px;background:#FF453A;color:#fff;font-style:normal;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 4px}
-@media (min-width:900px){.mnav{left:auto;right:auto;transform:none;bottom:20px;margin-left:calc(50% - 244px)}}
+body.memw #v-mbox .top .circle.dark,body.memw #v-famh .top .circle.dark{display:none!important}
+.mtabs{position:sticky;top:max(8px,env(safe-area-inset-top));z-index:4;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(255,250,243,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:18px;padding:5px;margin:0 0 14px;box-shadow:0 6px 18px -10px rgba(90,50,20,.35)}
+.mtabs button{position:relative;border:0;background:none;border-radius:14px;padding:8px 2px 7px;display:grid;justify-items:center;gap:2px;font:inherit;font-size:12px;font-weight:700;color:var(--soft);cursor:pointer}.mtabs button span{font-size:19px;line-height:1.1;filter:saturate(.7);opacity:.8}
+.mtabs button[aria-current=page]{background:#2b1d14;color:#FFE3BF}.mtabs button[aria-current=page] span{filter:none;opacity:1}
+.mtabs i{position:absolute;top:3px;right:calc(50% - 22px);min-width:16px;height:16px;border-radius:8px;background:#FF453A;color:#fff;font-style:normal;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.mhub{margin-top:12px;border-radius:26px;overflow:hidden;background:linear-gradient(150deg,#3a2414 0%,#6b3a17 55%,#c2611b 120%);color:#FFF3E2;box-shadow:0 18px 36px -20px rgba(90,40,10,.7);position:relative}
+.mhub:before{content:'';position:absolute;right:-40px;top:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,122,.35),transparent 70%)}
+.mhub-main{position:relative;display:grid;gap:4px;width:100%;border:0;background:none;color:inherit;text-align:left;font:inherit;padding:18px 18px 12px;cursor:pointer}
+.mhub-k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFC27A}
+.mhub-main b{font-family:Georgia,serif;font-size:20px;line-height:1.35;font-weight:700}.mhub-main small{font-size:12.5px;color:#E9CDB0}
+.mhub-cta{justify-self:start;margin-top:8px;background:#FFC27A;color:#2b1d14;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px}
+.mhub-arr{display:flex;align-items:center;gap:10px;margin:0 14px 10px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.12);border:0;color:#fff;font:inherit;text-align:left;width:calc(100% - 28px);cursor:pointer}.mhub-arr span:first-child{font-size:22px}.mhub-arr b{flex:1;font-size:13.5px}.mhub-arr em{font-style:normal;font-weight:800;font-size:12.5px;color:#FFC27A}
+.mhub-q{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 12px 14px}.mhub-q button{position:relative;border:0;background:rgba(255,255,255,.1);border-radius:16px;padding:10px 2px 8px;display:grid;justify-items:center;gap:3px;color:#FFE9D2;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.mhub-q button span{font-size:21px}
+.mhub-q i{position:absolute;top:4px;right:8px;min-width:16px;height:16px;border-radius:8px;background:#FF453A;color:#fff;font-style:normal;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px}
 .mm-arr{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:20px;padding:12px 14px;margin-bottom:10px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);background:linear-gradient(135deg,#FFF1E6,#FFE0EA);animation:pop .5s ease}.mm-arr.lg{background:linear-gradient(135deg,#E9F5EA,#D9EEDD)}
 .mm-arr>span:first-child{font-size:28px}.mm-arr>span:nth-child(2){flex:1;display:grid}.mm-arr b{font-size:14.5px}.mm-arr small{font-size:12px;color:var(--soft)}.mm-arr em{font-style:normal;font-weight:700;font-size:13px;background:#2b1d14;color:#fff;border-radius:999px;padding:7px 14px}
 .mw-hero{text-align:center;border-radius:28px;padding:28px 20px;margin:4px 0 14px;background:linear-gradient(160deg,#fff,#FFF4E8)}.mw-hero>div{font-size:52px}.mw-hero b{display:block;font-family:Georgia,serif;font-size:19px;margin:8px 0 6px}.mw-hero p{margin:0;color:var(--soft);font-size:14px;line-height:1.55}
@@ -2156,7 +2161,7 @@ h1.pgt strong{display:inline;font-weight:700}
    </div>
   </div>
   <div id="accBan"></div>
-  <div class="dpair"><button type="button" class="dayc" id="dayCard" data-review></button><button type="button" class="dayc memc" id="memCard" data-mmday></button></div>
+  <button type="button" class="dayc" id="dayCard" data-review></button><div class="mhub" id="memHub"></div>
   <div class="wkban" id="wkBan" data-wk role="button" tabindex="0" hidden><span class="wk-i" aria-hidden="true">📊</span><span class="wk-t"><b>7 хоногийн тайлан бэлэн боллоо</b><small id="wkBanS"></small></span><button type="button" class="wk-x" data-wkx aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="hlinks">
    <button type="button" class="hl" data-go="stats"><span class="hl-i"><svg class="i"><use href="#i-chart"/></svg></span><span><b id="hlStats">Тойм</b><small id="hlStatsSub">Энэ 7 хоног</small></span></button>
@@ -2370,6 +2375,7 @@ h1.pgt strong{display:inline;font-weight:700}
    <div class="hi"><b>Миний дурсамж</b><span id="memSub"></span></div>
    <button class="circle dark" type="button" data-mmnew aria-label="Дурсамж бичих"><svg class="i"><use href="#i-plus"/></svg></button>
   </div>
+  <div class="mtabs"><button type="button" data-go="mem"><span>📔</span>Дурсамж</button><button type="button" data-go="famh"><span>👨‍👩‍👧</span>Гэр бүл</button><button type="button" data-go="mbox"><span>💌</span>Захидал<i class="mt-box" hidden></i></button><button type="button" data-go="lg"><span>🌳</span>Өв<i class="mt-lg" hidden></i></button></div>
   <div id="memBody"></div>
  </section>
  <!-- FAMILY ALBUM -->
@@ -2379,6 +2385,7 @@ h1.pgt strong{display:inline;font-weight:700}
    <div class="hi"><b>Гэр бүлийн цомог</b><span>Гэр бүлээрээ хамт хөтлөх дурсамж</span></div>
    <button class="circle dark" type="button" data-fmnew aria-label="Цомог үүсгэх"><svg class="i"><use href="#i-plus"/></svg></button>
   </div>
+  <div class="mtabs"><button type="button" data-go="mem"><span>📔</span>Дурсамж</button><button type="button" data-go="famh"><span>👨‍👩‍👧</span>Гэр бүл</button><button type="button" data-go="mbox"><span>💌</span>Захидал<i class="mt-box" hidden></i></button><button type="button" data-go="lg"><span>🌳</span>Өв<i class="mt-lg" hidden></i></button></div>
   <div id="famhBody"></div>
  </section>
  <section id="v-mbox" hidden>
@@ -2387,6 +2394,7 @@ h1.pgt strong{display:inline;font-weight:700}
    <div class="hi"><b>Захидал</b><span id="mboxSub">Ирсэн, илгээсэн, ирээдүйд нээгдэх</span></div>
    <button class="circle dark" type="button" data-mmfut aria-label="Ирээдүйн өөртөө захидал"><svg class="i"><use href="#i-plus"/></svg></button>
   </div>
+  <div class="mtabs"><button type="button" data-go="mem"><span>📔</span>Дурсамж</button><button type="button" data-go="famh"><span>👨‍👩‍👧</span>Гэр бүл</button><button type="button" data-go="mbox"><span>💌</span>Захидал<i class="mt-box" hidden></i></button><button type="button" data-go="lg"><span>🌳</span>Өв<i class="mt-lg" hidden></i></button></div>
   <div id="mboxBody"></div>
  </section>
  <section id="v-lg" hidden>
@@ -2395,6 +2403,7 @@ h1.pgt strong{display:inline;font-weight:700}
    <div class="hi"><b>Дурсамжийн өв</b><span>Таны түүх хайртай хүмүүст тань үлдэнэ</span></div>
    <span style="width:44px"></span>
   </div>
+  <div class="mtabs"><button type="button" data-go="mem"><span>📔</span>Дурсамж</button><button type="button" data-go="famh"><span>👨‍👩‍👧</span>Гэр бүл</button><button type="button" data-go="mbox"><span>💌</span>Захидал<i class="mt-box" hidden></i></button><button type="button" data-go="lg"><span>🌳</span>Өв<i class="mt-lg" hidden></i></button></div>
   <div id="lgvBody"></div>
  </section>
  <section id="v-fam" hidden>
@@ -2422,13 +2431,6 @@ h1.pgt strong{display:inline;font-weight:700}
  <div class="status" id="status">Ачаалж байна…</div>
 </main>
 
-<nav class="mnav" id="mnav" aria-label="Дурсамжийн цэс" hidden>
- <button type="button" data-go="mem"><span>📔</span>Дурсамж</button>
- <button type="button" data-go="famh"><span>👨‍👩‍👧</span>Гэр бүл</button>
- <button type="button" class="mnav-add" data-mmnew aria-label="Шинэ дурсамж"><svg class="i"><use href="#i-plus"/></svg></button>
- <button type="button" data-go="mbox"><span>💌</span>Захидал<i id="mnBox" hidden></i></button>
- <button type="button" data-go="lg"><span>🌳</span>Өв<i id="mnLg" hidden></i></button>
-</nav>
 <nav class="nav" aria-label="Цэс">
  <div class="nav-brand"><div class="mz mz-sm" data-mz></div><b class="zw">oddo</b></div>
  <button type="button" data-go="home" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Нүүр</button>
@@ -3025,7 +3027,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='112';
+var APPV='113';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3382,7 +3384,7 @@ function renderCh(){
 }
 function render(){
  ['home','cal','plans','ch','fin','stats','me','cats','proj','pd','mem','fam','famh','mbox','lg'].forEach(v=>$('v-'+v).hidden=ui.view!==v);
- {const mw=MEMV.includes(ui.view);document.body.classList.toggle('memw',mw);$('mnav').hidden=!mw;document.querySelectorAll('#mnav [data-go]').forEach(b=>{if(b.dataset.go===ui.view||(ui.view==='fam'&&b.dataset.go==='famh'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(mw&&typeof mnBadges==='function')mnBadges()}
+ {const mw=MEMV.includes(ui.view);document.body.classList.toggle('memw',mw);document.querySelectorAll('.mtabs [data-go]').forEach(b=>{if(b.dataset.go===ui.view||(ui.view==='fam'&&b.dataset.go==='famh'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(mw&&typeof mnBadges==='function')mnBadges()}
  document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.go===ui.view||(['proj','pd'].includes(ui.view)&&b.dataset.go==='plans'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  {const cl=typeof mode!=='undefined'&&mode==='cloud';$('navAv').textContent=cl?avInit():'·';$('navName').textContent=cl?emailCur:'Бүртгэлгүй горим';$('navSync').textContent=$('status').textContent;document.querySelectorAll('.js-av').forEach(b=>b.textContent=cl?avInit():'·')}
  if(typeof ntfBadge==='function')ntfBadge();
@@ -3717,10 +3719,21 @@ $('dBody').addEventListener('click',e=>{
  const ch=e.target.closest('[data-dch]');if(ch){const c=S.challenges.find(x=>x.id===ch.dataset.dch);if(c){const k=c.checks.indexOf(dd.d);if(k>-1)c.checks.splice(k,1);else c.checks.push(dd.d);commit();dd.note=$('dNote').value;dd.top=$('dTop').value;drawDay()}return}
  const dy=e.target.closest('[data-dday]');if(dy){dd.note=$('dNote').value;dd.top=$('dTop').value;const v=S.days[dy.dataset.dday]||{};dd={d:dy.dataset.dday,mood:v.mood||0,note:v.note||'',top:v.top||''};drawDay();$('dSheet').scrollTop=0}
 });
+function memHubHTML(){const td=today(),all=(S.mems||[]),tm=all.filter(m=>m.d===td&&!mmLocked(m)),caps=all.filter(mmLocked).length,cl=typeof mode!=='undefined'&&mode==='cloud';
+ const gi=cl&&typeof GF!=='undefined'?GF.inbox.filter(g=>!g.opened_at):[],ln=cl&&typeof LG!=='undefined'?lgNew():[];
+ const md=td.slice(5),otd=all.filter(m=>!mmLocked(m)&&m.d!==td&&m.d.slice(5)===md)[0];
+ const head=tm.length?esc(tm[0].t||(tm[0].x||'').split('\n')[0].slice(0,70)||'Өнөөдрийн дурсамж'):otd?'✨ '+(+td.slice(0,4)-(+otd.d.slice(0,4)))+' жилийн өмнө: '+esc(otd.t||(otd.x||'').slice(0,50)||'Дурсамж'):'“'+esc(mmQ(td))+'”';
+ const sub=[all.length?all.length+' дурсамж':'Таны хувийн өдрийн тэмдэглэл',caps?caps+' капсул':''].filter(Boolean).join(' · ');
+ let h='<button type="button" class="mhub-main" data-'+(otd&&!tm.length?'mmv="'+esc(otd.id)+'"':'go="mem"')+'><span class="mhub-k">📔 Миний дурсамж</span><b>'+head+'</b><small>'+sub+'</small></button>';
+ if(ln.length)h+='<button type="button" class="mhub-arr" data-lgview="'+ln[0].owner+'"><span>🌳</span><b>'+esc(ln[0].owner_name||'Хайртай хүн')+' танд дурсамжаа үлдээжээ</b><em>Нээх</em></button>';
+ if(gi.length)h+='<button type="button" class="mhub-arr" data-gv="'+gi[0].id+'"><span>🎁</span><b>'+esc(gi[0].sender_name||'Нэгэн хүн')+'-аас дурсамж ирлээ</b><em>Нээх</em></button>';
+ h+='<div class="mhub-q"><button type="button" data-mmnew="'+td+'"><span>✍️</span>Бичих</button><button type="button" data-go="famh"><span>👨‍👩‍👧</span>Гэр бүл</button><button type="button" data-go="mbox"><span>💌</span>Захидал'+(gi.length?'<i>'+gi.length+'</i>':'')+'</button><button type="button" data-go="lg"><span>🌳</span>Өв'+(ln.length?'<i>'+ln.length+'</i>':'')+'</button></div>';
+ return h}
 function memTile(d){const l=(S.mems||[]).filter(m=>m.d===d&&!mmLocked(m)),n=l.reduce((a,m)=>a+m.ph.length,0),v=(S.days[d]&&S.days[d].media||[]).length,isT=d===today();
  return'<span class="dc-i mm-i">📔</span><span class="dc-t"><b>'+(l.length?(isT?'Өнөөдрийн дурсамж':'Дурсамж')+(l.length>1?' ('+l.length+')':''):'Дурсамж үлдээх')+'</b><small>'+(l.length?esc((l[0].t||l[0].x||'').slice(0,40))||(n?n+' зураг':'Харах'):(v?v+' видео · ':'')+(isT?'Өнөөдрийн онцгой мөч, зураг':'Энэ өдрийн мөч, зураг'))+'</small></span><svg class="i dc-a"><use href="#i-chev"/></svg>'}
 function renderDayCard(){const d=today(),v=S.days[d],st=dayStats(d),h=new Date().getHours();
  {const mc=$('memCard');if(mc){const has=(S.mems||[]).some(m=>m.d===d);mc.className='dayc memc'+(has?' done':'');mc.dataset.mmday=d;mc.innerHTML=memTile(d)}}
+ {const mh=$('memHub');if(mh)mh.innerHTML=memHubHTML()}
  $('dayCard').className='dayc'+(v?' done':h>=17?' due':'');
  $('dayCard').innerHTML='<span class="dc-i'+(v&&v.mood?' has-m':'')+'">'+(v&&v.mood?moodSVG(v.mood):'<svg class="i"><use href="#i-moon"/></svg>')+'</span><span class="dc-t"><b>'+(v?'Өнөөдрийг дүгнэсэн':h>=17?'Өнөөдрөө дүгнэх үү?':'Өдрийн дүгнэлт')+'</b><small>'+st.done.length+'/'+st.its.length+' ажил · '+money(st.exp)+' зарцуулсан'+(dayStreak()?' · 🔥 '+dayStreak():'')+'</small></span><svg class="i dc-a"><use href="#i-chev"/></svg>'}
 
@@ -4061,7 +4074,7 @@ function memLockHTML(){return'<div class="mm-lockv"><div>🔒</div><b>Дурса
 const lgSeen=()=>{try{return JSON.parse(localStorage.getItem('zw-lgseen-'+uidCur)||'{}')}catch(e){return{}}};
 function lgSeenSet(o,f){const x=lgSeen();x[o]=Object.assign(x[o]||{},f);try{localStorage.setItem('zw-lgseen-'+uidCur,JSON.stringify(x))}catch(e){}}
 const lgNew=()=>LG.st.filter(x=>!(lgSeen()[x.owner]||{}).op);
-function mnBadges(){const b=GF.inbox.filter(g=>!g.opened_at).length,l=lgNew().length;const x=$('mnBox'),y=$('mnLg');if(x){x.hidden=!b;x.textContent=b}if(y){y.hidden=!l;y.textContent=l}}
+function mnBadges(){if(ui.view==='home'){const mh=$('memHub');if(mh)mh.innerHTML=memHubHTML()}const b=GF.inbox.filter(g=>!g.opened_at).length,l=lgNew().length;document.querySelectorAll('.mt-box').forEach(x=>{x.hidden=!b;x.textContent=b});document.querySelectorAll('.mt-lg').forEach(y=>{y.hidden=!l;y.textContent=l})}
 let lgTold=false;function lgNewToast(){mnBadges();const n=lgNew()[0];if(!n||lgTold||document.querySelector('.veil.on'))return;lgTold=true;toast('🌳 '+(n.owner_name||'Хайртай хүн')+' танд дурсамжаа үлдээжээ',()=>openCer(n.owner),'Нээх',true)}
 function mmArrivals(){if(mode!=='cloud')return'';const g=GF.inbox.filter(x=>!x.opened_at),l=lgNew();let h='';
  if(l.length)h+='<button type="button" class="mm-arr lg" data-lgview="'+l[0].owner+'"><span>🌳</span><span><b>'+esc(l[0].owner_name||'Хайртай хүн')+' танд дурсамжаа үлдээжээ</b><small>Бэлэн болсон үедээ нээгээрэй</small></span><em>Нээх</em></button>';
