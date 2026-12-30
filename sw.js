@@ -1,5 +1,5 @@
 // Oddo service worker: instant start from the saved app, background updates, offline fallback, push.
-const CACHE = 'checklist-v124';
+const CACHE = 'checklist-v125';
 const CORE = ['./', 'index.html', 'config.js', 'vendor/supabase.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
