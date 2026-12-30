@@ -1106,7 +1106,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .lgx-ch{display:flex;gap:6px;flex-wrap:wrap}.lgx-ch i{font-style:normal;font-size:11.5px;font-weight:600;color:#2f5a3a;background:#EEF6EF;border-radius:999px;padding:3px 8px}
 .lgx-del{position:absolute;top:8px;right:6px;width:32px;height:32px;border:0;background:none;color:#c0392b;opacity:.55;border-radius:10px;cursor:pointer;display:grid;place-items:center}.lgx-del .i{width:18px;height:18px}.lgx-del:active{background:#fdecea;opacity:1}
 .lgx-go{position:absolute;right:14px;bottom:12px;font-size:22px;color:var(--soft);line-height:1}
-.lgx-new{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;border:1.5px dashed #9cc3a4;background:#F4FAF4;border-radius:20px;padding:12px;font:inherit;text-align:left;cursor:pointer;color:#1f3a2a}.lgx-new>span:first-child{width:48px;height:48px;border-radius:14px;background:#1f3a2a;color:#fff;display:grid;place-items:center;font-size:22px;flex:none}.lgx-new>span:last-child{display:grid}.lgx-new b{font-size:15.5px}.lgx-new small{font-size:12.5px;color:#4d6b55}
+.lgx-new{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;border:1.5px dashed #9cc3a4;background:#F4FAF4;border-radius:20px;padding:12px;font:inherit;text-align:left;cursor:pointer;color:#1f3a2a}.lgx-new>span:first-child{width:48px;height:48px;border-radius:14px;background:#1f3a2a;color:#fff;display:grid;place-items:center;font-size:22px;flex:none}.lgx-new>span:last-child{display:grid}.lgx-new b{font-size:15.5px}.lgx-new small{font-size:12.5px;color:#4d6b55}
 .lgx-off{margin-top:18px}
 .mm-let .mm-mc{padding:10px 12px;margin-bottom:8px}.mm-let .mm-lt{font-size:26px;width:34px}.mm-let .mm-mct{gap:10px}.mm-let .mm-mct b{font-size:15px}.mm-let .mm-mct small{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .mm-let .mm-paper{padding:10px 14px}.mmsheet.mm-let .mm-paper textarea{min-height:150px}
@@ -1166,7 +1166,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .mmsheet[data-step="1"] .shead button[type=submit],.mmsheet[data-step="2"] .shead button[type=submit]{visibility:hidden}
 .mmsheet[data-step="2"] .mm-mc .mm-mood{display:none}.mmsheet[data-step="2"] .mm-mc{padding:10px 14px}.mmsheet[data-step="2"] .mm-mcs .mood-svg{width:38px;height:38px}
 .mmsheet[data-step="3"] #mmMc,.mmsheet[data-step="3"] .mm-rec{display:none!important}
-.mm-steps.lgw-bar{display:grid;margin:-2px 0 14px}.mm-nav{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:14px}.mm-nav .ghostbtn{margin:0;padding:14px 18px}.mm-nav .big{margin:0}.mmsheet[data-step="e"] .mm-nav,.mmsheet[data-step="1"] .mm-nav{grid-template-columns:1fr}.mm-back{border:0;background:none;font:inherit;font-weight:600;color:var(--soft);cursor:pointer;padding:6px 2px}
+.mm-steps.lgw-bar{display:grid;margin:-2px 0 14px}.mm-nav{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:14px}.mm-nav .ghostbtn{margin:0;padding:14px 18px}.mm-nav .big{margin:0}.mm-nav>*,.lgw-nav>*{margin:0!important;min-height:56px;height:56px;box-sizing:border-box;align-self:center;transform:none;display:flex;align-items:center;justify-content:center;padding-top:0;padding-bottom:0}.mmsheet[data-step="e"] .mm-nav,.mmsheet[data-step="1"] .mm-nav{grid-template-columns:1fr}.mm-back{border:0;background:none;font:inherit;font-weight:600;color:var(--soft);cursor:pointer;padding:6px 2px}
 .mm-dots{display:flex;gap:6px}.mm-dots i{width:22px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--soft) 25%,transparent)}.mm-dots i.on{background:#F56A00}
 .mm-big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.mm-big>*{display:grid;justify-items:start;text-align:left;gap:2px;border:0;border-radius:22px;padding:16px;font:inherit;cursor:pointer;color:var(--ink);box-shadow:0 10px 24px -18px rgba(120,70,30,.45);transition:transform .15s}
 .mm-big>*:active{transform:scale(.97)}.mm-big span{font-size:30px;margin-bottom:4px}.mm-big b{font-size:16px}.mm-big small{font-size:12.5px;opacity:.75}
@@ -2600,7 +2600,7 @@ h1.pgt strong{display:inline;font-weight:700}
    <button type="button" data-dest="cap"><span>⏳</span><span><b>Цагийн капсул</b><small>Сонгосон өдөр хүртэл түгжигдэнэ</small></span><i></i></button>
    <button type="button" data-dest="gift"><span>💌</span><span><b>Хайртай хүндээ илгээх</b><small>Хадгалсны дараа хэнд, хэзээ гэдгээ сонгоно</small></span><i></i></button>
    <label class="mm-favr"><input type="checkbox" id="mmFavC"> ♥ Дуртай дурсамж</label><div class="mm-lgp" id="mmLgR" hidden></div></div>
-  <div class="mm-cap" id="mmCap" hidden><input type="checkbox" class="sw" id="mmCapOn" hidden>
+  <div class="mm-cap" id="mmCap" data-v="3e" hidden><input type="checkbox" class="sw" id="mmCapOn" hidden>
    <div id="mmCapB"><span class="tk-lbl" style="margin-top:0">Хэзээ нээгдэх вэ?</span><div class="mm-capq"></div><input class="inp" type="date" id="mmCapD"><p class="dhint" id="mmCapH"></p></div></div>
   <div class="mm-nav"><button type="button" class="ghostbtn" data-mmback data-v="23">‹ Буцах</button><button type="button" class="big" id="mmNext" data-v="2">Цааш ›</button><button class="big" type="submit" id="mmSave" data-v="3e">Хадгалах</button></div>
   <button class="del" type="button" id="mmDel" hidden data-v="e">Устгах</button>
@@ -3031,7 +3031,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='136';
+var APPV='137';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3984,7 +3984,8 @@ function lgListDraw(){const P=LG.packs,c=LG.cfg,paid=lgPaid();let h='';
   '<div class="lgx-st"><div><b>'+P.length+'</b><small>өв</small></div><div><b>'+nh+'</b><small>өвлөгч</small></div><div><b>🔒</b><small>Хамгаалагдсан</small></div></div>'+
   (c?'<p class="lgx-rule">Нээгдэх нөхцөл: хүсэлтээс <b>'+c.wait_days+' хоног</b> эсвэл <b>'+lgIdleTxt(c.idle_days)+'</b> ороогүй бол</p>':'')+'</div>';
  const GR=['#2f6b45,#5c9a6a','#b4572b,#e0894a','#3b5ba5,#6f8fd6','#8a3f7a,#c56fb0','#6b5a2f,#a8904f'];
- h+='<div class="lgx-list">'+P.map((p,i)=>{const hs=LG.heirs.filter(x=>x.pack_id===p.id),nm=p.all_mems?'Бүх дурсамж':((p.mids||[]).filter(id=>(S.mems||[]).some(m=>m.id===id)).length+' дурсамж'),nmd=(p.note_media||[]).length,names=hs.map(x=>esc(x.name||x.email.split('@')[0]));
+ h+=(paid?(P.length<10?'<button type="button" class="lgx-new" data-lgnew><span>＋</span><span><b>Шинэ өв үүсгэх</b><small>Өөр хүнд тусдаа захидал үлдээх</small></span></button>':''):'<div class="lg-lock"><div>🔑</div><b>Жилийн эрхтэй хэрэглэгчдэд</b><p>Таны өмнө тохируулсан өв хэвээр ажиллана. Өөрчлөх бол эрхээ сунгаарай.</p><button type="button" class="big" data-pay>Жилийн эрх авах</button></div>');
+h+='<div class="lgx-list">'+P.map((p,i)=>{const hs=LG.heirs.filter(x=>x.pack_id===p.id),nm=p.all_mems?'Бүх дурсамж':((p.mids||[]).filter(id=>(S.mems||[]).some(m=>m.id===id)).length+' дурсамж'),nmd=(p.note_media||[]).length,names=hs.map(x=>esc(x.name||x.email.split('@')[0]));
   return'<div class="lgx-c'+(paid?'':' ro')+'"'+(paid?' data-lgedit="'+p.id+'" role="button" tabindex="0"':'')+'>'+
    '<div class="lgx-env" style="background:linear-gradient(135deg,'+GR[i%GR.length]+')"><span>✉️</span></div>'+
    '<div class="lgx-m"><b>'+esc(lgPackName(p))+'</b>'+
@@ -3993,8 +3994,7 @@ function lgListDraw(){const P=LG.packs,c=LG.cfg,paid=lgPaid();let h='';
    '<div class="lgx-ch"><i>📚 '+nm+'</i>'+(nmd?'<i>📎 '+nmd+'</i>':'')+'</div></div>'+
    '<button type="button" class="lgx-del" data-lgdel="'+p.id+'" aria-label="Устгах"><svg class="i"><use href="#i-trash"/></svg></button>'+
    (paid?'<span class="lgx-go">›</span>':'')+'</div>'}).join('')+'</div>';
- h+=(paid?(P.length<10?'<button type="button" class="lgx-new" data-lgnew><span>＋</span><span><b>Шинэ өв үүсгэх</b><small>Өөр хүнд тусдаа захидал үлдээх</small></span></button>':''):'<div class="lg-lock"><div>🔑</div><b>Жилийн эрхтэй хэрэглэгчдэд</b><p>Таны өмнө тохируулсан өв хэвээр ажиллана. Өөрчлөх бол эрхээ сунгаарай.</p><button type="button" class="big" data-pay>Жилийн эрх авах</button></div>');
- h+='<button type="button" class="del lgx-off" data-lgoff>Бүх өвийг устгах</button>';
+  h+='<button type="button" class="del lgx-off" data-lgoff>Бүх өвийг устгах</button>';
  $('lgBody').innerHTML=h}
 const LGST=[['👥','Өвлөгчид'],['⏳','Хэзээ нээгдэх'],['✉️','Захидал'],['🌳','Дурсамж']];
 function lgDraw(){const E=LG.edit,paid=lgPaid(),c=LG.cfg,st=E.step;
