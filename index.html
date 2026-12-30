@@ -2100,7 +2100,7 @@ h1.pgt strong{display:inline;font-weight:700}
    </div>
   </div>
   <div id="accBan"></div>
-  <div class="dpair"><button type="button" class="dayc" id="dayCard" data-review></button><button type="button" class="dayc memc" id="memCard" data-mmday></button></div>
+  <div class="dpair"><button type="button" class="dayc" id="dayCard" data-review></button><button type="button" class="dayc memc" id="memCard" data-go="mem"></button></div>
   <div class="wkban" id="wkBan" data-wk role="button" tabindex="0" hidden><span class="wk-i" aria-hidden="true">📊</span><span class="wk-t"><b>7 хоногийн тайлан бэлэн боллоо</b><small id="wkBanS"></small></span><button type="button" class="wk-x" data-wkx aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="hlinks">
    <button type="button" class="hl" data-go="stats"><span class="hl-i"><svg class="i"><use href="#i-chart"/></svg></span><span><b id="hlStats">Тойм</b><small id="hlStatsSub">Энэ 7 хоног</small></span></button>
@@ -2932,7 +2932,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='114';
+var APPV='115';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3625,7 +3625,7 @@ $('dBody').addEventListener('click',e=>{
 function memTile(d){const l=(S.mems||[]).filter(m=>m.d===d&&!mmLocked(m)),n=l.reduce((a,m)=>a+m.ph.length,0),v=(S.days[d]&&S.days[d].media||[]).length,isT=d===today();
  return'<span class="dc-i mm-i">📔</span><span class="dc-t"><b>'+(l.length?(isT?'Өнөөдрийн дурсамж':'Дурсамж')+(l.length>1?' ('+l.length+')':''):'Дурсамж үлдээх')+'</b><small>'+(l.length?esc((l[0].t||l[0].x||'').slice(0,40))||(n?n+' зураг':'Харах'):(v?v+' видео · ':'')+(isT?'Өнөөдрийн онцгой мөч, зураг':'Энэ өдрийн мөч, зураг'))+'</small></span><svg class="i dc-a"><use href="#i-chev"/></svg>'}
 function renderDayCard(){const d=today(),v=S.days[d],st=dayStats(d),h=new Date().getHours();
- {const mc=$('memCard');if(mc){const has=(S.mems||[]).some(m=>m.d===d);mc.className='dayc memc'+(has?' done':'');mc.dataset.mmday=d;mc.innerHTML=memTile(d)}}
+ {const mc=$('memCard');if(mc){const all=(S.mems||[]),l=all.filter(m=>m.d===d&&!mmLocked(m));mc.className='dayc memc'+(l.length?' done':'');mc.innerHTML='<span class="dc-i mm-i">📔</span><span class="dc-t"><b>Дурсамжаа өвөө үлдээ</b><small>'+(l.length?'Өнөөдөр: '+esc((l[0].t||l[0].x||'').split('\n')[0].slice(0,40)||'дурсамж бичсэн'):all.length?all.length+' дурсамж · өнөөдрийн мөчөө нэмээрэй':'Өнөөдрийн мөч, зураг, дуу хоолой')+'</small></span><svg class="i dc-a"><use href="#i-chev"/></svg>'}}
  $('dayCard').className='dayc'+(v?' done':h>=17?' due':'');
  $('dayCard').innerHTML='<span class="dc-i'+(v&&v.mood?' has-m':'')+'">'+(v&&v.mood?moodSVG(v.mood):'<svg class="i"><use href="#i-moon"/></svg>')+'</span><span class="dc-t"><b>'+(v?'Өнөөдрийг дүгнэсэн':h>=17?'Өнөөдрөө дүгнэх үү?':'Өдрийн дүгнэлт')+'</b><small>'+st.done.length+'/'+st.its.length+' ажил · '+money(st.exp)+' зарцуулсан'+(dayStreak()?' · 🔥 '+dayStreak():'')+'</small></span><svg class="i dc-a"><use href="#i-chev"/></svg>'}
 
