@@ -1179,8 +1179,13 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .mm-add{aspect-ratio:1;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--soft) 45%,transparent);display:grid;place-items:center;align-content:center;gap:2px;color:var(--soft);cursor:pointer}.mm-add .i{width:22px;height:22px}.mm-add small{font-size:12px}
 .mm-ph .dhint{grid-column:1/-1}
 .mv-ph{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -4px 12px;padding:0 4px;scrollbar-width:none}.mv-ph img{flex:0 0 88%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;scroll-snap-align:center;background:#FFF4E8;cursor:zoom-in}.mv-ph img:only-child{flex-basis:100%}
-.mv-vd{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.mv-v{position:relative;width:120px;aspect-ratio:9/12;border:0;border-radius:16px;overflow:hidden;background:#2b1d14;cursor:pointer;padding:0}.mv-v img{width:100%;height:100%;object-fit:cover}.mv-v span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:26px}
-.mv-video{width:100%;border-radius:16px;max-height:60vh;background:#000}
+.mv-vd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.mv-vd>:only-child{grid-column:1/-1}
+.mv-v{position:relative;width:100%;aspect-ratio:4/5;border:0;border-radius:20px;overflow:hidden;background:#2b1d14;cursor:pointer;padding:0;box-shadow:0 14px 28px -18px rgba(40,20,10,.6)}
+.mv-vd>.mv-v:only-child{aspect-ratio:auto;min-height:220px;max-height:64vh}.mv-vd>.mv-v:only-child img{height:auto;max-height:64vh;min-height:220px}
+.mv-v img{width:100%;height:100%;object-fit:cover;display:block}
+.mv-v span{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:24px;padding-left:4px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.mv-vd video.mv-video{grid-column:1/-1}
+.mv-video{width:100%;border-radius:20px;max-height:70vh;background:#000;display:block}
 .mv-tx{background:#FFFDF8;border-radius:22px;padding:18px;box-shadow:inset 0 0 0 1px #F3E3CF}.mv-m .mood-svg{width:40px;height:40px;display:block;margin-bottom:6px}
 .mv-tx h2{margin:0 0 8px;font-family:Georgia,serif;font-size:22px}.mv-tx h2 em{font-style:normal;color:#F03E3E}.mv-tx p{margin:0;font-size:16.5px;line-height:1.65;color:#3b2a1d;white-space:normal}
 .dcol{display:contents}
@@ -3006,7 +3011,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='129';
+var APPV='130';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
