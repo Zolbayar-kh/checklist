@@ -1032,6 +1032,22 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .cap-v .cap-when{font-weight:600;color:var(--ink)!important}
 .mm-fut{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:22px;padding:14px 16px;margin-bottom:10px;text-align:left;font:inherit;cursor:pointer;color:#fff;background:linear-gradient(135deg,#2b1d14,#5a3316)}
 .mm-fut>span:first-child{font-size:28px}.mm-fut>span:nth-child(2){flex:1;display:grid}.mm-fut b{font-size:15.5px}.mm-fut small{font-size:12.5px;color:#FFC27A}.mm-fut .i{width:18px;height:18px;opacity:.6;transform:rotate(-90deg)}
+.mm-fut.lg{background:linear-gradient(135deg,#1f3a2a,#3d6b47)}.mm-fut.lg small{color:#BFE6C4}
+.lg-in{background:linear-gradient(135deg,#EEF7EE,#E3F1E6);border-radius:22px;padding:2px 12px 8px;margin-bottom:10px}.lg-in .mm-sh{margin:10px 2px 4px;color:#2F7A45}
+.lg-it{display:flex;align-items:center;gap:12px;padding:8px 0}.lg-it>span:first-child{font-size:26px}.lg-it>span:nth-child(2){flex:1;display:grid;min-width:0}.lg-it b{font-size:14.5px}.lg-it small{font-size:12px;color:var(--soft)}
+.lg-it .pill-btn{flex:none}.lg-it .pf-rm{flex:none}
+.lg-intro{background:linear-gradient(135deg,#EEF7EE,#E3F1E6);border-radius:22px;padding:16px;margin-bottom:14px;font-size:14px;line-height:1.55;color:#2b3d30}.lg-intro b{display:block;font-size:16px;margin-bottom:4px}
+.lg-intro ol{margin:8px 0 0;padding-left:18px}.lg-intro li{margin:3px 0}
+.lg-lock{text-align:center;background:var(--card);border-radius:22px;padding:20px 16px;margin-bottom:12px}.lg-lock div{font-size:36px}.lg-lock b{display:block;margin:6px 0 4px}.lg-lock p{color:var(--soft);font-size:13.5px;margin:0 0 12px}
+.lg-sec{margin:16px 0 6px;font-weight:700;font-size:14.5px}.lg-sec small{display:block;font-weight:400;color:var(--soft);font-size:12.5px;margin-top:2px}
+.lg-h{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px 12px;margin-bottom:6px}.lg-h>span{flex:1;display:grid;min-width:0}.lg-h b{font-size:14px}.lg-h small{font-size:12px;color:var(--soft);overflow:hidden;text-overflow:ellipsis}
+.lg-add{display:grid;grid-template-columns:1fr 1.4fr auto;gap:6px}.lg-add .inp{margin:0;min-width:0}
+.lg-num{display:flex;align-items:center;gap:8px;margin-top:2px}.lg-num .inp{width:96px;margin:0;text-align:center}.lg-num span{color:var(--soft);font-size:13.5px}
+.lg-sum{background:var(--card);border-radius:16px;padding:12px 14px;font-size:13.5px;color:var(--soft);margin-top:14px;line-height:1.5}.lg-sum b{color:var(--ink)}
+.lg-off{flex:1;opacity:.55;pointer-events:none}
+.lg-note{background:linear-gradient(135deg,#EEF7EE,#E3F1E6);border-radius:20px;padding:16px;font-family:Georgia,serif;font-style:italic;font-size:16px;line-height:1.6;margin-bottom:12px;color:#22402b;white-space:pre-wrap}
+.lv-it{display:flex;gap:12px;width:100%;border:0;background:var(--card);border-radius:18px;padding:12px;margin-bottom:8px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);align-items:center}.lv-it>span:first-child{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:22px}.lv-it>span:first-child svg{width:36px;height:36px}.lv-it>span:nth-child(2){flex:1;display:grid;min-width:0}.lv-it small{font-size:12px;color:var(--soft)}.lv-it b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mmc-t em.lg{color:#2F7A45}
 .mm-set{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:12px 14px;margin-top:18px}.mm-set>span:first-child{font-size:22px}.mm-set>span:nth-child(2){flex:1;display:grid}.mm-set b{font-size:14.5px}.mm-set small{font-size:12px;color:var(--soft)}
 .mm-lockv{text-align:center;background:var(--card);border-radius:26px;padding:36px 20px;margin-top:10px}.mm-lockv div{font-size:54px}.mm-lockv b{display:block;font-size:18px;margin:8px 0 4px}.mm-lockv p{color:var(--soft);margin:0 0 16px}
 .pinsheet{text-align:center}.pin-ic{font-size:40px;margin-top:-6px}.pinsheet>b{display:block;font-size:19px;margin-top:6px}.pinsheet>p{margin:4px 0 0;color:var(--soft);font-size:14px;min-height:20px}
@@ -2470,7 +2486,7 @@ h1.pgt strong{display:inline;font-weight:700}
    <button type="button" data-dest="self"><span>📔</span><span><b>Өөртөө хадгалах</b><small>Миний дурсамжид шууд нэмэгдэнэ</small></span><i></i></button>
    <button type="button" data-dest="cap"><span>⏳</span><span><b>Цагийн капсул</b><small>Сонгосон өдөр хүртэл түгжигдэнэ</small></span><i></i></button>
    <button type="button" data-dest="gift"><span>💌</span><span><b>Хайртай хүндээ илгээх</b><small>Хадгалсны дараа хэнд, хэзээ гэдгээ сонгоно</small></span><i></i></button>
-   <label class="mm-favr"><input type="checkbox" id="mmFavC"> ♥ Дуртай дурсамж</label></div>
+   <label class="mm-favr"><input type="checkbox" id="mmFavC"> ♥ Дуртай дурсамж</label><label class="mm-favr" id="mmLgR"><input type="checkbox" id="mmLgC"> 🌳 Өвлүүлэх</label></div>
   <div class="mm-cap" id="mmCap" hidden><input type="checkbox" class="sw" id="mmCapOn" hidden>
    <div id="mmCapB"><span class="tk-lbl" style="margin-top:0">Хэзээ нээгдэх вэ?</span><div class="mm-capq"></div><input class="inp" type="date" id="mmCapD"><p class="dhint" id="mmCapH"></p></div></div>
   <button class="big" type="submit" id="mmSave" data-v="3e">Хадгалах</button>
@@ -2536,6 +2552,18 @@ h1.pgt strong{display:inline;font-weight:700}
  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stoT">
   <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="stoT">💾 Хадгалалт</b><span style="width:44px"></span></div>
   <div id="stoBody"></div>
+ </div>
+</div>
+<div class="veil" id="veilLg">
+ <div class="sheet lgsheet" role="dialog" aria-modal="true" aria-labelledby="lgT">
+  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="lgT">🌳 Дурсамжаа өвлүүлэх</b><span style="width:44px"></span></div>
+  <div id="lgBody"></div>
+ </div>
+</div>
+<div class="veil" id="veilLv">
+ <div class="sheet lgsheet" role="dialog" aria-modal="true" aria-labelledby="lvT">
+  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="lvT">🌳 Өвлүүлсэн дурсамж</b><span style="width:44px"></span></div>
+  <div id="lvBody"></div>
  </div>
 </div>
 <div class="veil pinveil" id="veilPin">
@@ -2890,7 +2918,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='106';
+var APPV='107';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3436,7 +3464,7 @@ function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<to
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){if(typeof MMR!=='undefined'&&MMR)mmRecStop(true);if(typeof REC!=='undefined'&&REC)recStop(true);['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv','veilMkh','veilMkr','veilPf','veilMm','veilMv','veilPin','veilGf','veilGv','veilFn','veilFi','veilSt','veilSto'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
+function closeAll(){if(typeof MMR!=='undefined'&&MMR)mmRecStop(true);if(typeof REC!=='undefined'&&REC)recStop(true);['veil','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv','veilMkh','veilMkr','veilPf','veilMm','veilMv','veilPin','veilGf','veilGv','veilFn','veilFi','veilSt','veilSto','veilLg','veilLv'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
@@ -3601,19 +3629,19 @@ function mmCapCard(m){const n=mmLeft(m),tot=Math.max(1,dDiff(m.d,m.lock)),pr=Mat
 function mmCard(m){if(mmLocked(m))return mmCapCard(m);const dt=parse(m.d),cov=m.ph[0]||(m.vd.find(v=>v.th)||{}).th||(mmVids(m.d).find(v=>v.thumb)||{}).thumb||'',v=mmVids(m.d).length+m.vd.length;
  return'<button type="button" class="mmc'+(cov?' hasimg':'')+'" data-mmv="'+esc(m.id)+'"><div class="mmc-d"><b>'+dt.getDate()+'</b><small>'+WD[dt.getDay()]+'</small></div><div class="mmc-b">'+
   (cov?'<div class="mmc-img">'+mmImg(cov)+(m.ph.length>1?'<i>+'+(m.ph.length-1)+'</i>':'')+(v?'<i class="v">▶ '+v+'</i>':'')+(m.au.length?'<i class="a">🎙 '+m.au.length+'</i>':'')+'</div>':'')+
-  (!cov&&(v||m.au.length)?'<div class="mmc-bd">'+(v?'<i>▶ '+v+' бичлэг</i>':'')+(m.au.length?'<i>🎙 '+m.au.length+' дуу хоолой</i>':'')+'</div>':'')+'<div class="mmc-t">'+(m.mood?'<span class="mmc-m">'+moodSVG(m.mood)+'</span>':'')+'<b>'+esc(m.t||(m.x.split('\n')[0]||'').slice(0,60)||'Дурсамж')+'</b>'+(m.fav?'<em>♥</em>':'')+'</div>'+
+  (!cov&&(v||m.au.length)?'<div class="mmc-bd">'+(v?'<i>▶ '+v+' бичлэг</i>':'')+(m.au.length?'<i>🎙 '+m.au.length+' дуу хоолой</i>':'')+'</div>':'')+'<div class="mmc-t">'+(m.mood?'<span class="mmc-m">'+moodSVG(m.mood)+'</span>':'')+'<b>'+esc(m.t||(m.x.split('\n')[0]||'').slice(0,60)||'Дурсамж')+'</b>'+(m.fav?'<em>♥</em>':'')+(m.lg?'<em class="lg">🌳</em>':'')+'</div>'+
   (m.x?'<p>'+esc(m.t?m.x:m.x.split('\n').slice(1).join(' ')||'').slice(0,220)+'</p>':'')+'</div></button>'}
 function renderMem(){if(!memOpen()){$('memSub').textContent='Түгжээтэй';$('memBody').innerHTML='<div class="mm-lockv"><div>🔒</div><b>Миний дурсамж түгжээтэй</b><p>Зөвхөн та нээнэ.</p><button type="button" class="big" data-memunl>PIN оруулж нээх</button></div>';return}
  if(S.mpin)MEMU=Date.now();
  const all=memList(),td=today(),MN=['1','2','3','4','5','6','7','8','9','10','11','12'];
- const L=all.filter(m=>MM.f==='fav'?m.fav:MM.f==='ph'?(!mmLocked(m)&&(m.ph.length||m.vd.length||mmVids(m.d).length)):MM.f==='au'?(!mmLocked(m)&&m.au.length):MM.f==='cap'?!!m.lock:true);
+ const L=all.filter(m=>MM.f==='fav'?m.fav:MM.f==='ph'?(!mmLocked(m)&&(m.ph.length||m.vd.length||mmVids(m.d).length)):MM.f==='au'?(!mmLocked(m)&&m.au.length):MM.f==='cap'?!!m.lock:MM.f==='lg'?!!m.lg:true);
  const nph=all.reduce((a,m)=>a+m.ph.length,0);$('memSub').textContent=all.length?all.length+' дурсамж'+(nph?' · '+nph+' зураг':''):'Таны хувийн өдрийн тэмдэглэл';
  const tm=all.filter(m=>m.d===td),md=td.slice(5);
  const otd=all.filter(m=>!mmLocked(m)&&m.d!==td&&(m.d.slice(5)===md||m.d===addM(td,-1)||m.d===addD(td,-7)));
  let h='<button type="button" class="mm-hero" data-mmnew="'+td+'"><span class="mm-hq">“'+esc(mmQ(td))+'”</span><b>'+(tm.length?'Өнөөдрийн дурсамжаа нэмэх':'Өнөөдрийн дурсамжаа бичих')+'</b><small>'+esc(longDate(td))+(mode==='cloud'?' · бичгээр, дуугаар, бичлэгээр':'')+'</small><span class="mm-hp"><svg class="i"><use href="#i-plus"/></svg></span></button>';
- h+=giftHTML()+famSecHTML();if(mode==='cloud'){giftLoad();famLoad()}const caps=all.filter(mmLocked);h+='<button type="button" class="mm-fut" data-mmfut><span>💌</span><span><b>Ирээдүйн өөртөө захидал</b><small>'+(caps.length?caps.length+' капсул хүлээгдэж байна · хамгийн ойрх нь '+Math.min(...caps.map(mmLeft))+' хоногийн дараа':'Бичээд түгжчих, сонгосон өдөр нээгдэнэ')+'</small></span><svg class="i"><use href="#i-chev"/></svg></button>';
+ h+=giftHTML()+lgHeirHTML()+famSecHTML();if(mode==='cloud'){giftLoad();famLoad();lgLoad()}const caps=all.filter(mmLocked);h+='<button type="button" class="mm-fut" data-mmfut><span>💌</span><span><b>Ирээдүйн өөртөө захидал</b><small>'+(caps.length?caps.length+' капсул хүлээгдэж байна · хамгийн ойрх нь '+Math.min(...caps.map(mmLeft))+' хоногийн дараа':'Бичээд түгжчих, сонгосон өдөр нээгдэнэ')+'</small></span><svg class="i"><use href="#i-chev"/></svg></button>'+lgEntryHTML(all);
  if(otd.length)h+='<div class="mm-otd"><div class="mm-sh">✨ Энэ өдөр өмнө нь</div>'+otd.slice(0,3).map(m=>{const k=m.d.slice(5)===md?(+td.slice(0,4)-(+m.d.slice(0,4)))+' жилийн өмнө':m.d===addM(td,-1)?'1 сарын өмнө':'7 хоногийн өмнө';return'<button type="button" class="mm-ot" data-mmv="'+esc(m.id)+'">'+(m.ph[0]?mmImg(m.ph[0]):'<span class="mm-ote">'+(m.mood?moodSVG(m.mood):'📔')+'</span>')+'<span><small>'+k+'</small><b>'+esc(m.t||m.x.slice(0,50)||'Дурсамж')+'</b></span></button>'}).join('')+'</div>';
- if(all.length)h+='<div class="mm-fl">'+[['all','Бүгд'],['fav','♥ Дуртай'],['ph','Зураг, бичлэг'],['au','🎙 Дуу'],['cap','⏳ Капсул']].concat(mode==='cloud'?[['sent','📤 Илгээсэн']]:[]).map(([k,v])=>'<button type="button" data-mmf="'+k+'" aria-pressed="'+(MM.f===k)+'">'+v+'</button>').join('')+'</div>';
+ if(all.length)h+='<div class="mm-fl">'+[['all','Бүгд'],['fav','♥ Дуртай'],['ph','Зураг, бичлэг'],['au','🎙 Дуу'],['cap','⏳ Капсул']].concat(all.some(m=>m.lg)?[['lg','🌳 Өв']]:[]).concat(mode==='cloud'?[['sent','📤 Илгээсэн']]:[]).map(([k,v])=>'<button type="button" data-mmf="'+k+'" aria-pressed="'+(MM.f===k)+'">'+v+'</button>').join('')+'</div>';
  if(!all.length)h+='<div class="mm-empty"><div>📔</div><b>Энд таны дурсамжууд хадгалагдана</b><p>Өдөр бүрийн онцгой мөч, зураг, мэдрэмжээ бичээрэй. Жилийн дараа эргэж харахад хамгийн үнэ цэнэтэй зүйл болно. Зөвхөн та харна.</p></div>';
  else if(MM.f==='sent')h+=sentHTML();
  else if(!L.length)h+='<div class="empty">Энэ шүүлтүүрт дурсамж алга.</div>';
@@ -3724,11 +3752,11 @@ $('gfF').addEventListener('submit',async e=>{e.preventDefault();if(!GS)return;co
  }catch(err){toast(err.message||String(err))}finally{btn.disabled=false;btn.textContent='💌 Илгээх'}});
 $('gfShare').onclick=async()=>{const r=GS&&GS.row;if(!r)return;const t=(r.to_name?r.to_name+', ':'')+'чамд Oddo апп-аар нэгэн дурсамж илгээлээ 💌'+(r.deliver_on?' '+longDate(r.deliver_on)+'-нд нээгдэнэ.':'')+' '+r.to_email+' хаягаараа нэвтэрч нээгээрэй: '+appUrl;
  try{if(navigator.share){await navigator.share({text:t});return}}catch(e){return}try{await navigator.clipboard.writeText(t);toast('Мессеж хуулагдлаа, илгээгээрэй')}catch(e){toast(t)}};
-async function gvSrc(g,x,key){const{data,error}=await sb.storage.from('gifts').createSignedUrl(x,3600);if(error)throw error;if(!key)return data.signedUrl;
+async function gvSrc(g,x,key){const{data,error}=await sb.storage.from(g.bk||'gifts').createSignedUrl(x,3600);if(error)throw error;if(!key)return data.signedUrl;
  const r=await fetch(data.signedUrl),u=await gDec(key,new Uint8Array(await r.arrayBuffer()));return URL.createObjectURL(new Blob([u]))}
 async function gvShow(g,key){const b=$('gvBody');let c;try{c=JSON.parse(key?new TextDecoder().decode(await gDec(key,b64d(g.body))):g.body)}catch(e){toast('Нууц үг буруу байна');return false}
  const meta=x=>(g.media||[]).filter(y=>y.k===x);
- b.innerHTML='<div class="gv-from">💌 <b>'+esc(g.sender_name||'Нэгэн хүн')+'</b>-аас'+(g.mem_date?' · '+longDate(g.mem_date)+'-ний дурсамж':'')+'</div>'+(c.note?'<div class="gv-note">'+esc(c.note).replace(/\n/g,'<br>')+'</div>':'')+
+ b.innerHTML='<div class="gv-from">'+(g.lg?'🌳 <b>'+esc(g.sender_name||'Хайртай хүн')+'</b>-ийн дурсамж':'💌 <b>'+esc(g.sender_name||'Нэгэн хүн')+'</b>-аас')+(g.mem_date?' · '+longDate(g.mem_date)+(g.lg?'':'-ний дурсамж'):'')+'</div>'+(c.note?'<div class="gv-note">'+esc(c.note).replace(/\n/g,'<br>')+'</div>':'')+
   (meta('ph').length?'<div class="mv-ph">'+meta('ph').map((y,i)=>'<img data-gvph="'+i+'" alt="">').join('')+'</div>':'')+
   (meta('vd').length?'<div class="mv-vd">'+meta('vd').map((y,i)=>'<button type="button" class="mv-v" data-gvvd="'+i+'"><img data-gvth="'+i+'" alt=""><span>▶</span></button>').join('')+'</div>':'')+
   (meta('au').length?'<div class="mv-au">'+meta('au').map((y,i)=>'<button type="button" class="mv-a" data-gvau="'+i+'"><span>▶</span><b>Дуу хоолой</b><small>'+fmtDur(y.dur||0)+'</small></button>').join('')+'</div>':'')+
@@ -3737,7 +3765,7 @@ async function gvShow(g,key){const b=$('gvBody');let c;try{c=JSON.parse(key?new 
  meta('vd').forEach(async(y,i)=>{if(!y.th)return;try{const el=b.querySelector('[data-gvth="'+i+'"]');if(el)el.src=await gvSrc(g,y.th,key)}catch(e){}});
  if(!g.opened_at){g.opened_at=new Date().toISOString();try{await sb.rpc('gift_open',{p_id:g.id})}catch(e){}setTimeout(()=>burst(innerWidth/2,innerHeight*.3,40),200)}return true}
 var GV=null;
-function openGv(id){const g=GF.inbox.find(x=>x.id===id);if(!g)return;GV0=id;GV=null;const b=$('gvBody');
+function openGv(id){const g=GF.inbox.find(x=>x.id===id);if(!g)return;GV0=id;GV=null;$('gvT').textContent='Танд ирсэн дурсамж';const b=$('gvBody');
  b.innerHTML='<div class="gv-env"><div class="gv-ic">'+(g.opened_at?'💌':'🎁')+'</div><b>'+esc(g.sender_name||'Нэгэн хүн')+'-аас танд</b><p>'+(g.enc?'Энэ дурсамж нууц үгтэй.':'Нээхэд бэлэн')+'</p>'+
   (g.enc?(g.hint?'<p class="gv-hint">💡 Сануулга: '+esc(g.hint)+'</p>':'')+'<input class="inp" id="gvPass" type="text" autocapitalize="off" autocomplete="off" placeholder="Нууц үг">':'')+'<button type="button" class="big" id="gvOpen">'+(g.opened_at?'Харах':'💌 Нээх')+'</button></div>';
  closeAll();openVeil('veilGv');if(g.enc)setTimeout(()=>$('gvPass')&&$('gvPass').focus(),250)}
@@ -3751,6 +3779,96 @@ document.addEventListener('click',async e=>{const gv=e.target.closest('[data-gv]
  const aa=GV&&e.target.closest('[data-gvau]');if(aa){try{const u=await gvSrc(GV.g,pick('au',aa.dataset.gvau).p,GV.key);aa.outerHTML='<audio src="'+u+'" controls autoplay class="mv-audio"></audio>'}catch(err){toast('Тоглуулж чадсангүй')}return}
  const gd=e.target.closest('[data-gfdel]');if(gd){if(gd.dataset.arm!=='1'){gd.dataset.arm='1';gd.textContent='Дахин дарна уу';return}const g=GF.sent.find(x=>x.id===gd.dataset.gfdel);if(!g)return;
   const{error}=await sb.from('mem_gifts').delete().eq('id',g.id);if(error){toast(error.message);return}GF.sent=GF.sent.filter(x=>x!==g);sb.storage.from('gifts').remove((g.media||[]).flatMap(y=>[y.p,y.th].filter(Boolean))).then(()=>{},()=>{});renderMem();toast('Илгээлт цуцлагдлаа')}});
+/* ---- 🌳 дурсамжаа өвлүүлэх ---- */
+var LG={cfg:null,heirs:[],st:[],missing:false,at:0,pinged:false,edit:null,items:{}};
+const lgPaid=()=>typeof ACC!=='undefined'&&ACC.state==='paid';
+const lgMissing=e=>/legacy_|does not exist|schema cache|404/i.test(String(e&&e.message||e||''));
+async function lgLoad(force){if(mode!=='cloud'||(!force&&Date.now()-LG.at<20000))return;LG.at=Date.now();
+ try{const[c,h,st]=await Promise.all([sb.from('legacy_cfg').select('*').eq('owner',uidCur).maybeSingle(),sb.from('legacy_heirs').select('*').eq('owner',uidCur).order('created_at'),sb.rpc('legacy_status')]);
+  if(c.error&&lgMissing(c.error)){LG.missing=true;return}LG.missing=false;LG.cfg=c.data||null;LG.heirs=h.data||[];LG.st=st.error?[]:(st.data||[])}catch(e){return}
+ if(!LG.pinged){LG.pinged=true;try{const r=await sb.rpc('legacy_ping');const nm=[...new Set((r.data||[]).map(x=>x.heir_name).filter(Boolean))];if(nm.length)toast('🌳 '+nm.join(', ')+' таны өвийг нээлгэх хүсэлт гаргасан байсныг цуцаллаа — та энд байна 🤍',null,null,true)}catch(e){}}
+ lgSyncSoon();if(ui.view==='mem'&&memOpen())renderMemSoft()}
+let lgRT=0;function renderMemSoft(){clearTimeout(lgRT);lgRT=setTimeout(()=>{if(ui.view==='mem'&&!document.querySelector('.veil.on'))renderMem()},60)}
+function lgEntryHTML(all){if(mode!=='cloud')return'';const n=all.filter(m=>m.lg).length,c=LG.cfg,h=LG.heirs.length;
+ const sub=c&&h?h+' өвлөгч · '+n+' дурсамж · хүсэлтээс '+c.wait_days+' хоног, '+lgIdleTxt(c.idle_days)+' ороогүй бол':'Итгэдэг хүндээ дурсамжаа үлдээх'+(lgPaid()?'':' · жилийн эрхтэй');
+ return'<button type="button" class="mm-fut lg" data-lgopen><span>🌳</span><span><b>Дурсамжаа өвлүүлэх</b><small>'+esc(sub)+'</small></span><svg class="i"><use href="#i-chev"/></svg></button>'}
+const lgIdleTxt=d=>d%365===0?d/365+' жил':Math.round(d/30)+' сар';
+function lgHeirHTML(){if(mode!=='cloud'||!LG.st.length)return'';
+ return'<div class="lg-in"><div class="mm-sh">🌳 Танд өвлүүлсэн</div>'+LG.st.map(x=>{const nm=esc(x.owner_name||'Нэгэн хүн'),it=x.items+' дурсамж';
+  if(x.released)return'<div class="lg-it"><span>🌳</span><span><b>'+nm+'</b><small>'+it+' · нээгдсэн</small></span><button type="button" class="pill-btn dark" data-lgview="'+x.owner+'">Үзэх</button></div>';
+  if(x.release_at)return'<div class="lg-it"><span>⏳</span><span><b>'+nm+'</b><small>'+shortDate(x.release_at.slice(0,10))+'-нд нээгдэнэ · '+Math.max(0,dDiff(today(),x.release_at.slice(0,10)))+' хоног'+(x.my_claim?'':' · өөр өвлөгчийн хүсэлтээр')+'</small></span>'+(x.my_claim?'<button type="button" class="pf-rm" data-lgcancel="'+x.owner+'">Цуцлах</button>':'')+'</div>';
+  return'<div class="lg-it"><span>🔒</span><span><b>'+nm+'</b><small>'+it+' · хүсэлт гаргаснаас '+x.wait_days+' хоногийн дараа нээгдэнэ</small></span><button type="button" class="pill-btn" data-lgclaim="'+x.owner+'">Нээлгэх</button></div>'}).join('')+'</div>'}
+/* тохиргоо */
+function openLg(){if(mode!=='cloud'){toast('Бүртгэлээрээ нэвтэрнэ үү');return}if(LG.missing){toast('Supabase дээр supabase-legacy.sql-ийг нэг удаа ажиллуулна уу');return}
+ const c=LG.cfg;LG.edit={wait:c?c.wait_days:30,idle:c?c.idle_days:365,note:c?c.note:'',heirs:LG.heirs.map(h=>({...h}))};lgDraw();closeAll();openVeil('veilLg')}
+function lgDraw(){const E=LG.edit,paid=lgPaid(),n=(S.mems||[]).filter(m=>m.lg).length,tot=(S.mems||[]).length,c=LG.cfg;
+ const W=[7,14,30,60,90],I=[[90,'3 сар'],[180,'6 сар'],[365,'1 жил'],[730,'2 жил'],[1095,'3 жил']];
+ let h='<div class="lg-intro"><b>Таны дурсамж хайртай хүмүүст тань үлдэнэ</b>Та «🌳 Өвлүүлэх» гэж тэмдэглэсэн дурсамжууд л таны сонгосон хүмүүст, зөвхөн дараах үед нээгдэнэ:<ol><li>Өвлөгч тань <b style="display:inline;font-size:inherit">нээлгэх хүсэлт</b> гаргаад, та доор тогтоосон хоногийн дотор апп руу ороогүй бол.</li><li>Та доор тогтоосон хугацаанд апп руу огт ороогүй бол.</li></ol>Апп-аа нэг удаа нээхэд хүсэлт автоматаар цуцлагдана. Хувийн бусад дурсамж тань хэзээ ч нээгдэхгүй.</div>';
+ if(!paid)h+='<div class="lg-lock"><div>🔑</div><b>Жилийн эрхтэй хэрэглэгчдэд</b><p>'+(c?'Таны өмнө тохируулсан өв хэвээр ажиллана. Өөрчлөх бол эрхээ сунгаарай.':'Эрх авснаар дурсамжаа өвлүүлэх боломж нээгдэнэ.')+'</p><button type="button" class="big" data-pay>Жилийн эрх авах</button></div>';
+ h+='<div'+(paid?'':' class="lg-off"')+'>';
+ h+='<div class="lg-sec">Өвлөгчид <small>Итгэдэг 1–5 хүн. Тэд энэ имэйлээрээ Oddo-д бүртгүүлж нэвтэрсэн байх ёстой.</small></div>'+
+  (E.heirs.length?E.heirs.map((x,i)=>'<div class="lg-h"><span>👤</span><span><b>'+esc(x.name||x.email.split('@')[0])+'</b><small>'+esc(x.email)+'</small></span><button type="button" class="ic-btn ic-del" data-lghrm="'+i+'" aria-label="Хасах">×</button></div>').join(''):'')+
+  (E.heirs.length<5?'<div class="lg-add"><input class="inp" id="lgHn" maxlength="40" placeholder="Нэр"><input class="inp" id="lgHe" type="email" inputmode="email" autocapitalize="off" placeholder="Имэйл"><button type="button" class="pill-btn dark" id="lgHadd">Нэмэх</button></div>':'');
+ h+='<div class="lg-sec">Хүсэлт гаргаснаас хойш хэд хоногийн дараа нээгдэх вэ? <small>Энэ хугацаанд та апп-аа нээвэл хүсэлт цуцлагдана.</small></div><div class="mm-capq">'+W.map(v=>'<button type="button" data-lgw="'+v+'" aria-pressed="'+(E.wait===v)+'">'+v+' хоног</button>').join('')+'</div><div class="lg-num"><input class="inp" id="lgW" type="number" min="3" max="365" inputmode="numeric" value="'+E.wait+'"><span>хоног (3–365)</span></div>';
+ h+='<div class="lg-sec">Апп руу ороогүй хэр удсаны дараа автоматаар нээгдэх вэ? <small>Нээгдэхээс 30 хоногийн өмнөөс танд имэйл, мэдэгдлээр сануулна.</small></div><div class="mm-capq">'+I.map(([v,t])=>'<button type="button" data-lgi="'+v+'" aria-pressed="'+(E.idle===v)+'">'+t+'</button>').join('')+'</div><div class="lg-num"><input class="inp" id="lgI" type="number" min="1" max="60" inputmode="numeric" value="'+Math.round(E.idle/30)+'"><span>сар (1–60)</span></div>';
+ h+='<div class="lg-sec">Өвлөгчдөдөө захидал <small>Заавал биш. Дурсамжууд нээгдэх үед хамгийн түрүүнд харагдана.</small></div><textarea class="inp" id="lgNote" rows="4" maxlength="5000" placeholder="Хайртай үр хүүхдүүд минь…">'+esc(E.note||'')+'</textarea>';
+ h+='<div class="lg-sum">🌳 <b>'+n+'</b> / '+tot+' дурсамж өвлүүлэхээр тэмдэглэгдсэн. Дурсамж хадгалахдаа «🌳 Өвлүүлэх»-ийг чагтлаарай.'+(tot>n?' <button type="button" class="alink" data-lgall>Бүгдийг тэмдэглэх</button>':'')+'</div>';
+ h+='<button type="button" class="big" id="lgSave" style="margin-top:14px">Хадгалах</button></div>';
+ if(c)h+='<button type="button" class="del" data-lgoff>Өвлүүлэхийг унтраах</button>';
+ $('lgBody').innerHTML=h}
+function lgRead(){const E=LG.edit;if(!E||!$('lgW'))return;E.wait=Math.max(3,Math.min(365,Math.round(+$('lgW').value||30)));E.idle=Math.max(30,Math.min(1825,Math.round(+$('lgI').value||12)*30));E.note=$('lgNote').value.slice(0,5000)}
+document.addEventListener('click',async e=>{
+ if(e.target.closest('[data-lgopen]')){openLg();return}
+ const w=e.target.closest('[data-lgw]');if(w){lgRead();LG.edit.wait=+w.dataset.lgw;lgDraw();return}
+ const iv=e.target.closest('[data-lgi]');if(iv){lgRead();LG.edit.idle=+iv.dataset.lgi;lgDraw();return}
+ const rm=e.target.closest('[data-lghrm]');if(rm){lgRead();LG.edit.heirs.splice(+rm.dataset.lghrm,1);lgDraw();return}
+ if(e.target.closest('#lgHadd')){const em=$('lgHe').value.trim().toLowerCase(),nm=$('lgHn').value.trim().slice(0,40);
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast('Имэйл хаягаа зөв бичнэ үү');$('lgHe').focus();return}
+  if(em===(emailCur||'').toLowerCase()){toast('Өөрийгөө өвлөгч болгох боломжгүй');return}
+  if(LG.edit.heirs.some(x=>x.email.toLowerCase()===em)){toast('Энэ хүн аль хэдийн нэмэгдсэн');return}
+  lgRead();LG.edit.heirs.push({email:em,name:nm});lgDraw();return}
+ if(e.target.closest('[data-lgall]')){if(!lgPaid())return;lgRead();(S.mems||[]).forEach(m=>m.lg=1);commit();lgDraw();toast('Бүх дурсамж өвлүүлэхээр тэмдэглэгдлээ');return}
+ if(e.target.closest('#lgSave')){lgRead();lgSave();return}
+ if(e.target.closest('[data-lgoff]')){const ok=await askConfirm({title:'Өвлүүлэхийг унтраах уу?',text:'Өвлөгчдийн жагсаалт болон серверт хадгалсан хуулбар устгагдана. Таны дурсамжууд өөрөө хэвээр үлдэнэ.',ok:'Унтраах',danger:true});if(ok!=='ok')return;
+  try{await sb.from('legacy_items').delete().eq('owner',uidCur);await sb.from('legacy_heirs').delete().eq('owner',uidCur);await sb.from('legacy_cfg').delete().eq('owner',uidCur);LG.cfg=null;LG.heirs=[];try{localStorage.removeItem('zw-lgh-'+uidCur)}catch(x){}closeAll();renderMem();toast('Өвлүүлэх унтарлаа')}catch(err){toast(err.message||String(err))}return}
+ const cl=e.target.closest('[data-lgclaim]');if(cl){const x=LG.st.find(y=>y.owner===cl.dataset.lgclaim);if(!x)return;
+  const ok=await askConfirm({title:'Нээлгэх хүсэлт гаргах уу?',text:(x.owner_name||'Тэр хүн')+'-д имэйл, мэдэгдэл очно. Тэр '+x.wait_days+' хоногийн дотор апп руу орохгүй бол дурсамжууд танд нээгдэнэ. Энэ хүсэлтийг зөвхөн үнэхээр шаардлагатай үед гаргаарай.',ok:'Хүсэлт гаргах',emoji:'🌳'});if(ok!=='ok')return;
+  const{data,error}=await sb.rpc('legacy_claim',{p_owner:x.owner,p_name:MYNAME||''});if(error){toast(/too many/i.test(error.message)?'Өнөөдөр хүсэлт гаргасан байна. Маргааш дахин оролдоно уу.':error.message);return}
+  LG.at=0;await lgLoad(true);renderMem();toast('Хүсэлт илгээгдлээ. '+(data?shortDate(String(data).slice(0,10))+'-нд нээгдэнэ.':''));return}
+ const cc=e.target.closest('[data-lgcancel]');if(cc){const{error}=await sb.rpc('legacy_cancel',{p_owner:cc.dataset.lgcancel});if(error){toast(error.message);return}LG.at=0;await lgLoad(true);renderMem();toast('Хүсэлт цуцлагдлаа');return}
+ const vw=e.target.closest('[data-lgview]');if(vw){openLv(vw.dataset.lgview);return}
+ const it=e.target.closest('[data-lvit]');if(it){const L=LG.items[it.dataset.lvo]||[],r=L.find(y=>y.mid===it.dataset.lvit);if(!r)return;const x=LG.st.find(y=>y.owner===r.owner)||{},d=r.data||{};
+  const g={id:'lg-'+r.mid,lg:1,bk:'memories',sender_name:x.owner_name,mem_date:d.d,mood:d.mood||0,opened_at:'1',body:JSON.stringify({t:d.t||'',x:d.x||''}),media:[...(d.ph||[]).map(p=>({k:'ph',p})),...(d.vd||[]).map(v=>({k:'vd',p:v.p,th:v.th,dur:v.dur})),...(d.au||[]).map(a=>({k:'au',p:a.p,dur:a.dur}))]};
+  $('gvT').textContent='🌳 Өвлүүлсэн дурсамж';closeAll();openVeil('veilGv');await gvShow(g,null);LG.back=r.owner;return}
+});
+async function lgSave(){const E=LG.edit,b=$('lgSave');if(!lgPaid()){openPay();return}if(!E.heirs.length){toast('Дор хаяж нэг өвлөгч нэмнэ үү');return}
+ b.disabled=true;b.textContent='Хадгалж байна…';
+ try{const{error}=await sb.from('legacy_cfg').upsert({owner:uidCur,owner_name:MYNAME||(emailCur||'').split('@')[0],wait_days:E.wait,idle_days:E.idle,note:E.note,last_seen:new Date().toISOString(),updated_at:new Date().toISOString()});if(error)throw error;
+  const keep=E.heirs.filter(x=>x.id).map(x=>x.id),del=LG.heirs.filter(x=>!keep.includes(x.id)).map(x=>x.id);
+  if(del.length){const r=await sb.from('legacy_heirs').delete().in('id',del);if(r.error)throw r.error}
+  for(const x of E.heirs){if(x.id){const o=LG.heirs.find(y=>y.id===x.id);if(o&&o.name!==x.name)await sb.from('legacy_heirs').update({name:x.name}).eq('id',x.id)}else{const r=await sb.from('legacy_heirs').insert({owner:uidCur,email:x.email,name:x.name||''});if(r.error)throw r.error}}
+  LG.at=0;await lgLoad(true);try{localStorage.removeItem('zw-lgh-'+uidCur)}catch(x){}await lgSync();closeAll();renderMem();
+  const n=(S.mems||[]).filter(m=>m.lg).length;toast(n?'🌳 Хадгалагдлаа. '+n+' дурсамж өвлүүлэхээр бэлэн':'🌳 Хадгалагдлаа. Одоо дурсамжаа «🌳 Өвлүүлэх» гэж тэмдэглээрэй')}
+ catch(err){toast(lgMissing(err)?'Supabase дээр supabase-legacy.sql-ийг ажиллуулна уу':/row-level|policy/i.test(err.message||'')?'Жилийн эрх идэвхтэй байх шаардлагатай':(err.message||String(err)))}
+ finally{if(document.body.contains(b)){b.disabled=false;b.textContent='Хадгалах'}}}
+/* серверт хуулбар (зөвхөн тэмдэглэсэн дурсамж) */
+let lgST=0;function lgSyncSoon(){clearTimeout(lgST);lgST=setTimeout(()=>lgSync().catch(()=>{}),2500)}
+async function lgSync(){if(mode!=='cloud'||!LG.cfg||LG.missing)return;
+ const L=(S.mems||[]).filter(m=>m.lg).map(m=>({mid:m.id,data:{d:m.d,t:m.t||'',x:m.x||'',mood:m.mood||0,ph:m.ph||[],vd:m.vd||[],au:m.au||[]},paths:[...(m.ph||[]),...(m.vd||[]).flatMap(v=>[v.p,v.th].filter(Boolean)),...(m.au||[]).map(a=>a.p)]}));
+ const hs=JSON.stringify(L),k='zw-lgh-'+uidCur;let old='';try{old=localStorage.getItem(k)||''}catch(e){}
+ const hh=String(hs.length)+':'+[...hs].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7);if(old===hh)return;
+ const ex=await sb.from('legacy_items').select('mid').eq('owner',uidCur);if(ex.error)return;
+ const ids=L.map(x=>x.mid),gone=(ex.data||[]).map(x=>x.mid).filter(x=>!ids.includes(x));
+ if(gone.length)await sb.from('legacy_items').delete().eq('owner',uidCur).in('mid',gone);
+ if(L.length){if(!lgPaid())return;const r=await sb.from('legacy_items').upsert(L.map(x=>({owner:uidCur,...x,updated_at:new Date().toISOString()})));if(r.error)return}
+ try{localStorage.setItem(k,hh)}catch(e){}}
+/* өвлөгчийн харах */
+async function openLv(owner){const x=LG.st.find(y=>y.owner===owner)||{};$('lvT').textContent='🌳 '+(x.owner_name||'Өвлүүлсэн дурсамж');$('lvBody').innerHTML='<div class="empty">Ачаалж байна…</div>';closeAll();openVeil('veilLv');
+ const{data,error}=await sb.from('legacy_items').select('*').eq('owner',owner);if(error){$('lvBody').innerHTML='<div class="empty">'+esc(error.message)+'</div>';return}
+ const L=(data||[]).sort((a,b)=>String((b.data||{}).d).localeCompare(String((a.data||{}).d)));LG.items[owner]=L;
+ $('lvBody').innerHTML=(x.note?'<div class="lg-note">'+esc(x.note)+'</div>':'')+'<p class="dhint" style="margin:0 0 10px">'+esc(x.owner_name||'Хайртай хүн')+' эдгээр '+L.length+' дурсамжийг танд үлдээжээ 🤍</p>'+
+  L.map(r=>{const d=r.data||{},nf=(d.ph||[]).length+(d.vd||[]).length+(d.au||[]).length;return'<button type="button" class="lv-it" data-lvit="'+esc(r.mid)+'" data-lvo="'+owner+'"><span>'+(d.mood?moodSVG(d.mood):'📔')+'</span><span><b>'+esc(d.t||(d.x||'').split('\n')[0].slice(0,60)||'Дурсамж')+'</b><small>'+(d.d?longDate(d.d):'')+(nf?' · '+nf+' файл':'')+'</small></span><svg class="i" style="width:16px;height:16px;transform:rotate(-90deg);opacity:.5"><use href="#i-chev"/></svg></button>'}).join('')}
+
 /* ---- 👨‍👩‍👧 гэр бүлийн цомог, 🎙 ахмадын түүх ---- */
 var FAM={list:[],mem:{},items:{},cur:null,tab:'mem',urls:{},missing:false,at:0},FI=null,SQ=null,REC=null;
 var FJOIN=(function(){try{const m=/[?&]fam=([a-z0-9]+)/i.exec(location.search);if(m)localStorage.setItem('zw-fam',m[1].toLowerCase());return localStorage.getItem('zw-fam')||''}catch(e){return''}})();
@@ -3923,16 +4041,17 @@ function mmStep(n){const f=$('mmF');f.dataset.step=n;f.classList.toggle('intro',
 function mmIntro(on){mmStep(on?1:(MM.e?'e':2))}
 function mmDestDraw(){const d=MM.dest||'self';$('mmDest').querySelectorAll('[data-dest]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.dest===d);if(b.dataset.dest==='gift')b.hidden=mode!=='cloud'||!!MM.e});
  $('mmCapOn').checked=d==='cap';if(d==='cap'&&!$('mmCapD').value)$('mmCapD').value=addM($('mmD').value||today(),12);$('mmCap').hidden=d!=='cap';mmCapDraw();
- $('mmSave').textContent=d==='gift'?'Хадгалаад илгээх 💌':d==='cap'?'Капсул болгох ⏳':'Хадгалах';$('mmFavC').checked=!!MM.fav}
+ $('mmSave').textContent=d==='gift'?'Хадгалаад илгээх 💌':d==='cap'?'Капсул болгох ⏳':'Хадгалах';$('mmFavC').checked=!!MM.fav;$('mmLgC').checked=!!MM.lg;$('mmLgR').hidden=mode!=='cloud'}
 $('mmDest').addEventListener('click',e=>{const b=e.target.closest('[data-dest]');if(b){MM.dest=b.dataset.dest;mmDestDraw()}});
 $('mmFavC').onchange=()=>{MM.fav=$('mmFavC').checked;$('mmFav').textContent=MM.fav?'♥':'♡'};
+$('mmLgC').onchange=()=>{const c=$('mmLgC');if(c.checked&&!lgPaid()){c.checked=false;toast('🌳 Дурсамжаа өвлүүлэх нь жилийн эрхтэй хэрэглэгчдэд',()=>openPay(),'Эрх авах');return}MM.lg=c.checked;if(c.checked&&!LG.cfg)toast('Өвлөгчөө сонгоогүй байна. Хадгалсны дараа «🌳 Дурсамжаа өвлүүлэх» хэсгээс тохируулаарай')};
 $('mmNext').onclick=()=>{if(MMR){toast('Эхлээд дуу бичлэгээ зогсооно уу');return}mmStep(3)};
 $('mmF').addEventListener('click',e=>{if(e.target.closest('[data-mmback]')){const n=$('mmF').dataset.step;if(n==3)mmStep(2);else if(n==2){if(MM.letter)closeAll();else mmStep(1)}}});
 $('mmD2').onchange=()=>{if($('mmD2').value){$('mmD').value=$('mmD2').value;mmDl()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mmi]');if(!b)return;const k=b.dataset.mmi;mmIntro(false);
  if(k==='text')setTimeout(()=>$('mmX').focus(),60);else if(k==='voice')$('mmRec').click()});
 function openMm(id,d,o){if(id&&!memOpen()){memGate(()=>openMm(id,d,o));return}if(MMR)mmRecStop(true);const m=id&&(S.mems||[]).find(x=>x.id===id);d=m?m.d:(d||today());
- MM.e=m||null;MM.ph=m?m.ph.slice():[];MM.vd=m?m.vd.slice():[];MM.au=m?m.au.slice():[];MM.add=[];MM.addV=[];MM.addA=[];MM.rm=[];mmRecStop(true);MM.mood=m?m.mood:0;MM.dest='self';MM.letter=!m&&!!(o&&o.cap);MM.fav=m?m.fav:false;
+ MM.e=m||null;MM.ph=m?m.ph.slice():[];MM.vd=m?m.vd.slice():[];MM.au=m?m.au.slice():[];MM.add=[];MM.addV=[];MM.addA=[];MM.rm=[];mmRecStop(true);MM.mood=m?m.mood:0;MM.dest='self';MM.letter=!m&&!!(o&&o.cap);MM.fav=m?m.fav:false;MM.lg=m?!!m.lg:false;
  $('mmT').textContent=m?'Дурсамж засах':'Шинэ дурсамж';$('mmD').value=d;$('mmTi').value=m?m.t:'';$('mmX').value=m?m.x:'';$('mmDel').hidden=!m;$('mmFav').setAttribute('aria-pressed',MM.fav);$('mmFav').textContent=MM.fav?'♥':'♡';
  $('mmCapOn').checked=!!(m?m.lock:(o&&o.cap));$('mmCapD').value=m?m.lock:(o&&o.cap?addM(d,12):'');mmCapDraw();
  mmDl();mmMoodDraw();mmPhDraw();mmStep(m?'e':(o&&o.cap?2:1));if(o&&o.cap){$('mmTi').value=$('mmTi').value||'Ирээдүйн надад';setTimeout(()=>$('mmX').focus(),300)}if(!m){const g=mmGreet(d);$('mmIH').textContent=g[0].replace(/\s*[🙂🌙✨☀️]+$/u,'');$('mmIP').textContent='Сэтгэл санаагаа сонгоорой 👇'}MM.dest=m&&m.lock?'cap':(o&&o.cap?'cap':'self');
@@ -3981,14 +4100,14 @@ $('mmF').addEventListener('submit',async e=>{e.preventDefault();{const st=$('mmF
  }catch(err){btn.disabled=false;btn.textContent='Хадгалах';toast(err.message||String(err));return}
  const lk=$('mmCapOn').checked&&$('mmCapD').value>today()?$('mmCapD').value:'';
  if(upB)stoAdd(upB);
- const row={id,d,t:t.slice(0,120),x:x.slice(0,20000),mood:MM.mood||0,ph,vd,au,lock:lk,op:lk?0:(MM.e&&MM.e.op||0),fav:!!MM.fav,ts:MM.e?MM.e.ts:Date.now()};
+ const row={id,d,t:t.slice(0,120),x:x.slice(0,20000),mood:MM.mood||0,ph,vd,au,lock:lk,op:lk?0:(MM.e&&MM.e.op||0),fav:!!MM.fav,lg:MM.lg?1:0,ts:MM.e?MM.e.ts:Date.now()};
  S.mems=S.mems||[];const i=S.mems.findIndex(m=>m.id===id);if(i>-1)S.mems[i]=row;else S.mems.push(row);
  if(row.mood&&!(S.days[d]&&S.days[d].mood))S.days[d]={...(S.days[d]||{}),mood:row.mood,ts:Date.now()};
- commit();if(MM.rm.length&&mode==='cloud')sb.storage.from('memories').remove(MM.rm).then(()=>{},()=>{});
+ commit();lgSyncSoon();if(MM.rm.length&&mode==='cloud')sb.storage.from('memories').remove(MM.rm).then(()=>{},()=>{});
  btn.disabled=false;btn.textContent='Хадгалах';const toGift=MM.dest==='gift'&&!lk;closeAll();if(ui.view!=='mem')go('mem');else renderMem();if(toGift)setTimeout(()=>openGf(id),350);toast(lk?'💌 Цагийн капсул хадгалагдлаа. '+longDate(lk)+'-нд нээгдэнэ':MM.e?'Дурсамж шинэчлэгдлээ':'Дурсамж хадгалагдлаа ✨')});
 let mmDelArm=false;
 $('mmDel').onclick=()=>{if(!MM.e)return;if(!mmDelArm){mmDelArm=true;$('mmDel').textContent='Дахин дарж баталгаажуулна уу';setTimeout(()=>{mmDelArm=false;$('mmDel').textContent='Устгах'},3500);return}
- mmDelArm=false;$('mmDel').textContent='Устгах';const m=MM.e;S.mems=S.mems.filter(x=>x.id!==m.id);commit();closeAll();renderMem();
+ mmDelArm=false;$('mmDel').textContent='Устгах';const m=MM.e;S.mems=S.mems.filter(x=>x.id!==m.id);commit();lgSyncSoon();closeAll();renderMem();
  toast('Дурсамж устгагдлаа',()=>{S.mems.push(m);commit();renderMem()});const fl=[...m.ph,...m.vd.flatMap(v=>[v.p,v.th].filter(Boolean)),...m.au.map(a=>a.p)];setTimeout(()=>{if(!S.mems.some(x=>x.id===m.id)&&fl.length&&mode==='cloud')sb.storage.from('memories').remove(fl).then(()=>{},()=>{})},9000)};
 var MVID=null;
 function openMv(id){if(!memOpen()){memGate(()=>openMv(id));return}const m=memList().find(x=>x.id===id);if(!m)return;MVID=m;
@@ -4017,7 +4136,7 @@ document.addEventListener('click',e=>{
  const n=e.target.closest('[data-mmnew]');if(n){e.preventDefault();openMm(null,n.dataset.mmnew||today());return}
  const c=e.target.closest('[data-mmv]');if(c){e.preventDefault();openMv(c.dataset.mmv);return}
  const f=e.target.closest('[data-mmf]');if(f){MM.f=f.dataset.mmf;renderMem()}});
-setTimeout(()=>{try{mmCapCheck();giftLoad(true);if(FJOIN)famLoad(true)}catch(e){}},4000);
+setTimeout(()=>{try{mmCapCheck();giftLoad(true);lgLoad(true);if(FJOIN)famLoad(true)}catch(e){}},4000);
 /* ---- period review & analysis ---- */
 const NEG_W=[['ядар','ядаргаа'],['стресс','стресс'],['санаа зов','санаа зовнил'],['уур','уур бухимдал'],['бухимд','уур бухимдал'],['гуни','гуниг'],['өвд','эрүүл мэнд'],['нойр','нойр'],['унт','нойр'],['залхуу','залхуурал'],['хоцор','хоцрол'],['цаг хүрэхгүй','цаг хомс'],['завгүй','ачаалал'],['ачаал','ачаалал'],['мөнгө','мөнгө санхүү'],['өр','өр зээл'],['зээл','өр зээл'],['ганцаар','ганцаардал'],['маргаан','харилцаа'],['хэрүүл','харилцаа'],['мэдэхгүй','тодорхойгүй байдал'],['тодорхойгүй','тодорхойгүй байдал'],['айд','айдас'],['сэтгэл хөдөл','сэтгэл санаа']];
 const POS_W=[['талар','талархал'],['баяр','баяр баясгалан'],['амжилт','амжилт'],['сайхан','сайхан мөч'],['гэр бүл','гэр бүл'],['найз','найз нөхөд'],['залбир','сүнслэг амьдрал'],['библи','сүнслэг амьдрал'],['спорт','хөдөлгөөн'],['дасгал','хөдөлгөөн'],['гүй','хөдөлгөөн'],['сур','суралцах'],['ном','суралцах']];
@@ -6243,7 +6362,7 @@ async function boot(){
  else if(pref==='local')startLocal();
  else showAuth();
 }
-window.__app={toast,get S(){return S},setSt:(i,s)=>setSt(i,s),get uid(){return uidCur},pull:()=>pull(),today,addD,commit,render,ui,get PJ(){return PJ}};
+window.__app={toast,go:v=>go(v),openMm:(i,d,o)=>openMm(i,d,o),lgLoad:f=>{LG.at=0;return lgLoad(f)},get S(){return S},setSt:(i,s)=>setSt(i,s),get uid(){return uidCur},pull:()=>pull(),today,addD,commit,render,ui,get PJ(){return PJ}};
 renderInstallBar();
 boot();
 
