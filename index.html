@@ -2001,6 +2001,10 @@ h1.pgt strong{display:inline;font-weight:700}
 .mkr-cp{border:0;background:none;color:#F56A00;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:4px}
 .mkr-r{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px;padding:4px 0}.mkr-r span{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600}.mkr-r .i{width:17px;height:17px;color:var(--soft)}
 .mkr-r select{min-height:40px;padding:6px 10px;font-size:14px}
+.aotp{text-align:center;font-size:26px;font-weight:800;letter-spacing:.45em;padding-left:.45em}
+.aotp-r{justify-content:space-between;margin-top:6px}
+#aOtpL,#aReset .lead{text-align:center}
+#aResend:disabled{opacity:.5}
 </style>
 </head>
 <body>
@@ -2864,8 +2868,15 @@ h1.pgt strong{display:inline;font-weight:700}
    <p class="amsg alegal">Бүртгүүлснээр та <a href="terms.html" target="_blank" rel="noopener">Үйлчилгээний нөхцөл</a>, <a href="privacy.html" target="_blank" rel="noopener">Нууцлалын бодлого</a>-г зөвшөөрнө. Эхний 14 хоног үнэгүй.</p>
    <button class="ghostbtn" type="button" id="aLocal" hidden>Бүртгэлгүйгээр ашиглах</button>
   </form>
+  <form id="aOtp" hidden>
+   <p class="lead" style="margin:0 0 6px" id="aOtpL">Имэйл рүү тань ирсэн кодыг оруулна уу.</p>
+   <input class="inp aotp" id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="••••••" aria-label="Баталгаажуулах код">
+   <button class="big" type="submit" id="aOtpGo">Үргэлжлүүлэх</button>
+   <div class="amsg" id="aMsg3"></div>
+   <div class="arow aotp-r"><button class="alink" type="button" id="aOtpBack">← Буцах</button><button class="alink" type="button" id="aResend">Код дахин илгээх</button></div>
+  </form>
   <form id="aReset" hidden>
-   <p class="lead" style="margin:0 0 6px">Нууц үг сэргээх: шинэ нууц үгээ оруулна уу.</p>
+   <p class="lead" style="margin:0 0 6px">Шинэ нууц үгээ оруулаад давтана уу.</p>
    <div class="pwrap"><input class="inp" id="aNew" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Шинэ нууц үг (6+ тэмдэгт)" aria-label="Шинэ нууц үг (6+ тэмдэгт)"><button type="button" class="peye" data-eye="aNew" aria-label="Нууц үгийг харуулах" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
    <div class="pwrap"><input class="inp" id="aNew2" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Шинэ нууц үгээ давтах" aria-label="Шинэ нууц үгээ давтах"><button type="button" class="peye" data-eye="aNew2" aria-label="Нууц үгийг харуулах" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
    <button class="big" type="submit">Хадгалах</button>
@@ -2879,7 +2890,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='105';
+var APPV='106';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -5653,11 +5664,12 @@ $('wlGo').onclick=()=>wlHide('up');$('wlIn').onclick=()=>wlHide('in');
 let aTab='in';
 function showAuth(view){
  $('auth').hidden=false;document.body.style.overflow='hidden';
- ['aLoading','aForm','aReset'].forEach(k=>$(k).hidden=true);
+ ['aLoading','aForm','aReset','aOtp'].forEach(k=>$(k).hidden=true);
  $('aCfg').hidden=!!sb;
  if(view==='loading'){$('aLoading').hidden=false;return}
  hideSplash();
- if(view==='reset'){$('aReset').hidden=false;$('aMsg2').textContent='';return}
+ if(view==='reset'){$('aReset').hidden=false;$('aMsg2').textContent='';setTimeout(()=>$('aNew').focus(),80);return}
+ if(view==='otp'){$('aOtp').hidden=false;$('aMsg3').textContent='';$('aMsg3').className='amsg';$('aCode').value='';setTimeout(()=>$('aCode').focus(),80);return}
  $('aForm').hidden=false;$('aCreds').hidden=!sb;drawTab();
  let seen=false;try{seen=sessionStorage.getItem('zw-seen')==='1'}catch(e){}if(!seen)wlShow();
 }
@@ -5688,8 +5700,23 @@ $('aForm').addEventListener('submit',async e=>{
    else{aTab='in';drawTab();aSay('Баталгаажуулах холбоосыг '+email+' хаяг руу илгээлээ. Холбоос дээр дарсны дараа энд нэвтэрнэ үү.')}}
  }catch(err){aSay(authErr(err),true)}finally{btn.disabled=false}
 });
-$('aForgot').onclick=async()=>{const email=$('aEmail').value.trim();if(!email){aSay('Эхлээд имэйл хаягаа бичнэ үү.',true);$('aEmail').focus();return}
- try{const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:appUrl});if(error)throw error;aSay('Нууц үг сэргээх холбоосыг '+email+' руу илгээлээ.')}catch(err){aSay(authErr(err),true)}};
+/* forgot password: email -> 6-digit code -> new password x2 -> signed in */
+let OTPE='',otpT=0;
+function otpCool(){clearInterval(otpT);let n=60;const b=$('aResend');b.disabled=true;const f=()=>{b.textContent=n>0?'Дахин илгээх ('+n+'с)':'Код дахин илгээх';if(n--<=0){clearInterval(otpT);b.disabled=false}};f();otpT=setInterval(f,1000)}
+async function otpSend(email){const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:appUrl});if(error)throw error}
+$('aForgot').onclick=async()=>{const email=$('aEmail').value.trim();if(!email||!/@/.test(email)){aSay('Эхлээд имэйл хаягаа бичнэ үү.',true);$('aEmail').focus();return}
+ const b=$('aForgot');b.disabled=true;aSay('Түр хүлээнэ үү…');
+ try{await otpSend(email);OTPE=email;aSay('');showAuth('otp');$('aOtpL').innerHTML='<b>'+esc(email)+'</b> хаяг руу баталгаажуулах код илгээлээ. Кодоо доор оруулна уу.';otpCool()}
+ catch(err){aSay(authErr(err),true)}finally{b.disabled=false}};
+$('aCode').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'');if(v!==e.target.value)e.target.value=v});
+$('aOtpBack').onclick=()=>{clearInterval(otpT);showAuth()};
+$('aResend').onclick=async()=>{if(!OTPE)return;try{await otpSend(OTPE);$('aMsg3').className='amsg';$('aMsg3').textContent='Шинэ код илгээлээ.';otpCool()}catch(err){$('aMsg3').className='amsg bad';$('aMsg3').textContent=authErr(err)}};
+$('aOtp').addEventListener('submit',async e=>{e.preventDefault();const token=$('aCode').value.trim(),m=$('aMsg3');
+ if(token.length<6){m.className='amsg bad';m.textContent='Имэйлээр ирсэн кодоо бүтэн оруулна уу.';return}
+ const b=$('aOtpGo');b.disabled=true;m.className='amsg';m.textContent='Шалгаж байна…';window.__recov=true;
+ try{const{error}=await sb.auth.verifyOtp({email:OTPE,token,type:'recovery'});if(error)throw error;clearInterval(otpT);showAuth('reset')}
+ catch(err){window.__recov=false;const s=String(err&&err.message||'');m.className='amsg bad';m.textContent=/expired|invalid|token/i.test(s)?'Код буруу эсвэл хугацаа нь дууссан байна. Дахин илгээгээд шинэ кодоо оруулна уу.':authErr(err)}
+ finally{b.disabled=false}});
 $('aLocal').onclick=startLocal;$('aLocal').hidden=!!sb;
 /* Google / Apple sign-in (Supabase OAuth). Providers are switched on in Supabase → Authentication → Providers. */
 {const OA=(window.APP_CONFIG||{}).OAUTH;if(Array.isArray(OA))document.querySelectorAll('[data-oauth]').forEach(b=>b.hidden=!OA.includes(b.dataset.oauth));}
@@ -5755,7 +5782,7 @@ $('meSavePw').onclick=async()=>{
  finally{btn.disabled=false}
 };
 $('aReset').addEventListener('submit',async e=>{e.preventDefault();const p=$('aNew').value;if(p.length<6){$('aMsg2').textContent='Хамгийн багадаа 6 тэмдэгт.';return}if(p!==$('aNew2').value){$('aMsg2').textContent='Хоёр нууц үг таарахгүй байна.';return}
- try{const{data,error}=await sb.auth.updateUser({password:p});if(error)throw error;startSession(data.user);toast('Нууц үг шинэчлэгдлээ')}catch(err){$('aMsg2').textContent=authErr(err)}});
+ try{const{data,error}=await sb.auth.updateUser({password:p});if(error)throw error;window.__recov=false;$('aNew').value=$('aNew2').value='';if(OTPE)aRemSave(OTPE);startSession(data.user);toast('Нууц үг шинэчлэгдлээ')}catch(err){$('aMsg2').textContent=/same|different from the old/i.test(String(err&&err.message))?'Шинэ нууц үг хуучнаасаа өөр байх ёстой.':authErr(err)}});
 /* profile */
 function renderMe(){
  const cloud=mode==='cloud';
@@ -6208,7 +6235,7 @@ async function boot(){
  if(!sb){if(pref==='local')startLocal();else showAuth();return}
  sb.auth.onAuthStateChange((ev,sess)=>{
   if(ev==='PASSWORD_RECOVERY'){showAuth('reset');return}
-  if((ev==='SIGNED_IN'||ev==='INITIAL_SESSION')&&sess&&sess.user&&sess.user.id!==uidCur&&$('aReset').hidden)setTimeout(()=>startSession(sess.user),0);
+  if((ev==='SIGNED_IN'||ev==='INITIAL_SESSION')&&sess&&sess.user&&sess.user.id!==uidCur&&$('aReset').hidden&&!window.__recov)setTimeout(()=>startSession(sess.user),0);
  });
  let session=null;try{const r=await sb.auth.getSession();session=r.data&&r.data.session}catch(e){}
  if(/type=recovery/.test(location.hash))return;
