@@ -3031,7 +3031,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='137';
+var APPV='138';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3839,7 +3839,8 @@ function mmCapDraw(){const on=$('mmCapOn').checked;$('mmCapB').hidden=!on;if(!on
 $('mmCapOn').onchange=()=>{if($('mmCapOn').checked&&!$('mmCapD').value)$('mmCapD').value=addM($('mmD').value||today(),12);mmCapDraw()};
 $('mmCapD').onchange=mmCapDraw;
 $('mmCapB').onclick=e=>{const b=e.target.closest('[data-capq]');if(b){$('mmCapD').value=b.dataset.capq;mmCapDraw()}};
-function mmCapCheck(){if(!S.mems)return;const r=S.mems.filter(m=>m.lock&&m.lock<=today()&&!m.op);if(!r.length||document.querySelector('.veil.on'))return;
+function mmCapCheck(){if(!S.mems)return;const r=S.mems.filter(m=>m.lock&&m.lock<=today()&&!m.op);if(document.querySelector('.veil.on'))return;
+ if(!r.length){const w=S.mems.find(m=>{if(!m.lock||m.op)return false;const n=dDiff(today(),m.lock);if(n<1||n>7)return false;try{return!localStorage.getItem('zw-cap7-'+m.id)}catch(_){return false}});if(w){try{localStorage.setItem('zw-cap7-'+w.id,'1')}catch(_){}const n=dDiff(today(),w.lock);toast('✨ '+(n===7?'Долоо хоногийн':n+' хоногийн')+' дараа өөрөөсөө захидал ирнэ',()=>go('mem'),'Харах')}return}
  const m=r[0];toast('💌 Цагийн капсул нээгдлээ! '+shortDate(m.d)+'-нд бичсэн дурсамж тань ирлээ',()=>{go('mem');openMv(m.id)},'Нээх',true)}
 /* ---- PIN түгжээ ---- */
 var MEMU=0,PIN={v:'',mode:'',first:'',cb:null,bad:0,until:0};
@@ -6293,7 +6294,7 @@ async function pushTest(){try{const{data}=await sb.auth.getSession(),t=data&&dat
  const r=await fetch(PUSH_FN(),{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.SUPABASE_ANON_KEY,Authorization:'Bearer '+t},body:JSON.stringify({test:true})});const j=await r.json().catch(()=>({}));
  toast(j.sent?'Туршилтын мэдэгдэл илгээлээ':'Илгээж чадсангүй'+(j.error?': '+j.error:''))}catch(e){toast('Илгээж чадсангүй')}}
 async function pushRefresh(){if(mode!=='cloud'||!pushOk()||Notification.permission!=='granted')return;const sub=await pushSub();pushState.on=!!sub;if(sub){try{await pushSave(sub)}catch(e){}}pushDraw()}
-const PUSH_T=[['tasks','Цагтай ажил','Эхлэхээс 10 минутын өмнө'],['morning','Өглөөний тойм','08:30 · өнөөдрийн ажил, хоцорсон'],['challenge','Challenge','20:00 · тэмдэглээгүй бол'],['review','Оройн дүгнэлт','21:00 · дүгнээгүй бол'],['week','7 хоногийн зорилго','Даваа 09:00']];
+const PUSH_T=[['tasks','Цагтай ажил','Эхлэхээс 10 минутын өмнө'],['morning','Өглөөний тойм','08:30 · өнөөдрийн ажил, хоцорсон'],['challenge','Challenge','20:00 · тэмдэглээгүй бол'],['review','Оройн дүгнэлт','21:00 · дүгнээгүй бол'],['week','7 хоногийн зорилго','Даваа 09:00'],['capsule','Ирээдүйн захидал','7 хоногийн өмнө ба нээгдэх өдөр']];
 function pushDraw(){const b=$('pushBody');if(!b)return;const pr=S.push||{};
  $('pushSub').textContent=pushState.on?'Асаалттай':'Цаг нь болсон ажлаа сануулна';
  if(mode!=='cloud'){b.innerHTML='<p>Мэдэгдэл авахын тулд нэвтэрсэн байх хэрэгтэй.</p>';return}
@@ -6313,7 +6314,7 @@ document.addEventListener('change',e=>{if(e.target.closest('[data-pushm]')){e.ta
 /* open what a notification points to: ?n=task:<id> | pj:<id> | day | ch | cal | home */
 function navTo(q){const m=/[?&]n=([^&]+)/.exec(q||'');if(!m)return false;const v=decodeURIComponent(m[1]),[k,id]=v.split(/:(.*)/);
  if(k==='task'){const it=S.items.find(i=>i.id===id);go('home');if(it)openTv(it)}else if(k==='pj'&&id){ui.pid=id;ui.ptab=typeof isCk==='function'&&isCk(id)?'chk':'tasks';ui.pst='all';go('pd')}
- else if(k==='day'){go('home');openDay()}else if(['ch','cal','home','fin','plans'].includes(k))go(k);else return false;return true}
+ else if(k==='day'){go('home');openDay()}else if(k==='mem'||k==='cap'){go('mem');if(k==='cap'&&id)setTimeout(()=>{if(memOpen()&&(S.mems||[]).some(x=>x.id===id))openMv(id)},400)}else if(['ch','cal','home','fin','plans'].includes(k))go(k);else return false;return true}
 var navPending=location.search;
 
 /* ---- soft dismiss for bottom sheets: tap the dimmed area, swipe down, or Esc; lock page scroll while open ---- */

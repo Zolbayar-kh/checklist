@@ -113,6 +113,17 @@ export function events(st: any, tz: string, team: { late: number; today: number 
   // deno-lint-ignore no-explicit-any
   if (prefs.week !== false && dow === 1 && min >= 9 * 60 && min < 12 * 60 && !(st.wgoals || []).some((g: any) => g.wk === wk))
     out.push({ key: `wg:${wk}`, title: "Шинэ 7 хоног эхэллээ", body: "Энэ 7 хоногийн 3 гол зорилгоо тавиарай", url: "?n=cal" });
+  // time capsule letters to the future self: 7 days before, and on the day they open (content never sent)
+  if (prefs.capsule !== false && min >= 9 * 60 && min < 21 * 60) {
+    // deno-lint-ignore no-explicit-any
+    const caps = (st.mems || []).filter((m: any) => m && m.lock && !m.op && /^\d{4}-\d\d-\d\d$/.test(m.lock));
+    const ago = (m: { d: string; lock: string }) => { const n = dnum(m.lock) - dnum(m.d); return n >= 360 ? `${Math.round(n / 365)} жилийн` : n >= 28 ? `${Math.round(n / 30)} сарын` : `${n} хоногийн`; };
+    for (const m of caps) {
+      const left = dnum(m.lock) - dnum(d);
+      if (left === 7) out.push({ key: `cap7:${m.id}`, title: "Долоо хоногийн дараа өөрөөсөө захидал ирнэ ✨", body: `${ago(m)} өмнө бичсэн захидал тань ${+m.lock.slice(5, 7)}-р сарын ${+m.lock.slice(8)}-нд нээгдэнэ`, url: "?n=mem" });
+      else if (left <= 0 && left > -3) out.push({ key: `cap:${m.id}`, title: "💌 Өнгөрсөн өөрөөсөө захидал ирлээ", body: `${ago(m)} өмнөх чи танд захидал үлдээжээ. Нээгээд үзээрэй`, url: `?n=cap:${m.id}` });
+    }
+  }
   return out;
 }
 
