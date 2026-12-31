@@ -1027,7 +1027,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .sto-hero{background:var(--card);border-radius:22px;padding:18px}.sto-hero>b{font-size:30px}.sto-hero>span{font-size:16px;color:var(--soft);margin-left:6px}.sto-hero .sto-bar{height:12px;margin:10px 0 8px}.sto-hero small{color:var(--soft);font-size:13px}
 .sto-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sto-ex span{font-size:12.5px;background:#FFF4E8;color:#C2611B;border-radius:999px;padding:4px 10px;font-weight:600}
 .sto-up{display:grid;gap:2px;width:100%;border:0;border-radius:20px;padding:14px 16px;margin-top:12px;text-align:left;font:inherit;cursor:pointer;color:#fff;background:linear-gradient(135deg,#2b1d14,#5a3316)}.sto-up small{color:#FFC27A}
-.sto-packs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sto-packs button{display:grid;justify-items:center;gap:2px;border:0;border-radius:20px;padding:14px 6px;background:var(--card);font:inherit;cursor:pointer;color:var(--ink);text-align:center}
+.sto-packs button.low{opacity:.5}.sto-packs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sto-packs button{display:grid;justify-items:center;gap:2px;border:0;border-radius:20px;padding:14px 6px;background:var(--card);font:inherit;cursor:pointer;color:var(--ink);text-align:center}
 .sto-packs b{font-size:19px}.sto-packs em{font-style:normal;font-weight:700;color:#F56A00;font-size:14px}.sto-packs small{font-size:11px;color:var(--soft);line-height:1.3}.sto-packs .pop{box-shadow:inset 0 0 0 2px #FF8A1F;background:#FFF8F0}
 .sto-buyh{display:grid;justify-items:center;gap:2px;margin-bottom:12px}.sto-buyh span{font-size:40px}.sto-buyh b{font-size:20px}.sto-buyh small{color:var(--soft)}
 .gf-btn{display:block;width:100%;margin-top:14px;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:700;font-size:15.5px;color:#fff;background:linear-gradient(135deg,#FF7A9A,#F56A00);box-shadow:0 12px 24px -14px rgba(245,106,0,.7);cursor:pointer}
@@ -3181,7 +3181,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='167';
+var APPV='168';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3727,7 +3727,7 @@ $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
 function closeAll(){if(typeof MMR!=='undefined'&&MMR)mmRecStop(true);if(typeof REC!=='undefined'&&REC)recStop(true);['veil','veilFmi','veilFa','veilImp','veilPlv','veilPtv','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv','veilMkh','veilMkr','veilPf','veilMm','veilMv','veilPin','veilGf','veilGv','veilFn','veilFi','veilSt','veilSto','veilLg','veilLv'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{const v=b.closest('.veil');if(v&&v.id==='veilMv'&&LGRET)veilDismiss(v);else closeAll()});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{const v=b.closest('.veil');if(v&&(v.id==='veilMv'&&LGRET||v.id==='veilSto'&&STORET))veilDismiss(v);else closeAll()});
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
  const used=S.horizons.map(h=>h.color),color=PKEYS.find(c=>!used.includes(c))||'teal',id='h'+uid();S.horizons.push({id,name,months:m,color});ui.pz=id;$('hzName').value='';$('hzMon').value='';$('hzNew').hidden=true;commit()}
@@ -4489,23 +4489,29 @@ const STO_PACKS=[[10,14900],[50,49900],[100,89900]];
 const gbF=b=>{const g=b/1073741824;return g>=10?g.toFixed(0):g>=1?g.toFixed(1):g>=0.01?g.toFixed(2):'0'};
 const stoUsedF=b=>b<1073741824?(b/1048576).toFixed(b<10485760?1:0)+' MB':gbF(b)+' GB';
 async function stoLoad(force){if(mode!=='cloud'||(!force&&Date.now()-STO.at<60000))return;STO.at=Date.now();
- try{const r=await sb.rpc('my_storage');if(r.error||!r.data)return;const d=r.data;STO={used:+d.used||0,quota:+d.quota||0,base:d.base_gb,extra:d.extra_gb,list:d.extra||[],ok:true,at:Date.now()}}catch(e){return}stoPaint()}
+ try{const r=await sb.rpc('my_storage');if(r.error||!r.data)return;const d=r.data;STO={used:+d.used||0,quota:+d.quota||0,base:d.base_gb,extra:d.extra_gb,list:d.extra||[],ok:true,at:Date.now()}}catch(e){return}stoPaint();setTimeout(stoNudge,1500)}
 function stoPct(){return STO.quota?Math.min(100,STO.used/STO.quota*100):0}
 function stoBar(){const p=stoPct();return'<div class="sto-bar'+(p>=85?' warn':'')+'"><i style="width:'+Math.max(2,p)+'%"></i></div>'}
 function stoPaint(){if($('meStoSub'))$('meStoSub').textContent=STO.ok?stoUsedF(STO.used)+' / '+gbF(STO.quota)+' GB ашигласан':'Зураг, бичлэг, дуу хоолой';if(ui.view==='mem'&&$('memSto'))$('memSto').outerHTML=stoCard()}
 function stoCard(){if(!STO.ok)return'<div id="memSto"></div>';const p=stoPct();return'<button type="button" class="sto-card'+(p>=85?' warn':'')+'" id="memSto" data-sto><span>💾</span><span><b>Хадгалалт · '+stoUsedF(STO.used)+' / '+gbF(STO.quota)+' GB</b>'+stoBar()+'<small>'+(p>=100?'Дүүрсэн. Шинэ зураг, бичлэг нэмэхийн тулд хадгалалт нэмнэ үү':p>=85?'Дүүрэх дөхлөө, хадгалалт нэмэх':'Зураг, бичлэг, дуу хоолой')+'</small></span><em>'+(p>=85?'Нэмэх':'›')+'</em></button>'}
-function openSto(msg){if(mode!=='cloud'){toast('Нэвтэрсэн байх шаардлагатай');return}stoLoad(true);const p=stoPct();
+function openSto(msg,short){if(mode!=='cloud'){toast('Нэвтэрсэн байх шаардлагатай');return}stoLoad(true);const p=stoPct(),G=1073741824,rec=short>0?(STO_PACKS.find(x=>x[0]*G>=short)||STO_PACKS[STO_PACKS.length-1])[0]:0;
  $('stoBody').innerHTML=(msg?'<div class="sto-msg">'+esc(msg)+'</div>':'')+
   '<div class="sto-hero"><b>'+stoUsedF(STO.used)+'</b><span>/ '+gbF(STO.quota)+' GB</span>'+stoBar()+'<small>'+(STO.base===10?'Жилийн эрх: 10 GB':'Туршилтын хугацаа: 1 GB')+(STO.extra?' · Нэмэлт: '+STO.extra+' GB':'')+'</small></div>'+
   (STO.list.length?'<div class="sto-ex">'+STO.list.map(x=>'<span>+'+x.gb+' GB · '+shortDate(x.until)+' хүртэл</span>').join('')+'</div>':'')+
   (STO.base===1?'<button type="button" class="sto-up" data-pay><b>Жилийн эрх авах · 10 GB</b><small>29,000₮ / жил — бүх боломж + 10 GB хадгалалт</small></button>':'')+
-  '<span class="fl">Хадгалалт нэмэх (1 жил)</span><div class="sto-packs">'+STO_PACKS.map(([g,pr],i)=>'<button type="button" data-stobuy="'+g+'"'+(i===1?' class="pop"':'')+'><b>+'+g+' GB</b><em>'+money(pr)+'</em><small>'+(i===1?'Хамгийн их сонгодог':i===0?'Жилийн бичлэг, ярилцлагад':'Гэр бүлийн архив')+'</small></button>').join('')+'</div>'+
+  '<span class="fl">Хадгалалт нэмэх (1 жил)</span><div class="sto-packs">'+STO_PACKS.map(([g,pr],i)=>{const low=short>0&&g*G<short,pop=rec?g===rec:i===1;return'<button type="button" data-stobuy="'+g+'" class="'+(pop?'pop':'')+(low?' low':'')+'"><b>+'+g+' GB</b><em>'+money(pr)+'</em><small>'+(low?'Энэ бичлэгт хүрэлцэхгүй':rec&&g===rec?'Танд тохирох':i===1?(rec?'Урт бичлэг, олон зурагт':'Хамгийн их сонгодог'):i===0?'Жилийн бичлэг, ярилцлагад':'Гэр бүлийн архив')+'</small></button>'}).join('')+'</div>'+
   '<p class="dhint">Дуу хоолой маш бага зай эзэлдэг: 1 цагийн яриа ≈ 15 MB. Бичлэг хамгийн их зай эзэлнэ: 1 минут ≈ 60–130 MB.</p>';
- closeAll();openVeil('veilSto')}
+ const cmp=['veilMm','veilFi','veilLg','veilSt'].find(v=>$(v).classList.contains('on'));if(cmp){$(cmp).classList.remove('on');STORET=cmp;$('veilSto').classList.add('on')}else{STORET=null;closeAll();openVeil('veilSto')}}
+var STORET=null;
 function stoNeed(bytes){if(!STO.ok||mode!=='cloud')return true;if(STO.used+bytes<=STO.quota)return true;
- openSto('Хадгалалт хүрэлцэхгүй байна: '+stoUsedF(bytes)+' хэрэгтэй, '+stoUsedF(Math.max(0,STO.quota-STO.used))+' үлдсэн.');return false}
+ openSto('Хадгалалт хүрэлцэхгүй байна: '+stoUsedF(bytes)+' хэрэгтэй, '+stoUsedF(Math.max(0,STO.quota-STO.used))+' үлдсэн. Хадгалалтаа ахиулах уу?',STO.used+bytes-STO.quota);return false}
+/* 90%+ дүүрэхэд 7 хоногт нэг удаа «ахиулах уу?» гэж санал болгоно */
+function stoNudge(){if(!STO.ok||mode!=='cloud'||!STO.quota)return;const p=stoPct();if(p<90)return;const k='zw-stonudge-'+(uidCur||''),lv=p>=100?100:90;
+ let o={};try{o=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}if(o.lv===lv&&Date.now()-(o.at||0)<7*864e5)return;
+ if(document.querySelector('.veil.on')||MMBUSY>0)return;try{localStorage.setItem(k,JSON.stringify({lv,at:Date.now()}))}catch(e){}
+ openSto(lv===100?'Хадгалалт дүүрсэн байна. Шинэ зураг, бичлэг нэмэхийн тулд хадгалалтаа ахиулах уу?':'Хадгалалт '+Math.round(p)+'% дүүрлээ. Дүүрэхээс өмнө ахиулах уу?')}
 function stoAdd(bytes){STO.used+=bytes;stoPaint();setTimeout(()=>stoLoad(true),3000)}
-function stoBuy(gb){const pr=(STO_PACKS.find(x=>x[0]===gb)||[0,0])[1];QP.kind='storage';QP.gb=gb;QP.inv=null;
+function stoBuy(gb){STORET=null;const pr=(STO_PACKS.find(x=>x[0]===gb)||[0,0])[1];QP.kind='storage';QP.gb=gb;QP.inv=null;
  $('payT').textContent='Хадгалалт +'+gb+' GB';$('payBody').innerHTML='<div class="sto-buyh"><span>💾</span><b>+'+gb+' GB хадгалалт</b><small>'+money(pr)+' · 12 сар</small></div><div id="qpBox"></div>';
  closeAll();openVeil('veilPay');qpCreate()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-sto]')){openSto();return}const b=e.target.closest('[data-stobuy]');if(b)stoBuy(+b.dataset.stobuy)});
@@ -5354,6 +5360,7 @@ function vdCompress(file,dur,onP){return new Promise((ok,no)=>{if(!window.MediaR
   rec.start(1000);await v.play();draw();stopT=setTimeout(()=>{try{rec.stop()}catch(e){}},(D+20)*1000)}catch(e){end(new Error('Бичлэгийг шахаж чадсангүй'))}}})}
 async function vdPrep(f,it,redraw){const p=await vdPoster(f);it.th=p.thumb;it.dur=p.dur||0;if(p.thumb)it.tu=URL.createObjectURL(p.thumb);
  if(it.dur>VD_MAX_DUR){toast('Бичлэг '+(VD_MAX_DUR>=3600?Math.round(VD_MAX_DUR/3600)+' цаг':Math.round(VD_MAX_DUR/60)+' минут')+'аас богино байх ёстой');return false}
+ if(!stoNeed(Math.min(f.size,VD_MAX_B)))return false;
  if(f.size<=VD_MAX_B){it.f=f;redraw();return true}
  if(STO_PRO){toast('Бичлэг '+Math.round(VD_MAX_B/1073741824)+' GB-аас бага байх ёстой');return false}
  it.f=null;it.comp=0;redraw();MMBUSY++;
@@ -6578,7 +6585,7 @@ function navTo(q){const m=/[?&]n=([^&]+)/.exec(q||'');if(!m)return false;const v
 var navPending=location.search;
 
 /* ---- soft dismiss for bottom sheets: tap the dimmed area, swipe down, or Esc; lock page scroll while open ---- */
-function veilDismiss(v){if(!v)return;if(v.id==='veil'){closeSheet();return}if(v.id==='veilMv'&&LGRET&&MVID&&LGRET.id===MVID.id){const r=LGRET;LGRET=null;closeAll();setTimeout(()=>{openVeil('veilLg');lgView(r.p)},260);return}if(v.id==='veilNm'){$('nmLater').click();return}closeAll()}
+function veilDismiss(v){if(!v)return;if(v.id==='veil'){closeSheet();return}if(v.id==='veilMv'&&LGRET&&MVID&&LGRET.id===MVID.id){const r=LGRET;LGRET=null;closeAll();setTimeout(()=>{openVeil('veilLg');lgView(r.p)},260);return}if(v.id==='veilNm'){$('nmLater').click();return}if(v.id==='veilSto'&&STORET){const r=STORET;STORET=null;v.classList.remove('on');$(r).classList.add('on');return}closeAll()}
 document.addEventListener('click',e=>{const v=e.target.classList&&e.target.classList.contains('veil')&&e.target.classList.contains('on')?e.target:null;if(v&&v.id!=='veil')veilDismiss(v)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const v=[...document.querySelectorAll('.veil.on')].pop();if(v&&$('cfm').hidden)veilDismiss(v)});
 var SL={on:false,y:0};
