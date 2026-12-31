@@ -140,3 +140,21 @@ begin
 end $$;
 revoke execute on function public.fam_create(text, text, text) from anon;
 grant execute on function public.fam_create(text, text, text) to authenticated;
+
+-- Бүртгэлтэй имэйлээр гишүүн нэмэх (зөвхөн цомгийн гишүүд урьж чадна)
+create or replace function public.fam_add_by_email(p_album uuid, p_email text) returns text
+language plpgsql security definer set search_path = public as $$
+declare v_user uuid; v_name text; v_email text := lower(trim(coalesce(p_email, '')));
+begin
+  if not public.is_fam_member(p_album) then raise exception 'not a member'; end if;
+  if v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then return 'invalid'; end if;
+  select id, coalesce(nullif(display_name, ''), split_part(email, '@', 1)) into v_user, v_name
+    from profiles where lower(email) = v_email;
+  if v_user is null then return 'notfound'; end if;
+  if exists (select 1 from fam_members where album_id = p_album and user_id = v_user) then return 'already'; end if;
+  if (select count(*) from fam_members where album_id = p_album) >= 50 then return 'full'; end if;
+  insert into fam_members (album_id, user_id, name) values (p_album, v_user, left(v_name, 40));
+  return 'added';
+end $$;
+revoke execute on function public.fam_add_by_email(uuid, text) from public, anon;
+grant execute on function public.fam_add_by_email(uuid, text) to authenticated;

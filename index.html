@@ -2081,6 +2081,10 @@ h1.pgt strong{display:inline;font-weight:700}
 .fi-ti{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#7b9cff,#5b6ee8);flex:none}.fi-ti svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
 .fi-tt{flex:1;min-width:0;display:grid}.fi-tt b{font-size:14.5px}.fi-tt small{font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fi-dot{font-style:normal;min-width:20px;height:20px;border-radius:999px;background:#E5383B;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 6px}.fi-ch2{width:18px;height:18px;transform:rotate(-90deg);color:var(--soft)}
+.fmi-hero{display:grid;justify-items:center;text-align:center;gap:4px;margin:0 0 14px}.fmi-hero span{font-size:34px;width:68px;height:68px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 0 0 2px #FFB877}.fmi-hero b{font-size:18px}.fmi-hero p{margin:0 6px;font-size:13.5px;color:var(--soft);line-height:1.5}
+.fmi-row{display:flex;gap:8px}.fmi-row .inp{flex:1;margin:0}.fmi-go{flex:none;border:0;border-radius:16px;background:var(--ink);color:var(--g3);font:inherit;font-weight:700;padding:0 18px;cursor:pointer}.fmi-go:disabled{opacity:.6}
+.fmi-msg{min-height:20px;margin:6px 2px 0;font-size:13px}.fmi-msg.ok{color:var(--low)}.fmi-msg.warn{color:var(--med)}.fmi-msg.bad{color:var(--high)}
+.fmi-or{display:flex;align-items:center;gap:10px;margin:10px 0;color:var(--soft);font-size:12.5px}.fmi-or::before,.fmi-or::after{content:"";flex:1;height:1px;background:var(--line)}.fmi-link{width:100%}
 .fa-mn{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.fa-mn b{font-size:16px}.fa-mn .circle{width:40px;height:40px}.fa-mn .circle:disabled{opacity:.3}
 .fa-tabs{margin-bottom:12px;display:grid;grid-template-columns:repeat(3,1fr)}
 .fa-hero{background:linear-gradient(150deg,#2a1a10,#4a2a14);color:#FFF1E4;border-radius:24px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;margin-bottom:10px}
@@ -2843,6 +2847,15 @@ h1.pgt strong{display:inline;font-weight:700}
   <div id="tvBody"></div>
  </div>
 </div>
+<div class="veil" id="veilFmi">
+ <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="fmiT">
+  <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="fmiT">Гишүүн нэмэх</b><span style="width:44px"></span></div>
+  <div class="fmi-hero"><span id="fmiE">👨‍👩‍👧</span><b id="fmiN"></b><p>Oddo-д бүртгэлтэй хүний имэйлийг бичээд нэмнэ. Тэр шууд цомгийг харж, дурсамж нэмэх боломжтой болно.</p></div>
+  <form id="fmiF" autocomplete="off" novalidate><label class="flabel" for="fmiEm">Имэйл хаяг</label><div class="fmi-row"><input class="inp" id="fmiEm" type="email" inputmode="email" autocapitalize="off" placeholder="name@gmail.com" aria-describedby="fmiMsg"><button type="submit" class="fmi-go" id="fmiGo">Нэмэх</button></div><p class="fmi-msg" id="fmiMsg" aria-live="polite"></p></form>
+  <div class="fmi-or"><span>эсвэл</span></div>
+  <button type="button" class="ghostbtn fmi-link" data-fmilink>🔗 Урилгын холбоос илгээх</button><p class="dhint" style="text-align:center;margin-top:6px">Бүртгэлгүй хүнд холбоос илгээвэл бүртгүүлээд нэгдэнэ</p>
+ </div>
+</div>
 <div class="veil" id="veilFa">
  <div class="sheet fasheet" role="dialog" aria-modal="true" aria-labelledby="faT">
   <div class="shead"><button class="circle" type="button" data-close aria-label="Хаах"><svg class="i"><use href="#i-x"/></svg></button><b id="faT">📊 Сарын шинжилгээ</b><span style="width:44px"></span></div>
@@ -3167,7 +3180,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='163';
+var APPV='164';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3712,7 +3725,7 @@ function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<to
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){if(typeof MMR!=='undefined'&&MMR)mmRecStop(true);if(typeof REC!=='undefined'&&REC)recStop(true);['veil','veilFa','veilImp','veilPlv','veilPtv','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv','veilMkh','veilMkr','veilPf','veilMm','veilMv','veilPin','veilGf','veilGv','veilFn','veilFi','veilSt','veilSto','veilLg','veilLv'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
+function closeAll(){if(typeof MMR!=='undefined'&&MMR)mmRecStop(true);if(typeof REC!=='undefined'&&REC)recStop(true);['veil','veilFmi','veilFa','veilImp','veilPlv','veilPtv','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv','veilMkh','veilMkr','veilPf','veilMm','veilMv','veilPin','veilGf','veilGv','veilFn','veilFi','veilSt','veilSto','veilLg','veilLv'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{const v=b.closest('.veil');if(v&&v.id==='veilMv'&&LGRET)veilDismiss(v);else closeAll()});
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
@@ -4437,11 +4450,24 @@ $('fnDel').onclick=async()=>{if(!FNE)return;if(await askConfirm({danger:true,tit
 $('fnF').addEventListener('submit',async e=>{e.preventDefault();const n=$('fnName').value.trim();if(!n){$('fnName').focus();return}
  if(FNE){const r=await sb.from('fam_albums').update({name:n.slice(0,60),emoji:fnEm}).eq('id',FNE.id);if(r.error){toast(r.error.message);return}FNE.name=n.slice(0,60);FNE.emoji=fnEm;closeAll();renderFam();toast('Хадгалагдлаа');return}
  const r=await sb.rpc('fam_create',{p_name:n,p_emoji:fnEm,p_owner_name:famMy()});if(r.error){toast(gMissingErr(r.error)?'Supabase дээр supabase-family.sql ажиллуулна уу':r.error.message);return}closeAll();await famLoad(true);openFam(r.data);toast('Цомог үүслээ! Одоо гэр бүлээ уриарай')});
+function openFmi(){const a=FAM.list.find(x=>x.id===FAM.cur);if(!a)return;$('fmiE').textContent=a.emoji||'👨‍👩‍👧';$('fmiN').textContent=a.name;$('fmiEm').value='';$('fmiMsg').textContent='';$('fmiMsg').className='fmi-msg';openVeil('veilFmi');setTimeout(()=>{try{$('fmiEm').focus()}catch(e){}},300)}
+$('fmiEm').addEventListener('input',()=>{$('fmiMsg').textContent='';$('fmiMsg').className='fmi-msg'});
+$('fmiF').addEventListener('submit',async e=>{e.preventDefault();const a=FAM.list.find(x=>x.id===FAM.cur),em=$('fmiEm').value.trim().toLowerCase(),msg=$('fmiMsg'),b=$('fmiGo');if(!a)return;
+ const say=(t,k)=>{msg.textContent=t;msg.className='fmi-msg '+(k||'')};
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){say('Зөв имэйл хаяг оруулна уу','bad');return}
+ b.disabled=true;b.textContent='…';let r;try{const{data,error}=await sb.rpc('fam_add_by_email',{p_album:a.id,p_email:em});if(error)throw error;r=data}catch(err){b.disabled=false;b.textContent='Нэмэх';
+  say(/function|schema cache|PGRST202/i.test((err.message||'')+' '+(err.code||''))?'Supabase дээр supabase-family.sql-ийг дахин ажиллуулна уу':'Алдаа гарлаа. Дахин оролдоно уу','bad');return}
+ b.disabled=false;b.textContent='Нэмэх';
+ if(r==='added'){say('✓ '+em+' цомогт нэмэгдлээ','ok');$('fmiEm').value='';try{await famLoad(true)}catch(_){}renderFam();toast('👨‍👩‍👧 Шинэ гишүүн нэмэгдлээ')}
+ else if(r==='already')say('Энэ хүн цомогт аль хэдийн байна','warn');
+ else if(r==='notfound')say('Энэ имэйлээр Oddo-д бүртгэл олдсонгүй. Доорх холбоосоор урина уу','warn');
+ else if(r==='full')say('Цомогт 50 хүртэл гишүүн нэмэх боломжтой','warn');
+ else say('Зөв имэйл хаяг оруулна уу','bad')});
 async function famInvite(){const a=FAM.list.find(x=>x.id===FAM.cur);if(!a)return;const u=appUrl+'?fam='+a.invite_code,t=(a.emoji||'')+' «'+a.name+'» гэр бүлийн цомогт нэгдээрэй. Хамтдаа дурсамжаа хадгалъя: '+u;
  try{if(navigator.share){await navigator.share({text:t});return}}catch(e){return}try{await navigator.clipboard.writeText(t);toast('Урилгын холбоос хуулагдлаа')}catch(e){toast(u)}}
 document.addEventListener('click',async e=>{const t=e.target;
  if(t.closest('[data-fmnew]')){openFn();return}const o=t.closest('[data-fmopen]');if(o){openFam(o.dataset.fmopen);return}
- if(t.closest('[data-fminv]')){famInvite();return}if(t.closest('[data-fmadd]')){openFi();return}const sn=t.closest('[data-stnew]');if(sn){openSt(sn.dataset.stnew||'');return}
+ if(t.closest('[data-fminv]')){openFmi();return}if(t.closest('[data-fmilink]')){famInvite();return}if(t.closest('[data-fmadd]')){openFi();return}const sn=t.closest('[data-stnew]');if(sn){openSt(sn.dataset.stnew||'');return}
  const tb=t.closest('[data-fmtab]');if(tb){FAM.tab=tb.dataset.fmtab;renderFam();return}
  const vd=t.closest('[data-fmvd]');if(vd){try{const u=await famUrl(vd.dataset.fmvd);vd.outerHTML='<video src="'+u+'" controls autoplay playsinline class="mv-video"></video>'}catch(err){toast('Тоглуулж чадсангүй')}return}
  const au=t.closest('[data-fmau]');if(au){try{const u=await famUrl(au.dataset.fmau);au.outerHTML='<audio src="'+u+'" controls autoplay class="mv-audio"></audio>'}catch(err){toast('Тоглуулж чадсангүй')}return}
