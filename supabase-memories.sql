@@ -8,7 +8,7 @@ values ('memories', 'memories', false, 52428800,
               'audio/webm','audio/mp4','audio/x-m4a','audio/m4a','audio/aac','audio/mpeg','audio/ogg','audio/wav'])
 on conflict (id) do update
   set public = false,
-      file_size_limit = excluded.file_size_limit,
+      file_size_limit = greatest(coalesce(storage.buckets.file_size_limit, 0), excluded.file_size_limit),  -- Pro дээр нэмсэн хязгаарыг бууруулахгүй
       allowed_mime_types = excluded.allowed_mime_types;
 
 drop policy if exists mem_select on storage.objects;

@@ -110,7 +110,7 @@ grant select, insert, update, delete on public.fam_albums, public.fam_members, p
 
 -- Файлууд: "family" bucket, <album_id>/<user_id>/<файл>
 insert into storage.buckets (id, name, public, file_size_limit) values ('family', 'family', false, 52428800)
-on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit;
+on conflict (id) do update set public = false, file_size_limit = greatest(coalesce(storage.buckets.file_size_limit, 0), excluded.file_size_limit);
 drop policy if exists fam_obj_read on storage.objects;
 create policy fam_obj_read on storage.objects for select to authenticated
   using (bucket_id = 'family' and public.is_fam_member(public.try_uuid((storage.foldername(name))[1])));

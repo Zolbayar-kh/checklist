@@ -3181,7 +3181,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='166';
+var APPV='167';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -4205,15 +4205,15 @@ function lgMdHTML(){const E=LG.edit;if(!E)return'';
  const a=E.media.map((m,i)=>m.k==='au'?'<div class="mm-ai"><button type="button" class="mm-ap" data-lvau="'+esc(m.p)+'">▶</button><span>🎙 Дуу хоолой · '+fmtDur(m.dur||0)+'</span><button type="button" class="x" data-lgmrm="'+i+'" aria-label="Хасах">×</button></div>':'').join('')+
   E.add.map((m,i)=>m.k==='au'?'<div class="mm-ai new"><audio src="'+m.u+'" controls preload="metadata"></audio><button type="button" class="x" data-lgarm="'+i+'" aria-label="Хасах">×</button></div>':'').join('');
  const g=E.media.map((m,i)=>m.k==='au'||m.k==='fl'?'':'<div class="mm-pi'+(m.k==='vd'?' vid':'')+'">'+mmImg(m.k==='vd'?(m.th||''):m.p)+(m.k==='vd'?'<span class="mm-vb">▶ '+fmtDur(m.dur||0)+'</span>':'')+'<button type="button" data-lgmrm="'+i+'" aria-label="Хасах">×</button></div>').join('')+
- E.add.map((m,i)=>m.k==='au'||m.k==='fl'?'':'<div class="mm-pi'+(m.k==='vd'?' vid':'')+'">'+((m.k==='vd'?m.tu:m.u)?'<img src="'+(m.k==='vd'?m.tu:m.u)+'" alt="">':'')+(m.k==='vd'?'<span class="mm-vb">▶ '+fmtDur(m.dur||0)+'</span>':'')+'<button type="button" data-lgarm="'+i+'" aria-label="Хасах">×</button></div>').join('');
+ E.add.map((m,i)=>m.k==='au'||m.k==='fl'?'':'<div class="mm-pi'+(m.k==='vd'?' vid':'')+'">'+((m.k==='vd'?m.tu:m.u)?'<img src="'+(m.k==='vd'?m.tu:m.u)+'" alt="">':'')+(m.k==='vd'?(m.comp!=null?vcompTag(m):'<span class="mm-vb">▶ '+fmtDur(m.dur||0)+'</span>'):'')+'<button type="button" data-lgarm="'+i+'" aria-label="Хасах">×</button></div>').join('');
  const fl=E.media.map((m,i)=>m.k==='fl'?flChip(m,'memories','data-lgmrm="'+i+'"'):'').join('')+E.add.map((m,i)=>m.k==='fl'?flNew(m.f,'data-lgarm="'+i+'"'):'').join('');
  return(a?'<div class="mm-au">'+a+'</div>':'')+(fl?'<div class="fl-list">'+fl+'</div>':'')+(g?'<div class="mm-ph">'+g+'</div>':'')}
 function lgMdDraw(){const el=$('lgMd');if(el){el.innerHTML=lgMdHTML();vdThumbs(el)}}
 document.addEventListener('change',async e=>{const t=e.target;if(!LG.edit)return;
  if(t.id==='lgDoc'){const L=[];flPick(L,t.files);L.forEach(f=>LG.edit.add.push({k:'fl',f}));t.value='';lgMdDraw()}
  if(t.id==='lgPh'){[...t.files].slice(0,10).forEach(f=>LG.edit.add.push({k:'ph',f,u:URL.createObjectURL(f)}));t.value='';lgMdDraw()}
- if(t.id==='lgVd'&&t.files[0]){const f=t.files[0];t.value='';if(f.size>50*1024*1024){toast('Бичлэг 50 MB-аас бага байх ёстой');return}const o={k:'vd',f,u:URL.createObjectURL(f),dur:0,th:null,tu:''};LG.edit.add.push(o);lgMdDraw();
-  try{const p=await vdPoster(f);o.th=p.thumb;o.dur=p.dur;if(p.thumb)o.tu=URL.createObjectURL(p.thumb);lgMdDraw()}catch(x){}}});
+ if(t.id==='lgVd'&&t.files[0]){const f=t.files[0];t.value='';const E=LG.edit,o={k:'vd',vk:uid(),f:null,dur:0,th:null,tu:''};E.add.push(o);lgMdDraw();
+  if(!(await vdPrep(f,o,lgMdDraw))){const j=E.add.indexOf(o);if(j>=0)E.add.splice(j,1);lgMdDraw()}}});
 function lgPkRead(){const E=LG.edit;if(!E||!document.querySelector('[data-lgpk]'))return;document.querySelectorAll('[data-lgpk]').forEach(c=>{if(c.checked)E.pick.add(c.dataset.lgpk);else E.pick.delete(c.dataset.lgpk)})}
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-lgpk]')&&LG.edit){lgPkRead();const sc=$('lgBody').parentNode,y=sc.scrollTop;lgDraw();sc.scrollTop=y}});
 function lgRead(){const E=LG.edit;if(!E||!$('lgNote'))return;E.note=$('lgNote').value.slice(0,5000);if($('lgTitle'))E.title=$('lgTitle').value.trim().slice(0,60)}
@@ -4269,13 +4269,13 @@ document.addEventListener('click',async e=>{
   const g={id:'lg-'+r.mid,lg:1,bk:'memories',sender_name:x.owner_name,mem_date:d.d,mood:d.mood||0,opened_at:'1',body:JSON.stringify({t:d.t||'',x:d.x||''}),media:[...(d.ph||[]).map(p=>({k:'ph',p})),...(d.vd||[]).map(v=>({k:'vd',p:v.p,th:v.th,dur:v.dur})),...(d.au||[]).map(a=>({k:'au',p:a.p,dur:a.dur})),...(d.fl||[]).map(f=>({k:'fl',p:f.p,n:f.n,sz:f.sz}))]};
   $('gvT').textContent='🌳 Өвлүүлсэн дурсамж';closeAll();openVeil('veilGv');await gvShow(g,null);LG.back=r.owner;return}
 });
-async function lgSave(){const E=LG.edit,b=$('lgSave');if(!lgPaid()){openPay();return}if(!E.heirs.length){toast('👥 Дор хаяж нэг өвлөгч нэмнэ үү');return}if(REC){toast('Эхлээд дуу бичлэгээ зогсооно уу');return}
+async function lgSave(){const E=LG.edit,b=$('lgSave');if(!lgPaid()){openPay();return}if(!E.heirs.length){toast('👥 Дор хаяж нэг өвлөгч нэмнэ үү');return}if(REC){toast('Эхлээд дуу бичлэгээ зогсооно уу');return}if(E.add.some(x=>x.k==='vd'&&!x.f)){toast('Бичлэг шахагдаж дуусаагүй байна. Түр хүлээнэ үү');return}
  const upB=E.add.reduce((a,x)=>a+(x.k==='ph'?Math.min(x.f.size,600000):x.k==='vd'?x.f.size+60000:x.k==='fl'?x.f.size:x.b.size),0);if(upB&&!stoNeed(upB))return;
  b.disabled=true;b.textContent=E.add.length?'Хуулж байна…':'Хадгалж байна…';
  try{const rnd=()=>Math.random().toString(36).slice(2,8);let i=0;
   for(const a of E.add){b.textContent='Хуулж байна… '+(++i)+'/'+E.add.length;
    if(a.k==='ph'){const blob=await gShrink(a.f,1600),p=uidCur+'/legacy/'+rnd()+'.jpg',u=await sb.storage.from('memories').upload(p,blob,{contentType:'image/jpeg',upsert:false});if(u.error)throw u.error;E.media.push({k:'ph',p})}
-   else if(a.k==='vd'){const ext=/quicktime|mov/i.test(a.f.type)?'mov':/webm/.test(a.f.type)?'webm':'mp4',p=uidCur+'/legacy/'+rnd()+'.'+ext,u=await sb.storage.from('memories').upload(p,a.f,{contentType:a.f.type||'video/mp4',upsert:false});if(u.error)throw u.error;let th='';
+   else if(a.k==='vd'){const ext=/quicktime|mov/i.test(a.f.type)?'mov':/webm/.test(a.f.type)?'webm':'mp4',p=uidCur+'/legacy/'+rnd()+'.'+ext,u=await bigUp('memories',p,a.f,a.f.type||'video/mp4',pc=>{b.textContent='Бичлэг хуулж байна '+pc+'%'});if(u.error)throw u.error;let th='';
     if(a.th){const tp=p.replace(/\.\w+$/,'')+'.jpg',u2=await sb.storage.from('memories').upload(tp,a.th,{contentType:'image/jpeg',upsert:true});if(!u2.error)th=tp}E.media.push({k:'vd',p,th,dur:a.dur||0})}
    else if(a.k==='fl'){const p=uidCur+'/legacy/'+rnd()+'.'+flExt(a.f.name),u=await sb.storage.from('memories').upload(p,a.f,{contentType:a.f.type||'application/octet-stream',upsert:false});if(u.error)throw u.error;E.media.push({k:'fl',p,n:a.f.name.slice(0,120),sz:a.f.size})}
    else{const ty=a.b.type||'audio/webm',ext=/mp4|m4a|aac/.test(ty)?'m4a':/ogg/.test(ty)?'ogg':'webm',p=uidCur+'/legacy/'+rnd()+'.'+ext,u=await sb.storage.from('memories').upload(p,a.b,{contentType:ty,upsert:false});if(u.error)throw u.error;E.media.push({k:'au',p,dur:a.dur||0})}}
@@ -4385,9 +4385,9 @@ function recStart(panel,onDone){if(!navigator.mediaDevices||!window.MediaRecorde
   rec.start(500);panel.hidden=false;const te=panel.querySelector('.rec-t');r.t=setInterval(()=>{const s0=(Date.now()-t0)/1000;if(te)te.textContent=fmtDur(s0);if(s0>=3600)recStop()},250);if(panel.onstart)panel.onstart()
  }).catch(()=>toast('Микрофоны зөвшөөрөл өгөөгүй байна'))}
 function recStop(cancel){if(!REC)return;const r=REC;REC=null;clearInterval(r.t);r.cancel=!!cancel;try{r.rec.state!=='inactive'&&r.rec.stop()}catch(e){r.st.getTracks().forEach(t=>t.stop())}r.panel.hidden=true;if(r.panel.onend)r.panel.onend()}
-async function famUpload(aid,blob,ext,type){const p=aid+'/'+uidCur+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+'.'+ext;const up=await sb.storage.from('family').upload(p,blob,{contentType:type,upsert:false});if(up.error)throw new Error(/bucket|not found/i.test(up.error.message)?'supabase-family.sql ажиллуулах шаардлагатай':up.error.message);return p}
+async function famUpload(aid,blob,ext,type,onP){const p=aid+'/'+uidCur+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+'.'+ext;const up=await bigUp('family',p,blob,type,onP);if(up.error)throw new Error(/bucket|not found/i.test(up.error.message)?'supabase-family.sql ажиллуулах шаардлагатай':up.error.message);return p}
 async function famMedia(aid,ph,vd,au,fl){const media=[];for(const f of ph){const b=await gShrink(f,1600);media.push({k:'ph',p:await famUpload(aid,b,'jpg','image/jpeg')})}
- for(const v of vd){const ext=/quicktime|mov/i.test(v.f.type)?'mov':/webm/.test(v.f.type)?'webm':'mp4',o={k:'vd',p:await famUpload(aid,v.f,ext,v.f.type||'video/mp4'),dur:v.dur||0};if(v.th)o.th=await famUpload(aid,v.th,'jpg','image/jpeg');media.push(o)}
+ for(const v of vd){const ext=/quicktime|mov/i.test(v.f.type)?'mov':/webm/.test(v.f.type)?'webm':'mp4',o={k:'vd',p:await famUpload(aid,v.f,ext,v.f.type||'video/mp4',FI.onP),dur:v.dur||0};if(v.th)o.th=await famUpload(aid,v.th,'jpg','image/jpeg');media.push(o)}
  for(const a of au){const ty=a.b.type||'audio/webm';media.push({k:'au',p:await famUpload(aid,a.b,/mp4|m4a|aac/.test(ty)?'m4a':'webm',ty),dur:a.dur||0})}
  for(const f of fl||[])media.push({k:'fl',p:await famUpload(aid,f,flExt(f.name),f.type||'application/octet-stream'),n:f.name.slice(0,120),sz:f.size});return media}
 /* composer */
@@ -4407,7 +4407,7 @@ $('fiF').addEventListener('click',e=>{if(e.target.closest('[data-recfor=fi]')){r
  const a=e.target.closest('[data-fiax]');if(a){FI.au.splice(+a.dataset.fiax,1);fiDraw();return}const v=e.target.closest('[data-fivx]');if(v){FI.vd.splice(+v.dataset.fivx,1);fiDraw();return}const p=e.target.closest('[data-fipx]');if(p){FI.ph.splice(+p.dataset.fipx,1);fiDraw()}});
 $('fiF').addEventListener('submit',async e=>{e.preventDefault();if(REC){toast('Эхлээд бичлэгээ зогсооно уу');return}const t=$('fiTi').value.trim(),x=$('fiX').value.trim();
  if(!t&&!x&&!FI.ph.length&&!FI.vd.length&&!FI.au.length&&!FI.fl.length&&!(FI.keep||[]).length){toast('Юу ч болов нэмээрэй');return}if(FI.vd.some(v=>!v.f)){toast('Бичлэг шахагдаж дуусаагүй байна. Түр хүлээнэ үү');return}const upB=FI.ph.reduce((a,x)=>a+Math.min(x.f.size,600000),0)+FI.vd.reduce((a,x)=>a+x.f.size+60000,0)+FI.au.reduce((a,x)=>a+x.b.size,0)+FI.fl.reduce((a,f)=>a+f.size,0);if(upB&&!stoNeed(upB))return;
- const b=$('fiSave');b.disabled=true;b.textContent='Хуулж байна…';const aid=FAM.cur;
+ const b=$('fiSave');b.disabled=true;b.textContent='Хуулж байна…';FI.onP=pc=>{b.textContent='Бичлэг хуулж байна '+pc+'%'};const aid=FAM.cur;
  if(FI.edit){const it=FI.edit;try{const add=await famMedia(aid,FI.ph.map(p=>p.f),FI.vd,FI.au,FI.fl),patch={d:$('fiD').value||it.d,t:t.slice(0,120),x:x.slice(0,20000),media:[...FI.keep,...add]};
    const{error}=await sb.from('fam_items').update(patch).eq('id',it.id);if(error)throw error;Object.assign(it,patch);if(upB)stoAdd(upB);if(FI.rm.length)sb.storage.from('family').remove(FI.rm).then(()=>{},()=>{});closeAll();renderFam();toast('Хадгалагдлаа')}
   catch(err){toast(err.message||String(err))}finally{b.disabled=false;b.textContent='Хадгалах'}return}
@@ -4581,7 +4581,7 @@ $('mmF').addEventListener('submit',async e=>{e.preventDefault();{const st=$('mmF
  MMBUSY++;try{for(const a of MM.add){const blob=await gShrink(a.f,1600),p=uidCur+'/mem/'+id+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
    const up=await upTry(()=>sb.storage.from('memories').upload(p,blob,{contentType:'image/jpeg',upsert:false}));if(up.error)throw new Error(/bucket|not found/i.test(up.error.message)?'Зураг хадгалахын тулд Supabase дээр supabase-memories.sql ажиллуулна уу':up.error.message);ph.push(p)}
   for(const v of MM.addV){const ext=/quicktime|mov/i.test(v.f.type)?'mov':/webm/.test(v.f.type)?'webm':'mp4',p=uidCur+'/mem/'+id+'-'+rnd()+'.'+ext;
-   const up=await upTry(()=>sb.storage.from('memories').upload(p,v.f,{contentType:v.f.type||'video/mp4',upsert:false}));if(up.error)throw upErr(up.error);let th='';
+   const up=await bigUp('memories',p,v.f,v.f.type||'video/mp4',pc=>{btn.textContent='Бичлэг хуулж байна '+pc+'%'});btn.textContent='Хадгалж байна…';if(up.error)throw upErr(up.error);let th='';
    if(v.th){const tp=p.replace(/\.\w+$/,'')+'.jpg',u2=await sb.storage.from('memories').upload(tp,v.th,{contentType:'image/jpeg',upsert:true});if(!u2.error)th=tp}vd.push({p,th,dur:v.dur||0})}
   for(const a of MM.addA){const ty=a.b.type||'audio/webm',ext=/mp4|m4a|aac/.test(ty)?'m4a':/ogg/.test(ty)?'ogg':'webm',p=uidCur+'/mem/'+id+'-'+rnd()+'.'+ext;
    const up=await upTry(()=>sb.storage.from('memories').upload(p,a.b,{contentType:ty,upsert:false}));if(up.error)throw upErr(up.error);au.push({p,dur:a.dur||0})}
@@ -5319,7 +5319,9 @@ function flashTo(sel,tries){setTimeout(()=>{const el=[...document.querySelectorA
 setInterval(()=>{if(!document.hidden)ntfBadge()},60000);
 
 /* ---- video diary (Supabase Storage bucket "memories") ---- */
-const VD_MAX_S=180,VD_MAX_B=50*1024*1024;
+/* Видео хязгаар. config.js → STORAGE_PRO:true болговол (Supabase Pro) бичлэгийг шахалгүй, 3 цаг хүртэл, хэсэгчлэн (TUS) хуулна. */
+const CFG_=window.APP_CONFIG||{},STO_PRO=!!CFG_.STORAGE_PRO,VD_FREE_B=50*1024*1024;
+const VD_MAX_S=180,VD_MAX_B=STO_PRO?Math.max(50,+CFG_.VIDEO_MAX_MB||10240)*1048576:VD_FREE_B,VD_MAX_DUR=STO_PRO?Math.max(600,+CFG_.VIDEO_MAX_MIN||180)*60:600;
 const VD_Q={low:['Өнөөдөр юунаас болж хэцүү байсан бэ?','Яагаад тэр зүйл тань дээр ийм их нөлөөлсөн гэж бодож байна?','Тэр үед юу мэдэрсэн бэ?','Юуг өөрөөр хийж болох байсан бэ?','Маргааш өөртөө юу хэлэх вэ?'],
  mid:['Өнөөдөр хамгийн их юу санаанд үлдсэн бэ?','Юу сайн болсон, юу хэцүү байсан бэ?','Юунаас суралцсан бэ?','Маргааш юунд анхаарах вэ?'],
  high:['Өнөөдөр юу таныг баярлуулсан бэ?','Юунд талархаж байна?','Энэ амжилтад юу нөлөөлсөн бэ?','Энэ мэдрэмжийг маргааш хэрхэн давтах вэ?']};
@@ -5351,19 +5353,38 @@ function vdCompress(file,dur,onP){return new Promise((ok,no)=>{if(!window.MediaR
   if(ac&&ac.state==='suspended')try{await ac.resume()}catch(e){}
   rec.start(1000);await v.play();draw();stopT=setTimeout(()=>{try{rec.stop()}catch(e){}},(D+20)*1000)}catch(e){end(new Error('Бичлэгийг шахаж чадсангүй'))}}})}
 async function vdPrep(f,it,redraw){const p=await vdPoster(f);it.th=p.thumb;it.dur=p.dur||0;if(p.thumb)it.tu=URL.createObjectURL(p.thumb);
+ if(it.dur>VD_MAX_DUR){toast('Бичлэг '+(VD_MAX_DUR>=3600?Math.round(VD_MAX_DUR/3600)+' цаг':Math.round(VD_MAX_DUR/60)+' минут')+'аас богино байх ёстой');return false}
  if(f.size<=VD_MAX_B){it.f=f;redraw();return true}
- if(it.dur>600){toast('Бичлэг 10 минутаас богино байх ёстой');return false}
+ if(STO_PRO){toast('Бичлэг '+Math.round(VD_MAX_B/1073741824)+' GB-аас бага байх ёстой');return false}
  it.f=null;it.comp=0;redraw();MMBUSY++;
- try{const b=await vdCompress(f,it.dur,pc=>{if(pc!==it.comp){it.comp=pc;const el=document.querySelector('[data-vcomp="'+it.k+'"]');if(el)el.textContent='Шахаж байна '+pc+'%'}});
+ try{const b=await vdCompress(f,it.dur,pc=>{if(pc!==it.comp){it.comp=pc;const el=document.querySelector('[data-vcomp="'+(it.vk||it.k)+'"]');if(el)el.textContent='Шахаж байна '+pc+'%'}});
   if(b.size>VD_MAX_B||b.size<1000){toast('Бичлэг шахсан ч хэт том хэвээр байна. Богиносгоод дахин оруулна уу');return false}
   it.f=b;it.comp=null;redraw();toast('🎬 Бичлэгийг '+Math.round(f.size/1048576)+'MB → '+Math.round(b.size/1048576)+'MB болгож шахлаа');return true}
  catch(e){toast(e.message||'Бичлэгийг шахаж чадсангүй');return false}finally{MMBUSY--}}
-const vcompTag=v=>v.comp!=null?'<span class="mm-vc" data-vcomp="'+v.k+'">Шахаж байна '+v.comp+'%</span>':'';
+const vcompTag=v=>v.comp!=null?'<span class="mm-vc" data-vcomp="'+(v.vk||v.k)+'">Шахаж байна '+v.comp+'%</span>':'';
 /* uploads: retry on network drop (e.g. the app was in the background) */
 async function upTry(fn){let r;for(let k=0;k<4;k++){try{r=await fn()}catch(e){r={error:e}}if(!r.error)return r;const m=String(r.error.message||r.error);
   if(!/fetch|network|load failed|timeout|aborted|connection|offline|503|502|504/i.test(m))return r;
   if(document.visibilityState!=='visible')await new Promise(res=>{const h=()=>{if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',h);res()}};document.addEventListener('visibilitychange',h)});
   await new Promise(res=>setTimeout(res,1500*(k+1)))}return r}
+/* big files: resumable (TUS) upload in 6MB chunks — survives drops, continues where it stopped. Used only on Supabase Pro. */
+function tusLib(){return window.tus?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vendor/tus.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('Хуулах сан ачаалж чадсангүй'));document.head.appendChild(sc)})}
+let WAKE=null;async function wakeOn(){try{if(navigator.wakeLock&&!WAKE)WAKE=await navigator.wakeLock.request('screen')}catch(e){}}
+function wakeOff(){try{WAKE&&WAKE.release()}catch(e){}WAKE=null}
+async function bigUp(bucket,path,file,type,onP){
+ if(!STO_PRO||file.size<=6*1048576)return upTry(()=>sb.storage.from(bucket).upload(path,file,{contentType:type,upsert:false}));
+ await tusLib();const{data}=await sb.auth.getSession(),tk=data&&data.session&&data.session.access_token;if(!tk)return{error:new Error('Дахин нэвтэрнэ үү')};
+ const base=String(CFG_.SUPABASE_URL||'').replace(/\/$/,''),m=base.match(/^https:\/\/([a-z0-9]+)\.supabase\.co$/),ep=m?'https://'+m[1]+'.storage.supabase.co/storage/v1/upload/resumable':base+'/storage/v1/upload/resumable';
+ MMBUSY++;wakeOn();const vh=()=>{if(document.visibilityState==='visible')wakeOn()};document.addEventListener('visibilitychange',vh);
+ try{return await new Promise(res=>{const up=new tus.Upload(file,{endpoint:ep,chunkSize:6*1024*1024,retryDelays:[0,1000,3000,5000,10000,20000,30000,60000,60000,120000],
+   headers:{'x-upsert':'false'},uploadDataDuringCreation:true,removeFingerprintOnSuccess:true,
+   metadata:{bucketName:bucket,objectName:path,contentType:type,cacheControl:'3600'},
+   onBeforeRequest:async req=>{let t=tk;try{const r=await sb.auth.getSession();t=(r.data&&r.data.session&&r.data.session.access_token)||tk}catch(e){}req.setHeader('authorization','Bearer '+t)},
+   onShouldRetry:(err,n)=>{const st=err&&err.originalResponse?err.originalResponse.getStatus():0;return !(st===400||st===403||st===409||st===413)},
+   onError:e=>{const r=e&&e.originalResponse,b=r?String(r.getBody()||''):'';res({error:new Error(/exceed|maximum|413|too large/i.test(b+e.message)?'Файл Supabase-ийн хэмжээний хязгаараас том байна (Storage → Global file size limit)':'Хуулж чадсангүй: '+(b||e.message||e))})},
+   onProgress:(a,t)=>{onP&&onP(Math.min(99,Math.floor(a/t*100)))},onSuccess:()=>res({data:{path}})});
+  up.findPreviousUploads().then(p=>{if(p.length)up.resumeFromPreviousUpload(p[0]);up.start()})})}
+ finally{MMBUSY--;document.removeEventListener('visibilitychange',vh);wakeOff()}}
 function vdPoster(blob){return new Promise(res=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='metadata';const u=URL.createObjectURL(blob);v.src=u;let done=false;
  const fin=(b,dur)=>{if(done)return;done=true;URL.revokeObjectURL(u);res({thumb:b,dur:dur||0})};
  v.onloadedmetadata=()=>{const d=isFinite(v.duration)?v.duration:0;try{v.currentTime=Math.min(.8,d/3||.1)}catch(e){fin(null,d)}};
