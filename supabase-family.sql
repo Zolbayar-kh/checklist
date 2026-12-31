@@ -154,6 +154,15 @@ begin
   if exists (select 1 from fam_members where album_id = p_album and user_id = v_user) then return 'already'; end if;
   if (select count(*) from fam_members where album_id = p_album) >= 50 then return 'full'; end if;
   insert into fam_members (album_id, user_id, name) values (p_album, v_user, left(v_name, 40));
+  if to_regclass('public.push_queue') is not null then
+    insert into push_queue (user_id, title, body, url)
+    select v_user,
+           coalesce(nullif((select m.name from fam_members m where m.album_id = p_album and m.user_id = auth.uid()), ''),
+                    (select split_part(email, '@', 1) from profiles where id = auth.uid()), 'Гэр бүлийн гишүүн')
+             || ' таныг гэр бүлийн цомогт нэмлээ',
+           a.emoji || ' ' || a.name || ' · Хамтдаа дурсамжаа хадгалъя', '?n=fam:' || a.id
+      from fam_albums a where a.id = p_album;
+  end if;
   return 'added';
 end $$;
 revoke execute on function public.fam_add_by_email(uuid, text) from public, anon;

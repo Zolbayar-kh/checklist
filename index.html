@@ -3180,7 +3180,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='164';
+var APPV='165';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -4340,7 +4340,9 @@ async function famLoad(force){if(mode!=='cloud'||(!force&&Date.now()-FAM.at<1500
  const[a,m]=await Promise.all([sb.from('fam_albums').select('*').order('created_at'),sb.from('fam_members').select('*')]);
  if(a.error){FAM.missing=gMissingErr(a.error)||/fam_albums/.test(a.error.message);return}FAM.missing=false;
  FAM.list=(a.data||[]).filter(x=>x.owner===uidCur||(m.data||[]).some(y=>y.album_id===x.id&&y.user_id===uidCur));FAM.mem={};(m.data||[]).forEach(x=>(FAM.mem[x.album_id]=FAM.mem[x.album_id]||[]).push(x));
- if(ui.view==='mem')renderMem();if(ui.view==='fam')renderFam();famJoinCheck()}
+ if(ui.view==='mem')renderMem();if(ui.view==='fam')renderFam();famJoinCheck();famNewCheck()}
+function famNewCheck(){const K='zw-famseen-'+uidCur;let seen;try{seen=JSON.parse(localStorage.getItem(K)||'null')}catch(e){seen=null}const ids=FAM.list.map(x=>x.id);try{localStorage.setItem(K,JSON.stringify(ids))}catch(e){}
+ const recent=x=>{const me=(FAM.mem[x.id]||[]).find(y=>y.user_id===uidCur);return me&&me.joined_at&&Date.now()-new Date(me.joined_at).getTime()<3*864e5},nw=FAM.list.filter(x=>x.owner!==uidCur&&(seen?!seen.includes(x.id):recent(x)));if(!nw.length||document.querySelector('.veil.on'))return;const a=nw[0];toast((a.emoji||'👨‍👩‍👧')+' Таныг «'+a.name+'» цомогт нэмлээ',()=>openFam(a.id),'Нээх',true)}
 async function famItems(id,force){if(FAM.items[id]&&!force)return;const r=await sb.from('fam_items').select('*').eq('album_id',id).order('created_at',{ascending:false}).limit(300);FAM.items[id]=r.error?[]:(r.data||[]);if(ui.view==='fam'&&FAM.cur===id)renderFam()}
 function famSecHTML(){if(mode!=='cloud')return'';if(FAM.missing)return'<div class="fm-sec"><div class="mm-sh">👨‍👩‍👧 Гэр бүлийн цомог</div><p class="gi-note">Гэр бүлийн цомог ашиглахын тулд Supabase дээр supabase-family.sql-ийг нэг удаа ажиллуулна уу.</p></div>';
  return'<div class="fm-sec"><div class="mm-sh">👨‍👩‍👧 Гэр бүлийн цомог</div><div class="fm-strip">'+FAM.list.map((a,i)=>{const T=['#FFF1E4,#FFB877','#EAF1FF,#8DB0F5','#F3ECFF,#B99BF0','#E8F7EE,#86D3A8','#FFEDF1,#F3A3B8'][i%5].split(','),n=Math.max(1,(FAM.mem[a.id]||[]).filter(x=>x.user_id!==a.owner).length+1);return'<button type="button" class="fm-bub" data-fmopen="'+a.id+'" style="--tb:'+T[0]+';--tc:'+T[1]+'"><span class="fm-ring"><span>'+esc(a.emoji||'👨‍👩‍👧')+'</span></span><b>'+esc(a.name)+'</b><small>'+n+' гишүүн</small></button>'}).join('')+
@@ -4634,7 +4636,7 @@ document.addEventListener('click',e=>{
  const n=e.target.closest('[data-mmnew]');if(n){e.preventDefault();openMm(null,n.dataset.mmnew||today());return}
  const c=e.target.closest('[data-mmv]');if(c){e.preventDefault();openMv(c.dataset.mmv);return}
  const f=e.target.closest('[data-mmf]');if(f){MM.f=f.dataset.mmf;MM.lim=30;renderMem()}});
-setTimeout(()=>{try{mmCapCheck();giftLoad(true);lgLoad(true);if(FJOIN)famLoad(true)}catch(e){}},4000);
+setTimeout(()=>{try{mmCapCheck();giftLoad(true);lgLoad(true);famLoad(true)}catch(e){}},4000);
 /* ---- period review & analysis ---- */
 const NEG_W=[['ядар','ядаргаа'],['стресс','стресс'],['санаа зов','санаа зовнил'],['уур','уур бухимдал'],['бухимд','уур бухимдал'],['гуни','гуниг'],['өвд','эрүүл мэнд'],['нойр','нойр'],['унт','нойр'],['залхуу','залхуурал'],['хоцор','хоцрол'],['цаг хүрэхгүй','цаг хомс'],['завгүй','ачаалал'],['ачаал','ачаалал'],['мөнгө','мөнгө санхүү'],['өр','өр зээл'],['зээл','өр зээл'],['ганцаар','ганцаардал'],['маргаан','харилцаа'],['хэрүүл','харилцаа'],['мэдэхгүй','тодорхойгүй байдал'],['тодорхойгүй','тодорхойгүй байдал'],['айд','айдас'],['сэтгэл хөдөл','сэтгэл санаа']];
 const POS_W=[['талар','талархал'],['баяр','баяр баясгалан'],['амжилт','амжилт'],['сайхан','сайхан мөч'],['гэр бүл','гэр бүл'],['найз','найз нөхөд'],['залбир','сүнслэг амьдрал'],['библи','сүнслэг амьдрал'],['спорт','хөдөлгөөн'],['дасгал','хөдөлгөөн'],['гүй','хөдөлгөөн'],['сур','суралцах'],['ном','суралцах']];
@@ -6518,7 +6520,7 @@ document.addEventListener('change',e=>{if(e.target.closest('[data-pushm]')){e.ta
 /* open what a notification points to: ?n=task:<id> | pj:<id> | day | ch | cal | home */
 function navTo(q){const m=/[?&]n=([^&]+)/.exec(q||'');if(!m)return false;const v=decodeURIComponent(m[1]),[k,id]=v.split(/:(.*)/);
  if(k==='task'){const it=S.items.find(i=>i.id===id);go('home');if(it)openTv(it)}else if(k==='pj'&&id){ui.pid=id;ui.ptab=typeof isCk==='function'&&isCk(id)?'chk':'tasks';ui.pst='all';go('pd')}
- else if(k==='day'){go('home');openDay()}else if(k==='mem'||k==='cap'){go('mem');if(k==='cap'&&id)setTimeout(()=>{if(memOpen()&&(S.mems||[]).some(x=>x.id===id))openMv(id)},400)}else if(['ch','cal','home','fin','plans'].includes(k))go(k);else return false;return true}
+ else if(k==='day'){go('home');openDay()}else if(k==='mem'||k==='cap'){go('mem');if(k==='cap'&&id)setTimeout(()=>{if(memOpen()&&(S.mems||[]).some(x=>x.id===id))openMv(id)},400)}else if(k==='fam'&&id){if(FAM.list.some(x=>x.id===id))openFam(id);else{go('mem');famLoad(true).then(()=>{if(FAM.list.some(x=>x.id===id))openFam(id)})}}else if(['ch','cal','home','fin','plans'].includes(k))go(k);else return false;return true}
 var navPending=location.search;
 
 /* ---- soft dismiss for bottom sheets: tap the dimmed area, swipe down, or Esc; lock page scroll while open ---- */
