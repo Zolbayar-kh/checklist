@@ -152,13 +152,13 @@ const IC={ref:'<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.
 const ic=k=>'<svg viewBox="0 0 24 24">'+IC[k]+'</svg>';
 function draw(){const s=D.st||{},h=new Date().getHours();
  app.innerHTML='<header><div class="logo"><img src="icons/icon-192.png" alt=""><span class="zw">oddo</span><span class="tag">ADMIN</span></div><nav class="tabs">'+
-  [['overview','Тойм'],['users','Хэрэглэгчид'],['rw','Урамшуулал'],['ch','Challenge'],['pay','Төлбөр',s.pending_manual],['fb','Санал хүсэлт',s.feedback_open],['err','Алдаа',ER.open]].map(([k,l,n])=>'<button type="button" data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+l+(n?'<em>'+n+'</em>':'')+'</button>').join('')+
+  [['overview','Тойм'],['users','Хэрэглэгчид'],['rw','Урамшуулал'],['ch','Challenge'],['pay','Төлбөр',s.pending_manual],['fb','Санал хүсэлт',s.feedback_open],['err','Алдаа',ER.open],['mail','Имэйл']].map(([k,l,n])=>'<button type="button" data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+l+(n?'<em>'+n+'</em>':'')+'</button>').join('')+
   '</nav><div class="hdr-r"><button class="ib" id="rf" title="Шинэчлэх">'+ic('ref')+'</button><a class="ib" href="./" title="Апп">'+ic('app')+'</a><button class="ib" id="lo" title="Гарах">'+ic('out')+'</button>'+
   '<div class="who"><span class="av">'+esc((me.email||'?')[0].toUpperCase())+'</span><span><b>Админ</b><small>'+esc(me.email)+'</small></span></div></div></header>'+
   (tab==='overview'?'<div class="hello"><h1>'+(h<11?'Өглөөний мэнд':h<18?'Өдрийн мэнд':'Оройн мэнд')+'</h1><p>Хэрэглэгч, төлбөр, санал хүсэлтээ нэг дороос хянаарай.</p></div>':'')+'<div id="tb"></div>';
  $('lo').onclick=async()=>{await sb.auth.signOut();login()};
  $('rf').onclick=async()=>{await load();draw();toast('Шинэчлэгдлээ')};
- ({overview:dOver,users:dUsers,rw:dRw,ch:dCh,pay:dPay,fb:dFb,err:dErr})[tab]()}
+ ({overview:dOver,users:dUsers,rw:dRw,ch:dCh,pay:dPay,fb:dFb,err:dErr,mail:dMail})[tab]()}
 
 function dOver(){const s=D.st,sg=D.sg.slice(-14),mx=Math.max(1,...sg.map(x=>+x.signups+ +x.payments)),tot=Math.max(1,s.paid+s.trial+s.expired),conv=s.paid+s.expired?Math.round(s.paid/(s.paid+s.expired)*100):0;
  const K=(l,v,i,sub,hi)=>'<div class="k'+(hi?' hi':'')+'"><div class="t">'+l+'<i>'+i+'</i></div><b>'+v+'</b><span class="muted">'+sub+'</span></div>';
@@ -247,6 +247,25 @@ document.addEventListener('click',async e=>{
 /* ---- client errors ---- */
 let ER={days:7,list:null,err:'',open:0,openH:null};
 async function erLoad(){try{ER.list=await rpc('admin_errors',{p_days:ER.days})||[];ER.err='';ER.open=ER.list.filter(x=>!x.resolved).length}catch(e){ER.list=[];ER.err=/admin_errors|function|schema/i.test(e.message)?'supabase-challenges-v2.sql-ийг SQL Editor дээр ажиллуулна уу.':e.message}}
+
+/* email delivery check (legacy-mail edge function + legacy_outbox) */
+let MS=null,MT=0;
+async function msLoad(){try{MS=await rpc('admin_mail_status')}catch(e){MS={error:e.message||String(e)}}}
+function dMail(){if(!MS){$('tb').innerHTML='<div class="card empty">Ачаалж байна…</div>';msLoad().then(()=>{if(tab==='mail')dMail()});return}
+ if(MS.error){$('tb').innerHTML='<div class="card"><h2>Имэйл</h2><p class="muted">Ачаалж чадсангүй: '+esc(MS.error)+'</p><p class="muted">supabase-legacy.sql-ийг SQL Editor дээр дахин ажиллуулсан эсэхээ шалгаарай (admin_mail_status функц).</p></div>';return}
+ const R=MS.recent||[],stt=r=>r.sent_at?'<span class="st paid">Илгээгдсэн</span>':r.tries>=5?'<span class="st expired">Бүтэлгүйтсэн</span>':r.tries?'<span class="st trial">Дахин оролдоно</span>':'<span class="st trial">Дараалалд</span>';
+ $('tb').innerHTML='<div class="card"><h2>Имэйл илгээлт шалгах</h2><p class="muted">Тест имэйл илгээж legacy-mail функц, Gmail SMTP тохиргоо ажиллаж байгааг шалгана. Ихэвчлэн 1 минутын дотор очно (pg_net байхгүй бол 15 минут хүртэл).</p>'+
+  '<div class="btns" style="align-items:center"><input id="mtTo" type="email" value="'+esc(me.email||'')+'" style="flex:1;min-width:200px;padding:10px 12px;border:1px solid var(--line,#eee);border-radius:12px;font:inherit"><button class="bt dark" id="mtGo">Тест имэйл илгээх</button></div><div id="mtSt" class="muted" style="margin-top:10px" aria-live="polite"></div></div>'+
+  '<div class="card"><div class="tools"><h2>Дараалал</h2><button class="chip" id="mtRf">Шинэчлэх</button></div><div class="mini-g" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px"><div><b>'+MS.pending+'</b><span class="muted"> хүлээгдэж буй</span></div><div><b>'+MS.sent_7+'</b><span class="muted"> илгээсэн (7 хоног)</span></div><div><b>'+MS.failed+'</b><span class="muted"> бүтэлгүйтсэн</span></div></div>'+
+  (R.length?'<div class="tbl"><table><thead><tr><th>Огноо</th><th>Хэнд</th><th>Гарчиг</th><th>Төлөв</th><th>Алдаа</th></tr></thead><tbody>'+R.map(r=>'<tr><td>'+d8(r.created_at)+' <span class="muted">'+(r.created_at?new Date(r.created_at).toTimeString().slice(0,5):'')+'</span></td><td>'+esc(r.to_email)+'</td><td>'+esc(r.subject)+'</td><td>'+stt(r)+'</td><td><span class="muted">'+esc((r.err||'').slice(0,140))+'</span></td></tr>').join('')+'</tbody></table></div>':'<p class="muted">Одоогоор имэйл илгээгээгүй байна.</p>')+'</div>';
+ $('mtRf').onclick=async()=>{await msLoad();dMail()};
+ $('mtGo').onclick=async()=>{const to=$('mtTo').value.trim(),b=$('mtGo'),st=$('mtSt');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){st.textContent='Зөв имэйл хаяг оруулна уу';return}
+  b.disabled=true;st.textContent='Дараалалд оруулж байна…';let id;try{id=await rpc('admin_mail_test',{p_to:to})}catch(e){b.disabled=false;st.textContent='Алдаа: '+(e.message||e);return}
+  st.textContent='Дараалалд орлоо. Илгээгдэхийг хүлээж байна…';clearInterval(MT);let n=0;
+  MT=setInterval(async()=>{n++;await msLoad();const r=(MS.recent||[]).find(x=>x.id===id);
+   if(r&&r.sent_at){clearInterval(MT);b.disabled=false;dMail();$('mtSt').innerHTML='✅ Илгээгдлээ. '+esc(to)+' хаягийн inbox (эсвэл Spam) хавтсаа шалгаарай.';return}
+   if(r&&r.err){clearInterval(MT);b.disabled=false;dMail();$('mtSt').innerHTML='❌ Илгээж чадсангүй: '+esc(r.err.slice(0,200))+'<br>SMTP_HOST, SMTP_PORT=465, SMTP_USER, SMTP_PASS (App password) нууц утгуудаа шалгаарай.';return}
+   if(n>=24){clearInterval(MT);b.disabled=false;dMail();$('mtSt').textContent='2 минут өнгөрсөн ч илгээгдээгүй байна. legacy-mail функц deploy хийгдсэн, Verify JWT OFF эсэхийг шалгаарай. 15 минутын cron илгээж магадгүй.'}},5000)}}
 function dErr(){if(!ER.list){$('tb').innerHTML='<div class="card empty">Ачаалж байна…</div>';erLoad().then(()=>tab==='err'&&draw());return}
  if(ER.err){$('tb').innerHTML='<div class="card empty">'+esc(ER.err)+'</div>';return}
  const dev=ua=>/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':'Бусад';

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Oddo</title>
+<script>try{var zt=localStorage.getItem("zw-theme");if(zt==="light"||zt==="dark")document.documentElement.setAttribute("data-theme",zt)}catch(e){}</script>
 <meta name="description" content="Oddo — ажил, хуваарь, төлөвлөгөө, санхүү, багийн төсөл нэг дор">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFE9D6" media="(prefers-color-scheme: light)">
@@ -755,7 +756,7 @@ body.dragging *{cursor:grabbing!important}
 #splash .mz{animation:mzIn .7s cubic-bezier(.3,1.5,.5,1) both}
 #splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
 @keyframes mzIn{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
-@media(prefers-color-scheme:dark){#splash{background:linear-gradient(160deg,#2a1a12,#1f1611 45%,#15100c)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #splash{background:linear-gradient(160deg,#2a1a12,#1f1611 45%,#15100c)}}:root[data-theme=dark] #splash{background:linear-gradient(160deg,#2a1a12,#1f1611 45%,#15100c)}
 .authcard .mz.logo{margin-bottom:14px;cursor:pointer}
 .nav-brand .mz{cursor:pointer}
 .mine3{background:var(--card);border-radius:22px;padding:12px 12px 8px;margin:6px 0 16px}
@@ -902,7 +903,7 @@ input.sw:checked{background:var(--brand2)}input.sw:checked::after{transform:tran
 .nav button[aria-current=page] .nl{max-width:150px;opacity:1}
 }
 @media(max-width:360px){.nav button:not(.nav-x){font-size:12.5px;padding:0 5px}.nav button[aria-current=page]{padding:0 11px}}
-@media(prefers-color-scheme:dark){.nav{border-color:rgba(255,255,255,.08)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nav{border-color:rgba(255,255,255,.08)}}:root[data-theme=dark] .nav{border-color:rgba(255,255,255,.08)}
 /* ---- desktop: soft aurora + frosted glass ---- */
 @media(min-width:1040px){
 body{background:var(--g3)}
@@ -1045,6 +1046,17 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .cap-b{display:flex;align-items:center;gap:12px}.cap-ic{font-size:30px;filter:drop-shadow(0 6px 10px rgba(255,138,31,.5))}.cap-b>span:nth-child(2){flex:1;display:grid;min-width:0}.cap-b b{font-size:15.5px}.cap-b small{font-size:12.5px;color:#FFC27A}
 .cap-b em{font-style:normal;font-size:24px;font-weight:800;color:#FFC27A;text-align:center;line-height:1}.cap-b em small{display:block;font-size:11px;font-weight:600;opacity:.8}
 .cap-pr{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:4px}.cap-pr s{display:block;height:100%;background:linear-gradient(90deg,#FFC27A,#FF8A1F);border-radius:4px}
+.capc{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 30%,#5a3316,#2a1a10 60%,#140c07);color:#FFF1E4;opacity:0;transition:opacity .3s;padding:24px}.capc.on{opacity:1}
+.capc-in{display:grid;justify-items:center;text-align:center;gap:6px;width:min(340px,100%)}.capc-d{font-size:13px;color:#FFC27A;font-weight:700;letter-spacing:.02em}.capc h2{margin:2px 0 0;font-size:24px;font-weight:800}.capc-s{margin:0 0 92px;color:#d9bfa8}
+.capc-env{position:relative;width:250px;height:165px;margin-bottom:22px;perspective:900px}
+.capc-back,.capc-front{position:absolute;inset:0;border-radius:14px}.capc-back{background:#E9C9A0}.capc-front{background:linear-gradient(160deg,#FFE3BF,#F7C892);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);box-shadow:0 24px 40px -20px rgba(0,0,0,.6);z-index:3}
+.capc-flap{position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(180deg,#FFD9A8,#F0B877);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s cubic-bezier(.4,.1,.2,1);z-index:4;border-radius:14px 14px 0 0}
+.capc-paper{position:absolute;left:14px;right:14px;top:14px;bottom:10px;background:#FFFBF4;border-radius:8px;z-index:2;padding:16px 14px;color:#5a3316;font-family:Georgia,serif;font-size:14px;line-height:1.5;text-align:left;transition:transform .7s .45s cubic-bezier(.3,1.2,.4,1);overflow:hidden}
+.capc-seal{position:absolute;left:50%;top:60%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff7a6b,#c0392b 70%);color:#ffe3dc;font-size:22px;z-index:5;cursor:pointer;box-shadow:0 0 0 4px rgba(192,57,43,.25),0 8px 16px -6px rgba(0,0,0,.5);animation:sealP 1.8s ease-in-out infinite;transition:transform .3s,opacity .3s}
+@keyframes sealP{50%{box-shadow:0 0 0 12px rgba(192,57,43,.08),0 8px 16px -6px rgba(0,0,0,.5)}}
+.capc.open .capc-seal{transform:scale(1.6);opacity:0;animation:none}.capc.open .capc-flap{transform:rotateX(180deg);z-index:1}.capc.open .capc-paper{transform:translateY(-42%)}
+.capc-h{margin:0;font-size:14px;color:#d9bfa8;transition:opacity .3s}.capc.open .capc-h,.capc.open .capc-x{opacity:0}.capc-x{margin-top:14px;border:0;background:none;color:#bfa796;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.capc-seal{animation:none}.capc-flap,.capc-paper{transition:none}}
 .cap-v{text-align:center;padding:10px 6px 4px}.cap-env{font-size:76px;animation:floaty 3s ease-in-out infinite;filter:drop-shadow(0 16px 24px rgba(245,106,0,.35))}.cap-v>b{display:block;font-size:21px;font-family:Georgia,serif;margin-top:6px}.cap-v>p{margin:4px 0;color:var(--soft)}
 .cap-cd{display:flex;justify-content:center;margin:16px 0 6px}.cap-cd>div{background:linear-gradient(135deg,#FFC27A,#F56A00);color:#fff;border-radius:24px;padding:14px 28px;display:grid}.cap-cd b{font-size:44px;line-height:1}.cap-cd small{font-size:13px;opacity:.9}
 .cap-v .cap-when{font-weight:600;color:var(--ink)!important}
@@ -1388,7 +1400,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .fhead .bb b{color:#fff}
 .fhead .eye{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
 .fhead .eye .i{width:19px;height:19px}.fhead .eye:active{transform:scale(.93)}
-@media(prefers-color-scheme:dark){.prog,.fhead,.chead{filter:saturate(.85) brightness(.9)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .prog,:root:not([data-theme=light]) .fhead,:root:not([data-theme=light]) .chead{filter:saturate(.85) brightness(.9)}}:root[data-theme=dark] .prog,:root[data-theme=dark] .fhead,:root[data-theme=dark] .chead{filter:saturate(.85) brightness(.9)}
 .jar .jfoot.j2{display:flex;align-items:center;gap:8px;padding-top:12px}
 .j2 input{flex:1;min-width:0;height:46px;border:0;border-radius:999px;background:var(--g3);text-align:center;font:inherit;font-size:16px;font-weight:600;color:var(--ink);outline:none;-moz-appearance:textfield}
 .j2 input::-webkit-outer-spin-button,.j2 input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
@@ -1461,7 +1473,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .mr-i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none}
 .mr-i .i{width:19px;height:19px;stroke-width:1.9}
 .t-or{background:#FFE9D6;color:#F56A00}.t-gr{background:#E2F5E4;color:#2f9a4f}.t-bl{background:#E3EDFC;color:#3d78d8}.t-li{background:#EFE7FD;color:#7b52e0}
-@media(prefers-color-scheme:dark){.t-or{background:#3a2414}.t-gr{background:#173020}.t-bl{background:#172438}.t-li{background:#261c3c}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .t-or{background:#3a2414}:root:not([data-theme=light]) .t-gr{background:#173020}:root:not([data-theme=light]) .t-bl{background:#172438}:root:not([data-theme=light]) .t-li{background:#261c3c}}:root[data-theme=dark] .t-or{background:#3a2414}:root[data-theme=dark] .t-gr{background:#173020}:root[data-theme=dark] .t-bl{background:#172438}:root[data-theme=dark] .t-li{background:#261c3c}
 .mr-t{flex:1;min-width:0}.mr-t b{display:block;font-weight:600;font-size:15px}.mr-t small{display:block;color:var(--soft);font-size:12.5px;margin-top:1px}
 .mr-c{width:18px;height:18px;color:var(--soft);transform:rotate(-90deg);transition:transform .2s;flex:none}
 .mdet>summary{list-style:none}.mdet>summary::-webkit-details-marker{display:none}
@@ -1473,6 +1485,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .mr[hidden],.mdet[hidden]{display:none}
 .mout{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;min-height:52px;border:0;border-radius:22px;background:var(--card);color:var(--high);font:inherit;font-weight:600;cursor:pointer}
 .mout .i{width:19px;height:19px}.mout[hidden]{display:none}
+.thm-row{cursor:default}.thm-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px 12px}.thm-seg button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 4px;font-weight:700;font-size:13.5px;color:var(--ink)}.thm-seg button[aria-checked=true]{background:var(--ink);color:var(--g3);border-color:var(--ink)}
 .mver{text-align:center;color:var(--soft);font-size:12.5px;margin:14px 0 4px}.mver .zw{font-size:15px}
 @media(max-width:400px){.mdb{padding-left:14px}}
 .vd-live{object-fit:contain!important;background:transparent!important}.vd-back{object-fit:contain!important}
@@ -1945,7 +1958,7 @@ h1.pgt strong{display:inline;font-weight:700}
 .toast .t-ic.emo{background:#FFF4E8}
 .toast #toastMsg{padding-right:10px}
 .toast button{border-radius:999px!important;background:var(--ink)!important;color:#fff!important}
-@media(prefers-color-scheme:dark){.toast{background:color-mix(in srgb,#2a211b 92%,transparent)!important;color:#fff!important;border-color:rgba(255,255,255,.08)!important}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .toast{background:color-mix(in srgb,#2a211b 92%,transparent)!important;color:#fff!important;border-color:rgba(255,255,255,.08)!important}}:root[data-theme=dark] .toast{background:color-mix(in srgb,#2a211b 92%,transparent)!important;color:#fff!important;border-color:rgba(255,255,255,.08)!important}
 
 /* task sheet: compact, grouped */
 #sheet{padding-bottom:0}
@@ -2406,6 +2419,8 @@ h1.pgt strong{display:inline;font-weight:700}
   </div>
   <h4 class="mgh">Апп</h4>
   <div class="mlist">
+   <div class="mr thm-row"><span class="mr-i t-li"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></span><span class="mr-t"><b>Харагдах байдал</b><small id="thmSub">Төхөөрөмжийн тохиргоог дагана</small></span></div>
+   <div class="thm-seg" role="radiogroup" aria-label="Харагдах байдал"><button type="button" data-thm="auto">🌗 Автомат</button><button type="button" data-thm="light">☀️ Цайвар</button><button type="button" data-thm="dark">🌙 Бараан</button></div>
    <details class="mdet" id="pushBox"><summary class="mr"><span class="mr-i t-bad"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></span><span class="mr-t"><b>Утсан дээр мэдэгдэл авах</b><small id="pushSub">Цаг нь болсон ажлаа сануулна</small></span><svg class="i mr-c"><use href="#i-chev"/></svg></summary><div class="mdb" id="pushBody"></div></details>
    <details class="mdet" id="instBox"><summary class="mr"><span class="mr-i t-or"><svg class="i" viewBox="0 0 24 24"><path d="M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5zM11 18.5h2"/></svg></span><span class="mr-t"><b>Утсанд апп болгон суулгах</b></span><svg class="i mr-c"><use href="#i-chev"/></svg></summary><div class="mdb">
     <button class="big" type="button" id="instBtn" style="margin-top:0">Апп суулгах</button>
@@ -3056,7 +3071,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='151';
+var APPV='152';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3603,7 +3618,7 @@ $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if
 $('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
 function closeAll(){if(typeof MMR!=='undefined'&&MMR)mmRecStop(true);if(typeof REC!=='undefined'&&REC)recStop(true);['veil','veilPtv','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv','veilMkh','veilMkr','veilPf','veilMm','veilMv','veilPin','veilGf','veilGv','veilFn','veilFi','veilSt','veilSto','veilLg','veilLv'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{const v=b.closest('.veil');if(v&&v.id==='veilMv'&&LGRET)veilDismiss(v);else closeAll()});
 ['veilP','veilC','veilX','veilJ','veilPP','veilPT'].forEach(v=>$(v).addEventListener('click',e=>{if(e.target===$(v))closeAll()}));
 function addHz(){const name=$('hzName').value.trim(),m=Math.round(+$('hzMon').value);if(!name){$('hzName').focus();return}if(!(m>=1&&m<=240)){$('hzMon').focus();return}
  const used=S.horizons.map(h=>h.color),color=PKEYS.find(c=>!used.includes(c))||'teal',id='h'+uid();S.horizons.push({id,name,months:m,color});ui.pz=id;$('hzName').value='';$('hzMon').value='';$('hzNew').hidden=true;commit()}
@@ -4024,7 +4039,7 @@ h+='<div class="lgx-list">'+P.map((p,i)=>{const hs=LG.heirs.filter(x=>x.pack_id=
    '<span class="lgx-go">›</span></div>'}).join('')+'</div>';
   h+='<button type="button" class="del lgx-off" data-lgoff>Бүх өвийг устгах</button>';
  $('lgBody').innerHTML=h}
-function lgView(p){const paid=lgPaid(),c=LG.cfg,hs=LG.heirs.filter(x=>x.pack_id===p.id),NM=Array.isArray(p.note_media)?p.note_media:[];
+function lgView(p){LG.view=p.id;const paid=lgPaid(),c=LG.cfg,hs=LG.heirs.filter(x=>x.pack_id===p.id),NM=Array.isArray(p.note_media)?p.note_media:[];
  const ms=memList().filter(m=>!mmLocked(m)&&(p.all_mems||(p.mids||[]).includes(m.id))).sort((a,b)=>String(b.d).localeCompare(String(a.d)));
  let h='<button type="button" class="lgv-back" data-lglist>‹ Миний өвүүд</button>'+
  '<div class="lgv-hero"><div class="lgx-env"><span>✉️</span></div><b>'+esc(lgPackName(p))+'</b><small>'+(hs.length?hs.length+' өвлөгчид үлдээсэн':'Өвлөгч нэмээгүй')+'</small></div>'+
@@ -4097,7 +4112,7 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('[data-lgopen]')){openLg();return}
  if(e.target.closest('[data-lgnew]')){if(!lgPaid()){openPay();return}lgNewEdit(null);return}
  if(e.target.closest('[data-lglist]')){if(REC)recStop(true);if(!LG.packs.length){LG.edit.step=0;lgDraw();return}LG.edit=null;lgListDraw();return}
- {const mv=e.target.closest('[data-lgmv]');if(mv){openMv(mv.dataset.lgmv);return}}{const sv=!e.target.closest('[data-lgdel]')&&e.target.closest('[data-lgsee]');if(sv){const p=LG.packs.find(x=>x.id===sv.dataset.lgsee);if(p)lgView(p);return}}const ed=!e.target.closest('[data-lgdel]')&&e.target.closest('[data-lgedit]');if(ed){const p=LG.packs.find(x=>x.id===ed.dataset.lgedit);if(p)lgNewEdit(p);return}
+ {const mv=e.target.closest('[data-lgmv]');if(mv){const pk=LG.packs.find(x=>(LG.view||'')===x.id);LGRET=pk?{p:pk,id:mv.dataset.lgmv}:null;openMv(mv.dataset.lgmv);return}}{const sv=!e.target.closest('[data-lgdel]')&&e.target.closest('[data-lgsee]');if(sv){const p=LG.packs.find(x=>x.id===sv.dataset.lgsee);if(p)lgView(p);return}}const ed=!e.target.closest('[data-lgdel]')&&e.target.closest('[data-lgedit]');if(ed){const p=LG.packs.find(x=>x.id===ed.dataset.lgedit);if(p)lgNewEdit(p);return}
  const dl=e.target.closest('[data-lgdel]');if(dl){const p=LG.packs.find(x=>x.id===dl.dataset.lgdel);if(!p)return;const ok=await askConfirm({title:'«'+lgPackName(p)+'» өвийг устгах уу?',text:'Захидал болон өвлөгчдийн жагсаалт устгагдана. Таны дурсамжууд өөрөө хэвээр үлдэнэ.',ok:'Устгах',danger:true});if(ok!=='ok')return;
   const r=await sb.from('legacy_packs').delete().eq('id',p.id);if(r.error){toast(r.error.message);return}if((p.note_paths||[]).length)sb.storage.from('memories').remove(p.note_paths).then(()=>{},()=>{});
   LG.packs=LG.packs.filter(x=>x.id!==p.id);LG.heirs=LG.heirs.filter(x=>x.pack_id!==p.id);try{localStorage.removeItem('zw-lgh-'+uidCur)}catch(x){}await lgSync();lgListDraw();renderMem();toast('Өв устгагдлаа');return}
@@ -4458,12 +4473,24 @@ let mmDelArm=false;
 $('mmDel').onclick=()=>{if(!MM.e)return;if(!mmDelArm){mmDelArm=true;$('mmDel').textContent='Дахин дарж баталгаажуулна уу';setTimeout(()=>{mmDelArm=false;$('mmDel').textContent='Устгах'},3500);return}
  mmDelArm=false;$('mmDel').textContent='Устгах';const m=MM.e;S.mems=S.mems.filter(x=>x.id!==m.id);commit();lgSyncSoon();closeAll();renderMem();
  toast('Дурсамж устгагдлаа',()=>{S.mems.push(m);commit();renderMem()});const fl=[...m.ph,...m.vd.flatMap(v=>[v.p,v.th].filter(Boolean)),...m.au.map(a=>a.p),...(m.fl||[]).map(f=>f.p)];setTimeout(()=>{if(!S.mems.some(x=>x.id===m.id)&&fl.length&&mode==='cloud')sb.storage.from('memories').remove(fl).then(()=>{},()=>{})},9000)};
-var MVID=null;
-function openMv(id){if(!memOpen()){memGate(()=>openMv(id));return}const m=memList().find(x=>x.id===id);if(!m)return;MVID=m;
+/* time capsule arrival: sealed envelope you open yourself */
+function capAgo(m){const n=dDiff(m.d,m.lock||today());return n>=360?Math.round(n/365)+' жилийн':n>=28?Math.round(n/30)+' сарын':n+' хоногийн'}
+function capCeremony(m){let o=$('capCer');if(o)o.remove();o=document.createElement('div');o.id='capCer';o.className='capc';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Захидал ирлээ');
+ const fl=(m.x||'').split('\n').find(x=>x.trim())||m.t||'';
+ o.innerHTML='<div class="capc-in"><small class="capc-d">'+m.d.replace(/-/g,'.')+' → '+m.lock.replace(/-/g,'.')+'</small><h2>'+capAgo(m)+' өмнөх чамаас</h2><p class="capc-s">захидал ирлээ</p>'+
+  '<div class="capc-env"><div class="capc-back"></div><div class="capc-paper"><i>'+esc(fl.slice(0,90))+(fl.length>90?'…':'')+'</i></div><div class="capc-front"></div><div class="capc-flap"></div><button type="button" class="capc-seal" aria-label="Лацыг хугалж нээх">♥</button></div>'+
+  '<p class="capc-h">Лацан дээр дарж нээ</p><button type="button" class="capc-x">Дараа нээх</button></div>';
+ document.body.appendChild(o);{const tt=$('toast');if(tt)tt.classList.remove('on')}requestAnimationFrame(()=>o.classList.add('on'));
+ o.querySelector('.capc-x').onclick=()=>{o.classList.remove('on');setTimeout(()=>o.remove(),300)};
+ o.querySelector('.capc-seal').onclick=e=>{if(o.classList.contains('open'))return;o.classList.add('open');try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}
+  const rc=e.currentTarget.getBoundingClientRect();setTimeout(()=>burst(rc.left+rc.width/2,rc.top,46),450);
+  setTimeout(()=>{o.classList.remove('on');setTimeout(()=>o.remove(),350);openMv(m.id,true)},1500)}}
+var MVID=null,LGRET=null;
+function openMv(id,cer){if(!memOpen()){memGate(()=>openMv(id));return}const m=memList().find(x=>x.id===id);if(!m)return;if(m.lock&&!m.op&&!mmLocked(m)&&!cer){capCeremony(m);return}MVID=m;
  if(mmLocked(m)){$('mvT').textContent='Цагийн капсул';$('mvEd').hidden=true;const n=mmLeft(m);
   $('mvBody').innerHTML='<div class="cap-v"><div class="cap-env">💌</div><b>'+esc(m.t||'Цагийн капсул')+'</b><p>'+longDate(m.d)+'-нд бичсэн</p><div class="cap-cd"><div><b>'+n+'</b><small>хоног</small></div></div><p class="cap-when">'+longDate(m.lock)+'-нд нээгдэнэ</p><p class="dhint">Тэр өдөр хүртэл та ч харахгүй. Нээгдэх өдөр энд мэдэгдэл ирнэ.</p><button type="button" class="del" data-capdel="'+esc(m.id)+'">Капсулыг устгах</button></div>';
   closeAll();openVeil('veilMv');return}
- if(m.lock&&!m.op){const r=(S.mems||[]).find(x=>x.id===m.id);if(r){r.op=Date.now();commit()}setTimeout(()=>{burst(innerWidth/2,innerHeight*.3,40);toast('💌 '+(dDiff(m.d,today()))+' хоногийн өмнөх өөрөөсөө ирсэн захидал')},350)}const v=[...m.vd.map(x=>({path:x.p,thumb:x.th})),...mmVids(m.d)];
+ if(m.lock&&!m.op){const r=(S.mems||[]).find(x=>x.id===m.id);if(r){r.op=Date.now();commit()}}const v=[...m.vd.map(x=>({path:x.p,thumb:x.th})),...mmVids(m.d)];
  $('mvT').textContent=longDate(m.d);$('mvEd').hidden=!!m.pseudo;
  $('mvBody').innerHTML=(m.ph.length?'<div class="mv-ph">'+m.ph.map(p=>mmImg(p)).join('')+'</div>':'')+
   (v.length?'<div class="mv-vd">'+v.map(x=>'<button type="button" class="mv-v" data-mvv="'+esc(x.path)+'">'+(x.thumb?mmImg(x.thumb):'')+'<span>▶</span></button>').join('')+'</div>':'')+
@@ -5078,6 +5105,13 @@ document.querySelectorAll('.nav button:not(.nav-me)').forEach(b=>{[...b.childNod
 document.querySelectorAll('[data-mz]').forEach(el=>el.innerHTML=MZ);
 function mzFace(){try{return MZ.replace('d="M266 298','class="mz-bl" d="M266 298').replace('d="M348 284','class="mz-br" d="M348 284').replace(/<\/g><\/g><\/svg>$/,'<g class="mz-mouth" fill="none" stroke="#3a2418" stroke-width="9" stroke-linecap="round"><path class="mm-s" d="M318 392q16 12 32 0"/><path class="mm-f" d="M316 404q18-13 36 0"/><path class="mm-o" d="M330 398q6-5 12 0"/></g></g></g></svg>')}catch(e){return''}}
 {const pm=$('pinMz');if(pm){pm.innerHTML=mzFace();pm.dataset.st='think'}}
+/* theme: auto / light / dark */
+function thmGet(){try{const t=localStorage.getItem('zw-theme');return t==='light'||t==='dark'?t:'auto'}catch(e){return'auto'}}
+function thmApply(t){const r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
+ const dk=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(t==='auto'){m.content=m.media.includes('dark')?'#2a1a12':'#FFE9D6'}else m.content=dk?'#2a1a12':'#FFE9D6'});
+ document.querySelectorAll('[data-thm]').forEach(b=>{b.setAttribute('role','radio');b.setAttribute('aria-checked',String(b.dataset.thm===t))});const sb=$('thmSub');if(sb)sb.textContent=t==='auto'?'Төхөөрөмжийн тохиргоог дагана':t==='dark'?'Үргэлж бараан':'Үргэлж цайвар'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-thm]');if(!b)return;const t=b.dataset.thm;try{if(t==='auto')localStorage.removeItem('zw-theme');else localStorage.setItem('zw-theme',t)}catch(x){}thmApply(t)});
+thmApply(thmGet());
 /* sign-in mascot: looks at what you type, covers eyes for the password, shakes its head on a mistake, ponders when you stop */
 (()=>{const A=document.querySelector('.mz-auth');if(!A)return;
  A.innerHTML=MZ.replace('d="M266 298','class="mz-bl" d="M266 298').replace('d="M348 284','class="mz-br" d="M348 284')
@@ -6365,7 +6399,7 @@ function navTo(q){const m=/[?&]n=([^&]+)/.exec(q||'');if(!m)return false;const v
 var navPending=location.search;
 
 /* ---- soft dismiss for bottom sheets: tap the dimmed area, swipe down, or Esc; lock page scroll while open ---- */
-function veilDismiss(v){if(!v)return;if(v.id==='veil'){closeSheet();return}if(v.id==='veilNm'){$('nmLater').click();return}closeAll()}
+function veilDismiss(v){if(!v)return;if(v.id==='veil'){closeSheet();return}if(v.id==='veilMv'&&LGRET&&MVID&&LGRET.id===MVID.id){const r=LGRET;LGRET=null;closeAll();setTimeout(()=>{openVeil('veilLg');lgView(r.p)},260);return}if(v.id==='veilNm'){$('nmLater').click();return}closeAll()}
 document.addEventListener('click',e=>{const v=e.target.classList&&e.target.classList.contains('veil')&&e.target.classList.contains('on')?e.target:null;if(v&&v.id!=='veil')veilDismiss(v)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const v=[...document.querySelectorAll('.veil.on')].pop();if(v&&$('cfm').hidden)veilDismiss(v)});
 var SL={on:false,y:0};
@@ -6717,7 +6751,7 @@ document.addEventListener('click',async e=>{
  const ps=e.target.closest('[data-pst]');if(ps){ui.pst=ps.dataset.pst;renderPd();return}
  if(e.target.closest('#invBtn')){pjInvite();return}
  if(e.target.closest('#copyLink')){try{await navigator.clipboard.writeText(appUrl);toast('Холбоос хуулагдлаа')}catch(err){toast('Хуулж чадсангүй. Доорх холбоосыг гараар хуулна уу.')}return}
- const mr=e.target.closest('[data-mrm]');if(mr){const uid2=mr.dataset.mrm,arr=PJ.members[ui.pid]||[],m=arr.find(x=>x.user_id===uid2);{const n=pjTasks(ui.pid).filter(t=>t.assignee===uid2&&t.status!=='done').length;if(await askConfirm({title:'Гишүүнийг хасах уу?',text:memName(m)+' энэ төслийг цаашид харахгүй.'+(n?' Түүнд оноогдсон '+n+' дуусаагүй ажил байгаа тул өөр хүнд шилжүүлээрэй.':'')+' Дараа нь дахин урьж болно.',ok:'Хасах',danger:true,emoji:'👤'})!=='ok')return}if(m)arr.splice(arr.indexOf(m),1);renderPd();toast(memName(m)+' төслөөс хасагдлаа');const{error}=await sb.from('project_members').delete().eq('project_id',ui.pid).eq('user_id',uid2);if(error)pjFail(error);return}
+ const mr=e.target.closest('[data-mrm]');if(mr){const uid2=mr.dataset.mrm,arr=PJ.members[ui.pid]||[],m=arr.find(x=>x.user_id===uid2);{const n=pjTasks(ui.pid).filter(t=>t.assignee===uid2&&t.status!=='done').length;if(await askConfirm({title:'Гишүүнийг хасах уу?',text:memName(m)+' энэ төслийг цаашид харахгүй.'+(n?' Түүнд оноогдсон '+n+' дуусаагүй ажил хариуцагчгүй болно.':'')+' Дараа нь дахин урьж болно.',ok:'Хасах',danger:true,emoji:'👤'})!=='ok')return}const pid=ui.pid,fr=pjTasks(pid).filter(t=>t.assignee===uid2&&t.status!=='done');if(m)arr.splice(arr.indexOf(m),1);fr.forEach(t=>t.assignee=null);renderPd();toast(memName(m)+' төслөөс хасагдлаа'+(fr.length?' · '+fr.length+' ажил хариуцагчгүй боллоо':''));const{error}=await sb.from('project_members').delete().eq('project_id',pid).eq('user_id',uid2);if(error){pjFail(error);return}if(fr.length){const u=await sb.from('project_tasks').update({assignee:null}).eq('project_id',pid).eq('assignee',uid2).neq('status','done');if(u.error)pjFail(u.error)}return}
  if(e.target.closest('[data-mleave]')){if(await askConfirm({title:'Төслөөс гарах уу?',text:'Энэ төслийг цаашид харахгүй. Буцаж орохын тулд эзэн тань дахин урих хэрэгтэй.',ok:'Гарах',danger:true,emoji:'🚪'})!=='ok')return;const id=ui.pid;PJ.list=PJ.list.filter(p=>p.id!==id);go('proj');toast('Төслөөс гарлаа');const{error}=await sb.from('project_members').delete().eq('project_id',id).eq('user_id',uidCur);if(error)pjFail(error);return}
  const ivr=e.target.closest('[data-invr]');if(ivr){INVR[ui.pid]=ivr.dataset.invr;document.querySelectorAll('[data-invr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.invr===INVR[ui.pid]));return}
  const ir=e.target.closest('[data-irm]');if(ir){const em=ir.dataset.irm;PJ.invites[ui.pid]=(PJ.invites[ui.pid]||[]).filter(v=>v.email!==em);renderPd();const{error}=await sb.from('project_invites').delete().eq('project_id',ui.pid).eq('email',em);if(error)pjFail(error);return}

@@ -423,3 +423,38 @@ grant execute on function public.legacy_in_pack(uuid), public.legacy_item_ok(uui
 
 -- Дурсамжид файл (PDF, баримт бичиг гэх мэт) хавсаргах: memories bucket-ийн файлын төрлийн хязгаарыг авна
 update storage.buckets set allowed_mime_types = null where id = 'memories';
+
+-- Админ: имэйл илгээлтийг шалгах (тест имэйл дараалалд оруулаад шууд илгээгчийг дуудна)
+create or replace function public.admin_mail_test(p_to text) returns bigint
+language plpgsql security definer set search_path = public as $$
+declare v_id bigint; v_to text := lower(trim(coalesce(p_to, '')));
+begin
+  if not public.is_admin() then raise exception 'forbidden'; end if;
+  if v_to !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'bad email'; end if;
+  insert into legacy_outbox (to_email, subject, title, body, cta)
+  values (v_to, 'Oddo имэйл шалгалт', 'Имэйл ажиллаж байна ✓',
+          'Энэ бол Oddo-ийн имэйл илгээлтийн туршилт. Та үүнийг уншиж байгаа бол өвлөгчдөд мэдэгдэл зөв очно.', 'Oddo нээх')
+  returning id into v_id;
+  begin
+    perform net.http_post(
+      url := 'https://ywiwvssodziuxmpssdnt.supabase.co/functions/v1/legacy-mail',
+      headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron', (select cron_token from public.push_keys where id = 1)),
+      body := '{"run":true}'::jsonb);
+  exception when others then null; -- pg_net байхгүй бол 15 минутын cron илгээнэ
+  end;
+  return v_id;
+end $$;
+
+create or replace function public.admin_mail_status() returns json
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'forbidden'; end if;
+  return json_build_object(
+    'pending', (select count(*) from legacy_outbox where sent_at is null and tries < 5),
+    'failed',  (select count(*) from legacy_outbox where sent_at is null and tries >= 5),
+    'sent_7',  (select count(*) from legacy_outbox where sent_at > now() - interval '7 days'),
+    'recent',  coalesce((select json_agg(r) from (select id, to_email, subject, created_at, sent_at, tries, err
+                 from legacy_outbox order by id desc limit 15) r), '[]'::json));
+end $$;
+revoke execute on function public.admin_mail_test(text), public.admin_mail_status() from public, anon;
+grant execute on function public.admin_mail_test(text), public.admin_mail_status() to authenticated;
