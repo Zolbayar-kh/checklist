@@ -3167,7 +3167,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='162';
+var APPV='163';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -5486,7 +5486,7 @@ function renderFin(){
  }else{
   const ovr=k=>S.budgets[k]&&(spent[k]||0)>S.budgets[k]?1:0;
   const rows=finList('exp',true).filter(([k])=>(!S.fhidden.includes(k)&&S.budgets[k])||spent[k]).sort((a,b)=>(ovr(b[0])-ovr(a[0]))||((spent[b[0]]||0)-(spent[a[0]]||0)));
-  const LIM=4,shown=ui.budAll?rows:rows.slice(0,LIM);
+  const LIM=3,shown=ui.budAll?rows:rows.slice(0,LIM);
   $('budget').innerHTML=rows.length?shown.map(([k,n,c])=>{const sp=spent[k]||0,b=S.budgets[k]||0,over=b&&sp>b,pc=b?Math.min(100,sp/b*100):sp/maxS*100;
     return'<div class="brow bclick'+(over?' over':'')+'" data-bcat="'+esc(k)+'" role="button" tabindex="0" style="--c:'+c+'"><div class="bn"><span class="dot"></span><span>'+esc(n)+'</span></div>'+
      '<div class="bv">'+money(sp)+(b?' <span style="color:var(--soft)">/ '+money(b)+'</span>':'')+'</div>'+
