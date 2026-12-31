@@ -3088,7 +3088,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='154';
+var APPV='155';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -5275,7 +5275,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-fb]')){openFb();return}
  if(e.target.closest('[data-rev]')){openRev();return}
  if(e.target.closest('[data-review]')){openDay(e.target.closest('[data-review]').dataset.review||today());return}
- const rmp=e.target.closest('[data-rmp]');if(rmp){const pl=S.plans.find(x=>x.id===rmp.dataset.rmp);if(pl)openPlan(pl);return}
+ const rmp=e.target.closest('[data-rmp]');if(rmp){const pl=S.plans.find(x=>x.id===rmp.dataset.rmp);if(pl)openPlv(pl);return}
  const g=e.target.closest('[data-go]');if(g){let v=g.dataset.go;if(g.dataset.plans&&ui.planTab==='proj')v='proj';if(v==='plans'||v==='proj'){ui.planTab=v;try{localStorage.setItem('mn-plantab',v)}catch(err){}}go(v);return}
  if(e.target.closest('[data-padd]')){openPlan(null);return}
  if(e.target.closest('[data-cadd]')){openCh(null);return}
