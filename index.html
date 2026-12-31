@@ -1437,6 +1437,11 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .plc .pj2-c em{display:inline-flex;align-items:center;gap:5px}
 .plc .pj2-c .dot{width:7px;height:7px;border-radius:50%;background:var(--c);display:inline-block}
 .plc .pj2-c em.wg{background:color-mix(in srgb,#7b52e0 12%,transparent);color:#7b52e0}.plc .pj2-c em.wg .i{width:12px;height:12px}
+.plc{padding:14px 14px 14px 18px;gap:10px}.plc::before{top:14px;bottom:14px;height:auto;width:4px}
+.plc .pl-h{align-items:center;gap:12px}.plc .pj2-ring,.plc .pj2-ring svg{width:46px;height:46px}.plc .pj2-ring b{font-size:12.5px}
+.plc .pl-t{font-size:15.5px;-webkit-line-clamp:1}.plc .pj2-m{font-size:12.5px}
+.plc .pl-ib{width:32px;height:32px;background:none;opacity:.6}.plc .pl-ib:hover{opacity:1;background:var(--g3)}
+.plc .pl-nx{align-items:center;gap:8px;background:var(--g3);border-radius:12px;padding:8px 10px;font-size:13px}.plc .pl-nx span{font-size:11px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:999px;padding:2px 8px}.plc .pl-nx b{font-weight:500}
 #planList{gap:10px}
 /* ---- header brand + profile ---- */
 .tbrand{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
@@ -3088,7 +3093,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='155';
+var APPV='156';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3368,11 +3373,10 @@ function planHTML(p){
   :'<button class="pl-ib" type="button" data-pact="arch" aria-label="Архивлах"><svg class="i"><use href="#i-arch"/></svg></button>';
  return'<article class="plan plc'+(p.archived?' arch':'')+'" data-pid="'+esc(p.id)+'" style="--c:'+col(h)+'" tabindex="0" role="button">'+
   '<div class="pl-h"><div class="pj2-ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" class="bg"/><circle cx="26" cy="26" r="21" class="fg" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pp)).toFixed(1)+'"/></svg><b>'+pct+'<small>%</small></b></div>'+
-  '<div class="pl-b"><div class="pl-t">'+esc(p.title)+'</div>'+(p.desc?'<div class="pl-d">'+esc(p.desc)+'</div>':'')+
+  '<div class="pl-b"><div class="pl-t">'+esc(p.title)+'</div>'+
   '<div class="pj2-m"><span>'+(n?k+'/'+n+' алхам':'Алхамгүй')+'</span><span class="'+(left!=null&&left<0&&!p.archived?'bad':'')+'">'+when+'</span></div></div>'+
   '<div class="pl-a">'+act+'</div></div>'+
-  (p.end?'<div class="pl-bar" title="Биелэлт '+pct+'% · хугацаа '+Math.round(tp*100)+'%"><i style="width:'+pct+'%"></i><s style="left:'+Math.round(Math.min(1,tp)*100)+'%"></s></div>':'')+
-  (nx&&!p.archived?'<div class="pl-nx"><span>Дараагийн алхам</span><b>'+esc(nx.t)+'</b></div>':'')+
+  (nx&&!p.archived?'<div class="pl-nx"><span>Дараагийнх</span><b>'+esc(nx.t)+'</b></div>':'')+
   '<div class="pj2-c"><em class="hz"><span class="dot"></span>'+esc(h.name)+'</em>'+(c?'<em><span class="dot" style="--c:'+col(c)+'"></span>'+esc(c.name)+'</em>':'')+
    (pace==='bad'?'<em class="bad">Хоцорч байна</em>':pace==='ok'?'<em class="ok">Хуваарийн дагуу</em>':'')+
    (wg.length?'<em class="wg"><svg class="i"><use href="#i-flag"/></svg>'+(cur.length?'Энэ 7 хоног '+cur.filter(g=>g.done).length+'/'+cur.length:wg.filter(g=>g.done).length+'/'+wg.length+' зорилго')+'</em>':'')+
