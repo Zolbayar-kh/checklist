@@ -1416,6 +1416,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 @keyframes jGlow{0%,100%{opacity:.75}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.jar .jdrop,.jar .jglow{animation:none}}
 /* ---- compact plan cards ---- */
+.rm-row.rm-hid{display:none}.rm-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:6px;border:0;border-top:1px solid var(--line);background:none;padding:12px 0 2px;font:inherit;font-weight:600;font-size:14px;color:var(--soft);cursor:pointer}.rm-more .i{width:16px;height:16px;transition:transform .2s}.rm-more[aria-expanded=true] .i{transform:rotate(180deg)}
 .plc{background:var(--card);border-radius:22px;padding:14px 14px 12px 16px;cursor:pointer;position:relative;overflow:hidden;display:grid;gap:10px;animation:rise .45s ease both;transition:transform .15s,box-shadow .2s}
 .plc::before{content:"";position:absolute;left:0;top:16px;width:4px;height:36px;border-radius:0 4px 4px 0;background:var(--c)}
 .plc:active{transform:scale(.985)}
@@ -3093,7 +3094,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='156';
+var APPV='157';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3407,10 +3408,10 @@ function renderPlans(){
    '<div class="rm-ax">'+(()=>{let last=-99;return tk.filter(d=>{const v=x(d);if(v>88||Math.abs(v-x(t))<13||v-last<20)return false;last=v;return true})})().map(d=>'<span style="left:'+x(d)+'%">'+esc(tl(d))+'</span>').join('')+'<em class="'+(x(t)<9?'l':x(t)>91?'r':'')+'" style="left:'+x(t)+'%">Өнөөдөр</em></div>'+
    '<div class="rm-body">'+tk.map(d=>'<s class="rm-g" style="left:'+x(d)+'%"></s>').join('')+
    rl.map((p,k)=>{const h=hzOf(p.hz),a=x(p.start),w=Math.max(5,x(p.end)-a),pr=Math.round(pProg(p)*100),late=p.end<t&&pr<100,left=dDiff(t,p.end);
-    return'<button type="button" class="rm-row'+(late?' late':'')+'" data-rmp="'+esc(p.id)+'" style="--c:'+col(h)+';--d:'+(k*.06)+'s"><div class="rm-t"><span class="dot"></span><b>'+esc(p.title)+'</b><em>'+pr+'%</em></div>'+
+    return'<button type="button" class="rm-row'+(late?' late':'')+(k>=3&&!ui.rmAll?' rm-hid':'')+'" data-rmp="'+esc(p.id)+'" style="--c:'+col(h)+';--d:'+(k*.06)+'s"><div class="rm-t"><span class="dot"></span><b>'+esc(p.title)+'</b><em>'+pr+'%</em></div>'+
      '<div class="rm-tr"><s class="rm-tn" style="left:'+x(t)+'%"></s><i style="left:'+a+'%;width:'+w+'%"><b style="width:'+pr+'%"></b></i></div>'+
      '<div class="rm-m"><span>'+esc(shortDate(p.start))+' → '+esc(shortDate(p.end))+'</span><span>'+(late?'Хугацаа хэтэрсэн':left===0?'Өнөөдөр дуусна':left+' өдөр үлдсэн')+'</span></div></button>'}).join('')+
-   '</div></div>';
+   '</div>'+(rl.length>3?'<button type="button" class="rm-more" data-rmmore aria-expanded="'+!!ui.rmAll+'">'+(ui.rmAll?'Хураах':'Бүгдийг харах · '+(rl.length-3)+' нэмэлт')+'<svg class="i"><use href="#i-chev"/></svg></button>':'')+'</div>';
  }else $('road').innerHTML='';
  $('planList').innerHTML=l.length?l.map(planHTML).join(''):'<div class="empty">Энэ хугацаанд төлөвлөгөө алга.<br><button class="chip plain" type="button" data-padd><svg class="i"><use href="#i-plus"/></svg>Төлөвлөгөө нэмэх</button></div>';
 }
@@ -5279,7 +5280,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-fb]')){openFb();return}
  if(e.target.closest('[data-rev]')){openRev();return}
  if(e.target.closest('[data-review]')){openDay(e.target.closest('[data-review]').dataset.review||today());return}
- const rmp=e.target.closest('[data-rmp]');if(rmp){const pl=S.plans.find(x=>x.id===rmp.dataset.rmp);if(pl)openPlv(pl);return}
+ if(e.target.closest('[data-rmmore]')){ui.rmAll=!ui.rmAll;renderPlans();if(!ui.rmAll){const r=$('road');if(r&&r.getBoundingClientRect().top<0)r.scrollIntoView({behavior:'smooth',block:'start'})}return}const rmp=e.target.closest('[data-rmp]');if(rmp){const pl=S.plans.find(x=>x.id===rmp.dataset.rmp);if(pl)openPlv(pl);return}
  const g=e.target.closest('[data-go]');if(g){let v=g.dataset.go;if(g.dataset.plans&&ui.planTab==='proj')v='proj';if(v==='plans'||v==='proj'){ui.planTab=v;try{localStorage.setItem('mn-plantab',v)}catch(err){}}go(v);return}
  if(e.target.closest('[data-padd]')){openPlan(null);return}
  if(e.target.closest('[data-cadd]')){openCh(null);return}
