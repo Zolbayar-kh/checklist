@@ -425,9 +425,11 @@ grant execute on function public.legacy_in_pack(uuid), public.legacy_item_ok(uui
 update storage.buckets set allowed_mime_types = null where id = 'memories';
 
 -- Админ: имэйл илгээлтийг шалгах (тест имэйл дараалалд оруулаад шууд илгээгчийг дуудна)
+alter table public.legacy_outbox add column if not exists req_id bigint;  -- pg_net хүсэлтийн дугаар (админы шалгалтад функцийн хариуг харуулна)
+
 create or replace function public.admin_mail_test(p_to text) returns bigint
 language plpgsql security definer set search_path = public as $$
-declare v_id bigint; v_to text := lower(trim(coalesce(p_to, '')));
+declare v_id bigint; v_req bigint; v_to text := lower(trim(coalesce(p_to, '')));
 begin
   if not public.is_admin() then raise exception 'forbidden'; end if;
   if v_to !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'bad email'; end if;
@@ -436,10 +438,12 @@ begin
           'Энэ бол Oddo-ийн имэйл илгээлтийн туршилт. Та үүнийг уншиж байгаа бол өвлөгчдөд мэдэгдэл зөв очно.', 'Oddo нээх')
   returning id into v_id;
   begin
-    perform net.http_post(
+    select net.http_post(
       url := 'https://ywiwvssodziuxmpssdnt.supabase.co/functions/v1/legacy-mail',
       headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron', (select cron_token from public.push_keys where id = 1)),
-      body := '{"run":true}'::jsonb);
+      body := '{"run":true}'::jsonb,
+      timeout_milliseconds := 30000) into v_req;
+    update legacy_outbox set req_id = v_req where id = v_id;
   exception when others then null; -- pg_net байхгүй бол 15 минутын cron илгээнэ
   end;
   return v_id;
@@ -447,13 +451,20 @@ end $$;
 
 create or replace function public.admin_mail_status() returns json
 language plpgsql security definer set search_path = public as $$
+declare v_fn json;
 begin
   if not public.is_admin() then raise exception 'forbidden'; end if;
+  -- legacy-mail функцийн сүүлийн хариу (403 = x-cron токен, 404 = функц байхгүй, 503 = SMTP нууц утга дутуу)
+  begin
+    execute $q$select json_agg(json_build_object('req', h.id, 'code', h.status_code, 'body', left(h.content::text, 400), 'err', h.error_msg, 'at', h.created) order by h.id desc)
+      from net._http_response h where h.id in (select req_id from legacy_outbox where req_id is not null order by id desc limit 5)$q$ into v_fn;
+  exception when others then v_fn := null; end;
   return json_build_object(
+    'fn', coalesce(v_fn, '[]'::json),
     'pending', (select count(*) from legacy_outbox where sent_at is null and tries < 5),
     'failed',  (select count(*) from legacy_outbox where sent_at is null and tries >= 5),
     'sent_7',  (select count(*) from legacy_outbox where sent_at > now() - interval '7 days'),
-    'recent',  coalesce((select json_agg(r) from (select id, to_email, subject, created_at, sent_at, tries, err
+    'recent',  coalesce((select json_agg(r) from (select id, to_email, subject, created_at, sent_at, tries, err, req_id
                  from legacy_outbox order by id desc limit 15) r), '[]'::json));
 end $$;
 revoke execute on function public.admin_mail_test(text), public.admin_mail_status() from public, anon;

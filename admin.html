@@ -250,12 +250,23 @@ async function erLoad(){try{ER.list=await rpc('admin_errors',{p_days:ER.days})||
 
 /* email delivery check (legacy-mail edge function + legacy_outbox) */
 let MS=null,MT=0;
+function fnMsg(h){if(!h)return'';const b=String(h.body||''),c=h.code;
+ if(h.err&&!c)return'Функц рүү холбогдож чадсангүй: '+h.err;
+ if(c===200)return/"sent":0/.test(b)?'Функц ажилласан ч илгээх имэйл олдсонгүй':'Функц хэвийн ажилласан ('+b.slice(0,80)+')';
+ if(c===401)return'401: legacy-mail функцийн «Verify JWT» асаалттай байна. Supabase → Edge Functions → legacy-mail → Details → Verify JWT-г унтраагаад Save дарна уу.';
+ if(c===403)return'403: x-cron токен таарахгүй байна. supabase-push.sql ажилласан эсэх (push_keys.cron_token) шалгана уу.';
+ if(c===404)return'404: legacy-mail функц байхгүй байна. Edge Functions дээр яг «legacy-mail» нэрээр deploy хийнэ үү.';
+ if(c===503&&/secrets/.test(b))return'503: SMTP нууц утгууд дутуу. Edge Functions → Secrets дээр SMTP_HOST, SMTP_PORT=465, SMTP_USER, SMTP_PASS, SMTP_FROM оруулна уу.';
+ if(c===503&&/465/.test(b))return'503: SMTP_PORT-ийг 465 болгоно уу.';
+ if(c===502)return'SMTP нэвтрэлт амжилтгүй: '+b.slice(0,220)+' — Gmail бол 2 шаттай баталгаажуулалт асаалттай, App password (16 тэмдэгт) ашиглах ёстой.';
+ return c+': '+b.slice(0,220)}
 async function msLoad(){try{MS=await rpc('admin_mail_status')}catch(e){MS={error:e.message||String(e)}}}
 function dMail(){if(!MS){$('tb').innerHTML='<div class="card empty">Ачаалж байна…</div>';msLoad().then(()=>{if(tab==='mail')dMail()});return}
  if(MS.error){$('tb').innerHTML='<div class="card"><h2>Имэйл</h2><p class="muted">Ачаалж чадсангүй: '+esc(MS.error)+'</p><p class="muted">supabase-legacy.sql-ийг SQL Editor дээр дахин ажиллуулсан эсэхээ шалгаарай (admin_mail_status функц).</p></div>';return}
  const R=MS.recent||[],stt=r=>r.sent_at?'<span class="st paid">Илгээгдсэн</span>':r.tries>=5?'<span class="st expired">Бүтэлгүйтсэн</span>':r.tries?'<span class="st trial">Дахин оролдоно</span>':'<span class="st trial">Дараалалд</span>';
  $('tb').innerHTML='<div class="card"><h2>Имэйл илгээлт шалгах</h2><p class="muted">Тест имэйл илгээж legacy-mail функц, Gmail SMTP тохиргоо ажиллаж байгааг шалгана. Ихэвчлэн 1 минутын дотор очно (pg_net байхгүй бол 15 минут хүртэл).</p>'+
   '<div class="btns" style="align-items:center"><input id="mtTo" type="email" value="'+esc(me.email||'')+'" style="flex:1;min-width:200px;padding:10px 12px;border:1px solid var(--line,#eee);border-radius:12px;font:inherit"><button class="bt dark" id="mtGo">Тест имэйл илгээх</button></div><div id="mtSt" class="muted" style="margin-top:10px" aria-live="polite"></div></div>'+
+  ((MS.fn||[])[0]?'<div class="card"><h2>Функцийн сүүлийн хариу</h2><p class="'+(MS.fn[0].code===200?'muted':'')+'" style="margin:6px 0 0">'+(MS.fn[0].code===200?'✅ ':'⚠️ ')+esc(fnMsg(MS.fn[0]))+'</p></div>':'')+
   '<div class="card"><div class="tools"><h2>Дараалал</h2><button class="chip" id="mtRf">Шинэчлэх</button></div><div class="mini-g" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px"><div><b>'+MS.pending+'</b><span class="muted"> хүлээгдэж буй</span></div><div><b>'+MS.sent_7+'</b><span class="muted"> илгээсэн (7 хоног)</span></div><div><b>'+MS.failed+'</b><span class="muted"> бүтэлгүйтсэн</span></div></div>'+
   (R.length?'<div class="tbl"><table><thead><tr><th>Огноо</th><th>Хэнд</th><th>Гарчиг</th><th>Төлөв</th><th>Алдаа</th></tr></thead><tbody>'+R.map(r=>'<tr><td>'+d8(r.created_at)+' <span class="muted">'+(r.created_at?new Date(r.created_at).toTimeString().slice(0,5):'')+'</span></td><td>'+esc(r.to_email)+'</td><td>'+esc(r.subject)+'</td><td>'+stt(r)+'</td><td><span class="muted">'+esc((r.err||'').slice(0,140))+'</span></td></tr>').join('')+'</tbody></table></div>':'<p class="muted">Одоогоор имэйл илгээгээгүй байна.</p>')+'</div>';
  $('mtRf').onclick=async()=>{await msLoad();dMail()};
@@ -264,6 +275,7 @@ function dMail(){if(!MS){$('tb').innerHTML='<div class="card empty">Ачаалж
   st.textContent='Дараалалд орлоо. Илгээгдэхийг хүлээж байна…';clearInterval(MT);let n=0;
   MT=setInterval(async()=>{n++;await msLoad();const r=(MS.recent||[]).find(x=>x.id===id);
    if(r&&r.sent_at){clearInterval(MT);b.disabled=false;dMail();$('mtSt').innerHTML='✅ Илгээгдлээ. '+esc(to)+' хаягийн inbox (эсвэл Spam) хавтсаа шалгаарай.';return}
+   const h=r&&r.req_id&&(MS.fn||[]).find(x=>x.req===r.req_id);if(h&&h.code&&h.code!==200&&h.code!==502){clearInterval(MT);b.disabled=false;dMail();$('mtSt').innerHTML='❌ '+esc(fnMsg(h));return}
    if(r&&r.err){clearInterval(MT);b.disabled=false;dMail();$('mtSt').innerHTML='❌ Илгээж чадсангүй: '+esc(r.err.slice(0,200))+'<br>SMTP_HOST, SMTP_PORT=465, SMTP_USER, SMTP_PASS (App password) нууц утгуудаа шалгаарай.';return}
    if(n>=24){clearInterval(MT);b.disabled=false;dMail();$('mtSt').textContent='2 минут өнгөрсөн ч илгээгдээгүй байна. legacy-mail функц deploy хийгдсэн, Verify JWT OFF эсэхийг шалгаарай. 15 минутын cron илгээж магадгүй.'}},5000)}}
 function dErr(){if(!ER.list){$('tb').innerHTML='<div class="card empty">Ачаалж байна…</div>';erLoad().then(()=>tab==='err'&&draw());return}

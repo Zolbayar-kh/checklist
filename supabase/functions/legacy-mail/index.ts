@@ -8,9 +8,67 @@
 //   SMTP_FROM  Oddo <moigroup2k@gmail.com>
 //   POST {run:true} + x-cron -> legacy_outbox дахь илгээгээгүй имэйлүүдийг илгээнэ
 import { createClient } from "npm:@supabase/supabase-js@2";
-import nodemailer from "npm:nodemailer@6.9.16";
 
 const env = (k: string, d = "") => Deno.env.get(k) ?? d;
+/* ---- minimal SMTP client over implicit TLS (port 465). No npm mailer: nodemailer's DNS lookup fails on Edge ("queryA UNKNOWN"). ---- */
+const te = new TextEncoder(), td = new TextDecoder();
+function b64(s: string | Uint8Array) {
+  const u = typeof s === "string" ? te.encode(s) : s; let out = "";
+  for (let i = 0; i < u.length; i += 0x8000) out += String.fromCharCode(...u.subarray(i, i + 0x8000));
+  return btoa(out);
+}
+const wrap76 = (s: string) => s.replace(/.{1,76}/g, "$&\r\n");
+const hdr = (s: string) => /^[\x20-\x7e]*$/.test(s) ? s : "=?UTF-8?B?" + b64(s) + "?=";
+const addrOf = (s: string) => (s.match(/<([^>]+)>/)?.[1] || s).trim();
+function fromHdr(s: string) { const m = s.match(/^\s*(.*?)\s*<([^>]+)>\s*$/); return m ? (m[1] ? hdr(m[1].replace(/^"|"$/g, "")) + " " : "") + "<" + m[2] + ">" : s; }
+
+class Smtp {
+  private conn!: Deno.TlsConn; private buf = "";
+  constructor(private host: string, private port: number) {}
+  private async reply(): Promise<[number, string]> {
+    const chunk = new Uint8Array(4096);
+    for (;;) {
+      const lines = this.buf.split("\r\n"); let acc = "";
+      for (let i = 0; i < lines.length - 1; i++) {
+        acc += lines[i] + "\n";
+        if (/^\d{3} /.test(lines[i])) { this.buf = lines.slice(i + 1).join("\r\n"); return [+lines[i].slice(0, 3), acc.trim()]; }
+      }
+      const n = await this.conn.read(chunk); if (n === null) throw new Error("SMTP connection closed: " + this.buf.slice(0, 200));
+      this.buf += td.decode(chunk.subarray(0, n));
+    }
+  }
+  private async cmd(line: string | null, want: number, label = line || "") {
+    if (line !== null) await this.conn.write(te.encode(line + "\r\n"));
+    const [c, t] = await this.reply();
+    if (c !== want) throw new Error(`SMTP ${label.split(" ")[0]} → ${t.slice(0, 300)}`);
+    return t;
+  }
+  async open(user: string, pass: string) {
+    this.conn = await Deno.connectTls({ hostname: this.host, port: this.port });
+    await this.cmd(null, 220, "greeting");
+    await this.cmd("EHLO oddo.app", 250);
+    await this.cmd("AUTH LOGIN", 334);
+    await this.cmd(b64(user), 334, "AUTH user");
+    await this.cmd(b64(pass), 235, "AUTH password");
+  }
+  async send(from: string, to: string, subject: string, text: string, htmlBody: string) {
+    const bd = "oddo" + crypto.randomUUID().replace(/-/g, "");
+    const msg = [
+      "From: " + fromHdr(from), "To: <" + to + ">", "Subject: " + hdr(subject), "Date: " + new Date().toUTCString(),
+      "Message-ID: <" + crypto.randomUUID() + "@" + addrOf(from).split("@")[1] + ">", "MIME-Version: 1.0",
+      `Content-Type: multipart/alternative; boundary="${bd}"`, "",
+      "--" + bd, "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: base64", "", wrap76(b64(text)),
+      "--" + bd, "Content-Type: text/html; charset=UTF-8", "Content-Transfer-Encoding: base64", "", wrap76(b64(htmlBody)),
+      "--" + bd + "--", "",
+    ].join("\r\n");
+    await this.cmd("MAIL FROM:<" + addrOf(from) + ">", 250);
+    await this.cmd("RCPT TO:<" + to + ">", 250);
+    await this.cmd("DATA", 354);
+    await this.cmd(msg.replace(/\r\n\./g, "\r\n..") + "\r\n.", 250, "DATA body");
+  }
+  async close() { try { await this.conn.write(te.encode("QUIT\r\n")); } catch { /* ignore */ } try { this.conn.close(); } catch { /* ignore */ } }
+}
+
 const APP = "https://zolbayar-kh.github.io/checklist/?n=mem";
 const LOGO = "https://zolbayar-kh.github.io/checklist/icons/icon-192.png";
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
@@ -49,18 +107,26 @@ Deno.serve(async (req) => {
     const { data: rows } = await db.from("legacy_outbox").select("*").is("sent_at", null).lt("tries", 5).order("id").limit(40);
     if (!rows?.length) return Response.json({ ok: true, sent: 0 });
     const port = +env("SMTP_PORT", "465");
-    const tr = nodemailer.createTransport({ host: env("SMTP_HOST"), port, secure: port === 465, auth: { user: env("SMTP_USER"), pass: env("SMTP_PASS") } });
+    if (port !== 465) return Response.json({ error: "SMTP_PORT must be 465 (SSL)" }, { status: 503 });
     const from = env("SMTP_FROM", `Oddo <${env("SMTP_USER")}>`);
+    const mail = new Smtp(env("SMTP_HOST").trim(), port);
+    try { await mail.open(env("SMTP_USER").trim(), env("SMTP_PASS").replace(/\s+/g, "")); }
+    catch (e) {
+      const m = String(e).slice(0, 500);
+      for (const r of rows) await db.from("legacy_outbox").update({ tries: r.tries + 1, err: m }).eq("id", r.id);
+      return Response.json({ error: m }, { status: 502 });
+    }
     let sent = 0;
     for (const r of rows) {
       try {
-        await tr.sendMail({ from, to: r.to_email, subject: r.subject, text: r.title + "\n\n" + r.body + "\n\n" + APP, html: html(r.title, r.body, r.cta || "Oddo нээх") });
+        await mail.send(from, r.to_email, r.subject, r.title + "\n\n" + r.body + "\n\n" + APP, html(r.title, r.body, r.cta || "Oddo нээх"));
         await db.from("legacy_outbox").update({ sent_at: new Date().toISOString(), tries: r.tries + 1, err: null }).eq("id", r.id);
         sent++;
       } catch (e) {
         await db.from("legacy_outbox").update({ tries: r.tries + 1, err: String(e).slice(0, 500) }).eq("id", r.id);
       }
     }
+    await mail.close();
     await db.from("legacy_outbox").delete().lt("created_at", new Date(Date.now() - 90 * 864e5).toISOString());
     return Response.json({ ok: true, sent, of: rows.length });
   } catch (e) {
