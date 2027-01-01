@@ -1027,7 +1027,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .sto-hero{background:var(--card);border-radius:22px;padding:18px}.sto-hero>b{font-size:30px}.sto-hero>span{font-size:16px;color:var(--soft);margin-left:6px}.sto-hero .sto-bar{height:12px;margin:10px 0 8px}.sto-hero small{color:var(--soft);font-size:13px}
 .sto-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sto-ex span{font-size:12.5px;background:#FFF4E8;color:#C2611B;border-radius:999px;padding:4px 10px;font-weight:600}
 .sto-up{display:grid;gap:2px;width:100%;border:0;border-radius:20px;padding:14px 16px;margin-top:12px;text-align:left;font:inherit;cursor:pointer;color:#fff;background:linear-gradient(135deg,#2b1d14,#5a3316)}.sto-up small{color:#FFC27A}
-.mo-now{font-style:normal;color:#F56A00}.mo-p.mo-wp{text-align:left;margin:10px 0 0;max-width:none;font-size:15.5px}.sto-packs button.low{opacity:.5}.sto-packs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sto-packs button{display:grid;justify-items:center;gap:2px;border:0;border-radius:20px;padding:14px 6px;background:var(--card);font:inherit;cursor:pointer;color:var(--ink);text-align:center}
+.mo-now{font-style:normal;color:#F56A00}.mo-p.mo-wp{text-align:left;margin:10px 0 0;max-width:none;font-size:15.5px}.gv-err{color:#d93f2b;font-size:13.5px;margin:8px 2px 0;line-height:1.4}.shake{animation:shk .35s}@keyframes shk{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}.sto-packs button.low{opacity:.5}.sto-packs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sto-packs button{display:grid;justify-items:center;gap:2px;border:0;border-radius:20px;padding:14px 6px;background:var(--card);font:inherit;cursor:pointer;color:var(--ink);text-align:center}
 .sto-packs b{font-size:19px}.sto-packs em{font-style:normal;font-weight:700;color:#F56A00;font-size:14px}.sto-packs small{font-size:11px;color:var(--soft);line-height:1.3}.sto-packs .pop{box-shadow:inset 0 0 0 2px #FF8A1F;background:#FFF8F0}
 .sto-buyh{display:grid;justify-items:center;gap:2px;margin-bottom:12px}.sto-buyh span{font-size:40px}.sto-buyh b{font-size:20px}.sto-buyh small{color:var(--soft)}
 .gf-btn{display:block;width:100%;margin-top:14px;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:700;font-size:15.5px;color:#fff;background:linear-gradient(135deg,#FF7A9A,#F56A00);box-shadow:0 12px 24px -14px rgba(245,106,0,.7);cursor:pointer}
@@ -3181,7 +3181,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='171';
+var APPV='172';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -4077,7 +4077,8 @@ $('gfShare').onclick=async()=>{const r=GS&&GS.row;if(!r)return;const t=(r.to_nam
  try{if(navigator.share){await navigator.share({text:t});return}}catch(e){return}try{await navigator.clipboard.writeText(t);toast('Мессеж хуулагдлаа, илгээгээрэй')}catch(e){toast(t)}};
 async function gvSrc(g,x,key){const{data,error}=await sb.storage.from(g.bk||'gifts').createSignedUrl(x,3600);if(error)throw error;if(!key)return data.signedUrl;
  const r=await fetch(data.signedUrl),u=await gDec(key,new Uint8Array(await r.arrayBuffer()));return URL.createObjectURL(new Blob([u]))}
-async function gvShow(g,key){const b=$('gvBody');let c;try{c=JSON.parse(key?new TextDecoder().decode(await gDec(key,b64d(g.body))):g.body)}catch(e){toast('Нууц үг буруу байна');return false}
+async function gvShow(g,key){const b=$('gvBody');let c;try{c=JSON.parse(key?new TextDecoder().decode(await gDec(key,b64d(g.body))):g.body)}catch(e){const who=(g.sender_name||'').trim(),msg='Нууц үг буруу байна. '+(who?'Нууц үгийг «'+who+'» мэдэж байгаа, түүнээс асуугаарай 🙂':'Нууц үгийг илгээсэн хүнээс асуугаарай 🙂');
+  const pw=$('gvPass');if(pw){let er=$('gvErr');if(!er){er=document.createElement('p');er.id='gvErr';er.className='gv-err';pw.after(er)}er.textContent=msg;pw.classList.remove('shake');void pw.offsetWidth;pw.classList.add('shake');pw.select()}else toast(msg);return false}
  const meta=x=>(g.media||[]).filter(y=>y.k===x);
  b.innerHTML='<div class="gv-from">'+(g.lg?'🌳 <b>'+esc(g.sender_name||'Хайртай хүн')+'</b>-ийн дурсамж':'💌 <b>'+esc(g.sender_name||'Нэгэн хүн')+'</b>-аас')+(g.mem_date?' · '+longDate(g.mem_date)+(g.lg?'':'-ний дурсамж'):'')+'</div>'+(c.note?'<div class="gv-note">'+esc(c.note).replace(/\n/g,'<br>')+'</div>':'')+
   (meta('ph').length?'<div class="mv-ph">'+meta('ph').map((y,i)=>'<img data-gvph="'+i+'" alt="">').join('')+'</div>':'')+
