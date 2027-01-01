@@ -3182,7 +3182,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='175';
+var APPV='176';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -3632,7 +3632,7 @@ $('sheet').addEventListener('submit',e=>{
  const saved=draft;closeSheet();if(fire)afterDone(saved);commit();
 });
 function removeWithUndo(arr,obj,label){const k=arr.indexOf(obj);if(k<0)return;arr.splice(k,1);toast('«'+obj.title.slice(0,30)+'» '+label,()=>arr.splice(Math.min(k,arr.length),0,obj))}
-$('fDel').onclick=()=>{const it=S.items.find(i=>i.id===draft.id);closeSheet();if(it)removeWithUndo(S.items,it,'устгагдлаа');commit()};
+$('fDel').onclick=async()=>{const it=S.items.find(i=>i.id===draft.id);if(it)if(!(await askConfirm({title:'«'+String(it.title||'').slice(0,40)+'» ажлыг устгах уу?',ok:'Устгах',danger:true})))return;closeSheet();if(it)removeWithUndo(S.items,it,'устгагдлаа');commit()};
 $('fRep').onclick=e=>{const b=e.target.closest('button');if(b){draft.repeat=b.dataset.v;drawSheet()}};
 function toast(m,fn,label,sticky){m=String(m||'');const em=/^(\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic})*|✓)\s*/u.exec(m),bad=/чадсангүй|Алдаа|алдаа|шаардлагатай|хүчингүй|буруу|олдсонгүй/.test(m);
  const t=$('toast'),ic=$('toastIc');ic.className='t-ic '+(em?'emo':bad?'bad':'ok');ic.textContent=em?(em[1]==='✓'?'':em[1]):bad?'!':'';if(em)m=m.slice(em[0].length);
@@ -3679,7 +3679,7 @@ $('pSheet').addEventListener('submit',e=>{
 function archivePlan(p){p.archived=true;p.result=pProg(p)===1?'done':'manual';p.archivedAt=today();toast('«'+p.title.slice(0,30)+'» архивлагдлаа',()=>{p.archived=false;p.result='';p.archivedAt=''})}
 function restorePlan(p){p.archived=false;p.result='';p.archivedAt='';if(p.end&&p.end<today())p.end=addM(today(),1);if(p.ms.length&&p.ms.every(m=>m.done))p.ms[p.ms.length-1].done=false;toast('«'+p.title.slice(0,30)+'» сэргээгдлээ')}
 $('pArch').onclick=()=>{const p=S.plans.find(x=>x.id===pd.id);closeAll();if(p){archivePlan(p);persist();render()}};
-$('pDel').onclick=()=>{const p=S.plans.find(x=>x.id===pd.id);closeAll();if(p)removeWithUndo(S.plans,p,'устгагдлаа');persist();render()};
+$('pDel').onclick=async()=>{const p=S.plans.find(x=>x.id===pd.id);if(p)if(!(await askConfirm({title:'«'+String(p.title||'').slice(0,40)+'» төлөвлөгөөг устгах уу?',ok:'Устгах',danger:true})))return;closeAll();if(p)removeWithUndo(S.plans,p,'устгагдлаа');persist();render()};
 
 /* challenge sheet */
 const TPL=[['30 хоног кофе худалдаж авахгүй',30,'coral'],['21 хоног өглөө эрт босох',21,'lav'],['30 хоног өдөрт 20 хуудас ном',30,'sky'],['7 хоног элсэн чихэргүй',7,'lime'],['66 хоног өдөр бүр хуримтлал',66,'teal'],['100 хоног 10,000 алхам',100,'pink'],['21 хоног өдөрт 2л ус',21,'sky'],['30 хоног өдөр бүр дасгал',30,'coral'],['21 хоног 10 минут бясалгал',21,'lav'],['14 хоног орой утасгүй',14,'teal']];
@@ -3725,7 +3725,7 @@ function askConfirm(o){return new Promise(res=>{const el=$('cfm');$('cfmT').text
 function archiveCh(c){c.archived=true;c.result=cDone(c)>=c.days?'done':'manual';c.archivedAt=today();toast('«'+c.title.slice(0,30)+'» архивлагдлаа',()=>{c.archived=false;c.result='';c.archivedAt=''})}
 function restoreCh(c){c.archived=false;c.result='';c.archivedAt='';if(cEnd(c)<today()||cDone(c)>=c.days){c.start=today();c.checks=[]}toast('«'+c.title.slice(0,30)+'» дахин эхэллээ')}
 $('cArch').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c){archiveCh(c);persist();render()}};
-$('cDel').onclick=()=>{const c=S.challenges.find(x=>x.id===cd.id);closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
+$('cDel').onclick=async()=>{const c=S.challenges.find(x=>x.id===cd.id);if(c)if(!(await askConfirm({title:'«'+c.title.slice(0,40)+'» challenge-ийг устгах уу?',ok:'Устгах',danger:true})))return;closeAll();if(c)removeWithUndo(S.challenges,c,'устгагдлаа');persist();render()};
 function openVeil(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
 function closeAll(){if(typeof MMR!=='undefined'&&MMR)mmRecStop(true);if(typeof REC!=='undefined'&&REC)recStop(true);['veil','veilFmi','veilFa','veilImp','veilPlv','veilPtv','veilP','veilC','veilX','veilJ','veilPP','veilPT','veilD','veilR','veilW','veilB','veilPay','veilFb','veilN','veilMsg','veilG','veilGi','veilRf','veilWk','veilNm','veilGl','veilCc','veilTv','veilMkh','veilMkr','veilPf','veilMm','veilMv','veilPin','veilGf','veilGv','veilFn','veilFi','veilSt','veilSto','veilLg','veilLv'].forEach(v=>$(v).classList.remove('on'));document.body.style.overflow='';draft=null;pd=null;cd=null;GCH.cur=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{const v=b.closest('.veil');if(v&&(v.id==='veilMv'&&LGRET||v.id==='veilSto'&&STORET))veilDismiss(v);else closeAll()});
@@ -4119,7 +4119,7 @@ document.addEventListener('click',async e=>{const gv=e.target.closest('[data-gv]
  const pick=(k,i)=>(GV.g.media||[]).filter(y=>y.k===k)[+i];
  const vv=GV&&e.target.closest('[data-gvvd]');if(vv){try{const pv=pick('vd',vv.dataset.gvvd),u=await gvSrc(GV.g,pv.p,GV.key,mimeOf(pv.p,'vd',pv.mt));vv.outerHTML='<video src="'+u+'" controls autoplay playsinline class="mv-video"></video>'}catch(err){toast('Тоглуулж чадсангүй')}return}
  const aa=GV&&e.target.closest('[data-gvau]');if(aa){try{const pa=pick('au',aa.dataset.gvau),u=await gvSrc(GV.g,pa.p,GV.key,mimeOf(pa.p,'au',pa.mt));aa.outerHTML='<audio src="'+u+'" controls autoplay class="mv-audio"></audio>'}catch(err){toast('Тоглуулж чадсангүй')}return}
- const gd=e.target.closest('[data-gfdel]');if(gd){if(gd.dataset.arm!=='1'){gd.dataset.arm='1';gd.textContent='Дахин дарна уу';return}const g=GF.sent.find(x=>x.id===gd.dataset.gfdel);if(!g)return;
+ const gd=e.target.closest('[data-gfdel]');if(gd){if(!(await askConfirm({title:'Илгээсэн дурсамжийг буцаах уу?',text:'Хүлээн авагч дахиж харах боломжгүй болно.',ok:'Устгах',danger:true})))return;const g=GF.sent.find(x=>x.id===gd.dataset.gfdel);if(!g)return;
   const{error}=await sb.from('mem_gifts').delete().eq('id',g.id);if(error){toast(error.message);return}GF.sent=GF.sent.filter(x=>x!==g);sb.storage.from('gifts').remove((g.media||[]).flatMap(y=>[y.p,y.th].filter(Boolean))).then(()=>{},()=>{});renderMem();toast('Илгээлт цуцлагдлаа')}});
 /* ---- 🌳 дурсамжаа өвлүүлэх ---- */
 var LG={cfg:null,heirs:[],packs:[],st:[],missing:false,at:0,pinged:false,edit:null,items:{}};
@@ -4628,7 +4628,7 @@ $('mmF').addEventListener('submit',async e=>{e.preventDefault();{const st=$('mmF
  commit();mmLgpSave(id);lgSyncSoon();if(MM.rm.length&&mode==='cloud')sb.storage.from('memories').remove(MM.rm).then(()=>{},()=>{});
  btn.disabled=false;btn.textContent='Хадгалах';const toGift=MM.dest==='gift'&&!lk;closeAll();if(ui.view!=='mem')go('mem');else renderMem();if(toGift)setTimeout(()=>openGf(id),350);toast(lk?'💌 Цагийн капсул хадгалагдлаа. '+longDate(lk)+'-нд нээгдэнэ':MM.e?'Дурсамж шинэчлэгдлээ':'Дурсамж хадгалагдлаа ✨')});
 let mmDelArm=false;
-$('mmDel').onclick=()=>{if(!MM.e)return;if(!mmDelArm){mmDelArm=true;$('mmDel').textContent='Дахин дарж баталгаажуулна уу';setTimeout(()=>{mmDelArm=false;$('mmDel').textContent='Устгах'},3500);return}
+$('mmDel').onclick=async()=>{if(!MM.e)return;if(!(await askConfirm({title:'Дурсамжийг устгах уу?',text:'Зураг, бичлэг, дуу бүгд хамт устана. Буцаах боломжгүй.',ok:'Устгах',danger:true})))return;
  mmDelArm=false;$('mmDel').textContent='Устгах';const m=MM.e;S.mems=S.mems.filter(x=>x.id!==m.id);commit();lgSyncSoon();closeAll();renderMem();
  toast('Дурсамж устгагдлаа',()=>{S.mems.push(m);commit();renderMem()});const fl=[...m.ph,...m.vd.flatMap(v=>[v.p,v.th].filter(Boolean)),...m.au.map(a=>a.p),...(m.fl||[]).map(f=>f.p)];setTimeout(()=>{if(!S.mems.some(x=>x.id===m.id)&&fl.length&&mode==='cloud')sb.storage.from('memories').remove(fl).then(()=>{},()=>{})},9000)};
 /* time capsule arrival: sealed envelope you open yourself */
@@ -4661,11 +4661,11 @@ $('mvEd').onclick=()=>{if(MVID&&!MVID.pseudo)openMm(MVID.id)};
 $('mvBody').addEventListener('click',async e=>{const au=e.target.closest('[data-mva]');if(au){try{const u=await vdUrl(au.dataset.mva);au.outerHTML='<audio src="'+u+'" controls autoplay class="mv-audio"></audio>'}catch(err){toast('Тоглуулж чадсангүй')}return}
  const v=e.target.closest('[data-mvv]');if(v){try{const u=await vdUrl(v.dataset.mvv);v.outerHTML='<video src="'+u+'" controls autoplay playsinline class="mv-video"></video>'}catch(err){toast('Видео нээж чадсангүй')}return}
  const im=e.target.closest('.mv-ph img');if(im&&im.src)window.open(im.src,'_blank')});
-document.addEventListener('click',e=>{
+document.addEventListener('click',async e=>{
  if(e.target.closest('[data-memunl]')){memGate(()=>renderMem());return}
  if(e.target.closest('[data-mmfut]')){openMm(null,today(),{cap:true});return}
  if(e.target.closest('[data-mmpin]')){if(S.mpin)pinOpen('off');else pinOpen('set');return}
- const cd=e.target.closest('[data-capdel]');if(cd){const m=(S.mems||[]).find(x=>x.id===cd.dataset.capdel);if(!m)return;if(cd.dataset.arm!=='1'){cd.dataset.arm='1';cd.textContent='Дахин дарж баталгаажуулна уу: нээгдэхээс өмнө устгана';return}
+ const cd=e.target.closest('[data-capdel]');if(cd){const m=(S.mems||[]).find(x=>x.id===cd.dataset.capdel);if(!m)return;if(!(await askConfirm({title:'Цагийн капсулыг устгах уу?',text:'Нээгдэхээс өмнө устгавал захидлыг хэзээ ч уншиж чадахгүй.',ok:'Устгах',danger:true})))return;
   S.mems=S.mems.filter(x=>x.id!==m.id);commit();closeAll();renderMem();toast('Капсул устгагдлаа',()=>{S.mems.push(m);commit();renderMem()});return}
  const md=e.target.closest('[data-mmday]');if(md){e.preventDefault();const d=md.dataset.mmday||today(),l=(S.mems||[]).filter(m=>m.d===d);const op=l.filter(m=>!mmLocked(m));if(op.length){if(ui.view!=='mem')go('mem');openMv(op[0].id)}else openMm(null,d);return}
  const n=e.target.closest('[data-mmnew]');if(n){e.preventDefault();openMm(null,n.dataset.mmnew||today());return}
@@ -4787,7 +4787,7 @@ $('wgForm').addEventListener('submit',e=>{e.preventDefault();const t=$('wgIn').v
  if(wgEdit.id){const g=S.wgoals.find(x=>x.id===wgEdit.id);if(g){g.t=t;g.pid=wgEdit.pid;g.ts=Date.now()}}
  else S.wgoals.push({id:uid(),wk:wgEdit.wk,t,pid:wgEdit.pid,done:false,carried:false,ts:Date.now()});
  wgEdit=null;commit();closeAll()});
-$('wgDel').onclick=()=>{const g=S.wgoals.find(x=>x.id===wgEdit.id);closeAll();if(g)removeWithUndo(S.wgoals,g,'зорилго устгагдлаа');persist();render()};
+$('wgDel').onclick=async()=>{const g=S.wgoals.find(x=>x.id===wgEdit.id);if(g)if(!(await askConfirm({title:'Зорилгыг устгах уу?',ok:'Устгах',danger:true})))return;closeAll();if(g)removeWithUndo(S.wgoals,g,'зорилго устгагдлаа');persist();render()};
 $('wkGoals').addEventListener('click',e=>{
  if(e.target.closest('[data-wgadd]')){openWG(null);return}
  const c=e.target.closest('[data-wgcarry]');if(c){const cur=wkOf(today()),prev=S.wgoals.filter(g=>g.wk===addD(cur,-7)&&!g.done&&!g.carried);
@@ -5466,7 +5466,7 @@ async function vdPlay(id){const m=(S.days[dd.d]&&S.days[dd.d].media||[]).find(x=
  const v=$('vdPlayer');v.removeAttribute('src');try{v.src=await vdUrl(m.path);v.play().catch(()=>{})}catch(err){toast('Видео ачаалж чадсангүй: '+pjErrMsg(err))}}
 function vdViewClose(){const v=$('vdPlayer');v.pause();v.removeAttribute('src');$('vdView').hidden=true;vdCur=null}
 $('vdView').addEventListener('click',async e=>{const a=e.target.closest('[data-vdv]');if(!a)return;if(a.dataset.vdv==='close'){vdViewClose();return}
- if(a.dataset.vdv==='del'){if(!a.dataset.arm){a.dataset.arm=1;a.textContent='Дахин дарж устгана';setTimeout(()=>{delete a.dataset.arm;a.textContent='Устгах'},3500);return}
+ if(a.dataset.vdv==='del'){if(!(await askConfirm({title:'Бичлэгийг устгах уу?',ok:'Устгах',danger:true})))return;
   const m=vdCur,day=S.days[dd.d];vdViewClose();if(!m||!day)return;day.media=(day.media||[]).filter(x=>x.id!==m.id);day.ts=Date.now();commit();drawDay();
   try{await sb.storage.from('memories').remove([m.path].concat(m.thumb?[m.thumb]:[]))}catch(err){}toast('Видео устгагдлаа')}});
 
@@ -5658,7 +5658,7 @@ $('xSheet').addEventListener('submit',e=>{
  if(xd.id){const k=S.tx.findIndex(x=>x.id===xd.id);if(k>-1){xd.sample=false;S.tx[k]=xd}}else{xd.id=uid();S.tx.push(xd);ui.fm=xd.date.slice(0,7)}
  closeAll();commit();
 });
-$('xDel').onclick=()=>{const x=S.tx.find(t=>t.id===xd.id);closeAll();if(x){const k=S.tx.indexOf(x);S.tx.splice(k,1);toast('Гүйлгээ устгагдлаа',()=>S.tx.splice(Math.min(k,S.tx.length),0,x))}commit()};
+$('xDel').onclick=async()=>{const x=S.tx.find(t=>t.id===xd.id);if(x)if(!(await askConfirm({title:'Гүйлгээг устгах уу?',ok:'Устгах',danger:true})))return;closeAll();if(x){const k=S.tx.indexOf(x);S.tx.splice(k,1);toast('Гүйлгээ устгагдлаа',()=>S.tx.splice(Math.min(k,S.tx.length),0,x))}commit()};
 function openJar(j){
  if(!j&&!canCreate())return;
  jd=j?{...j}:{id:null,name:'',target:0,saved:0,due:'',color:PKEYS[S.jars.length%PKEYS.length]};
@@ -5673,7 +5673,7 @@ $('jSheet').addEventListener('submit',e=>{
  if(jd.id){const k=S.jars.findIndex(x=>x.id===jd.id);if(k>-1){jd.sample=false;S.jars[k]=jd}}else{jd.id=uid();S.jars.push(jd)}
  closeAll();commit();
 });
-$('jDel').onclick=()=>{const j=S.jars.find(x=>x.id===jd.id);closeAll();if(j){const k=S.jars.indexOf(j);S.jars.splice(k,1);toast('«'+j.name.slice(0,30)+'» устгагдлаа',()=>S.jars.splice(Math.min(k,S.jars.length),0,j))}commit()};
+$('jDel').onclick=async()=>{const j=S.jars.find(x=>x.id===jd.id);if(j)if(!(await askConfirm({title:'«'+j.name.slice(0,40)+'» хуримтлалыг устгах уу?',ok:'Устгах',danger:true})))return;closeAll();if(j){const k=S.jars.indexOf(j);S.jars.splice(k,1);toast('«'+j.name.slice(0,30)+'» устгагдлаа',()=>S.jars.splice(Math.min(k,S.jars.length),0,j))}commit()};
 function jarPut(id,sign=1,fixed){const j=S.jars.find(x=>x.id===id),inp=document.querySelector('[data-jin="'+CSS.escape(id)+'"]');if(!j)return;const a=Math.round(fixed||(inp&&+inp.value)||0);if(!a){inp&&inp.focus();return}
  const was=j.saved,wasFull=j.target&&j.saved>=j.target;j.saved=Math.max(0,j.saved+sign*a);j.sample=false;
  toast(sign>0?money(a)+' «'+j.name.slice(0,24)+'» савд нэмэгдлээ'+(!wasFull&&j.saved>=j.target?' · Зорилтод хүрлээ!':''):money(Math.min(a,was))+' «'+j.name.slice(0,24)+'» савнаас гаргалаа',()=>{j.saved=was});commit()}
@@ -6862,7 +6862,7 @@ $('ppSheet').addEventListener('submit',async e=>{
  }catch(err){toast(/checklist/.test(String(err&&err.message))?'Давтагддаг чеклист ашиглахын тулд Supabase дээр supabase-media-history.sql-ийг дахин ажиллуулна уу':'Хадгалж чадсангүй: '+pjErrMsg(err))}finally{btn.disabled=false}
 });
 $('ppArch').onclick=async()=>{const p=pjOf(ppd.id);if(!p)return;const v=!p.archived;p.archived=v;closeAll();if(v){ui.pf='arch'}render();toast(v?'Төсөл архивлагдлаа':'Төсөл архиваас гарлаа');const{error}=await sb.from('projects').update({archived:v}).eq('id',p.id);if(error)pjFail(error)};
-$('ppDel').onclick=async()=>{if(!pjDelArm){pjDelArm=true;$('ppDel').textContent='Дахин дарж баталгаажуулна уу: бүх ажил устна';return}
+$('ppDel').onclick=async()=>{if(!(await askConfirm({title:'Төслийг устгах уу?',text:'Төслийн бүх ажил, сэтгэгдэл устана. Бүх гишүүнээс алга болно.',ok:'Устгах',danger:true})))return;
  const id=ppd.id;closeAll();PJ.list=PJ.list.filter(p=>p.id!==id);delete PJ.tasks[id];go('proj');toast('Төсөл устгагдлаа');const{error}=await sb.from('projects').delete().eq('id',id);if(error)pjFail(error)};
 
 /* ===== bank statement import (parsed on the device; the file never leaves it) ===== */
@@ -7104,7 +7104,7 @@ function ptKeep(err){const d={op:err._op,row:err._row,id:err._id,pid:err._pid,ts
 async function ptRetry(){let d;try{d=JSON.parse(localStorage.getItem('mn-ptdraft')||'null')}catch(e){}if(!d)return;
  try{await ptWrite(d.op,d.row,d.id,d.pid);toast('Хадгалагдлаа');pjLoad(true)}catch(err){ptKeep(err)}}
 let ptDelArm=false;
-$('ptDel').onclick=async()=>{if(!ptDelArm){ptDelArm=true;$('ptDel').textContent='Дахин дарж устгахыг баталгаажуулна уу';setTimeout(()=>{ptDelArm=false;const b=$('ptDel');if(b)b.textContent='Устгах'},4000);return}
+$('ptDel').onclick=async()=>{if(!(await askConfirm({title:'Ажлыг устгах уу?',ok:'Устгах',danger:true})))return;
  ptDelArm=false;$('ptDel').textContent='Устгах';const id=ptd.id,pid=ptd.project_id,arr=PJ.tasks[pid]||[],it=arr.find(x=>x.id===id);closeAll();if(!it)return;arr.splice(arr.indexOf(it),1);render();
  const{error}=await sb.from('project_tasks').delete().eq('id',id);if(error){arr.push(it);render();toast('Устгаж чадсангүй: '+pjErrMsg(error));return}
  toast('Ажил устгагдлаа',async()=>{const{created_at,updated_at,profiles,...row}=it;(PJ.tasks[pid]=PJ.tasks[pid]||[]).push(it);render();try{await ptWrite('insert',row,id,pid);toast('Сэргээгдлээ')}catch(err){ptKeep(err)}})};
