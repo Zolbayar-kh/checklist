@@ -3181,7 +3181,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='172';
+var APPV='173';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -4344,7 +4344,7 @@ async function famLoad(force){if(mode!=='cloud'||(!force&&Date.now()-FAM.at<1500
  if(a.error){FAM.missing=gMissingErr(a.error)||/fam_albums/.test(a.error.message);return}FAM.missing=false;
  FAM.list=(a.data||[]).filter(x=>x.owner===uidCur||(m.data||[]).some(y=>y.album_id===x.id&&y.user_id===uidCur));FAM.mem={};(m.data||[]).forEach(x=>(FAM.mem[x.album_id]=FAM.mem[x.album_id]||[]).push(x));
  if(ui.view==='mem')renderMem();if(ui.view==='fam')renderFam();famJoinCheck();famNewCheck()}
-function famNewCheck(){const K='zw-famseen-'+uidCur;let seen;try{seen=JSON.parse(localStorage.getItem(K)||'null')}catch(e){seen=null}const ids=FAM.list.map(x=>x.id);try{localStorage.setItem(K,JSON.stringify(ids))}catch(e){}
+function famNewCheck(){const K='zw-famseen-'+uidCur;let seen;try{seen=JSON.parse(localStorage.getItem(K)||'null')}catch(e){seen=null}if(!uidCur||FAM.missing)return;const ids=FAM.list.map(x=>x.id);if(!ids.length&&!seen)return;try{localStorage.setItem(K,JSON.stringify([...new Set([...(seen||[]),...ids])].slice(-200)))}catch(e){}
  const recent=x=>{const me=(FAM.mem[x.id]||[]).find(y=>y.user_id===uidCur);return me&&me.joined_at&&Date.now()-new Date(me.joined_at).getTime()<3*864e5},nw=FAM.list.filter(x=>x.owner!==uidCur&&(seen?!seen.includes(x.id):recent(x)));if(!nw.length||document.querySelector('.veil.on'))return;const a=nw[0];toast((a.emoji||'👨‍👩‍👧')+' Таныг «'+a.name+'» цомогт нэмлээ',()=>openFam(a.id),'Нээх',true)}
 async function famItems(id,force){if(FAM.items[id]&&!force)return;const r=await sb.from('fam_items').select('*').eq('album_id',id).order('created_at',{ascending:false}).limit(300);FAM.items[id]=r.error?[]:(r.data||[]);if(ui.view==='fam'&&FAM.cur===id)renderFam()}
 function famSecHTML(){if(mode!=='cloud')return'';if(FAM.missing)return'<div class="fm-sec"><div class="mm-sh">👨‍👩‍👧 Гэр бүлийн цомог</div><p class="gi-note">Гэр бүлийн цомог ашиглахын тулд Supabase дээр supabase-family.sql-ийг нэг удаа ажиллуулна уу.</p></div>';
@@ -4372,12 +4372,13 @@ function renderFam(){const a=FAM.list.find(x=>x.id===FAM.cur);if(!a){go('mem');r
  else{const M0=L.filter(x=>x.kind==='mem');h+=M0.length?'<div class="mm-tl">'+M0.map(x=>'<div class="fm-it"><div class="fm-ih">'+famAv(x.author_name,34)+'<span><b>'+esc(x.author_name||'Гишүүн')+'</b><small>'+longDate(x.d)+'</small></span>'+((x.author===uidCur||own)?'<span class="fm-acts">'+(x.author===uidCur?'<button type="button" class="ic-btn" data-fiedit="'+x.id+'" aria-label="Засах"><svg class="i"><use href="#i-edit"/></svg></button>':'')+'<button type="button" class="ic-btn ic-del" data-fmidel="'+x.id+'" aria-label="Устгах"><svg class="i"><use href="#i-trash"/></svg></button></span>':'')+'</div>'+(x.t?'<h3>'+esc(x.t)+'</h3>':'')+famMediaHTML(x)+(x.x?'<p>'+esc(x.x).replace(/\n/g,'<br>')+'</p>':'')+'</div>').join('')+'</div>'
   :'<div class="mm-empty"><div>📸</div><b>Анхны дурсамжаа нэмээрэй</b><p>Гэр бүлийн гишүүн бүр энд зураг, бичлэг, дуу хоолой нэмж, нэг дор хадгална.</p></div>'}
  $('famBody').innerHTML=h;famThumbs($('famBody'))}
-function openFam(id){FAM.cur=id;FAM.tab='mem';go('fam')}
+function famSeen(id){try{const K='zw-famseen-'+uidCur,sn=JSON.parse(localStorage.getItem(K)||'[]');if(id&&!sn.includes(id)){sn.push(id);localStorage.setItem(K,JSON.stringify(sn.slice(-200)))}}catch(e){}}
+function openFam(id){famSeen(id);FAM.cur=id;FAM.tab='mem';go('fam')}
 async function famJoinCheck(){if(!FJOIN||mode!=='cloud'||FAM.missing)return;const code=FJOIN;FJOIN='';try{localStorage.removeItem('zw-fam')}catch(e){}
  const r=await sb.rpc('fam_peek',{p_code:code}),p=r&&r.data&&r.data[0];if(!p){toast('Урилгын холбоос хүчингүй байна');return}
  if(FAM.list.some(a=>a.id===p.id)){openFam(p.id);return}
  const ok=await askConfirm({emoji:p.emoji||'👨‍👩‍👧',title:'«'+p.name+'»',text:(p.owner_name||'Гэр бүлийн гишүүн')+' таныг гэр бүлийн цомогт урьж байна · одоогоор '+p.members+' гишүүн.',ok:'Нэгдэх'});if(ok!=='ok')return;
- const j=await sb.rpc('fam_join',{p_code:code,p_name:famMy()});if(j.error){toast(j.error.message);return}await famLoad(true);openFam(p.id);toast('🎉 Гэр бүлийн цомогт нэгдлээ!')}
+ const j=await sb.rpc('fam_join',{p_code:code,p_name:famMy()});if(j.error){toast(j.error.message);return}famSeen(p.id);await famLoad(true);openFam(p.id);toast('🎉 Гэр бүлийн цомогт нэгдлээ!')}
 /* audio recorder shared by composer and stories */
 function recStart(panel,onDone){if(!navigator.mediaDevices||!window.MediaRecorder){toast('Энэ төхөөрөмж дуу бичихийг дэмжихгүй байна');return}
  navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'',rec=new MediaRecorder(st,{...(mt?{mimeType:mt}:{}),audioBitsPerSecond:32000}),ch=[],t0=Date.now();
