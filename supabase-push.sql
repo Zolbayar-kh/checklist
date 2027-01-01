@@ -124,3 +124,40 @@ select cron.schedule('zulo-push', '*/5 * * * *', $c$
     timeout_milliseconds := 25000
   )
 $c$);
+
+-- ===== Апп доторх «Мэдэгдэл» жагсаалт: push илгээгдэх бүрийн хуулбар =====
+-- Цомогт нэмэгдэх, дурсамж ирэх гэх мэт бүх хувийн мэдэгдэл апп-ын Мэдэгдэл хэсэгт ч харагдана. Дахин ажиллуулахад аюулгүй.
+create table if not exists public.user_notices (
+  id         bigserial primary key,
+  user_id    uuid not null references auth.users (id) on delete cascade,
+  title      text not null,
+  body       text not null default '',
+  url        text not null default '',
+  created_at timestamptz not null default now(),
+  read_at    timestamptz
+);
+create index if not exists user_notices_user on public.user_notices (user_id, id desc);
+alter table public.user_notices enable row level security;
+drop policy if exists un_own_sel on public.user_notices;
+create policy un_own_sel on public.user_notices for select to authenticated using (user_id = auth.uid());
+drop policy if exists un_own_upd on public.user_notices;
+create policy un_own_upd on public.user_notices for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+drop policy if exists un_own_del on public.user_notices;
+create policy un_own_del on public.user_notices for delete to authenticated using (user_id = auth.uid());
+
+create or replace function public.push_queue_copy() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into user_notices (user_id, title, body, url) values (new.user_id, new.title, new.body, new.url);
+  return new;
+exception when others then return new;
+end $$;
+drop trigger if exists push_queue_copy on public.push_queue;
+create trigger push_queue_copy after insert on public.push_queue for each row execute function public.push_queue_copy();
+
+-- 90 хоногоос хуучин мэдэгдлийг цэвэрлэнэ
+do $$ begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.schedule('oddo-notices-clean', '40 2 * * *', $c$delete from public.user_notices where created_at < now() - interval '90 days'$c$);
+  end if;
+exception when others then null; end $$;
