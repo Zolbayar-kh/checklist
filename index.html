@@ -3182,7 +3182,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='174';
+var APPV='175';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -4072,9 +4072,9 @@ $('gfF').addEventListener('submit',async e=>{e.preventDefault();if(!GS)return;co
  const btn=$('gfSend');btn.disabled=true;const id=uuid();
  try{let key=null,kdf=null;if(enc){const salt=crypto.getRandomValues(new Uint8Array(16)),it=150000;key=await gKey(pass,salt,it);kdf={s:b64e(salt),it}}
   const src=[...m.ph.map(p=>({k:'ph',p})),...m.vd.map(v=>({k:'vd',p:v.p,th:v.th,dur:v.dur})),...m.au.map(a=>({k:'au',p:a.p,dur:a.dur})),...(m.fl||[]).map(f=>({k:'fl',p:f.p,n:f.n,sz:f.sz}))],media=[];let i=0;
-  const put=async(path,k)=>{btn.textContent='Илгээж байна… '+(++i)+'/'+(src.length+src.filter(x=>x.th).length);const u=await vdUrl(path),res=await fetch(u);if(!res.ok)throw new Error('Файл уншиж чадсангүй');let buf=new Uint8Array(await res.arrayBuffer());const mt=res.headers.get('content-type')||(k==='ph'?'image/jpeg':k==='au'?'audio/mp4':'video/mp4');
+  const put=async(path,k)=>{btn.textContent='Илгээж байна… '+(++i)+'/'+(src.length+src.filter(x=>x.th).length);const u=await vdUrl(path),res=await fetch(u);if(!res.ok)throw new Error('Файл уншиж чадсангүй');let buf=new Uint8Array(await res.arrayBuffer());const mt=mimeOf(path,k,res.headers.get('content-type'));
    if(key)buf=await gEnc(key,buf);const ext=key?'bin':(path.split('.').pop()||'bin'),dst=uidCur+'/'+id+'/'+i+'.'+ext;
-   const up=await sb.storage.from('gifts').upload(dst,new Blob([buf],{type:key?'application/octet-stream':mt}),{upsert:false});if(up.error)throw new Error(/bucket|not found/i.test(up.error.message)?'supabase-gifts.sql ажиллуулах шаардлагатай':up.error.message);return{p:dst,mt}};
+   const ct=key?'application/octet-stream':mt,up=await sb.storage.from('gifts').upload(dst,new Blob([buf],{type:ct}),{contentType:ct,upsert:false});if(up.error)throw new Error(/bucket|not found/i.test(up.error.message)?'supabase-gifts.sql ажиллуулах шаардлагатай':up.error.message);return{p:dst,mt}};
   for(const x of src){const a=await put(x.p,x.k),o={k:x.k,p:a.p,mt:a.mt,dur:x.dur||0,...(x.k==='fl'?{n:x.n,sz:x.sz}:{})};if(x.th){const t=await put(x.th,'ph');o.th=t.p}media.push(o)}
   btn.textContent='Илгээж байна…';
   const plain=JSON.stringify({t:m.t,x:m.x,note:$('gfNote').value.trim()});const body=key?b64e(await gEnc(key,new TextEncoder().encode(plain))):plain;
@@ -4085,7 +4085,14 @@ $('gfF').addEventListener('submit',async e=>{e.preventDefault();if(!GS)return;co
  }catch(err){toast(err.message||String(err))}finally{btn.disabled=false;btn.textContent='💌 Илгээх'}});
 $('gfShare').onclick=async()=>{const r=GS&&GS.row;if(!r)return;const t=(r.to_name?r.to_name+', ':'')+'чамд Oddo апп-аар нэгэн дурсамж илгээлээ 💌'+(r.deliver_on?' '+longDate(r.deliver_on)+'-нд нээгдэнэ.':'')+' '+r.to_email+' хаягаараа нэвтэрч нээгээрэй: '+appUrl;
  try{if(navigator.share){await navigator.share({text:t});return}}catch(e){return}try{await navigator.clipboard.writeText(t);toast('Мессеж хуулагдлаа, илгээгээрэй')}catch(e){toast(t)}};
-async function gvSrc(g,x,key,mt){const{data,error}=await sb.storage.from(g.bk||'gifts').createSignedUrl(x,3600);if(error)throw error;if(!key)return data.signedUrl;
+/* Файлын зөв төрөл: сервер «octet-stream» өгвөл өргөтгөлөөр нь тодорхойлно (iPhone төрөлгүй бичлэгийг тоглуулдаггүй) */
+const MIME_EXT={mp4:'video/mp4',m4v:'video/mp4',mov:'video/quicktime',webm:'video/webm',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',gif:'image/gif',m4a:'audio/mp4',mp3:'audio/mpeg',aac:'audio/aac',ogg:'audio/ogg',wav:'audio/wav',pdf:'application/pdf'};
+function mimeOf(path,k,hdr){const h=String(hdr||'').split(';')[0].trim().toLowerCase();if(h&&h!=='application/octet-stream'&&h!=='binary/octet-stream')return h;
+ const e=String(path||'').split('?')[0].split('.').pop().toLowerCase();return MIME_EXT[e]||(k==='ph'?'image/jpeg':k==='au'?'audio/mp4':k==='vd'?'video/mp4':'application/octet-stream')}
+async function gvSrc(g,x,key,mt){const{data,error}=await sb.storage.from(g.bk||'gifts').createSignedUrl(x,3600);if(error)throw error;
+ if(!key){if(!mt)return data.signedUrl;const r=await fetch(data.signedUrl);const h=String(r.headers.get('content-type')||'').split(';')[0];
+  if(h&&h!=='application/octet-stream'&&h!=='binary/octet-stream'){try{r.body&&r.body.cancel()}catch(e){}return data.signedUrl}
+  return URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:mt}))}
  const r=await fetch(data.signedUrl),u=await gDec(key,new Uint8Array(await r.arrayBuffer()));return URL.createObjectURL(new Blob([u],mt?{type:mt}:undefined))}
 async function gvShow(g,key){const b=$('gvBody');let c;try{c=JSON.parse(key?new TextDecoder().decode(await gDec(key,b64d(g.body))):g.body)}catch(e){const who=(g.sender_name||'').trim(),msg='Нууц үг буруу байна. '+(who?'Нууц үгийг «'+who+'» мэдэж байгаа, түүнээс асуугаарай 🙂':'Нууц үгийг илгээсэн хүнээс асуугаарай 🙂');
   const pw=$('gvPass');if(pw){let er=$('gvErr');if(!er){er=document.createElement('p');er.id='gvErr';er.className='gv-err';pw.after(er)}er.textContent=msg;pw.classList.remove('shake');void pw.offsetWidth;pw.classList.add('shake');pw.select()}else toast(msg);return false}
@@ -4110,8 +4117,8 @@ document.addEventListener('click',async e=>{const gv=e.target.closest('[data-gv]
   try{if(g.enc){const p=($('gvPass')||{}).value||'';if(!p){toast('Нууц үгээ оруулна уу');return}key=await gKey(p,b64d(g.kdf.s),g.kdf.it)}const ok=await gvShow(g,key);if(!ok)return}catch(err){toast(err.message||String(err))}finally{if(document.body.contains(op)){op.disabled=false;op.textContent='💌 Нээх'}}return}
  const gs=e.target.closest('[data-gfsend]');if(gs){openGf(gs.dataset.gfsend);return}
  const pick=(k,i)=>(GV.g.media||[]).filter(y=>y.k===k)[+i];
- const vv=GV&&e.target.closest('[data-gvvd]');if(vv){try{const pv=pick('vd',vv.dataset.gvvd),u=await gvSrc(GV.g,pv.p,GV.key,GV.key?(String(pv.mt||'').split(';')[0]||'video/mp4'):'');vv.outerHTML='<video src="'+u+'" controls autoplay playsinline class="mv-video"></video>'}catch(err){toast('Тоглуулж чадсангүй')}return}
- const aa=GV&&e.target.closest('[data-gvau]');if(aa){try{const u=await gvSrc(GV.g,pick('au',aa.dataset.gvau).p,GV.key);aa.outerHTML='<audio src="'+u+'" controls autoplay class="mv-audio"></audio>'}catch(err){toast('Тоглуулж чадсангүй')}return}
+ const vv=GV&&e.target.closest('[data-gvvd]');if(vv){try{const pv=pick('vd',vv.dataset.gvvd),u=await gvSrc(GV.g,pv.p,GV.key,mimeOf(pv.p,'vd',pv.mt));vv.outerHTML='<video src="'+u+'" controls autoplay playsinline class="mv-video"></video>'}catch(err){toast('Тоглуулж чадсангүй')}return}
+ const aa=GV&&e.target.closest('[data-gvau]');if(aa){try{const pa=pick('au',aa.dataset.gvau),u=await gvSrc(GV.g,pa.p,GV.key,mimeOf(pa.p,'au',pa.mt));aa.outerHTML='<audio src="'+u+'" controls autoplay class="mv-audio"></audio>'}catch(err){toast('Тоглуулж чадсангүй')}return}
  const gd=e.target.closest('[data-gfdel]');if(gd){if(gd.dataset.arm!=='1'){gd.dataset.arm='1';gd.textContent='Дахин дарна уу';return}const g=GF.sent.find(x=>x.id===gd.dataset.gfdel);if(!g)return;
   const{error}=await sb.from('mem_gifts').delete().eq('id',g.id);if(error){toast(error.message);return}GF.sent=GF.sent.filter(x=>x!==g);sb.storage.from('gifts').remove((g.media||[]).flatMap(y=>[y.p,y.th].filter(Boolean))).then(()=>{},()=>{});renderMem();toast('Илгээлт цуцлагдлаа')}});
 /* ---- 🌳 дурсамжаа өвлүүлэх ---- */
