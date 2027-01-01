@@ -3181,7 +3181,7 @@ h1.pgt strong{display:inline;font-weight:700}
 <script src="vendor/supabase.js"></script>
 <script>
 /* ---- error reporting: uncaught errors go to the admin panel (deduped, capped per session) ---- */
-var APPV='168';
+var APPV='169';
 (function(){var q=[],n=0,seen={};
  function k(m,st){return m+'|'+String(st||'').split('\n')[0]}
  function send(m,st){m=String(m||'').slice(0,500);if(!m||n>=15||seen[k(m,st)])return;seen[k(m,st)]=1;
@@ -4511,7 +4511,15 @@ function stoNudge(){if(!STO.ok||mode!=='cloud'||!STO.quota)return;const p=stoPct
  if(document.querySelector('.veil.on')||MMBUSY>0)return;try{localStorage.setItem(k,JSON.stringify({lv,at:Date.now()}))}catch(e){}
  openSto(lv===100?'Хадгалалт дүүрсэн байна. Шинэ зураг, бичлэг нэмэхийн тулд хадгалалтаа ахиулах уу?':'Хадгалалт '+Math.round(p)+'% дүүрлээ. Дүүрэхээс өмнө ахиулах уу?')}
 function stoAdd(bytes){STO.used+=bytes;stoPaint();setTimeout(()=>stoLoad(true),3000)}
-function stoBuy(gb){STORET=null;const pr=(STO_PACKS.find(x=>x[0]===gb)||[0,0])[1];QP.kind='storage';QP.gb=gb;QP.inv=null;
+function stoBuy(gb){STORET=null;const pr=(STO_PACKS.find(x=>x[0]===gb)||[0,0])[1],P=(window.APP_CONFIG||{}).PAY||{};
+ if(P.qpay===false){if(!(P.account&&P.bank)){toast('Төлбөрийн мэдээлэл удахгүй');return}const ref=emailCur+' +'+gb+'GB';
+  $('payT').textContent='Хадгалалт +'+gb+' GB';$('payBody').innerHTML='<div class="sto-buyh"><span>💾</span><b>+'+gb+' GB хадгалалт</b><small>'+money(pr)+' · 12 сар</small></div><h4>Дансаар шилжүүлэх</h4><div class="pay-acc">'+
+   [['Банк',P.bank],['Данс',P.account],['Хүлээн авагч',P.name||''],['Дүн',money(pr)],['Гүйлгээний утга',ref]].filter(r=>r[1]).map(([k,v])=>'<div><span>'+k+'</span><b>'+esc(v)+'</b><button type="button" class="pay-cp" data-cp="'+esc(String(v).replace(/[₮,]/g,''))+'">Хуулах</button></div>').join('')+'</div>'+
+   '<p class="dhint">Гүйлгээний утгад имэйл болон багцаа заавал бичээрэй. Шилжүүлсний дараа доорх товчийг дарна уу. Ихэвчлэн 24 цагийн дотор хадгалалт нэмэгдэнэ.</p><button class="big" type="button" id="stoSent">Төлбөр шилжүүлсэн</button>';
+  closeAll();openVeil('veilPay');$('stoSent').onclick=async()=>{const b=$('stoSent');b.disabled=true;
+   const{error}=await sb.from('feedback').insert({user_id:uidCur,email:emailCur,kind:'other',body:'💾 Хадгалалтын төлбөр: +'+gb+' GB, '+money(pr)+' дансаар шилжүүлсэн. Админ → Хэрэглэгчид → +GB',meta:{v:APP_VERSION,pay:'storage',gb,amount:pr}});
+   if(error){b.disabled=false;toast('Илгээж чадсангүй. Дахин оролдоно уу');return}b.textContent='Мэдэгдэл илгээсэн';toast('Баярлалаа! Шалгаад хадгалалтыг тань нэмнэ 💾')};return}
+ QP.kind='storage';QP.gb=gb;QP.inv=null;
  $('payT').textContent='Хадгалалт +'+gb+' GB';$('payBody').innerHTML='<div class="sto-buyh"><span>💾</span><b>+'+gb+' GB хадгалалт</b><small>'+money(pr)+' · 12 сар</small></div><div id="qpBox"></div>';
  closeAll();openVeil('veilPay');qpCreate()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-sto]')){openSto();return}const b=e.target.closest('[data-stobuy]');if(b)stoBuy(+b.dataset.stobuy)});

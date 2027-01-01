@@ -12,7 +12,7 @@ window.APP_CONFIG = {
   SUPABASE_ANON_KEY: "sb_publishable_p3Ox3rA1VQNK7EAMiMGH2w_AbXgDI_2",
 
   // Холбоо барих имэйл (нууцлалын бодлого, төлбөрийн цонхонд харагдана)
-  CONTACT_EMAIL: "",
+  CONTACT_EMAIL: "moigroup2k@gmail.com",
 
   // Google / Apple-ээр нэвтрэх товчнууд. Supabase → Authentication → Providers-д идэвхжүүлсэн нэрсийг үлдээнэ.
   OAUTH: ["google", "apple"],
@@ -28,8 +28,9 @@ window.APP_CONFIG = {
   // Жилийн эрхийн төлбөр. Данс бөглөөгүй бол "Төлбөрийн мэдээлэл удахгүй" гэж харагдана.
   PAY: {
     amount: 29000,
-    bank: "",      // жишээ: "Хаан банк"
-    account: "",   // дансны дугаар
-    name: ""       // хүлээн авагчийн нэр
+    bank: "Хаан банк",
+    account: "5030413530",
+    name: "Хишгээ Золбаяр",
+    qpay: false    // QPay гэрээ хийгдэж, qpay функц ажиллаж эхэлмэгц true болгоно (эсвэл энэ мөрийг устгана)
   }
 };
