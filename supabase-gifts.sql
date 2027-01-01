@@ -76,3 +76,72 @@ create policy gifts_obj_ins on storage.objects for insert to authenticated
 drop policy if exists gifts_obj_del on storage.objects;
 create policy gifts_obj_del on storage.objects for delete to authenticated
   using (bucket_id = 'gifts' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- ===== Мэдэгдэл: дурсамж ирэхэд хүлээн авагчид имэйл + push очно =====
+-- «Одоо» илгээвэл шууд, «Тодорхой өдөр» бол тэр өдрийн 09:05-д (Улаанбаатар). legacy_outbox (supabase-legacy.sql), push_queue (supabase-push.sql) шаардлагатай.
+alter table public.mem_gifts add column if not exists notified_at timestamptz;
+
+create or replace function public.gift_notify(p_id uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare g mem_gifts; v_user uuid; v_from text;
+begin
+  select * into g from mem_gifts where id = p_id and notified_at is null for update skip locked;
+  if not found or not public.gift_due(g) then return; end if;
+  v_from := coalesce(nullif(trim(g.sender_name), ''), 'Таны хайртай хүн');
+  begin
+    insert into legacy_outbox (to_email, subject, title, body, cta)
+    values (lower(g.to_email),
+            'Oddo — ' || v_from || ' танд дурсамж илгээлээ 💌',
+            (case when g.to_name <> '' then g.to_name || ', ' else '' end) || v_from || ' танд дурсамж илгээлээ',
+            v_from || ' танд зориулж дурсамж үлдээсэн байна. Oddo апп-д энэ имэйл хаягаараа ('
+              || lower(g.to_email) || ') нэвтэрч нээгээрэй.'
+              || case when g.enc then E'\n\nЭнэ дурсамж нууц үгтэй. Нууц үгийг ' || v_from || '-аас асуугаарай.' else '' end,
+            'Дурсамжаа нээх');
+  exception when undefined_table then null; end;
+  select id into v_user from auth.users where lower(email) = lower(g.to_email) limit 1;
+  if v_user is not null then
+    begin
+      insert into push_queue (user_id, title, body, url)
+      values (v_user, '💌 ' || v_from || ' танд дурсамж илгээлээ', 'Нээж үзээрэй', '?n=gift:' || g.id);
+    exception when undefined_table then null; end;
+  end if;
+  update mem_gifts set notified_at = now() where id = g.id;
+end $$;
+revoke all on function public.gift_notify(uuid) from public, anon, authenticated;
+
+create or replace function public.gift_after_insert() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if public.gift_due(new) then
+    perform public.gift_notify(new.id);
+    begin  -- имэйлийг 15 минут хүлээлгүй шууд илгээх
+      perform net.http_post(
+        url := 'https://ywiwvssodziuxmpssdnt.supabase.co/functions/v1/legacy-mail',
+        headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron', (select cron_token from public.push_keys where id = 1)),
+        body := '{"run":true}'::jsonb);
+    exception when others then null; end;
+  end if;
+  return new;
+end $$;
+drop trigger if exists mem_gifts_notify on public.mem_gifts;
+create trigger mem_gifts_notify after insert on public.mem_gifts for each row execute function public.gift_after_insert();
+
+create or replace function public.gift_notify_due() returns int
+language plpgsql security definer set search_path = public as $$
+declare r record; n int := 0;
+begin
+  for r in select id from mem_gifts where notified_at is null and public.gift_due(mem_gifts) and created_at > now() - interval '400 days' loop
+    perform public.gift_notify(r.id); n := n + 1;
+  end loop;
+  return n;
+end $$;
+revoke all on function public.gift_notify_due() from public, anon, authenticated;
+
+-- Өмнө илгээгдсэн (нээгдсэн эсвэл хугацаа нь болсон) дурсамжийн мэдэгдлийг дахин явуулахгүй
+update public.mem_gifts set notified_at = coalesce(opened_at, now()) where notified_at is null and (opened_at is not null or deliver_on is null or deliver_on < (now() at time zone 'Asia/Ulaanbaatar')::date);
+
+do $$ begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.schedule('oddo-gift-notify', '5 1 * * *', 'select public.gift_notify_due()');
+  end if;
+exception when others then null; end $$;
