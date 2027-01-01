@@ -20,7 +20,7 @@ create table if not exists public.payment_requests (
   id         uuid primary key default gen_random_uuid(),
   user_id    uuid not null default auth.uid() references auth.users (id) on delete cascade,
   email      text,
-  amount     integer not null default 29000 check (amount between 0 and 10000000),
+  amount     integer not null default 29900 check (amount between 0 and 10000000),
   ref        text check (char_length(ref) <= 200),
   status     text not null default 'pending' check (status in ('pending','approved','rejected')),
   created_at timestamptz not null default now()

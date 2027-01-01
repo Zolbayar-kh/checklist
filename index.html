@@ -4510,7 +4510,7 @@ function openSto(msg,short){if(mode!=='cloud'){toast('Нэвтэрсэн бай�
  $('stoBody').innerHTML=(msg?'<div class="sto-msg">'+esc(msg)+'</div>':'')+
   '<div class="sto-hero"><b>'+stoUsedF(STO.used)+'</b><span>/ '+gbF(STO.quota)+' GB</span>'+stoBar()+'<small>'+(STO.base===10?'Жилийн эрх: 10 GB':'Туршилтын хугацаа: 1 GB')+(STO.extra?' · Нэмэлт: '+STO.extra+' GB':'')+'</small></div>'+
   (STO.list.length?'<div class="sto-ex">'+STO.list.map(x=>'<span>+'+x.gb+' GB · '+shortDate(x.until)+' хүртэл</span>').join('')+'</div>':'')+
-  (STO.base===1?'<button type="button" class="sto-up" data-pay><b>Жилийн эрх авах · 10 GB</b><small>29,000₮ / жил — бүх боломж + 10 GB хадгалалт</small></button>':'')+
+  (STO.base===1?'<button type="button" class="sto-up" data-pay><b>Жилийн эрх авах · 10 GB</b><small>29,900₮ / жил — бүх боломж + 10 GB хадгалалт</small></button>':'')+
   '<span class="fl">Хадгалалт нэмэх (1 жил)</span><div class="sto-packs">'+STO_PACKS.map(([g,pr],i)=>{const low=short>0&&g*G<short,pop=rec?g===rec:i===1;return'<button type="button" data-stobuy="'+g+'" class="'+(pop?'pop':'')+(low?' low':'')+'"><b>+'+g+' GB</b><em>'+money(pr)+'</em><small>'+(low?'Энэ бичлэгт хүрэлцэхгүй':rec&&g===rec?'Танд тохирох':i===1?(rec?'Урт бичлэг, олон зурагт':'Хамгийн их сонгодог'):i===0?'Жилийн бичлэг, ярилцлагад':'Гэр бүлийн архив')+'</small></button>'}).join('')+'</div>'+
   '<p class="dhint">Дуу хоолой маш бага зай эзэлдэг: 1 цагийн яриа ≈ 15 MB. Бичлэг хамгийн их зай эзэлнэ: 1 минут ≈ 60–130 MB.</p>';
  const cmp=['veilMm','veilFi','veilLg','veilSt'].find(v=>$(v).classList.contains('on'));if(cmp){$(cmp).classList.remove('on');STORET=cmp;$('veilSto').classList.add('on')}else{STORET=null;closeAll();openVeil('veilSto')}}
@@ -5165,7 +5165,7 @@ async function applyTpl(pid,sd,ed){if(!ppTpl)return;const T=PJTPL[ppTpl][1],s=sd
 
 /* ---- access: 14-day trial, then yearly plan (manual payment until QPay) ---- */
 const APP_VERSION='1.0.0-beta';
-const PRICE=((window.APP_CONFIG||{}).PAY&&+window.APP_CONFIG.PAY.amount)||29000;
+const PRICE=((window.APP_CONFIG||{}).PAY&&+window.APP_CONFIG.PAY.amount)||29900;
 let ACC={state:'off'};
 async function accLoad(){if(mode!=='cloud'||!sb){ACC={state:'off'};return}
  try{const{data,error}=await sb.rpc('my_access');if(error||!data){ACC={state:'off'};return}

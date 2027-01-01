@@ -122,7 +122,7 @@
 `supabase-comments.sql` файлын агуулгыг хуулж, **Run** дарна. Нэг удаа ажиллуулахад хангалттай.
 Ажиллуулаагүй бол апп хэвийн ажиллах ба зөвхөн сэтгэгдлийн хэсэгт энэ тухай сануулга гарна.
 
-## Эрх ба төлбөр (14 хоног үнэгүй, жилд 29,000₮)
+## Эрх ба төлбөр (14 хоног үнэгүй, жилд 29,900₮)
 
 1. Supabase → **SQL Editor** дээр `supabase-billing.sql`-ийг нэг удаа ажиллуулна.
    Ажиллуулаагүй бол апп хэн нэгнийг хаахгүй, бүгд бүрэн эрхтэй ажиллана.
@@ -172,7 +172,7 @@ Store шаардлагагүй (Web Push). iPhone дээр Oddo-г **Home Screen
 
 1. QPay-ээс merchant эрх авна (username, password, invoice_code).
 2. Supabase → **Edge Functions → Secrets** хэсэгт нэмнэ: `QPAY_USERNAME`, `QPAY_PASSWORD`, `QPAY_INVOICE_CODE`.
-   Туршилтын орчинд `QPAY_SANDBOX=1`. Үнэ өөрчлөх бол `ZULO_PRICE` (анхдагч 29000).
+   Туршилтын орчинд `QPAY_SANDBOX=1`. Үнэ өөрчлөх бол `ZULO_PRICE` (анхдагч 29900).
 3. `supabase/functions/qpay/index.ts`-ийг **qpay** нэрээр байршуулж, **Verify JWT**-г унтраана.
 4. SQL Editor дээр `supabase-qpay-admin.sql`-ийг ажиллуулна.
 
