@@ -1,7 +1,7 @@
 // Oddo QPay: yearly plan payment through QPay merchant API v2.
 // Deploy as Edge Function "qpay" with JWT verification OFF (it checks the user's token itself).
 // Secrets (Edge Functions → Secrets): QPAY_USERNAME, QPAY_PASSWORD, QPAY_INVOICE_CODE,
-//   optional QPAY_SANDBOX=1 (test environment), ZULO_PRICE (default 29000), ZULO_MONTHS (default 12).
+//   optional QPAY_SANDBOX=1 (test environment), ZULO_PRICE (default 29900), ZULO_MONTHS (default 12).
 //   POST {action:"create"}           + user JWT -> invoice with QR and bank app links (reuses a fresh unpaid one)
 //   POST {action:"check", id}        + user JWT -> asks QPay; when paid, extends the plan once
 //   GET/POST ?cb=<invoice row id>    (QPay callback) -> same check; the callback itself is never trusted
@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
       const packs: Record<string, number> = Object.fromEntries(env("ZULO_STORAGE_PACKS", "10:14900,50:49900,100:89900").split(",").map((x) => x.split(":")).map(([g, p]) => [g.trim(), Math.round(+p)]));
       const isSto = body.kind === "storage", gb = isSto ? Math.round(+body.pack || 0) : 0;
       if (isSto && !packs[String(gb)]) return json({ error: "Ийм багц алга" }, 400);
-      const amount = isSto ? packs[String(gb)] : (Math.round(+env("ZULO_PRICE", "29000")) || 29000), months = isSto ? 12 : (Math.round(+env("ZULO_MONTHS", "12")) || 12);
+      const amount = isSto ? packs[String(gb)] : (Math.round(+env("ZULO_PRICE", "29900")) || 29900), months = isSto ? 12 : (Math.round(+env("ZULO_MONTHS", "12")) || 12);
       const { data: old } = await db.from("qpay_invoices").select("*").eq("user_id", u.user.id).eq("status", "pending").eq("amount", amount).eq("kind", isSto ? "storage" : "plan")
         .gt("created_at", new Date(Date.now() - 20 * 60_000).toISOString()).order("created_at", { ascending: false }).limit(1);
       if (old && old[0]?.qpay_invoice_id) { const o = old[0]; return json({ id: o.id, amount: o.amount, qr_image: o.qr_image, qr_text: o.qr_text, short_url: o.short_url, urls: o.urls }); }
