@@ -469,3 +469,13 @@ begin
 end $$;
 revoke execute on function public.admin_mail_test(text), public.admin_mail_status() from public, anon;
 grant execute on function public.admin_mail_test(text), public.admin_mail_status() to authenticated;
+
+-- ===== Имэйлээр Oddo хэрэглэгчийг таних (өвлөгч, дурсамж илгээх үед нэрийг нь харуулж, буруу имэйлээс сэргийлнэ) =====
+create or replace function public.user_lookup(p_email text) returns json
+language sql stable security definer set search_path = public as $$
+  select case when auth.uid() is null then null else (
+    select json_build_object('name', coalesce(nullif(display_name, ''), split_part(email, '@', 1)))
+      from profiles where lower(email) = lower(trim(coalesce(p_email, ''))) limit 1) end
+$$;
+revoke all on function public.user_lookup(text) from public, anon;
+grant execute on function public.user_lookup(text) to authenticated;
